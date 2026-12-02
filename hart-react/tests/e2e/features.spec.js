@@ -79,6 +79,30 @@ test.describe("supporters logo strip (SPEC-016)", () => {
   });
 });
 
+test.describe("supporters on a touch screen (AC-016c)", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 812 } });
+  test("a tap pauses the strip and a second tap resumes it", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const marquee = page.locator(".supporter-marquee");
+    await marquee.scrollIntoViewIfNeeded();
+    const state = () => rail(page).evaluate((el) => getComputedStyle(el).animationPlayState);
+    await marquee.tap();
+    await expect(marquee).toHaveClass(/is-paused/);
+    expect(await state()).toBe("paused");
+    await settle(150); // let the pause reach the compositor before sampling
+    const still = await transform(page);
+    await settle(600);
+    expect(await transform(page)).toBe(still);
+    await marquee.tap();
+    await expect(marquee).not.toHaveClass(/is-paused/);
+    expect(await state()).toBe("running");
+    const moving = await transform(page);
+    await settle(600);
+    expect(await transform(page)).not.toBe(moving);
+  });
+});
+
 test.describe("supporters under reduced motion (AC-016d)", () => {
   test.use({ reducedMotion: "reduce" });
   for (const width of [375, 1440]) {

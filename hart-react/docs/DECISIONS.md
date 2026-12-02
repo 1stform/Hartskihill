@@ -123,7 +123,7 @@
   - **Colouring (PG-AH03).** The kit defines Treeline as snow trees on Hart blue. On the night ground it colours logo pieces Hart blue (`colourways.night`, `logoPolicy`), and it also uses deep blue for its Night run pattern. The hero spruce sit on night, so they are Hart blue, not snow. No colouring outside the kit is used.
   - **Cut tree (NB-AH1).** The kit tile cuts tree 6 at x 960, so the layer ends at x 940 of the tile (`aspect-ratio: 940/370`). Tree 6 is left out, with no hard-edged sliver. The minimum height is 126 px, so the width stays ≥ 320 px (D-031).
   - **Photo share (NB-AH2).** The photo column is capped at min(54%, 880px), so very wide screens still show most of the picture's height. Measured shares of the photo's height: about 70% at 1920, 79% at 1440, 94% at 1024 and 375, and 71% at 768.
-  - **Reflow (NB-AH3).** At ≤ 400 px the header logo is 120 px (the kit minimum), and the ticket button shows its icon with the text visually hidden; its `aria-label` stays "Tickets & passes". `.hero-copy` and `.local` clip their pattern layers. There is no horizontal overflow at 320 px, and AC-010a now asserts it.
+  - **Reflow (NB-AH3; breakpoint amended to ≤ 360 px by D-043).** At ≤ 400 px the header logo is 120 px (the kit minimum), and the ticket button shows its icon with the text visually hidden; its `aria-label` stays "Tickets & passes". `.hero-copy` and `.local` clip their pattern layers. There is no horizontal overflow at 320 px, and AC-010a now asserts it.
 - D-042 (2026-12-02, user request): The user selected the supporters "Pause logos" button and said "remove this". The strip moves automatically for more than five seconds, so WCAG 2.2.2 still requires a way to pause it. The button is therefore removed visually but not functionally:
   - it is hidden until it receives keyboard focus, like the skip link, so keyboard and screen-reader users can still pause
   - tapping or clicking the strip toggles pause, for touch and mouse users
@@ -131,3 +131,7 @@
   - reduced motion still shows a static row
 
   The user was told about this trade-off, and that the control can be removed entirely if they accept the accessibility gap.
+- D-043 (2026-12-02, after Audit 18, NB-AI2/4/5):
+  - **Touch resume.** On touch screens a tap leaves a sticky `:hover`, so `.supporter-marquee:hover` kept the strip paused after a second tap. Hover-pause now applies only under `@media (hover: hover)`. A Playwright touch-emulation test (`hasTouch`, `isMobile`, 375 px) asserts that tap 1 pauses and tap 2 resumes, with the transform moving again. With the old rule the test fails; this was checked by reverting the fix.
+  - **375 px header.** The compact header (120 px logo, icon-only ticket button) applies at ≤ 360 px, which covers the 320 px reflow width, instead of ≤ 400 px. 375 px phones keep the "Tickets" label, as before D-041.
+  - **Test box.** The AC-004g containment check for the hero spruce now uses `.hero-copy`, the layer's clipping ancestor.

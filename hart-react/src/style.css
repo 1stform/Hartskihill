@@ -674,9 +674,16 @@ h3 {
   width: max-content;
   animation: supporter-scroll 48s linear infinite;
 }
-.supporter-marquee:hover .supporter-rail,
 .supporter-marquee.is-paused .supporter-rail {
   animation-play-state: paused;
+}
+/* Hover pauses only where the pointer can hover. On touch screens a tap
+   leaves a sticky :hover, which would stop a second tap from resuming
+   (D-043). */
+@media (hover: hover) {
+  .supporter-marquee:hover .supporter-rail {
+    animation-play-state: paused;
+  }
 }
 @keyframes supporter-scroll {
   to {
@@ -1171,8 +1178,9 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
-/* Narrowest phones (WCAG reflow at 320px): the ticket button shows its icon. */
-@media (max-width: 400px) {
+/* Narrowest phones (WCAG reflow at 320px): the ticket button shows its icon.
+   375px phones keep the "Tickets" label (D-043). */
+@media (max-width: 360px) {
   .brand-header img {
     width: 120px;
   }

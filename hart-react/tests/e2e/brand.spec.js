@@ -302,7 +302,8 @@ test.describe("patterns (AC-004e, AC-004f, AC-004g)", () => {
               visibility: cs.visibility,
               w: r.width,
               h: r.height,
-              inSection: inside(L, paddingBox(section)),
+              // The hero spruce are clipped by .hero-copy, so that is their box.
+              inSection: inside(L, paddingBox(kind === "hero-trees" ? layer.closest(".hero-copy") : section)),
               overlapping,
               motifsInside: motifs.every(([left, top, right, bottom]) => inside({ left, top, right, bottom }, L)),
             };

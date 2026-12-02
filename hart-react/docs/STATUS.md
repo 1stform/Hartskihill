@@ -453,6 +453,46 @@ All 16 requirements are VERIFIED. The audit also re-checked SPEC-002, 006, 008 a
 | NB-AI8 | "other half" on very wide screens | CSS comment says "other column" |
 | NB-AI9 | Stage only `hart-react/` | Done |
 
+Committed: 79a2bf6.
+
+## Follow-up change D-043 (NB-AI2, NB-AI4, NB-AI5)
+
+- Hover-pause is limited to `@media (hover: hover)`, so a second tap resumes the strip on touch screens. A touch-emulation test was added; it fails without the fix (checked by reverting).
+- The compact header applies at ≤ 360 px, so 375 px phones keep the "Tickets" label.
+- The AC-004g test box for the hero spruce is now `.hero-copy`.
+
+Recorded in PLANS r20. SPEC-002, 004, 008, 010 and 016 are reopened.
+
+The first clean gate run had 1 e2e failure: 118 passed, 1 failed. In the new touch test, the first position sample was taken about 30 ms before the pause reached the compositor (0.8 px drift). That is a race in the test, not product behaviour. The test now waits 150 ms after the pause before sampling, and it passed 3 runs in a row.
+
+Clean gate re-run (style.css 23d08e597e03…, features.spec.js 2248a937c33d…, brand.spec.js 26c55271bdb8…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 141 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 119 passed |
+
+### Audit 19 (gate 6 for D-043, plus gates 7 and 8): PASS
+
+All 16 requirements are VERIFIED. What the auditor checked:
+- re-ran the four commands from clean
+- ran the full e2e suite 3× (357/357)
+- ran the touch test 30/30 at default workers and 45/45 under heavy outside load
+- confirmed the touch test fails 3/3 with the old rule
+- swept 320–430 px at 1 px steps on 4 routes, with no overflow and no clear-space intrusion
+
+| ID | Note | Handling |
+|---|---|---|
+| NB-AJ1 | Hybrid touch laptops: a second tap may not resume while the mouse hovers | Accepted. Pausing and the keyboard button still work, so WCAG 2.2.2 is met |
+| NB-AJ2 | No regression assertion for the "Tickets" label at 375 px | Accepted for now (auditor sweep confirmed visible at 361–430 px) |
+| NB-AJ3 | The 360 px breakpoint also compacts 360 px phones | Accepted as a conservative choice. The accessible name is unchanged |
+| NB-AJ4 | Traceability evidence wording | Fixed |
+| NB-AJ5 | D-041 supersession marker | Added |
+| NB-AJ6 | The suite times out on an overloaded machine (12 workers, outside load) | Information only. Reliable at default workers |
+| NB-AJ7 | "hover-capable pointers" is faithful to SPEC-016 | Recorded |
+
 ## Open findings
 
-None blocking. NB-AI2, NB-AI4 and NB-AI5 follow as a separate audited change.
+None. The project is complete.
