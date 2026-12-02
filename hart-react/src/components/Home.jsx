@@ -13,7 +13,7 @@ import { directions, donate } from "../site";
 import { getDayRates } from "../rates";
 import { HoursLink } from "./Shell";
 import { MountainClip, PatternLayer } from "./Mountain";
-import SupporterCarousel from "./SupporterCarousel";
+import SupporterStrip from "./SupporterStrip";
 
 const visits = [
   {
@@ -209,7 +209,7 @@ export default function Home({ dayRates = getDayRates() }) {
           <PatternLayer className="local-treeline" />
         </div>
       </section>
-      <SupporterCarousel />
+      <SupporterStrip />
     </>
   );
 }

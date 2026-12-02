@@ -317,7 +317,7 @@ test.describe("patterns (AC-004e, AC-004f, AC-004g)", () => {
 
 test.describe("colour rules (AC-005d, AC-015c)", () => {
   test("links are deep blue on light grounds", async ({ page }) => {
-    for (const path of ["/", "/rates.html", "/all-pages.html"]) {
+    for (const path of ["/", "/rates.html", "/all-pages.html", "/hours.html", "/news/welcome-jess.html"]) {
       await open(page, path);
       await installHelpers(page);
       const links = await page.evaluate(() => {
@@ -362,6 +362,7 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
       ".club a[href='/about.html']",
       ".plan-section .section-top a.text-link",
       ".local-links a",
+      ".motion-toggle",
     ];
     for (const selector of targets) {
       await page.focus(selector);
@@ -382,12 +383,13 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
     const still = await browser.newPage({ reducedMotion: "reduce" });
     await open(still, "/");
     expect(await still.$eval(".hero-photo img", (el) => getComputedStyle(el).animationName)).toBe("none");
-    expect(await still.$eval(".supporter-track", (el) => getComputedStyle(el).scrollBehavior)).toBe("auto");
+    expect(await still.$eval(".supporter-rail", (el) => getComputedStyle(el).animationName)).toBe("none");
     expect(await still.$eval(".button", (el) => getComputedStyle(el).transitionDuration)).toBe("0s");
     await still.close();
     const moving = await browser.newPage();
     await open(moving, "/");
     expect(await moving.$eval(".hero-photo img", (el) => getComputedStyle(el).animationName)).toBe("hart-rise");
+    expect(await moving.$eval(".supporter-rail", (el) => getComputedStyle(el).animationName)).toBe("supporter-scroll");
     await moving.close();
   });
 });

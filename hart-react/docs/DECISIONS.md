@@ -89,3 +89,20 @@
 
   The three real tables (rates ×2, hours) are unaffected. Consequence for AC-003e: the reciprocals hill names are now selected as `.orphan-tbody strong` (the same 51 non-empty `strong` elements that `tbody strong` matched).
 - D-036: The AC-014a hide-controls check runs at 1200 → 1199 px. At 1440 px the track is capped at 1240 px, so a 1 px viewport change does not resize the track or fire its ResizeObserver.
+- D-037 (2026-12-02, user request): While M2 was in progress, the user selected the supporters carousel in the preview and asked: "can you turn this to something like this". They pasted the markup of a Webflow logo strip: a horizontal flex row of plain logo images inside a translated container, the usual auto-scrolling logo marquee. Changes:
+  - The boxed-tile carousel with Previous and Next buttons and the "x–y of N" status is replaced by `SupporterStrip` (`src/components/SupporterStrip.jsx`): a seamless CSS marquee of plain logos with edge fade masks
+  - The Prince George Community Foundation logo (white artwork) sits on a night chip so it stays visible
+  - Accessibility: the first list (`#supporter-logos`, "Supporter logos") is what assistive technology reads; the duplicate list that makes the loop seamless is `aria-hidden` with empty alts. A visible "Pause logos" / "Play logos" button satisfies WCAG 2.2.2. Motion also pauses on hover. Under `prefers-reduced-motion`, there is no animation, the duplicate and the button are hidden, and the logos wrap in a static row
+  - `aria-roledescription="carousel"` is removed because the strip is not a carousel
+  - Strip logos load eagerly, not lazily. Inside a moving horizontal track, lazy images entering from the edge can pop in late, and found during M2 testing, never loaded while off-screen. The 14 logos are small
+
+  Consequences:
+  - SPEC-014 no longer protects the carousel controls (AC-014a is replaced by AC-016a–e)
+  - The copy fixture's `ariaLabels.home` drops "Previous supporters" and "Next supporters", and `roleDescriptions.home` drops the carousel entry. These changes are user-authorised, not silent
+  - AC-006g now targets the strip, and AC-011e checks the strip's animation instead of the track's scroll-behavior
+- D-038 (2026-12-02, user request): After selecting the hero photo, the user asked: "Maybe make the part that shows the ski resort bigger, all the way to the nav bar". Changes are in `src/style.css` only:
+  - The hero has no top padding, so the masked photo's peak meets the header
+  - The photo column widens (0.8fr/1.2fr) and bleeds to the window's right edge; `.hero` has `overflow-x: clip`, so the page never scrolls sideways
+  - At ≤ 800 px the photo moves above the copy, full width
+  
+  No markup, copy or criterion changes. AC-004b/c2, AC-004f/g and AC-010a cover the result.

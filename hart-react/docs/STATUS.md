@@ -14,6 +14,10 @@
 | 2026-12-02 | 6 (re-audit 2) | Plan revision 10 | FAIL | PG-AA01, PG-AA02; plan revised to revision 11 |
 | 2026-12-02 | 6 (re-audit 3) | Plan revision 11 | PASS | Plan approved against SPEC r3 and the kit; M1 ready. N-AB1 to N-AB7 non-blocking |
 | 2026-12-02 | 3, 4, 5 (+6) | M1 completion, plus amendments D-035 and D-036 | PASS | M1 requirements VERIFIED; N-AC1 to N-AC7 non-blocking |
+| 2026-12-02 | 2 | M2 readiness (plan r12) | FAIL | PG-AD01, PG-AD02; plan revised to r13 |
+| 2026-12-02 | 2 (re-audit) | M2 readiness (plan r13) | PASS | N-AE1 to N-AE5 non-blocking |
+| 2026-12-02 | 3–8 | M2 completion and final project | FAIL | Documentation only: PG-AF01, PG-AF02. All behavioural ACs passed in two clean auditor runs |
+| 2026-12-02 | 3–8 (re-audit) | M2 completion, gate 6 (r13–r15, D-038), final project | PASS | All 16 requirements VERIFIED; NB-AG1 to NB-AG5 non-blocking |
 
 ## Findings log
 
@@ -284,6 +288,110 @@ SPEC-001 to 006, SPEC-008, SPEC-011 and SPEC-015 are now VERIFIED. SPEC-014 stay
 | N-AC6 | SPEC-014 traceability presentation | Consolidated |
 | N-AC7 | Vite chunk notice | Information only (expected) |
 
+M1 committed: 0e8ce71 on `redesign/on-brand`.
+
+### Audit 13 (M2 readiness): FAIL
+
+| ID | Finding | Resolution (plan r13) |
+|---|---|---|
+| PG-AD01 | M2 deliverables 1–2 had no objective criteria | Option (b): no new visual requirement. Deliverables 1–2 are bound to named existing criteria on named routes, and AC-005c/AC-005d are extended to `/hours.html` and `/news/welcome-jess.html` |
+| PG-AD02 | AC-013 not binary | AC-013 lists the exact `##` headings, section bounds and required strings, with a negative check |
+| N-AD1 | Unhappy paths | Listed in M2; unknown `?group=` added to AC-014d |
+| N-AD2 | replaceState | AC-014d spies on replaceState and checks history.length |
+| N-AD3 | Traceability | SPEC-014 row cites AC-007c |
+| N-AD4 | Route errors | AC-007b also asserts no pageerror or console.error |
+| N-AD5 | Clean env, Chrome | AC-012 defines the clean environment; AC-013 requires "Google Chrome" in Tests |
+| N-AD6 | Node engines | README states Node 22.12+ as advice only. No `engines` field is added, because that would change install behaviour |
+| N-AD7 | Breakpoint edge | Optional; not added |
+
+### Audit 14 (M2 readiness re-audit): PASS
+
+| ID | Note | Resolution |
+|---|---|---|
+| N-AE1 | README section boundaries | `readmeSections` splits on line-initial `^## ` (multiline), with end of file as the last bound. The negative test checks that `### Tests` does not count |
+| N-AE2 | Widened AC-005c/d | Tests extended to `/hours.html` and `/news/welcome-jess.html`. SPEC-005 is set back to IMPLEMENTED until the M2 audit |
+| N-AE3 | Change log | r14 change log names the withdrawn r12 sub-items |
+| N-AE4 | Tests for existing behaviour | replaceState spy, history.length and unknown-group tests added |
+| N-AE5 | Route errors | routes.spec asserts no pageerror or console.error on all 43 routes |
+
+## M2 implementation (2026-12-02)
+
+- **README rewritten (AC-013):** Brand system, Run locally, Tests and Edit the site sections, with a test that has a negative check.
+- **Tests extended:**
+  - axe and link-colour checks on `/hours.html` and `/news/welcome-jess.html`
+  - AC-014d replaceState spy and unknown-group fallback
+  - AC-007b checks for no pageerror and no console.error on every route
+- **User request mid-M2 (D-037, SPEC r4, plan r14):**
+  - The user selected the supporters carousel in the preview and asked to "turn this to something like this", with a pasted logo-strip example. The carousel is replaced by `SupporterStrip`: a continuously scrolling row of plain logos with a Pause button, hover pause, and a static wrapped row under reduced motion
+  - AC-014a is withdrawn with user authorisation, AC-016a–e are added, and AC-006g, AC-011e and AC-014m (fixture) are updated
+  - SPEC-006 and SPEC-011 are set back to IMPLEMENTED until re-verified
+- **Fixed during testing:**
+  - The e2e helper waited for every animation, which never ends with an infinite marquee. It now waits only for finite animations
+  - Lazy logo images never loaded inside the moving track, so the strip logos now load eagerly (D-037)
+
+### M2 gate (clean environment, 2026-12-02)
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0, 0 vulnerabilities |
+| `npm test` | 7 files, 141 tests passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 112 passed (Chrome) |
+
+### Hero change during the M2 audit (D-038)
+
+The user asked for a bigger hero photo reaching the nav bar. It is a CSS-only change, and the running auditor was told about it so its evidence covers the final tree. One local e2e run started while the auditor's own Playwright server held port 4173. It failed from the shared port and build folder, not from the change, and it is not evidence either way. It will be re-run after the audit.
+
+### Audit 15 (M2 completion and final project): FAIL, documentation only
+
+| ID | Finding | Resolution (plan r15) |
+|---|---|---|
+| PG-AF01 | Stale carousel wording | Corrected in SPEC-006, the SPEC-014 phrase, AC-014m, M1 deliverable 7, the TRACEABILITY SPEC-014 evidence, the README test list, the tests/setup.js comment, the fixture `_about` (b), and the features.spec comment. The only remaining mentions are historical: change logs, D-037, the withdrawn AC-014a row, earlier audit logs, and the baseline hash table |
+| PG-AF02 | D-038 not in DECISIONS; gate evidence predated the hero change | D-038 is in DECISIONS.md; the auditor read it before it was written. The gate table below is a fresh clean run on the final tree |
+| N-AF1 | AC-014a withdrawal is user-authorised | Recorded |
+| N-AF2 | SPEC-005, 006 and 011 eligible for VERIFIED after a PASS | Pending this re-audit |
+| N-AF3 | Pause button focus | Added to AC-011d and brand.spec.js |
+| N-AF4 to N-AF6 | Information | Noted |
+
+### Final-tree gate (clean environment, after D-038 and the r15 wording fixes)
+
+`src/style.css` SHA-256 215572c5cc9f…a2c4c2.
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0, 0 vulnerabilities |
+| `npm test` | 7 files, 141 tests passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 112 passed (Chrome), including the Pause button focus ring (AC-011d) |
+
+This replaces the earlier M2 gate table and the colliding local run noted above.
+
+### Audit 16 (M2 completion and final project re-audit): PASS
+
+The auditor:
+- re-ran the four commands from clean: 141 unit, 112 e2e
+- confirmed the style.css hash matches the final-tree gate
+- rebuilt the 16-requirement inventory independently
+- approved all of SPEC-001 to SPEC-016 as VERIFIED
+
+| ID | Note | Handling |
+|---|---|---|
+| NB-AG1 | The commit must include the untracked SupporterStrip.jsx | The final commit stages all of `hart-react/`; `git status` checked clean afterwards |
+| NB-AG2 | SPEC-012 evidence wording | Points to the final-tree gate table |
+| NB-AG3 | No test asserts that the hero photo's top meets the header (D-038 styling request) | Not a SPEC requirement. Left as an optional regression test, so the committed tree stays the audited tree |
+| NB-AG4 | AC-016c resume transform; Pause/Play strings | Accepted |
+| NB-AG5 | Vite chunk notice | Information only |
+
+## Final completion
+
+All AGENTS.md final conditions are met:
+1. Every mandatory requirement is in TRACEABILITY.md, and all 16 are VERIFIED.
+2. Every milestone has a Plan Guardian PASS: M1 (Audit 12) and M2 (Audit 16).
+3. The final full-project audit passed (Audit 16).
+4. The four validation commands pass from a clean environment.
+5. No mandatory finding is open.
+6. The implementation, docs, tests and git history agree.
+
 ## Open findings
 
-None. M1 is complete and committed on `redesign/on-brand`. M2 is next.
+None.

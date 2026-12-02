@@ -19,9 +19,14 @@ test.describe("build output (AC-007b)", () => {
   });
   for (const page of pages.filter((p) => p.key !== "index")) {
     test(`serves ${page.key}`, async ({ page: browser }) => {
+      const errors = [];
+      browser.on("pageerror", (e) => errors.push(e.message));
+      browser.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       await browser.goto("/" + page.key + ".html");
+      await browser.waitForLoadState("networkidle");
       const h1 = browser.locator("main h1");
       await expect(h1).toHaveText(new RegExp("^" + page.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\.?$"));
+      expect(errors).toEqual([]);
     });
   }
 });

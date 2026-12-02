@@ -77,14 +77,26 @@ describe("sections and links (AC-006d–g, AC-004d)", () => {
     expect(hrefs(local)).toEqual(["/events.html", "/memorial-park.html", directions]);
     expect(container.querySelector(".hero").classList.contains("pattern-range")).toBe(true);
   });
-  it("lists every supporter", () => {
+  it("lists every supporter once for assistive technology (AC-006g, AC-016a)", () => {
     const { container } = render(<Home />);
-    const tiles = container.querySelectorAll("#supporter-logos li");
-    expect(tiles).toHaveLength(sponsors.length);
-    expect([...tiles].map((li) => li.querySelector("img").getAttribute("alt"))).toEqual(sponsors.map((s) => s.name));
+    const list = container.querySelector("ul#supporter-logos");
+    expect(list.getAttribute("aria-label")).toBe("Supporter logos");
+    expect(list.getAttribute("aria-hidden")).toBeNull();
+    const items = list.querySelectorAll("li");
+    expect(items).toHaveLength(sponsors.length);
+    expect([...items].map((li) => li.querySelector("img").getAttribute("alt"))).toEqual(sponsors.map((s) => s.name));
+    const lists = container.querySelectorAll(".supporter-list");
+    expect(lists).toHaveLength(2);
+    const copy = [...lists].find((ul) => ul !== list);
+    expect(copy.getAttribute("aria-hidden")).toBe("true");
+    const copyImgs = copy.querySelectorAll("img");
+    expect(copyImgs).toHaveLength(sponsors.length);
+    for (const img of copyImgs) expect(img.getAttribute("alt")).toBe("");
     expect(screen.getByRole("link", { name: "Sponsor archive" }).getAttribute("href")).toBe(
       "/all-pages.html?group=Sponsors",
     );
+    const toggle = screen.getByRole("button", { name: "Pause logos" });
+    expect(toggle.getAttribute("aria-controls")).toBe("supporter-logos");
   });
 });
 

@@ -1,49 +1,95 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";
 
-test.use({ reducedMotion: "reduce" });
+const rail = (page) => page.locator(".supporter-rail");
+const transform = (page) => rail(page).evaluate((el) => getComputedStyle(el).transform);
+const settle = (ms) => new Promise((r) => setTimeout(r, ms));
 
-test.describe("supporters carousel (AC-014a)", () => {
-  test("buttons page through and wrap", async ({ page }) => {
+test.describe("supporters logo strip (SPEC-016)", () => {
+  for (const width of [375, 1440]) {
+    test(`scrolls continuously at ${width}px (AC-016b)`, async ({ page }) => {
+      await open(page, "/", width);
+      await page.locator("#supporters").scrollIntoViewIfNeeded();
+      const style = await rail(page).evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { name: cs.animationName, state: cs.animationPlayState, duration: parseFloat(cs.animationDuration) };
+      });
+      expect(style.name).toBe("supporter-scroll");
+      expect(style.state).toBe("running");
+      expect(style.duration).toBeGreaterThanOrEqual(30);
+      const first = await transform(page);
+      await settle(600);
+      expect(await transform(page)).not.toBe(first);
+      const tiles = await page.$$eval("#supporter-logos li", (els) =>
+        els.map((el) => ({ dark: el.classList.contains("dark-logo"), bg: getComputedStyle(el).backgroundColor, border: getComputedStyle(el).borderTopStyle })),
+      );
+      for (const t of tiles) {
+        expect(t.border).toBe("none");
+        expect(t.bg).toBe(t.dark ? "rgb(10, 42, 63)" : "rgba(0, 0, 0, 0)");
+      }
+    });
+  }
+  test("pauses with the button and on hover (AC-016c)", async ({ page }) => {
     await open(page, "/", 1440);
-    const status = page.locator(".supporter-controls [role=status]");
-    await expect(status).toHaveText("1–5 of 14");
-    const next = page.getByRole("button", { name: "Next supporters" });
-    const previous = page.getByRole("button", { name: "Previous supporters" });
-    await next.click();
-    await expect(status).toHaveText("6–10 of 14");
-    await next.click();
-    await expect(status).toHaveText("10–14 of 14");
-    await next.click();
-    await expect(status).toHaveText("1–5 of 14");
-    await previous.click();
-    await expect(status).toHaveText("10–14 of 14");
+    const toggle = page.getByRole("button", { name: "Pause logos" });
+    await expect(toggle).toHaveAttribute("aria-controls", "supporter-logos");
+    await toggle.click();
+    await expect(page.getByRole("button", { name: "Play logos" })).toBeVisible();
+    await page.mouse.move(0, 0);
+    expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");
+    const still = await transform(page);
+    await settle(600);
+    expect(await transform(page)).toBe(still);
+    await page.getByRole("button", { name: "Play logos" }).click();
+    await page.mouse.move(0, 0);
+    expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("running");
+    await page.locator(".supporter-marquee").hover();
+    expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");
   });
-  test("keyboard moves the range", async ({ page }) => {
+  test("keeps the heading, archive link and logo size (AC-016e)", async ({ page }) => {
     await open(page, "/", 1440);
-    const status = page.locator(".supporter-controls [role=status]");
-    const track = page.locator("#supporter-logos");
-    await track.focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(status).toHaveText("6–10 of 14");
-    await page.keyboard.press("ArrowLeft");
-    await expect(status).toHaveText("1–5 of 14");
-    await page.keyboard.press("End");
-    await expect(status).toHaveText("10–14 of 14");
-    await page.keyboard.press("Home");
-    await expect(status).toHaveText("1–5 of 14");
-  });
-  test("hides the controls when every logo fits", async ({ page }) => {
-    // At 1200px the track width follows the viewport, so a 1px resize fires
-    // the track's ResizeObserver (at 1440px the track is capped at 1240px).
-    await open(page, "/", 1200);
-    await expect(page.locator(".supporter-controls")).toBeVisible();
-    await page.addStyleTag({ content: "#supporter-logos { --visible-logos: 20 !important; }" });
-    await page.setViewportSize({ width: 1199, height: 900 });
-    await expect(page.locator(".supporter-controls")).toHaveCount(0);
-  });
-  test("links to the sponsor archive", async ({ page }) => {
-    await open(page, "/", 1440);
+    await page.locator("#supporters").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll(".supporter-logo img")].every((img) => img.complete && img.naturalWidth > 0),
+    );
+    await expect(page.locator("#supporter-title")).toHaveText("Our supporters.");
     await expect(page.getByRole("link", { name: "Sponsor archive" })).toHaveAttribute("href", "/all-pages.html?group=Sponsors");
+    const heights = await page.$$eval(".supporter-logo img", (els) => els.map((el) => el.getBoundingClientRect().height));
+    expect(heights.length).toBe(28);
+    for (const h of heights) {
+      expect(h).toBeGreaterThanOrEqual(40);
+      expect(h).toBeLessThanOrEqual(64);
+    }
   });
+});
+
+test.describe("supporters under reduced motion (AC-016d)", () => {
+  test.use({ reducedMotion: "reduce" });
+  for (const width of [375, 1440]) {
+    test(`is a static row at ${width}px`, async ({ page }) => {
+      await open(page, "/", width);
+      expect(await rail(page).evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+      await expect(page.locator(".supporter-list-copy")).toBeHidden();
+      await expect(page.locator(".motion-toggle")).toBeHidden();
+      // Bring the strip into view and wait until every logo has loaded.
+      await page.locator("#supporters").scrollIntoViewIfNeeded();
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll("#supporter-logos img")].every((img) => img.complete && img.naturalWidth > 0),
+      );
+      const boxes = await page.$$eval("#supporter-logos img", (els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return [r.left, r.right, r.width];
+        }),
+      );
+      expect(boxes).toHaveLength(14);
+      for (const [left, right, w] of boxes) {
+        expect(w).toBeGreaterThan(0);
+        expect(left).toBeGreaterThanOrEqual(0);
+        expect(right).toBeLessThanOrEqual(width);
+      }
+      const [scroll, inner] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(scroll).toBeLessThanOrEqual(inner);
+    });
+  }
 });

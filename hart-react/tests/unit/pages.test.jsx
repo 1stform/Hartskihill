@@ -188,6 +188,24 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     expect(count()).toBe("44 pages");
     expect(location.search).toBe("");
   });
+  it("writes filters back with replaceState, not pushState", () => {
+    const replace = vi.spyOn(history, "replaceState");
+    const push = vi.spyOn(history, "pushState");
+    const before = history.length;
+    render(<Directory />);
+    fireEvent.change(screen.getByLabelText("Search site pages"), { target: { value: "hours" } });
+    fireEvent.click(screen.getByRole("button", { name: "The hill" }));
+    expect(replace).toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
+    expect(history.length).toBe(before);
+    expect(location.search).toBe("?q=hours&group=The+hill");
+  });
+  it("falls back to All pages for an unknown group", () => {
+    history.replaceState(null, "", "/all-pages.html?group=Nonsense");
+    render(<Directory />);
+    expect(screen.getByRole("button", { name: "All pages" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("status").textContent).toBe("44 pages");
+  });
   it("reads q and group from the URL", () => {
     history.replaceState(null, "", "/all-pages.html?q=2017&group=News%20archive");
     render(<Directory />);

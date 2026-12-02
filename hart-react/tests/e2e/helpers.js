@@ -21,8 +21,16 @@ export async function open(page, path, width = 1440) {
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => !document.querySelector('[role="status"]')?.textContent?.startsWith("Loading"));
-  // Let the one load animation (hart-rise) settle before measuring layout.
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  // Let the load animation (hart-rise) settle before measuring layout. The
+  // supporters marquee loops forever, so only finite animations are awaited.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .map((a) => a.finished),
+    ),
+  );
 }
 
 // Browser-side helpers, installed on window.__hart.

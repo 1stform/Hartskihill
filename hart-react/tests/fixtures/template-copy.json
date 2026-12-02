@@ -1,5 +1,5 @@
 {
- "_about": "Pre-change copy baseline captured 2026-12-02 from the running pre-redesign build (browser DOM at 1440px). The `counts` regions map each string to the number of elements whose normalised text equals it exactly, counting the innermost element only. Normalisation uses textContent, never innerText (innerText would apply the CSS text-transform): <br> counts as a space, whitespace is collapsed and trimmed, matching is case-sensitive. After the redesign, each count in each region and state must be >= the baseline. Header states: default, Plan-your-visit dropdown open, The-hill dropdown open, mobile menu open (each state is checked separately). Exclusions, each covered elsewhere: (a) D-013 exception 1, the 'HART SKI HILL' text span replaced by the logo image; (b) the dynamic carousel status 'x–y of N' (AC-014a); (c) 'Clear filters' and the '0 pages' and '1 page' counts (AC-009c); 'Page content could not be loaded.' and 'Reload this page' (AC-007c); (d) directory page-link titles, which come from catalog data (AC-014k manifest, AC-009). The group names are counted twice in directoryLabels: once for the filter button and once for the section h2; (e) sponsor logo alts (AC-006g); (f) empty decorative alts; (g) 'Open menu' and 'Close menu' (AC-008c); 'Search all pages' (AC-008d). Documented additions: `additions` lists strings that a spec requirement adds to a region. For those strings the assertion is count >= baseline + addition, so a new copy cannot hide the removal of an old one.",
+ "_about": "Pre-change copy baseline captured 2026-12-02 from the running pre-redesign build (browser DOM at 1440px). The `counts` regions map each string to the number of elements whose normalised text equals it exactly, counting the innermost element only. Normalisation uses textContent, never innerText (innerText would apply the CSS text-transform): <br> counts as a space, whitespace is collapsed and trimmed, matching is case-sensitive. After the redesign, each count in each region and state must be >= the baseline. Header states: default, Plan-your-visit dropdown open, The-hill dropdown open, mobile menu open (each state is checked separately). Exclusions, each covered elsewhere: (a) D-013 exception 1, the 'HART SKI HILL' text span replaced by the logo image; (b) the old carousel's dynamic status 'x–y of N' (the carousel was replaced by the logo strip in r14, D-037); (c) 'Clear filters' and the '0 pages' and '1 page' counts (AC-009c); 'Page content could not be loaded.' and 'Reload this page' (AC-007c); (d) directory page-link titles, which come from catalog data (AC-014k manifest, AC-009). The group names are counted twice in directoryLabels: once for the filter button and once for the section h2; (e) sponsor logo alts (AC-006g); (f) empty decorative alts; (g) 'Open menu' and 'Close menu' (AC-008c); 'Search all pages' (AC-008d). Documented additions: `additions` lists strings that a spec requirement adds to a region. For those strings the assertion is count >= baseline + addition, so a new copy cannot hide the removal of an old one. r14 (D-037, user request): the carousel's 'Previous supporters'/'Next supporters' labels and aria-roledescription 'carousel' were removed with the carousel.",
  "counts": {
   "header": {
    "Plan your visit": 1,
@@ -124,9 +124,7 @@
  "ariaLabels": {
   "home": [
    "Main navigation",
-   "Supporter logos",
-   "Previous supporters",
-   "Next supporters"
+   "Supporter logos"
   ],
   "rates": [
    "Breadcrumb",
@@ -163,8 +161,6 @@
   }
  },
  "roleDescriptions": {
-  "home": {
-   "#supporters": "carousel"
-  }
+  "home": {}
  }
 }

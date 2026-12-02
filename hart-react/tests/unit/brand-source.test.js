@@ -113,3 +113,40 @@ describe("content and kit integrity (AC-014k, AC-015a, AC-015b)", () => {
     expect(treeline).toContain('viewBox="0 230 960 370"');
   });
 });
+
+// AC-013: README sections run from a line-initial "## " heading to the next
+// one, or to the end of the file.
+export function readmeSections(text) {
+  const sections = {};
+  const parts = text.split(/^## /m).slice(1);
+  for (const part of parts) {
+    const newline = part.indexOf("\n");
+    sections[part.slice(0, newline).trim()] = part.slice(newline + 1);
+  }
+  return sections;
+}
+const README_RULES = {
+  "Brand system": ["brand/brand.json", "--hart-blue", "--sky", "--frost", "--deep", "--night", "--slate", "--line", "--snow", "Montserrat", "Open Sans", "public/brand/", "Mountain.jsx"],
+  "Run locally": [],
+  Tests: ["npm test", "npm run test:e2e", "Google Chrome"],
+  "Edit the site": ["src/style.css", "src/tokens.js", "src/content/", "public/media/"],
+};
+const readmeProblems = (text) => {
+  const sections = readmeSections(text);
+  return Object.entries(README_RULES).flatMap(([heading, needles]) =>
+    !(heading in sections)
+      ? [`missing ## ${heading}`]
+      : needles.filter((n) => !sections[heading].includes(n)).map((n) => `${heading}: ${n}`),
+  );
+};
+
+describe("README (AC-013)", () => {
+  it("documents the brand system, running, tests and editing", () => {
+    expect(readmeProblems(read("README.md"))).toEqual([]);
+  });
+  it("fails when a required string or heading is removed", () => {
+    const text = read("README.md");
+    expect(readmeProblems(text.replace("--deep", "--dp"))).toEqual(["Brand system: --deep"]);
+    expect(readmeProblems(text.replace("## Tests", "### Tests"))).toContain("missing ## Tests");
+  });
+});
