@@ -1,9 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { open, WIDTHS } from "./helpers";
 
+// AC-010a also covers 320px, the WCAG 1.4.10 reflow width (D-041).
+const REFLOW_WIDTHS = [320, ...WIDTHS];
+
 test.describe("no sideways scrolling (AC-010a)", () => {
   for (const path of ["/", "/rates.html", "/reciprocals.html", "/all-pages.html"]) {
-    for (const width of WIDTHS) {
+    for (const width of REFLOW_WIDTHS) {
       test(`${path} at ${width}px`, async ({ page }) => {
         await open(page, path, width);
         const [scroll, inner] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);

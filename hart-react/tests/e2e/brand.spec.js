@@ -182,27 +182,50 @@ test.describe("type (AC-003d–f)", () => {
   });
 });
 
-test.describe("hero mask (AC-004b, AC-004c2)", () => {
-  test("photo is clipped to the kit mountain", async ({ page }) => {
-    await open(page, "/", 1440);
-    await page.waitForTimeout(900);
-    const hits = await page.evaluate(() => {
+test.describe("hero (AC-004b, AC-004c2)", () => {
+  const measure = (page) =>
+    page.evaluate(() => {
       const img = document.querySelector(".hero-photo img");
-      img.scrollIntoView({ block: "center" });
       const r = img.getBoundingClientRect();
-      const at = (fx, fy) => document.elementFromPoint(r.left + fx * r.width, r.top + fy * r.height) === img;
+      const header = document.querySelector("header").getBoundingClientRect();
+      const hero = document.querySelector(".hero").getBoundingClientRect();
+      const h1 = document.querySelector(".hero h1").getBoundingClientRect();
+      // object-fit: cover keeps the larger scale; the rest is cropped.
+      const scale = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
       return {
+        fit: getComputedStyle(img).objectFit,
+        left: r.left,
+        widthGap: document.documentElement.clientWidth - r.width,
+        top: r.top - header.bottom,
+        right: document.documentElement.clientWidth - r.right,
+        bottomGap: hero.bottom - r.bottom,
+        shownHeight: r.height / (img.naturalHeight * scale),
+        shownWidth: r.width / (img.naturalWidth * scale),
+        photoAboveHeading: r.bottom <= h1.top,
         clip: getComputedStyle(img).clipPath,
-        peak: at(0.435, 0.1),
-        foot: at(0.2, 0.85),
-        skyLeft: at(0.03, 0.05),
-        skyRight: at(0.97, 0.05),
-        notch: at(0.52, 0.7),
       };
     });
-    expect(hits.clip).toContain("hart-mountain-clip");
-    expect([hits.peak, hits.foot]).toEqual([true, true]);
-    expect([hits.skyLeft, hits.skyRight, hits.notch]).toEqual([false, false, false]);
+  test("photo fills the hero half at 1440px", async ({ page }) => {
+    await open(page, "/", 1440);
+    const m = await measure(page);
+    expect(Math.abs(m.top)).toBeLessThanOrEqual(2);
+    expect(Math.abs(m.right)).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.bottomGap)).toBeLessThanOrEqual(1);
+    expect(m.shownHeight).toBeGreaterThanOrEqual(0.75);
+    expect(m.shownWidth).toBeGreaterThanOrEqual(0.9);
+    expect(m.clip).toBe("none");
+    expect(m.fit).toBe("cover");
+  });
+  test("photo comes first, full width, at 375px", async ({ page }) => {
+    await open(page, "/", 375);
+    const m = await measure(page);
+    expect(Math.abs(m.top)).toBeLessThanOrEqual(2);
+    expect(Math.abs(m.right)).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.left)).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.widthGap)).toBeLessThanOrEqual(1);
+    expect(m.photoAboveHeading).toBe(true);
+    expect(m.shownHeight).toBeGreaterThanOrEqual(0.8);
+    expect(m.fit).toBe("cover");
   });
   for (const width of [375, 1440]) {
     test(`hero links are clickable at ${width}px`, async ({ page }) => {
@@ -224,6 +247,9 @@ const PATTERNS = {
   "pattern-range": { bg: KIT.frost, layer: KIT.line, mask: "/brand/range-tile.svg", size: "176px 104px", position: "0px 0px", repeat: "repeat", min: [176, 104] },
   "pattern-night-run": { bg: KIT.night, layer: KIT.deep, mask: "/brand/night-run.svg", size: "auto 100%", position: "0% 0%", repeat: "no-repeat", min: [240, 160] },
   "pattern-treeline": { bg: KIT.hartBlue, layer: KIT.snow, mask: "/brand/treeline.svg", size: "auto 100%", position: "0% 100%", repeat: "no-repeat", min: [320, 96] },
+  // The hero spruce: the kit Treeline tile in Hart blue on the hero's night
+  // ground, the kit's colouring for logo pieces on night (D-041).
+  "hero-trees": { bg: KIT.night, layer: KIT.hartBlue, mask: "/brand/treeline.svg", size: "auto 100%", position: "0% 100%", repeat: "no-repeat", min: [320, 96] },
 };
 
 test.describe("patterns (AC-004e, AC-004f, AC-004g)", () => {
@@ -236,8 +262,9 @@ test.describe("patterns (AC-004e, AC-004f, AC-004g)", () => {
         const layers = await page.evaluate((field) => {
           const { elementSet, box, overlaps, inside, paddingBox } = window.__hart;
           return [...document.querySelectorAll(".pattern-layer")].map((layer) => {
-            const section = layer.closest(".pattern-range, .pattern-night-run, .pattern-treeline");
-            const kind = [...section.classList].find((c) => c.startsWith("pattern-"));
+            const pattern = layer.closest(".pattern-range, .pattern-night-run, .pattern-treeline");
+            const section = pattern || layer.closest(".hero");
+            const kind = pattern ? [...pattern.classList].find((c) => c.startsWith("pattern-")) : "hero-trees";
             const cs = getComputedStyle(layer);
             const r = layer.getBoundingClientRect();
             const L = box(layer);
@@ -252,7 +279,7 @@ test.describe("patterns (AC-004e, AC-004f, AC-004g)", () => {
               const k = r.height / 600;
               motifs.push([380, 90, 700, 300].map((v, i) => (i % 2 ? r.top : r.left) + v * k));
             }
-            if (kind === "pattern-treeline") {
+            if (kind === "pattern-treeline" || kind === "hero-trees") {
               const k = r.height / 370;
               for (const t of [field[1], field[2]])
                 motifs.push([
@@ -282,7 +309,7 @@ test.describe("patterns (AC-004e, AC-004f, AC-004g)", () => {
           });
         }, field);
         expect(layers.length).toBeGreaterThan(0);
-        if (path === "/") expect(layers.map((l) => l.kind).sort()).toEqual(["pattern-night-run", "pattern-range", "pattern-treeline"]);
+        if (path === "/") expect(layers.map((l) => l.kind).sort()).toEqual(["hero-trees", "pattern-night-run", "pattern-treeline"]);
         for (const l of layers) {
           const want = PATTERNS[l.kind];
           const id = `${l.kind} ${path} ${width}`;
@@ -298,7 +325,7 @@ test.describe("patterns (AC-004e, AC-004f, AC-004g)", () => {
           expect(l.w, id).toBeGreaterThanOrEqual(want.min[0]);
           expect(l.h, id).toBeGreaterThanOrEqual(want.min[1]);
           if (l.kind === "pattern-night-run") expect(l.w, id).toBeGreaterThanOrEqual(1.17 * l.h);
-          if (l.kind === "pattern-treeline") expect(l.w, id).toBeGreaterThanOrEqual(Math.max(320, 1.69 * l.h));
+          if (l.kind === "pattern-treeline" || l.kind === "hero-trees") expect(l.w, id).toBeGreaterThanOrEqual(Math.max(320, 1.69 * l.h));
           expect(l.inSection, id).toBe(true);
           expect(l.overlapping, id).toEqual([]);
           expect(l.motifsInside, id).toBe(true);

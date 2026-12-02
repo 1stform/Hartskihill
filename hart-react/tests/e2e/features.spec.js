@@ -29,21 +29,37 @@ test.describe("supporters logo strip (SPEC-016)", () => {
       }
     });
   }
-  test("pauses with the button and on hover (AC-016c)", async ({ page }) => {
+  test("pause control is hidden until keyboard focus (AC-016c)", async ({ page }) => {
     await open(page, "/", 1440);
     const toggle = page.getByRole("button", { name: "Pause logos" });
     await expect(toggle).toHaveAttribute("aria-controls", "supporter-logos");
-    await toggle.click();
-    await expect(page.getByRole("button", { name: "Play logos" })).toBeVisible();
+    const size = () => toggle.evaluate((el) => el.getBoundingClientRect().width);
+    expect(await size()).toBeLessThanOrEqual(1);
+    await page.keyboard.press("Tab");
+    await toggle.focus();
+    expect(await size()).toBeGreaterThan(40);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "Play logos" })).toBeFocused();
     await page.mouse.move(0, 0);
     expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");
     const still = await transform(page);
     await settle(600);
     expect(await transform(page)).toBe(still);
-    await page.getByRole("button", { name: "Play logos" }).click();
-    await page.mouse.move(0, 0);
+    await page.keyboard.press("Enter");
     expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("running");
-    await page.locator(".supporter-marquee").hover();
+  });
+  test("tapping the strip pauses and resumes it, and hover pauses it (AC-016c)", async ({ page }) => {
+    await open(page, "/", 1440);
+    const marquee = page.locator(".supporter-marquee");
+    await marquee.click();
+    await page.mouse.move(0, 0);
+    await expect(marquee).toHaveClass(/is-paused/);
+    expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");
+    await marquee.click();
+    await page.mouse.move(0, 0);
+    await expect(marquee).not.toHaveClass(/is-paused/);
+    expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("running");
+    await marquee.hover();
     expect(await rail(page).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");
   });
   test("keeps the heading, archive link and logo size (AC-016e)", async ({ page }) => {

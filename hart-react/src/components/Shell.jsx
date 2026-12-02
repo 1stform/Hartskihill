@@ -129,7 +129,7 @@ export function Header() {
             aria-label="Tickets &amp; passes"
           >
             <Ticket size={18} aria-hidden="true" />
-            <span>
+            <span className="ticket-label">
               Tickets<span className="wide-label"> &amp; passes</span>
             </span>
           </a>

@@ -22,7 +22,7 @@ The brand kit is the single source of truth. Its definition, `brand/brand.json`,
   - Never re-type the name, recolour the artwork, or show a logo with the name below 120 px wide.
   - Keep the height of the "h" clear on every side.
 - **Mountain and patterns.**
-  - `src/components/Mountain.jsx` holds the kit mountain path, which masks the home hero photo and marks every page banner.
+  - `src/components/Mountain.jsx` holds the kit mountain path, which marks every page banner. The home hero is a split: the copy on night, the photo filling the other half, and the kit spruce in Hart blue at the foot of the night column.
   - The Range, Night run and Treeline patterns are masks of SVGs that `scripts/brand-assets.mjs` builds from `brand/brand.json`. Run `node scripts/brand-assets.mjs` after any kit change.
   - Pattern layers are real elements, and they never sit under text.
 
@@ -52,7 +52,7 @@ Open the local URL that Vite prints. To check the production build, run `npm run
 - `npm run test:e2e` builds the site, serves it with `vite preview`, and runs the browser tests in `tests/e2e/` with Playwright. It uses the installed Google Chrome, so no browser download is needed. The browser tests cover:
   - logo rules
   - type
-  - the hero mask
+  - the hero layout and photo area
   - pattern geometry
   - axe colour contrast
   - focus rings

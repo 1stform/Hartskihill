@@ -12,7 +12,7 @@ import {
 import { directions, donate } from "../site";
 import { getDayRates } from "../rates";
 import { HoursLink } from "./Shell";
-import { MountainClip, PatternLayer } from "./Mountain";
+import { PatternLayer } from "./Mountain";
 import SupporterStrip from "./SupporterStrip";
 
 const visits = [
@@ -72,45 +72,42 @@ function DayRates({ rates }) {
 export default function Home({ dayRates = getDayRates() }) {
   return (
     <>
-      <MountainClip />
-      <section className="hero pattern-range" aria-labelledby="hero-title">
-        <div className="wrap hero-layout">
-          <div className="hero-copy">
-            <p className="location label">
-              <MapPin size={16} aria-hidden="true" />
-              Prince George, British Columbia
-            </p>
-            <h1 id="hero-title">
-              Ride the
-              <br />
-              Hart.
-            </h1>
-            <p className="hero-intro">
-              Your community ski and snowboard hill, just 15 minutes from
-              downtown Prince George.
-            </p>
-            <div className="hero-actions">
-              <a href="/rates.html" className="button button-primary">
-                <Ticket size={18} aria-hidden="true" />
-                Tickets &amp; passes
-              </a>
-              <a href="#plan" className="button button-dark">
-                Plan your visit
-              </a>
-              <HoursLink />
-            </div>
+      <section className="hero on-night" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="location label">
+            <MapPin size={16} aria-hidden="true" />
+            Prince George, British Columbia
+          </p>
+          <h1 id="hero-title">
+            Ride the
+            <br />
+            Hart.
+          </h1>
+          <p className="hero-intro">
+            Your community ski and snowboard hill, just 15 minutes from downtown
+            Prince George.
+          </p>
+          <div className="hero-actions">
+            <a href="/rates.html" className="button button-primary">
+              <Ticket size={18} aria-hidden="true" />
+              Tickets &amp; passes
+            </a>
+            <a href="#plan" className="button button-ghost">
+              Plan your visit
+            </a>
+            <HoursLink />
           </div>
-          <div className="hero-photo">
-            <img
-              src="/media/hart-winter.webp"
-              alt="Skiers at the tow below the snow-covered evergreens at Hart Ski Hill"
-              fetchPriority="high"
-              width="1125"
-              height="1500"
-            />
-          </div>
+          <PatternLayer className="hero-trees" />
         </div>
-        <PatternLayer className="hero-range" />
+        <div className="hero-photo">
+          <img
+            src="/media/hart-winter.webp"
+            alt="Skiers at the tow below the snow-covered evergreens at Hart Ski Hill"
+            fetchPriority="high"
+            width="1125"
+            height="1500"
+          />
+        </div>
       </section>
       <div className="fact-strip">
         <div className="wrap facts">

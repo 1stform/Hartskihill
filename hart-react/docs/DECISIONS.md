@@ -100,9 +100,34 @@
   - SPEC-014 no longer protects the carousel controls (AC-014a is replaced by AC-016a–e)
   - The copy fixture's `ariaLabels.home` drops "Previous supporters" and "Next supporters", and `roleDescriptions.home` drops the carousel entry. These changes are user-authorised, not silent
   - AC-006g now targets the strip, and AC-011e checks the strip's animation instead of the track's scroll-behavior
-- D-038 (2026-12-02, user request): After selecting the hero photo, the user asked: "Maybe make the part that shows the ski resort bigger, all the way to the nav bar". Changes are in `src/style.css` only:
+- D-038 (2026-12-02, user request; **hero layout superseded by D-040**): After selecting the hero photo, the user asked: "Maybe make the part that shows the ski resort bigger, all the way to the nav bar". Changes are in `src/style.css` only:
   - The hero has no top padding, so the masked photo's peak meets the header
   - The photo column widens (0.8fr/1.2fr) and bleeds to the window's right edge; `.hero` has `overflow-x: clip`, so the page never scrolls sideways
   - At ≤ 800 px the photo moves above the copy, full width
   
   No markup, copy or criterion changes. AC-004b/c2, AC-004f/g and AC-010a cover the result.
+- D-039 (2026-12-02, user request; **superseded by D-040**, never committed): After the hero was enlarged (D-038), the user selected the hero photo and asked: "I want to see bigger area of that picture". The kit mountain is 2.08:1 and the photo is portrait, so the mountain-only mask could never show more than about a third of the photo's height.
+  - The hero clip is now the kit mountain path, unchanged and at its true proportions (scale 1/297.7 both ways in kit units), forming the top of a 297.7 × 250 frame. A rectangle from y = 128 (just above the tree bases at about 129.8) to the bottom completes the frame.
+  - The three spruce remain cut out, as in the logo.
+  - The photo is anchored to its bottom (`object-position: 50% 100%`), so the mountain fills with dark spruce and the frame shows the lift line and skiers. That is about 63% of the photo's height, up from about 36%.
+
+  Criteria updated: AC-004a (the transform keeps the kit aspect; the rect geometry) and AC-004b (new inside and outside points, recomputed by point-in-polygon on the kit path plus the rect). SPEC-004 is reworded in r5. No other criterion changes.
+- D-040 (2026-12-02, user request; supersedes the hero parts of D-038 and D-039): The user selected the hero with the mountain-topped frame and said: "this looks so bad, regenerate it". The hero is redesigned:
+  - **Split layout.** The copy (location label, h1, intro, the three links) sits on a solid night ground, `.hero.on-night`, so its contrast is fixed and never depends on the photo. The photo fills the other column from the header to the window's right edge and the hero's foot, with `object-fit: cover`. At 1440 × 900 it shows about 80% of the picture's height and the full width: the sky, trees, lift line and skiers, with no crop by a mask. On phones the photo comes first, in a 4:5 frame at full width, above the copy.
+  - **Brand motif** (colouring **superseded by D-041**: Hart blue, not snow). The kit spruce rise from the bottom-left of the night column into the snow fact strip below. This is a PatternLayer using the kit Treeline tile, in snow, with the D-034 Treeline mask geometry. The copy reserves the tree zone in its bottom padding, so the trees never sit under text or controls (D-025). The trees stay off the photo, where they would hide the skiers.
+  - The Range band, the mountain clip (`MountainClip`, `MOUNTAIN_CLIP_TRANSFORM`, the frame constants) and the `#hart-mountain-clip` CSS are removed. The kit mountain still marks every interior banner (Range) and the club section (Night run).
+  - "Plan your visit" becomes a ghost button (snow text, sky inset outline) so it reads on night. The load animation `hart-rise` is a gentle fade and scale.
+
+  Criteria: AC-004a and AC-004b are replaced by the hero criteria in PLANS r17. AC-004e/f/g also cover the hero spruce. AC-015c's `.on-night` set gains the hero.
+- D-041 (2026-12-02, after audit 17): Hero refinements.
+  - **Colouring (PG-AH03).** The kit defines Treeline as snow trees on Hart blue. On the night ground it colours logo pieces Hart blue (`colourways.night`, `logoPolicy`), and it also uses deep blue for its Night run pattern. The hero spruce sit on night, so they are Hart blue, not snow. No colouring outside the kit is used.
+  - **Cut tree (NB-AH1).** The kit tile cuts tree 6 at x 960, so the layer ends at x 940 of the tile (`aspect-ratio: 940/370`). Tree 6 is left out, with no hard-edged sliver. The minimum height is 126 px, so the width stays ≥ 320 px (D-031).
+  - **Photo share (NB-AH2).** The photo column is capped at min(54%, 880px), so very wide screens still show most of the picture's height. Measured shares of the photo's height: about 70% at 1920, 79% at 1440, 94% at 1024 and 375, and 71% at 768.
+  - **Reflow (NB-AH3).** At ≤ 400 px the header logo is 120 px (the kit minimum), and the ticket button shows its icon with the text visually hidden; its `aria-label` stays "Tickets & passes". `.hero-copy` and `.local` clip their pattern layers. There is no horizontal overflow at 320 px, and AC-010a now asserts it.
+- D-042 (2026-12-02, user request): The user selected the supporters "Pause logos" button and said "remove this". The strip moves automatically for more than five seconds, so WCAG 2.2.2 still requires a way to pause it. The button is therefore removed visually but not functionally:
+  - it is hidden until it receives keyboard focus, like the skip link, so keyboard and screen-reader users can still pause
+  - tapping or clicking the strip toggles pause, for touch and mouse users
+  - hover still pauses
+  - reduced motion still shows a static row
+
+  The user was told about this trade-off, and that the control can be removed entirely if they accept the accessibility gap.

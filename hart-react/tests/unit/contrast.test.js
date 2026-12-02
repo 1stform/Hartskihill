@@ -77,10 +77,10 @@ describe("kit colour rules (AC-015c, static part)", () => {
       );
     expect(offenders.map((r) => r.selector)).toEqual([]);
   });
-  it("puts .on-night on exactly the footer, club and day-ticket strip", () => {
+  it("puts .on-night on exactly the hero, footer, club and day-ticket strip", () => {
     const uses = fs.readdirSync("src/components").flatMap((f) =>
       [...fs.readFileSync("src/components/" + f, "utf8").matchAll(/className="([^"]*\bon-night\b[^"]*)"/g)].map((m) => m[1]),
     );
-    expect(uses.sort()).toEqual(["club on-night pattern-night-run", "day-rates on-night", "site-footer on-night"]);
+    expect(uses.sort()).toEqual(["club on-night pattern-night-run", "day-rates on-night", "hero on-night", "site-footer on-night"]);
   });
 });

@@ -4,8 +4,10 @@ import sponsors from "../content/sponsors.json";
 
 // A continuously scrolling row of supporter logos (D-037). The first list is
 // what assistive technology reads; the second is a visual copy that makes the
-// loop seamless and is hidden from it. Motion pauses on hover, through the
-// Pause button (WCAG 2.2.2), and is off entirely under reduced motion.
+// loop seamless and is hidden from it. Motion pauses on hover, on a tap or
+// click on the strip, and through a Pause button that stays visually hidden
+// until it receives keyboard focus (WCAG 2.2.2; D-042). It is off entirely
+// under reduced motion.
 function LogoList({ copy }) {
   return (
     <ul
@@ -61,6 +63,7 @@ export default function SupporterStrip() {
       </div>
       <div
         className={paused ? "supporter-marquee is-paused" : "supporter-marquee"}
+        onClick={() => setPaused(!paused)}
       >
         <div className="supporter-rail">
           <LogoList />

@@ -321,73 +321,103 @@ h3 {
   mask-repeat: no-repeat;
 }
 
-/* Home: hero */
-/* The masked photo starts right under the header and runs to the right
-   edge of the window; the copy sits beside it. */
+/* Home: hero. A split hero: the copy on a solid night ground (so its
+   contrast is fixed, never over the photo), and the photo filling the
+   other column from the header to the window edge, showing most of the
+   picture. Kit spruce in Hart blue rise from the foot of the night column,
+   in a zone the copy reserves (D-040, D-041). */
 .hero {
-  overflow-x: clip;
-}
-.hero-layout {
+  --trees-h: clamp(126px, 11vw, 160px);
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: start;
-  gap: clamp(28px, 4vw, 56px);
+  /* The photo column is capped so very wide screens still show most of
+     the picture's height. */
+  grid-template-columns: minmax(0, 1fr) min(54%, 880px);
+  min-height: clamp(560px, calc(100svh - 84px), 820px);
+  background: var(--night);
+  color: var(--snow);
 }
 .hero-copy {
-  align-self: center;
-  padding-block: clamp(40px, 5vw, 72px) clamp(8px, 2vw, 24px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(56px, 7vw, 96px);
+  padding-bottom: calc(var(--trees-h) + 32px);
+  padding-left: max(24px, (100vw - 1240px) / 2);
+  padding-right: clamp(28px, 5vw, 72px);
 }
-.hero-photo {
-  margin-right: calc((min(1240px, 100vw - 48px) - 100vw) / 2);
-}
-.location {
+.on-night .location {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--deep);
+  color: var(--sky);
 }
 .hero h1 {
-  margin: 18px 0 20px;
-  font-size: clamp(3rem, 7.4vw, 5.9rem);
-  line-height: 0.96;
+  margin: 20px 0 22px;
+  font-size: clamp(3.2rem, 6.6vw, 6.2rem);
+  line-height: 0.95;
 }
 .hero-intro {
-  max-width: 34ch;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  max-width: 32ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  color: var(--frost);
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
-  margin-top: 30px;
+  gap: 14px 22px;
+  margin-top: 34px;
+}
+.button-ghost {
+  background: transparent;
+  color: var(--snow);
+  box-shadow: inset 0 0 0 2px var(--sky);
+}
+.button-ghost:hover {
+  background: var(--deep);
+}
+.hero-photo {
+  position: relative;
+  overflow: hidden;
 }
 .hero-photo img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 297.7 / 143.32;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 74%;
-  clip-path: url(#hart-mountain-clip);
-  animation: hart-rise 0.7s ease-out both;
+  object-position: 50% 82%;
+  animation: hart-rise 1.1s ease-out both;
 }
 @keyframes hart-rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: scale(1.04);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-.hero-range {
-  width: 100%;
-  height: 104px;
+.hero-copy > * {
+  align-self: flex-start;
 }
-.clip-defs {
+/* Kit spruce in Hart blue: the kit's colouring for logo pieces on the night
+   ground (D-041). The layer ends at x 940 of the kit tile, before tree 6,
+   which the tile cuts. */
+.hero-trees {
   position: absolute;
+  left: 0;
+  bottom: 0;
+  height: var(--trees-h);
+  aspect-ratio: 940 / 370;
+  background-color: var(--hart-blue);
+  mask-image: url("/brand/treeline.svg");
+  mask-size: auto 100%;
+  mask-position: 0% 100%;
+  mask-repeat: no-repeat;
 }
 
 /* Home: facts */
@@ -553,6 +583,7 @@ h3 {
 /* Home: local links (Treeline) */
 .local {
   color: var(--night);
+  overflow: hidden;
 }
 .local-inner {
   display: flex;
@@ -612,6 +643,20 @@ h3 {
 }
 .motion-toggle:hover {
   background: var(--frost);
+}
+/* Hidden until keyboard focus, like the skip link (D-042). */
+.motion-toggle:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.supporter-marquee {
+  cursor: pointer;
 }
 .supporter-marquee {
   margin-top: 8px;
@@ -1052,19 +1097,21 @@ h3 {
   }
 }
 @media (max-width: 800px) {
-  .hero-layout,
+  .hero,
   .day-rates-inner {
     grid-template-columns: 1fr;
   }
-  .hero-layout {
-    gap: 0;
+  .hero {
+    min-height: 0;
   }
   .hero-photo {
     order: -1;
-    margin-inline: calc((min(1240px, 100vw - 48px) - 100vw) / 2);
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+    width: 100%;
   }
   .hero-copy {
-    padding-top: 28px;
+    padding: 36px 24px calc(var(--trees-h) + 24px);
   }
   .visit-grid,
   .facts {
@@ -1100,8 +1147,8 @@ h3 {
   .brand-header img {
     width: 132px;
   }
-  .hero-photo {
-    margin-inline: -16px;
+  .hero-copy {
+    padding-inline: 16px;
   }
   .wide-label,
   .header-actions .button svg {
@@ -1122,6 +1169,26 @@ h3 {
   }
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+/* Narrowest phones (WCAG reflow at 320px): the ticket button shows its icon. */
+@media (max-width: 400px) {
+  .brand-header img {
+    width: 120px;
+  }
+  .header-actions .button svg {
+    display: block;
+  }
+  .ticket-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .header-actions .button.small {
+    padding-inline: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

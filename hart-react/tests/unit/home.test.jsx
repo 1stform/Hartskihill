@@ -1,23 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import Home from "../../src/components/Home";
-import { MOUNTAIN_CLIP_TRANSFORM, MOUNTAIN_PATH } from "../../src/components/Mountain";
 import { directions, donate } from "../../src/site";
 import sponsors from "../../src/content/sponsors.json";
 
 const hrefs = (root) => [...root.querySelectorAll("a")].map((a) => a.getAttribute("href"));
 
 describe("hero (AC-004a, AC-006a)", () => {
-  it("defines the kit mountain clip", () => {
+  it("is a split hero: copy on night, the photo, and the kit spruce (AC-004a)", () => {
     const { container } = render(<Home />);
-    const clip = container.querySelector("clipPath#hart-mountain-clip");
-    expect(clip.getAttribute("clipPathUnits")).toBe("objectBoundingBox");
-    const path = clip.querySelector("path");
-    expect(path.getAttribute("d")).toBe(MOUNTAIN_PATH);
-    expect(path.getAttribute("transform")).toBe(MOUNTAIN_CLIP_TRANSFORM);
-    const [sx, sy] = MOUNTAIN_CLIP_TRANSFORM.match(/scale\(([\d.]+) ([\d.]+)\)/).slice(1).map(Number);
-    expect(Math.abs(297.7 * sx - 1)).toBeLessThan(0.001);
-    expect(Math.abs(143.32 * sy - 1)).toBeLessThan(0.001);
+    const hero = container.querySelector("section.hero");
+    expect(hero.classList.contains("on-night")).toBe(true);
+    const copy = hero.querySelector(".hero-copy");
+    for (const selector of [".location.label", "h1", ".hero-intro", ".hero-actions"])
+      expect(copy.querySelector(selector), selector).not.toBeNull();
+    const photo = hero.querySelector(".hero-photo img");
+    expect(photo.getAttribute("src")).toBe("/media/hart-winter.webp");
+    expect(photo.closest(".hero-copy")).toBeNull();
+    const trees = copy.querySelector(".pattern-layer.hero-trees");
+    expect(trees).not.toBeNull();
+    expect(trees.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("clipPath")).toBeNull();
   });
   it("has one h1 and the three hero links", () => {
     const { container } = render(<Home />);
@@ -75,7 +78,7 @@ describe("sections and links (AC-006d–g, AC-004d)", () => {
     const local = container.querySelector(".local");
     expect(local.classList.contains("pattern-treeline")).toBe(true);
     expect(hrefs(local)).toEqual(["/events.html", "/memorial-park.html", directions]);
-    expect(container.querySelector(".hero").classList.contains("pattern-range")).toBe(true);
+    expect(container.querySelector(".hero").classList.contains("on-night")).toBe(true);
   });
   it("lists every supporter once for assistive technology (AC-006g, AC-016a)", () => {
     const { container } = render(<Home />);

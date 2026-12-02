@@ -18,6 +18,7 @@
 | 2026-12-02 | 2 (re-audit) | M2 readiness (plan r13) | PASS | N-AE1 to N-AE5 non-blocking |
 | 2026-12-02 | 3–8 | M2 completion and final project | FAIL | Documentation only: PG-AF01, PG-AF02. All behavioural ACs passed in two clean auditor runs |
 | 2026-12-02 | 3–8 (re-audit) | M2 completion, gate 6 (r13–r15, D-038), final project | PASS | All 16 requirements VERIFIED; NB-AG1 to NB-AG5 non-blocking |
+| 2026-12-02 | — | Committed 3b81e67 (M2 and project complete) | — | — |
 
 ## Findings log
 
@@ -392,6 +393,66 @@ All AGENTS.md final conditions are met:
 5. No mandatory finding is open.
 6. The implementation, docs, tests and git history agree.
 
+## Post-completion changes to the hero (D-039, then D-040; user requests)
+
+1. D-039: after the completion commit, the user asked to "see bigger area of that picture". A mountain-topped frame was built and tested, but never committed. Its gate-6 audit was stopped once it became moot.
+2. D-040: the user then rejected that frame ("this looks so bad, regenerate it"). The hero was redesigned as a split:
+   - the copy on night
+   - the full-height photo, showing about 80% of the picture
+   - the kit spruce in snow rising from the foot of the night column
+
+   Recorded in SPEC r6 and PLANS r17. AC-004a/b are replaced, AC-004e/f/g and AC-015c are extended, and SPEC-004, 005 and 015 are reopened to IMPLEMENTED.
+
+Clean gate on the final tree (style.css 9f98f4b98ee6…, Home.jsx 9f14adb60a70…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 141 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 113 passed |
+
+### Audit 17 (gate 6 for D-040): FAIL
+
+| ID | Finding | Resolution (SPEC r7, PLANS r18, D-041) |
+|---|---|---|
+| PG-AH01 | Docs still described the masked hero; SPEC-011 and 013 not reopened | README Brand system and Tests updated; PLANS M1 deliverables 5 and 7 updated; AC-011d ground is now "night"; TRACEABILITY evidence renamed; SPEC-010, 011 and 013 reopened. The grep for old-hero terms finds only historical entries |
+| PG-AH02 | AC-004b 375 px full-width clause not asserted | Left-edge, width and object-fit assertions added at both widths |
+| PG-AH03 | Snow spruce on night is not a kit colouring | The spruce are now Hart blue on night (kit `colourways.night`); SPEC-004 wording, AC-004e and the test entry updated |
+| NB-AH1 | Cut sliver of tree 6 | Layer ends at tile x 940 (D-041) |
+| NB-AH2 | Photo share varied by width | Column capped at min(54%, 880px); measured 70–94% of the height from 320 to 1920 px |
+| NB-AH3 | Overflow at 320 px | Header compacted at ≤ 400 px; pattern layers clipped; AC-010a now asserts 320 px |
+| NB-AH4 | Supersession markers | Added to D-038 and D-039 |
+| NB-AH5 | D-031 minimum for hero spruce | Added |
+| NB-AH6 | Tell the user the mountain mask is gone | Included in the report to the user |
+
+During this fix round, the user also asked to remove the supporters "Pause logos" button ("remove this", D-042, SPEC r8, PLANS r19). It is now hidden until keyboard focus, and tapping or clicking the strip pauses it (WCAG 2.2.2). AC-016c is rewritten, and SPEC-016 is reopened.
+
+Clean gate on the r19 tree (style.css f4537c804993…, Home.jsx 9f14adb60a70…, Shell.jsx 553b879f96b1…, SupporterStrip.jsx cfb9dc77486d…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 141 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 118 passed |
+
+### Audit 18 (gate 6 for D-040 to D-042, plus gates 7 and 8): PASS
+
+All 16 requirements are VERIFIED. The audit also re-checked SPEC-002, 006, 008 and 014, which the header and hero markup touched (NB-AI3).
+
+| ID | Note | Handling |
+|---|---|---|
+| NB-AI1 | Stale hero CSS comment | Fixed (comment only); `npm test` re-run |
+| NB-AI2 | Second tap does not resume on touch screens (the hover state sticks) | Follow-up change after this commit, with its own gate run and audit |
+| NB-AI3 | SPEC-002, 006, 008 and 014 re-checked | Recorded here |
+| NB-AI4 | The 400 px header breakpoint also affects 375 px | Follow-up: narrow it to ≤ 360 px |
+| NB-AI5 | AC-004g containment box for hero spruce | Follow-up: the test uses the clipping ancestor |
+| NB-AI6 | D-041 and D-040 wording | Fixed |
+| NB-AI7 | Tell the user about the trade-offs | Done in the report |
+| NB-AI8 | "other half" on very wide screens | CSS comment says "other column" |
+| NB-AI9 | Stage only `hart-react/` | Done |
+
 ## Open findings
 
-None.
+None blocking. NB-AI2, NB-AI4 and NB-AI5 follow as a separate audited change.
