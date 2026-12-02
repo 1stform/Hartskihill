@@ -1,0 +1,74 @@
+[
+  {
+    "tag": "a",
+    "href": "https://www.hhwcauction.com/",
+    "kind": "button",
+    "children": [
+      " ",
+      "HHWC AUCTION SITE",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      "(CLICK HERE)",
+      " "
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "/media/20200717-113127_orig.jpg",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/20200717-113127.jpg",
+        "alt": "20200717 113127"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "/media/bb6_orig.png",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/bb6.png",
+        "alt": "bb6"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "/media/fp1_orig.png",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/fp1.png",
+        "alt": "fp1"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "/media/ll1_orig.png",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/ll1.png",
+        "alt": "ll1"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "/media/nl3_orig.jpg",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/nl3.jpg",
+        "alt": "nl3"
+      }
+    ]
+  }
+]

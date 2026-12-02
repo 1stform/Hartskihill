@@ -1,0 +1,22 @@
+[
+  {
+    "tag": "a",
+    "href": "https://inffuse-calendar2.appspot.com/widget.html?inffuse-platform=weebly&inffuse-user=68799421&inffuse-site=931597633262071076&inffuse-project=99412382-a9ac-444b-9e60-bf248b7ccecb",
+    "children": ["Open event calendar (online)"]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/mike-shaw-fundraiser-jpeg_1_orig.jpg",
+        "alt": "mike shaw fundraiser jpeg 1"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  }
+]

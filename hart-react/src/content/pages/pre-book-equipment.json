@@ -1,0 +1,147 @@
+[
+  {
+    "tag": "h2",
+    "children": [
+      "Hart Online Rental Shop",
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "Welcome to the Hart Online Rental Shop, by clicking the link below you can ",
+      {
+        "tag": "strong",
+        "children": ["pre-book"]
+      },
+      " and ",
+      {
+        "tag": "strong",
+        "children": ["prepay"]
+      },
+      " for your rental equipment 24 hours in advance for faster pickup and reduced person to person contact. If you're not sure of which size equipment you need click ",
+      {
+        "tag": "u",
+        "children": [
+          {
+            "tag": "a",
+            "href": "/rentals.html#sizing-guide",
+            "children": ["here"]
+          }
+        ]
+      },
+      " for our sizing guide. If the equipment does not fit properly when you arrive and try it on one of our certified technicians will switch out your equipment for the correct size. When you arrive at the hill look for the ",
+      {
+        "tag": "u",
+        "children": [
+          {
+            "tag": "strong",
+            "children": ["Pre-Booking Pickup/Lessons"]
+          }
+        ]
+      },
+      " line located at the base of the ski hill beside the magic carpet lift. If you are not comfortable with coming inside the rental shop our staff will hand your equipment to you through one of our outside windows. Lift tickets can be purchased inside the rental shop or in the concession upstairs and are not available for purchase online at this time. If you have any questions email: ",
+      {
+        "tag": "u",
+        "children": [
+          {
+            "tag": "a",
+            "href": "mailto:HartSkiRental@gmail.com",
+            "children": ["HartSkiRental@gmail.com"]
+          }
+        ]
+      },
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://hartskirentals.booqable.shop/",
+    "kind": "button",
+    "children": [" ", "Click For Online Rentals", " "]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/adultskibundle-1_1.jpg",
+                        "alt": "adultskibundle 1 1"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/adultboardbundle_1.png",
+                        "alt": "adultboardbundle 1"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": [
+      "REFUND AND CANCELLATION POLICY:",
+      {
+        "tag": "br"
+      },
+      "The Hart Ski Hill requires a minimum 48 hour notice for refunds and cancellations on pre-booked and prepaid equipment. To claim a refund on equipment cancellations email: ",
+      {
+        "tag": "a",
+        "href": "mailto:hartskirental@gmail.com",
+        "children": ["hartskirental@gmail.com"]
+      },
+      {
+        "tag": "br"
+      }
+    ]
+  }
+]

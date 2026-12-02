@@ -1,0 +1,21 @@
+{
+ "format": "brandkit-pack",
+ "version": 1,
+ "id": "hart-ski-hill",
+ "name": "Hart Ski Hill",
+ "brandVersion": "1.0",
+ "menuLogo": "logo-menu.svg",
+ "files": {
+  "count": 56,
+  "bytes": 3915711
+ },
+ "aliases": {
+  "artwork/hart-ski-hill-avatar-night.png": "artwork/hart-ski-hill-avatar-blue.png",
+  "artwork/hart-ski-hill-horizontal-night.png": "artwork/hart-ski-hill-horizontal-blue.png",
+  "artwork/hart-ski-hill-mark-night.png": "artwork/hart-ski-hill-mark-blue.png",
+  "artwork/hart-ski-hill-primary-night.png": "artwork/hart-ski-hill-primary-blue.png",
+  "artwork/hart-ski-hill-wordmark-night.png": "artwork/hart-ski-hill-wordmark-blue.png",
+  "printer/staff-card-horizontal/fonts/0-brandkit-hart-ski-hill-display.ttf": "fonts/desktop/Montserrat-Bold.ttf",
+  "printer/staff-card/fonts/0-brandkit-hart-ski-hill-display.ttf": "fonts/desktop/Montserrat-Bold.ttf"
+ }
+}

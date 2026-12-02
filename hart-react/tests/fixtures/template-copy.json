@@ -1,0 +1,170 @@
+{
+ "_about": "Pre-change copy baseline captured 2026-12-02 from the running pre-redesign build (browser DOM at 1440px). The `counts` regions map each string to the number of elements whose normalised text equals it exactly, counting the innermost element only. Normalisation uses textContent, never innerText (innerText would apply the CSS text-transform): <br> counts as a space, whitespace is collapsed and trimmed, matching is case-sensitive. After the redesign, each count in each region and state must be >= the baseline. Header states: default, Plan-your-visit dropdown open, The-hill dropdown open, mobile menu open (each state is checked separately). Exclusions, each covered elsewhere: (a) D-013 exception 1, the 'HART SKI HILL' text span replaced by the logo image; (b) the dynamic carousel status 'x–y of N' (AC-014a); (c) 'Clear filters' and the '0 pages' and '1 page' counts (AC-009c); 'Page content could not be loaded.' and 'Reload this page' (AC-007c); (d) directory page-link titles, which come from catalog data (AC-014k manifest, AC-009). The group names are counted twice in directoryLabels: once for the filter button and once for the section h2; (e) sponsor logo alts (AC-006g); (f) empty decorative alts; (g) 'Open menu' and 'Close menu' (AC-008c); 'Search all pages' (AC-008d). Documented additions: `additions` lists strings that a spec requirement adds to a region. For those strings the assertion is count >= baseline + addition, so a new copy cannot hide the removal of an old one.",
+ "counts": {
+  "header": {
+   "Plan your visit": 1,
+   "Snow school": 1,
+   "Events": 1,
+   "The hill": 1,
+   "Contact": 1,
+   "Tickets & passes": 1
+  },
+  "headerPlanOpen": {
+   "Tickets & passes": 2,
+   "Hill hours": 1,
+   "Equipment rentals": 1,
+   "Reciprocal hills": 1,
+   "Getting here": 1
+  },
+  "headerHillOpen": {
+   "About the club": 1,
+   "Memorial Park": 1,
+   "Club news": 1,
+   "All pages": 1
+  },
+  "headerMobileOpen": {
+   "Plan your visit": 1,
+   "Snow school": 1,
+   "Events": 1,
+   "The hill": 1,
+   "Contact": 1,
+   "Tickets & passes": 1
+  },
+  "footer": {
+   "Hart Highlands Winter Club Prince George, British Columbia": 1,
+   "Visit": 1,
+   "Tickets & passes": 1,
+   "Hill hours": 1,
+   "Rentals": 1,
+   "All pages": 1,
+   "Find the hill": 1,
+   "3740 Winslow Crescent": 1,
+   "250-962-8006": 1,
+   "Contact the club": 1,
+   "Follow along": 1,
+   "Instagram": 1,
+   "Facebook": 1
+  },
+  "home": {
+   "Prince George, British Columbia": 1,
+   "Ride the Hart.": 1,
+   "Your community ski and snowboard hill, just 15 minutes from downtown Prince George.": 1,
+   "Plan your visit": 1,
+   "Hill hours": 1,
+   "22+ acres of terrain": 1,
+   "15 minutes from downtown": 1,
+   "Community run": 1,
+   "Visitor guide": 1,
+   "Plan your day.": 1,
+   "View hill hours": 1,
+   "Tickets & passes": 1,
+   "Day tickets, night skiing and season passes.": 1,
+   "Snow school": 1,
+   "Ski and snowboard lessons for every level.": 1,
+   "Equipment rentals": 1,
+   "Find your size and reserve your gear.": 1,
+   "Hart Highlands Winter Club": 1,
+   "A hill built by a community.": 1,
+   "For 57 years, the Hart Highlands Winter Club has brought winter fun to Prince George. Our not-for-profit hill has ski and snowboard trails, a terrain park, and a snow school for all ages.": 1,
+   "About the club": 1,
+   "Donate to the hill": 1,
+   "Events at the Hart": 1,
+   "Memorial Park": 1,
+   "Get directions": 1,
+   "Our supporters.": 1,
+   "Sponsor archive": 1
+  },
+  "skip": {
+   "Skip to content": 1
+  },
+  "ratesBanner": {
+   "Home": 1,
+   "Visitor guide": 1,
+   "Tickets & passes.": 1
+  },
+  "ratesAside": {
+   "At the hill": 1,
+   "Hill hours": 1,
+   "Equipment rentals": 1,
+   "Pre-Book Equipment": 1,
+   "Snow school": 1,
+   "Contact": 1,
+   "All pages": 1
+  },
+  "photosFigure": {
+   "Hart Ski Hill, Prince George": 1
+  },
+  "directoryBanner": {
+   "Hart Ski Hill": 1,
+   "All pages.": 1
+  },
+  "directoryLabels": {
+   "Search site pages": 1,
+   "All pages": 1,
+   "Visitor guide": 2,
+   "The hill": 2,
+   "News archive": 2,
+   "Sponsors": 2,
+   "44 pages": 1
+  },
+  "notFound": {
+   "Page not found": 1,
+   "Browse all pages": 1
+  }
+ },
+ "alts": {
+  "home": [
+   "Skiers at the tow below the snow-covered evergreens at Hart Ski Hill",
+   "Hart Ski Hill"
+  ],
+  "photosFigure": [
+   "Skiers lining up at the tow at Hart Ski Hill"
+  ]
+ },
+ "ariaLabels": {
+  "home": [
+   "Main navigation",
+   "Supporter logos",
+   "Previous supporters",
+   "Next supporters"
+  ],
+  "rates": [
+   "Breadcrumb",
+   "Scrollable table"
+  ],
+  "memorialPark": [
+   "Memorial Park film"
+  ],
+  "directory": [
+   "Page categories"
+  ]
+ },
+ "contentPending": "Loading page…",
+ "directoryPlaceholder": "Search tickets, rentals, news…",
+ "metaDescription": "Plan your day at Hart Ski Hill, Prince George’s community ski and snowboard hill. Explore lift tickets, snow school, rentals and hill hours.",
+ "regions": {
+  "header": "header",
+  "headerPlanOpen": "header",
+  "headerHillOpen": "header",
+  "headerMobileOpen": "header",
+  "footer": "footer",
+  "home": "main",
+  "skip": "body",
+  "ratesBanner": ".page-banner",
+  "ratesAside": ".page-aside",
+  "photosFigure": "main",
+  "directoryBanner": ".page-banner",
+  "directoryLabels": "section.directory",
+  "notFound": "main"
+ },
+ "additions": {
+  "home": {
+   "Tickets & passes": 1
+  }
+ },
+ "roleDescriptions": {
+  "home": {
+   "#supporters": "carousel"
+  }
+ }
+}

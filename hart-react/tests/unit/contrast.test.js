@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import { CONTRAST_PAIRS, TOKENS } from "../../src/tokens";
+import { contrast, rootVars, rules, splitRoot } from "../helpers/css";
+
+const brand = JSON.parse(fs.readFileSync("brand/brand.json", "utf8"));
+const KIT = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white" };
+// D-019, verbatim.
+const D019 = [
+  ["night", "snow", 4.5, "text"], ["night", "frost", 4.5, "text"], ["night", "hart-blue", 4.5, "text"],
+  ["slate", "snow", 4.5, "text"], ["slate", "frost", 4.5, "text"], ["deep", "snow", 4.5, "text"],
+  ["deep", "frost", 4.5, "text"], ["snow", "night", 4.5, "text"], ["frost", "night", 4.5, "text"],
+  ["sky", "night", 4.5, "text"], ["hart-blue", "night", 4.5, "text"],
+  ["night", "snow", 3, "focus"], ["night", "frost", 3, "focus"], ["night", "hart-blue", 3, "focus"],
+  ["hart-blue", "night", 3, "focus"],
+  ["slate", "snow", 3, "ui"], ["slate", "frost", 3, "ui"], ["hart-blue", "night", 3, "ui"],
+];
+
+// Resolve var(--x) chains in :root to a kit hex.
+function resolve(value, vars = rootVars()) {
+  const m = value.match(/^var\(--([\w-]+)\)$/);
+  return m ? resolve(vars[m[1]], vars) : value;
+}
+
+describe("contrast pairs (AC-005a)", () => {
+  it("lists exactly the D-019 pairs", () => {
+    expect(CONTRAST_PAIRS.map((p) => [p.fg, p.bg, p.min, p.use])).toEqual(D019);
+  });
+  it("defines tokens as the kit palette, in :root and in brand.json", () => {
+    const vars = rootVars();
+    const hexVars = Object.keys(vars).filter((n) => /^#[0-9a-f]{6}$/i.test(vars[n]));
+    expect(hexVars.sort()).toEqual(Object.keys(TOKENS).sort());
+    for (const [token, hex] of Object.entries(TOKENS)) {
+      expect(vars[token].toLowerCase(), token).toBe(hex.toLowerCase());
+      expect(brand.colours[KIT[token]].toLowerCase(), token).toBe(hex.toLowerCase());
+    }
+  });
+  it("makes every role alias a var() of a kit token", () => {
+    const vars = rootVars();
+    for (const name of ["ink", "paper", "muted", "link", "focus", "focus-on-dark", "control-edge"]) {
+      const m = vars[name].match(/^var\(--([\w-]+)\)$/);
+      expect(m, name).not.toBeNull();
+      expect(Object.keys(TOKENS)).toContain(m[1]);
+    }
+  });
+  it.each(CONTRAST_PAIRS.map((p) => [`${p.fg} on ${p.bg} (${p.use})`, p]))("%s meets its minimum", (_, p) => {
+    expect(contrast(TOKENS[p.fg], TOKENS[p.bg])).toBeGreaterThanOrEqual(p.min);
+  });
+});
+
+describe("no stray colours (AC-005b)", () => {
+  it("keeps colour literals inside :root", () => {
+    const { rest } = splitRoot();
+    expect(rest).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    expect(rest).not.toMatch(/\b(rgba?|hsla?)\(/i);
+  });
+  it("uses no inline colour styles in components", () => {
+    for (const file of fs.readdirSync("src/components")) {
+      const text = fs.readFileSync("src/components/" + file, "utf8");
+      expect(text, file).not.toMatch(/style=\{\{[^}]*(#[0-9a-f]{3,8}|rgb|hsl)/i);
+    }
+  });
+});
+
+describe("kit colour rules (AC-015c, static part)", () => {
+  it("sets Hart blue or sky text only inside .on-night", () => {
+    const vars = rootVars();
+    const light = [TOKENS["hart-blue"], TOKENS.sky].map((h) => h.toLowerCase());
+    const offenders = rules()
+      .filter(({ body }) =>
+        [...body.matchAll(/(?:^|[;\s])color\s*:\s*([^;]+)/g)].some(([, v]) =>
+          light.includes(String(resolve(v.trim(), vars)).toLowerCase()),
+        ),
+      )
+      .filter(({ selector }) =>
+        selector.split(",").some((s) => !s.trim().startsWith(".on-night")),
+      );
+    expect(offenders.map((r) => r.selector)).toEqual([]);
+  });
+  it("puts .on-night on exactly the footer, club and day-ticket strip", () => {
+    const uses = ["Shell.jsx", "Home.jsx", "ContentPage.jsx", "SupporterCarousel.jsx"].flatMap((f) =>
+      [...fs.readFileSync("src/components/" + f, "utf8").matchAll(/className="([^"]*\bon-night\b[^"]*)"/g)].map((m) => m[1]),
+    );
+    expect(uses.sort()).toEqual(["club on-night pattern-night-run", "day-rates on-night", "site-footer on-night"]);
+  });
+});

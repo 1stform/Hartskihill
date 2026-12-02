@@ -1,0 +1,797 @@
+[
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/covid-web-file_orig.png",
+        "alt": "covid web file"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": ["Updated November 29th, 2021"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "The Hart Highlands Winter Club and the industry as a whole, are confident that we will be welcoming guests again this winter. Please take a moment to familiarize yourself with our new Covid-19 Safety & Protocols that will be in effect for this upcoming season. All of these are subject to change at any time as we move along through this new way of life. "
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/hill-access_orig.png",
+        "alt": "hill access"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Masks or Face coverings will be required for all indoor and outdoor spaces this includes lift lines and ski racks. This is mandatory for all our staff and guests. For the safety of the community there will be NO medical exemptions. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "At this time we will not be implementing any reservation systems or limiting daily/nightly ticket sales, we do ask that you consider shortening the length of your visit or come during quieter hours. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Everyone is to respect social distancing guidelines both inside and outside. Safety Signage will be posted."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "All indoor spaces will have a reduced capacity posted. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Outdoor spaces for seating will be provided "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Contact tracing will be posted at multiple locations through the hill. "
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/lodge_orig.png",
+        "alt": "lodge"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Face Masks/coverings mandatory."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Proof of Vaccination required for all indoor dining over the age of 12years."
+                ]
+              },
+              {
+                "tag": "br"
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Capacity reduced by area, please check signage and follow staff directions. "
+                ]
+              },
+              {
+                "tag": "ul",
+                "children": [
+                  {
+                    "tag": "li",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": [
+                          "Each area of operation will have their own safety plans & procedures to follow."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "li",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": [
+                          "Hand sanitation stations available in every area. "
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Social distancing measures in place. "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Rental shop has separate ENTRY door."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Follow signage, one way in and one way out. "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Please respect Social Distancing."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Please change in your vehicle or at home if possible, we do NOT have storage available due to COVID guidelines. This is an industry standard, NO exceptions. "
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/rental.png",
+    "alt": "rental"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Face masks/coverings are mandatory."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Capacity will be reduced to 10 people at this time."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Lifts tickets also available at Rental."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "All rentals will be cleaned and sanitized after every use. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "\"Cashless\" is preferred, our machines can accept debit, credit and tap. "
+                ]
+              },
+              {
+                "tag": "br"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/concession-copy_orig.png",
+        "alt": "concession copy"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Proof of Vaccination required for all indoor dining over the age of 12years."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Face masks/coverings mandatory "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "No Loitering - Customers only. Please consider our limited seating before taking up a table for hours."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Capacity will be reduced to 50 people at this time. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Lift tickets available at Concession, Rental Shop and Mobile Unit."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Table seating available outside. "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Take away service available."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "All tables and chairs sanitized after each use. Watch for posted signage on table cleanliness."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/lifts_orig.png",
+        "alt": "lifts"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Face Masks/coverings mandatory. "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Gloves/Mitts mandatory."]
+              },
+              {
+                "tag": "br"
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Self loading preferred, if help is required please request. "
+                ]
+              },
+              {
+                "tag": "br"
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Self unloading required. "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["New lift line system, please follow signs."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Please follow social distancing guidelines for all lift lines. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Please follow staff direction when given. "]
+              },
+              {
+                "tag": "br"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/snow-school_orig.png",
+        "alt": "snow school"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Face Masks/coverings are mandatory."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Lesson structure reduced to 8 lessons with 1 instructor or less. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Private Lessons encouraged, group bookings are available."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Pre booking and payment available at ",
+                  {
+                    "tag": "a",
+                    "href": "http://www.hartsnowschool.com",
+                    "children": ["hartsnowschool.com"]
+                  },
+                  " "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Snow School Safety plan in place."]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/user_orig.png",
+        "alt": "user"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Face Masks/coverings required."]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "A copy of Return to Sport plan applied to operating organization. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Groups structure determined by provincial governing body."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["User agreement signed for current season. "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Staggered start times or scheduled days will be planned to off set large groups."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Warm up (stretching) areas located on top of hill. Please space your groups out. "
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/protcols_orig.png",
+        "alt": "protcols"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "All staff will receive proper training on the new protocols and procedures in place. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "11 zones established with daily and frequent cleaning schedules posted. Janitorial team to take care of. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "High touch surfaces such as doors, stair railings, washrooms, tables etc will be cleaned and disinfected frequently. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["Hand sanitizing areas will be provided. "]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Lots of new signage about directions, procedures and protocols will be in place. "
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              {
+                "tag": "strong",
+                "children": ["New First Aid outbuilding at side of lodge. "]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,559 @@
+[
+  {
+    "tag": "h2",
+    "children": ["Rentals"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "You must be 18 years of age to rent or you will need a parent/guardian to sign for you"
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      {
+                        "tag": "a",
+                        "href": "http://www.skisafety.ca",
+                        "children": [
+                          " ",
+                          {
+                            "tag": "img",
+                            "src": "/media/safety-risk.png",
+                            "alt": "safety risk"
+                          },
+                          " "
+                        ]
+                      },
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      {
+                        "tag": "a",
+                        "href": "https://checkout.square.site/merchant/ML52P9BRBGM6W/checkout/DNLZ4ZOUNHYC2VFIZRXIMEEQ",
+                        "kind": "button",
+                        "children": ["Donate to the club"]
+                      },
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/adultskibundle-1_orig.jpg",
+                        "alt": "adultskibundle 1"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/exclusion-of-liability-2020-bc.jpg",
+                        "alt": "Read the exclusion of liability notice (PDF)"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/adultboardbundle_orig.png",
+                        "alt": "adultboardbundle"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "id": "sizing-guide",
+    "children": ["Sizing Guide"]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["1."]
+                      },
+                      " Record your height in cm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["2."]
+                      },
+                      " Subtract 20cm from your height",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["3."]
+                      },
+                      " The result is your recommended ski/board length",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["Example:"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      "Recorded height = 170cm",
+                      {
+                        "tag": "br"
+                      },
+                      "170cm - 20cm = 150cm",
+                      {
+                        "tag": "br"
+                      },
+                      "150cm is your recommended ski/board"
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/height.jpg",
+                        "alt": "height"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "When picking equipment from the online site use the closest length ski/board available to what is recommended from the sizing guide"
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "h2",
+                    "children": ["How to Size Skis and Snowboard Boots:"]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["1."]
+                      },
+                      " Measure your foot and record in cm (This is your Mondo Sizing)",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["or"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["2."]
+                      },
+                      " Use the same ski/board boot as your regular US shoe size"
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/footsize.jpg",
+                        "alt": "footsize"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "h2",
+                    "children": ["How to Size Ski Poles"]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["1. "]
+                      },
+                      "Hold one arm out at a 90 degree angle",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["2."]
+                      },
+                      " Measure from the middle of your hand to the floor",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["3."]
+                      },
+                      " Record this measurement in cm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["4."]
+                      },
+                      " This measurement is the recommended length of ski pole"
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/how-to-measure-ski-pole-length-3871.jpg",
+                        "alt": "how to measure ski pole length 3871"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": ["Poles are not recommended for beginners"]
+      }
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Skier Type"]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/classify-en_orig.jpg",
+        "alt": "classify en"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["When booking your equipment online REMEMBER TO:"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "ul",
+        "children": [
+          {
+            "tag": "li",
+            "children": [
+              "Enter all of the required info for ",
+              {
+                "tag": "strong",
+                "children": ["each"]
+              },
+              " customer renting equipment"
+            ]
+          },
+          {
+            "tag": "li",
+            "children": [
+              "Include each customer who is renting equipment's ",
+              {
+                "tag": "strong",
+                "children": ["Name, Age"]
+              },
+              ",",
+              {
+                "tag": "strong",
+                "children": [" Weight"]
+              },
+              ", ",
+              {
+                "tag": "strong",
+                "children": ["Height"]
+              },
+              ", and ",
+              {
+                "tag": "strong",
+                "children": ["Skier Ability "]
+              },
+              "(Skier Ability is explained at checkout)"
+            ]
+          },
+          {
+            "tag": "li",
+            "children": ["Sizes can be changed upon arrival at ski hill"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "*Hill passes must be purchased if you are on the ski hill. This includes walking beside the magic carpet lift to assist children/family members. If you do not have a hill pass you must stay in the lodge or parking lot.*",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "strong",
+        "children": ["REFUND AND CANCELLATION POLICY:"]
+      },
+      {
+        "tag": "br"
+      },
+      "The Hart Ski Hill requires a minimum 48 hour notice for refunds and cancellations on pre-booked and prepaid equipment. To claim a refund on equipment cancellations email ",
+      {
+        "tag": "a",
+        "href": "mailto:hartskirental@gmail.com",
+        "children": ["hartskirental@gmail.com"]
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      }
+    ]
+  }
+]

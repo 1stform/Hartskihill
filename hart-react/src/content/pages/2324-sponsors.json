@@ -1,0 +1,441 @@
+[
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/55th-ann.png",
+        "alt": "55th ann"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["23/24 Annual Sponsors"]
+  },
+  {
+    "tag": "a",
+    "href": "/media/2023-24_sponsorship.pdf",
+    "kind": "button",
+    "children": [" ", "23/24 Sponsorship Package", " "]
+  },
+  {
+    "tag": "h2",
+    "children": ["Double Black Diamond Sponsors"]
+  },
+  {
+    "tag": "a",
+    "href": "https://sinclar.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/sinclar_1.png",
+        "alt": "sinclar 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "The ",
+      {
+        "tag": "a",
+        "href": "https://sinclar.com/",
+        "children": ["Sinclar Group Forest Products Ltd."]
+      },
+      " has very generously donated to the Hart Ski Hill a new First Aid Building along with financial assistance."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://jepsonpetro.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/logo-small_1.png",
+        "alt": "logo small 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://jepsonpetro.com/",
+        "children": [
+          {
+            "tag": "br"
+          },
+          "Jepson Petroleum Ltd. "
+        ]
+      },
+      " helps us every year with fuel for our groomer and machines at the hill. "
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.apluspaintingpg.ca/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/300153981-5599828966745855-4186704761741269551-n_1.jpg",
+        "alt": "300153981 5599828966745855 4186704761741269551 n 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.apluspaintingpg.ca/",
+        "children": [
+          {
+            "tag": "br"
+          },
+          "A+ Painting"
+        ]
+      },
+      " is taking care of a fresh new coat of paint and look for the Hart Ski Hill Lodge"
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.finning.com/en_CA.html",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/finning-cat_2.png",
+        "alt": "finning cat 2"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.finning.com/en_CA.html",
+        "children": [
+          {
+            "tag": "br"
+          },
+          "Finning Prince George"
+        ]
+      },
+      " donates equipment for use on many projects around the Ski Hill."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.remax.ca/bc/prince-george-real-estate-agents?pageNumber=1",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/remax-corerealty-stacked_1.png",
+        "alt": "remax corerealty stacked 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.remax.ca/bc/prince-george-real-estate-agents?pageNumber=1",
+        "children": ["RE/MAX Core Realty of Prince George"]
+      },
+      " is our exclusive Real Estate Sponsor for the Hart Highlands Winter Club, helping us financially and with 3 event Sponsorships this year"
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.scoutenengineering.com",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/picture3.jpg",
+        "alt": "picture3"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "a",
+        "href": "https://www.scoutenengineering.com/",
+        "children": ["Scouten Engineering"]
+      },
+      " - helps us financially allowing us to continue to run our Learn to Ski Safely program at an affordable rate with the best safety equipment available"
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Black Diamond Sponsors"]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.pgmr.ca",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/logo_4.png",
+        "alt": "logo 4"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "http://www.pgmr.ca",
+        "children": ["Precision Machinery"]
+      },
+      " helps maintain our lifts and equipment every year"
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.hubinternational.com/en-CA/offices/ca/british-columbia/prince-george-500-victoria-street/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/hub-horizontal-full-colour-cmyk-hr.jpg",
+        "alt": "hub horizontal full colour cmyk hr"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      " ",
+      {
+        "tag": "br"
+      },
+      " ",
+      {
+        "tag": "a",
+        "href": "https://www.hubinternational.com/en-CA/offices/ca/british-columbia/prince-george-500-victoria-street/",
+        "children": ["Hub International Insurance Brokers"]
+      },
+      " has helped us out with financial assistance towards this season"
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.oneboardshop.com",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/one.png",
+        "alt": "one"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.oneboardshop.com/",
+        "children": [
+          {
+            "tag": "br"
+          },
+          "One Boardshop"
+        ]
+      },
+      " - has helped with event sponsorship, donations and financially to the Hart Ski Hill"
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Blue Square Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "https://www.homehardware.ca/",
+            "children": ["Hart Home Hardware"]
+          }
+        ]
+      },
+      " - ",
+      "The team at the Hart Home Hardware helps us out annually with much needed financial support and fundraiser donations."
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "http://www.everguardfiresafety.com",
+            "children": ["Evergaurd Fire Safety"]
+          }
+        ]
+      },
+      " - takes care of certifying all of our fire suppression systems annually."
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "http://www.saveonfoods.com",
+        "children": ["Save On Foods"]
+      },
+      " Hart Branch - helped us with supplies and finances for the upcoming season."
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.canadiantire.ca/en.html",
+        "children": ["Canadian Tire #360"]
+      },
+      " - has helped us with very generous donations and financial assistance for this season"
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts.html?gclid=CjwKCAjw4P6oBhBsEiwAKYVkq0ZJiEOpp1Iju6NNINuXbwJystIAr9ro7hBzaAvHvkLmBbZORk4UKxoCYn8QAvD_BwE&gclsrc=aw.ds",
+            "children": ["Scotiabank - Main Branch - Prince George "]
+          },
+          " - "
+        ]
+      },
+      "has helped us out financially this season"
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "https://www.woodwheaton.com/?cars_ad_id=561928103264&cars_channel=search&cars_platform_account_id=7691314521&cars_platform=google&gad_source=1&gclid=CjwKCAiAjrarBhAWEiwA2qWdCFRRtvVC3JDEkaco7HzTyHLjPoiILOWCoslqyh_6NfMOhwZ4zUeEShoCHvAQAvD_BwE",
+            "children": ["Wood Wheaton Supercentre"]
+          },
+          " - "
+        ]
+      },
+      "has helped us out financially again this season"
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Green Circle Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "SA Energy Group",
+          {
+            "tag": "br"
+          }
+        ]
+      },
+      {
+        "tag": "strong",
+        "children": [
+          "Star West Petroleums Ltd.",
+          {
+            "tag": "br"
+          },
+          "Smili Dental - Southridge"
+        ]
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Friends of the Hart"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "Working Ventures Insurance",
+      {
+        "tag": "br"
+      },
+      "Scotiabank - Spruceland Branch - Prince George",
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/2022-23_1.png",
+        "alt": "2022 23 1"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  }
+]

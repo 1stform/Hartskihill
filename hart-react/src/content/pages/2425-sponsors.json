@@ -1,0 +1,302 @@
+[
+  {
+    "tag": "a",
+    "href": "/media/2024-25_sponsorship.pdf",
+    "kind": "button",
+    "children": [" ", "2024/25 Sponsorship Package", " "]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "For 56 years the Hart Ski Hill has been operating as a not-for-profit for the community of Prince George, we depend on the generous support of our sponsors to help keep this gem of a hill running each year. ",
+          {
+            "tag": "br"
+          }
+        ]
+      },
+      {
+        "tag": "strong",
+        "children": [
+          "We sincerely thank all of our sponsors for the continued support each year."
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Double Black Diamond Sponsors"]
+  },
+  {
+    "tag": "img",
+    "src": "/media/remax-corerealty-stacked.png",
+    "alt": "remax corerealty stacked"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.remax.ca/bc/prince-george-real-estate-agents?pageNumber=1",
+        "children": ["RE/MAX Core Realty of Prince George"]
+      },
+      "- ",
+      "is our exclusive Real Estate Sponsor for the Hart Highlands Winter Club, helping us financially and with 3 event Sponsorships this year"
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/logo.jpg",
+    "alt": "logo"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "a",
+        "href": "https://www.princegeorge.ca/",
+        "children": ["City of Prince George"]
+      },
+      " ",
+      "- ",
+      "helps us out with maintaining the Balsum Park Lot and financially throughout the year"
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/sinclar.png",
+    "alt": "sinclar"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://sinclar.com/",
+        "children": ["Sinclar Group Forest Products Ltd."]
+      },
+      "- ",
+      "has very generously donated to the Hart Ski Hill a new Buildings along with financial assistance"
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.pgmr.ca",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/precision.png",
+        "alt": "precision"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "a",
+        "href": "http://www.pgmr.ca/",
+        "children": ["Precision Machinery"]
+      },
+      "-",
+      "helps maintain our lifts and equipment every year along with very generous donations of equipment for our use"
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://jepsonpetro.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/logo-jepson.png",
+        "alt": "logo jepson"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://jepsonpetro.com/",
+        "children": ["Jepson Petroleum Ltd."]
+      },
+      "- helps us every year with fuel for our groomer, machines, and repair at the hill"
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/finning-cat.png",
+    "alt": "finning cat"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.finning.com/en_CA.html",
+        "children": ["Finning Prince George"]
+      },
+      "- ",
+      "donates equipment for use on many projects around the Hart Ski Hill"
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/picture3.jpg",
+    "alt": "picture3"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.scoutenengineering.com/",
+        "children": [
+          {
+            "tag": "br"
+          },
+          "Scouten Engineering"
+        ]
+      },
+      " - helps us financially allowing us to continue to run our Learn to Ski Safely program at an affordable rate with the best safety equipment available"
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Black Diamond Sponsors"]
+  },
+  {
+    "tag": "img",
+    "src": "/media/ida.jpg",
+    "alt": "ida"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.guardian-ida-remedysrx.ca/en/british-columbia/prince-george/hart-drugs-7017697",
+        "children": ["Hart Drug Mart Ltd."]
+      },
+      " ",
+      "- ",
+      "has helped us for many years financially to help keep costs lower for active families wanting to ski or snowboard "
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/one.png",
+    "alt": "one"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "a",
+        "href": "https://www.oneboardshop.com/",
+        "children": ["One Boardshop"]
+      },
+      "- has helped with event sponsorship, donations and financially to the Hart Ski Hill"
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Blue Square Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "http://dynamiccapital.ca",
+        "children": ["Dynamic Capital "]
+      },
+      "- helped us financially this season",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "a",
+        "href": "http://www.saveonfoods.com/",
+        "children": ["Save On Foods"]
+      },
+      " - Hart Branch - helped us with supplies and finances for the upcoming season",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "http://www.everguardfiresafety.com/",
+            "children": ["Everguard Fire Safety"]
+          }
+        ]
+      },
+      " - takes care of certifying all of our fire suppression systems annually",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "a",
+        "href": "https://www.marks.com/en.html",
+        "children": ["Marks Work Wearworld"]
+      },
+      " - has generously donated products to us for use",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "a",
+        "href": "https://www.woodwheaton.com/?cars_ad_id=561928103264&cars_channel=search&cars_platform_account_id=7691314521&cars_platform=google&gad_source=1&gclid=CjwKCAiAjrarBhAWEiwA2qWdCFRRtvVC3JDEkaco7HzTyHLjPoiILOWCoslqyh_6NfMOhwZ4zUeEShoCHvAQAvD_BwE",
+        "children": ["Wood Wheaton Supercentre"]
+      },
+      " - has helped us out financially again this season",
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Green Circle Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": ["Johnston Meier Insurance Agencies Group "]
+      },
+      "- has helped out out financially this season"
+    ]
+  }
+]

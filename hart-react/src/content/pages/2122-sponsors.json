@@ -1,0 +1,467 @@
+[
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/2021-22-master_orig.png",
+        "alt": "2021 22 master"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Double Black Diamond Sponsors"]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.finning.com/en_CA/contact/branch-locator/finning-canada-of-prince-george.html",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/finning-cat_1.png",
+        "alt": "finning cat 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "Finning Prince George has very generously donated many different pieces of equipment to us through the year to help us complete many different projects. ",
+      {
+        "tag": "br"
+      },
+      "Our Prince George, BC, location offers equipment and parts sales, warehouse, rentals, and our service department. ",
+      {
+        "tag": "strong",
+        "children": ["Finning Canada"]
+      },
+      ", a division of Finning International Inc., is the world’s largest Caterpillar dealer located throughout Western Canada. We’re here to provide you with all of your new, used or rental equipment needs in addition to parts and service.",
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.mcelhanney.com",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/mcelhanneylogo-ver-cmyk-161743_1.png",
+        "alt": "mcelhanneylogo ver cmyk 161743 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "McElhanney has donated countless hours of time and financial support annually with engineering and surveying work. ",
+      {
+        "tag": "br"
+      },
+      "Established in 1910, ",
+      {
+        "tag": "strong",
+        "children": ["McElhanney"]
+      },
+      " is an employee-owned company that provides surveying, engineering, GIS & remote sensing, community planning, landscape architecture, and environmental services. We have 30+ locations across Western Canada, and specialty satellite offices in Newfoundland and Labrador and Florida (USA), to service cities, communities & parks, energy & resources, and transportation sectors. We operate locally in the communities where we live and work and share staff resources from across our company.",
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.lakewoodelectric.ca/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/lakewood-electric-500x160_1.png",
+        "alt": "lakewood electric 500x160 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "Nick and the team at Lakewood Electric oversee and manage all of our electrical needs and upgrades annually. ",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      "Lakewood Electric Ltd.",
+      " was formed in 1972 and is owned by four Senior Members with a collective experience of over 110 years in the electrical industry. In 41 years Lakewood Electric Ltd. has expanded its resources and expertise to encompass the full scope of electrical power and control installations, instrumentation, commissioning, as well as project design and turn-key installations in specific industries."
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/cat-rental_orig.jpg",
+    "alt": "cat rental"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "The Cat Rental Store helps us out each year with equipment rentals for a large variety of big or small projects.",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "strong",
+        "children": ["The Cat Rental Store"]
+      },
+      " is a full-service rental business that has everything you need to get the job done. From renting tools to renting equipment — we’ve got you covered."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://jepsonpetro.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/copy-of-jepson-petroleum-ltd_1.png",
+        "alt": "copy of jepson petroleum ltd 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "Jepson Petroleum Ltd sponsors our Groomer fuel for the season starting with snowmaking through to grooming for the season.",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "strong",
+        "children": ["Jepson Petroleum Ltd."]
+      },
+      " was established in 1992 and is one of Western Canada’s largest wholesale marketers of Petro-Canada products and services. Family owned and operated, we have been providing our communities with safe and reliable service for over 30 years.",
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.pgmr.ca",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/logo_2.png",
+        "alt": "logo 2"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Precision Machinery takes care of our lift maintenance management and parts planning annually."
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/1634581984223_orig.jpg",
+    "alt": "1634581984223"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.ominecafabricating.com/",
+        "children": [
+          {
+            "tag": "br"
+          },
+          {
+            "tag": "br"
+          },
+          "Omineca Fabricating "
+        ]
+      },
+      " donates their time to help repair and maintain our hard working equipment."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.canfor.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/canfor-good-things-come-from-trees-horizontal-logo.png",
+        "alt": "canfor good things come from trees horizontal logo"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.canfor.com/",
+        "children": ["Canadian Forest Products Limited"]
+      },
+      " has helped us financially this season, they support will help with lodge upgrades.",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "em",
+            "children": [
+              "Canfor is a global leader in the manufacturing of sustainable forest products. We turn the fibre that enters our mills into lumber, pulp and green energy. Our lumber and pulp products are used every day around the world, and we continue to look for new opportunities to be a leader in the supply of environmentally friendly solutions. Canfor is proud to support the Hart Ski Hill as part of our community giving program, Good Things Come From Trees."
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Black Diamond Sponsors"]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.ttpowergroup.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/t-t-logo-grey-text_1.png",
+        "alt": "t t logo grey text 1"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      "T&T Power Group supplied electrical upgrades including a new drive and control panel for Platter 1."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.peterbiltpacific.com/location/prince-george/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/peterbilt.jpg",
+        "alt": "peterbilt"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Peterbilt Pacific Inc. is back again this year to help us out with much needed financial support. This money will go towards our new patio."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.homehardware.ca",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/hh2line.png",
+        "alt": "hh2line"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "The team at the Hart Home Hardware helps us out annually with much needed financial support and fundraiser donations."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.facebook.com/CentralBuildersPG",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/centralbuilders-logo-horz-pos.png",
+        "alt": "centralbuilders logo horz pos"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Grant, Helge and the team at Central Builders help us each year with much needed supplies for our many projects."
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/wcfp.png",
+    "alt": "wcfp"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Hubert and the team at West Central Fire Protection Ltd. have helped the Hart Highlands Winter Club financially this season. These funds will be used towards further training and development of our staff in the area of hill safety. "
+    ]
+  },
+  {
+    "tag": "img",
+    "src": "/media/cropped-treasure-cove-casino-logo-1.png",
+    "alt": "cropped treasure cove casino logo 1"
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Thank you to the Major Family and Treasure Cove Casino for helping us out financially this season towards improvements around the lodge. "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Blue Square Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "https://www.everguardbc.ca/",
+            "children": ["Everguard Fire Equipment"]
+          },
+          " "
+        ]
+      },
+      " donates all their services for our annual fire equipment inspections. "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.oneboardshop.com/",
+        "children": ["One Boardshop"]
+      },
+      " - Prince George helps us out annually with discounts on staff gear for the Season. "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      " ",
+      {
+        "tag": "a",
+        "href": "https://www.budgetchoiceheating.ca/",
+        "children": ["Budget Choice Heating and Cooling "]
+      },
+      " helps maintain and repair our furnaces at the hill annually. "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "https://www.cwbank.com/en/business?utm_source=google&utm_medium=cpc&utm_campaign=search-baseline-branded-terms&gclid=Cj0KCQiAtJeNBhCVARIsANJUJ2GEqQv5gHaPCCbBcEh--D8bOnYRMVYj1NhygCVNsRiTYcNvXm8aLSkaAu82EALw_wcB",
+            "children": ["Canadian Western Bank"]
+          },
+          " "
+        ]
+      },
+      "helps us out financially each year this money goes towards our rental helmets. "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Green Circle Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "Geotech Drlling",
+      {
+        "tag": "br"
+      },
+      "Rolling Mix Concrete",
+      {
+        "tag": "br"
+      },
+      "WestBin Waste Management",
+      {
+        "tag": "br"
+      },
+      "Alpine Pub & Grill",
+      {
+        "tag": "br"
+      },
+      "Van Horlicks Trophies and Gifts"
+    ]
+  }
+]

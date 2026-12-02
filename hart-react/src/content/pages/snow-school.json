@@ -1,0 +1,45 @@
+[
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.hartsnowschool.com/",
+        "children": ["www.hartsnowschool.com"]
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.youtube.com/watch?v=B1eAx0AT_Fo",
+    "children": ["Watch video on YouTube (online)"]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.hartsnowschool.com/",
+    "kind": "button",
+    "children": [
+      " ",
+      "Hart Snow School",
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      "CLICK Here TO BOOK LESSONS",
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["School District 57 Programs"]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.hartskihill.com/snow-school.html",
+    "kind": "button",
+    "children": ["Open the live form"]
+  }
+]

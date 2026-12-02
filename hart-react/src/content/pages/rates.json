@@ -1,0 +1,765 @@
+[
+  {
+    "tag": "h2",
+    "children": [
+      "Day Pass Rates ",
+      {
+        "tag": "br"
+      },
+      "2026/27"
+    ]
+  },
+  {
+    "tag": "table",
+    "children": [
+      {
+        "tag": "thead",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Type"]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Full Day"]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Half Day/Night"]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      "Seasons Pass",
+                      {
+                        "tag": "br"
+                      }
+                    ]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      "Early Bird",
+                      {
+                        "tag": "br"
+                      },
+                      "Season Pass",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["(Rate ends August 31, 2026)"]
+                      }
+                    ]
+                  }
+                ],
+                "scope": "col"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Adult"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$39"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$37"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$399"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$359"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Student (ID req.)"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$36"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$34"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$369"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$329"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Youth (13 to 18 years)"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$33"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$31"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$339"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$299"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Child (6 to 12 years)"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$28"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$26"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$299"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$259"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Infant Pass (under 5yrs)"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$0"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$0"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$5"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$5"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Senior (65 years +)"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$0"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$0"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$5"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$5"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Family"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$109"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$99"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$959"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$859"]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "table",
+    "children": [
+      {
+        "tag": "thead",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Type"]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Full Day"]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Half Day/ Night"]
+                  }
+                ],
+                "scope": "col"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Passenger Conveyor Only - Adult"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$20"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$15"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Passenger Conveyor Only (6 to 12 years)"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$15"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["$10"]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      {
+                        "tag": "a",
+                        "href": "http://www.skisafety.ca",
+                        "children": [
+                          " ",
+                          {
+                            "tag": "img",
+                            "src": "/media/safety-risk_2.png",
+                            "alt": "safety risk 2"
+                          },
+                          " "
+                        ]
+                      },
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      {
+                        "tag": "a",
+                        "href": "https://checkout.square.site/merchant/ML52P9BRBGM6W/checkout/DNLZ4ZOUNHYC2VFIZRXIMEEQ",
+                        "kind": "button",
+                        "children": ["Donate to the club"]
+                      },
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Season's Passes Rates 2026/27"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "To purchase a 2026/27 Seasons Pass please read the Exclusion of Liability Assumption of Risk and continue below",
+          " "
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "Season's Passes are not refundable or transferable.",
+          {
+            "tag": "br"
+          },
+          "Please accurately complete the information required in the purchase.",
+          {
+            "tag": "br"
+          },
+          "For Family passes, you will be contacted for additional information regarding Family members.",
+          {
+            "tag": "br"
+          },
+          "Rates do gradually increase as we approach the Season, we do not offer discounts after the cut off dates.",
+          {
+            "tag": "br"
+          },
+          "Season's Pass waiver must be signed by an adult at time of pick up.",
+          {
+            "tag": "br"
+          },
+          "Photos will need to be submitted for the passes to be made closer to the start of the Season.",
+          {
+            "tag": "br"
+          },
+          "Reprinted passes will have a $5 charge."
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      {
+        "tag": "a",
+        "href": "/media/exclusion_of_liability_2020_-_bc.pdf",
+        "children": [
+          " ",
+          {
+            "tag": "img",
+            "src": "/media/exclusion-of-liability-2020-bc.jpg",
+            "alt": "Read the exclusion of liability notice (PDF)"
+          },
+          " "
+        ]
+      },
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": [
+      "If you agree to the Exclusion of Liability and Assumption of Risk then click the button below to view and purchase Season's Passes"
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "/2627-rates.html",
+    "kind": "button",
+    "children": [" ", "I AGREE", " "]
+  }
+]

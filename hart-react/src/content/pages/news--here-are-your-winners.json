@@ -1,0 +1,358 @@
+[
+  {
+    "tag": "article",
+    "kind": "post",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "h2",
+        "children": [
+          " ",
+          {
+            "tag": "a",
+            "href": "/news/here-are-your-winners.html",
+            "children": ["Here are your winners!"]
+          },
+          " "
+        ]
+      },
+      " ",
+      {
+        "tag": "p",
+        "children": [" ", " 2/12/2018 ", " "]
+      },
+      " ",
+      {
+        "tag": "p",
+        "children": [
+          " ",
+          {
+            "tag": "a",
+            "href": "/news/here-are-your-winners.html#comments",
+            "children": [" 2 Comments "]
+          },
+          " "
+        ]
+      },
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "figure",
+        "children": [
+          " ",
+          " ",
+          {
+            "tag": "img",
+            "src": "/media/heree-are-your-winners.png",
+            "alt": "heree are your winners"
+          },
+          " ",
+          " ",
+          " "
+        ]
+      },
+      " ",
+      {
+        "tag": "div",
+        "kind": "paragraph",
+        "children": [
+          "Congratulations to our winners of our 2018 Fundraising Raffle!",
+          {
+            "tag": "br"
+          },
+          "1st Place - ",
+          {
+            "tag": "a",
+            "href": "https://www.facebook.com/bigwhiteskiresort/?__tn__=K-R&eid=ARBWK9hTFSq0ZS7tylsHtFRtlE3f9Ac_Pld0H0T5CTClGdYK1no2BD5gRFeF2aMxSvT76zPKMC_KyxEL&fref=mentions&__xts__%5B0%5D=68.ARCK2E38ipXtljp3pJDDlpMm95hKXYztK3bpKSJc6AiN3ZR_KbIP8XO3XgOjDIXKHObMKRXh0XWHpNdrN28ltZT3jrVqGw6VaeGrsuVTuCTAvTjftLfwoq7aHB2TVr5SCkcrrOrAnrn65TDIZnWiRbXWTz2py7MMWm4JvDyEXwfcpeVPdPcYaI3EEMjHS3cYjnv6t0qmlgw1NGnXpOnungPtrNqLOvu7x-seAZXm7b43f9-FfQnAJy5GMUcZx-ZitwPLMOuDY4KnSaAomBclNITuqs3lXWHhpsYm8Dfys0NwT4eCeDHroqQd79TRqBG1ne5VoOrfTis5Wi15wYSbW8Xh-w",
+            "children": ["Big White Ski Resort"]
+          },
+          " 5 night, 5 lift passes, rentals & lessons for four people (value $5850) - winner Carole Pitchko",
+          {
+            "tag": "br"
+          },
+          "2nd Place - ",
+          {
+            "tag": "a",
+            "href": "https://www.facebook.com/SunPeaksResort/?__tn__=K-R&eid=ARDQErm1fojNEIFung2mHHy4bE2XwUZJjv8Nb1h19PeMdT2TSSlaykKeJEv8ySq8UTVZcfoP1ULqEkuG&fref=mentions&__xts__%5B0%5D=68.ARCK2E38ipXtljp3pJDDlpMm95hKXYztK3bpKSJc6AiN3ZR_KbIP8XO3XgOjDIXKHObMKRXh0XWHpNdrN28ltZT3jrVqGw6VaeGrsuVTuCTAvTjftLfwoq7aHB2TVr5SCkcrrOrAnrn65TDIZnWiRbXWTz2py7MMWm4JvDyEXwfcpeVPdPcYaI3EEMjHS3cYjnv6t0qmlgw1NGnXpOnungPtrNqLOvu7x-seAZXm7b43f9-FfQnAJy5GMUcZx-ZitwPLMOuDY4KnSaAomBclNITuqs3lXWHhpsYm8Dfys0NwT4eCeDHroqQd79TRqBG1ne5VoOrfTis5Wi15wYSbW8Xh-w",
+            "children": ["Sun Peaks Resort"]
+          },
+          " 4 night, 4 lift passes for four people (value $2340) - winner Shawn Silva",
+          {
+            "tag": "br"
+          },
+          "3rd Place - ",
+          {
+            "tag": "a",
+            "href": "https://www.facebook.com/RevelstokeMTN/?__tn__=K-R&eid=ARDpzMpVL3OgPFV1drYFzaVXbA9s5vwv4Qp5BiI4lytSyDbBj04pdhCt5r_QFwovSmrA7BR76yafnALb&fref=mentions&__xts__%5B0%5D=68.ARCK2E38ipXtljp3pJDDlpMm95hKXYztK3bpKSJc6AiN3ZR_KbIP8XO3XgOjDIXKHObMKRXh0XWHpNdrN28ltZT3jrVqGw6VaeGrsuVTuCTAvTjftLfwoq7aHB2TVr5SCkcrrOrAnrn65TDIZnWiRbXWTz2py7MMWm4JvDyEXwfcpeVPdPcYaI3EEMjHS3cYjnv6t0qmlgw1NGnXpOnungPtrNqLOvu7x-seAZXm7b43f9-FfQnAJy5GMUcZx-ZitwPLMOuDY4KnSaAomBclNITuqs3lXWHhpsYm8Dfys0NwT4eCeDHroqQd79TRqBG1ne5VoOrfTis5Wi15wYSbW8Xh-w",
+            "children": ["Revelstoke Mountain Resort"]
+          },
+          " 3 night ski and stay for four people (value $3300) - winner Ryan Milne",
+          {
+            "tag": "br"
+          },
+          "4th Place - ",
+          {
+            "tag": "a",
+            "href": "https://www.facebook.com/HartSkiHill/?__tn__=K-R&eid=ARDiPHaxUfHTduWeWL558JmjL8RHTmpnsjKCFLAkANlYRkkjYY_ODKgoVQwySmoY3vl5aaCl1ObKwG9G&fref=mentions&__xts__%5B0%5D=68.ARCK2E38ipXtljp3pJDDlpMm95hKXYztK3bpKSJc6AiN3ZR_KbIP8XO3XgOjDIXKHObMKRXh0XWHpNdrN28ltZT3jrVqGw6VaeGrsuVTuCTAvTjftLfwoq7aHB2TVr5SCkcrrOrAnrn65TDIZnWiRbXWTz2py7MMWm4JvDyEXwfcpeVPdPcYaI3EEMjHS3cYjnv6t0qmlgw1NGnXpOnungPtrNqLOvu7x-seAZXm7b43f9-FfQnAJy5GMUcZx-ZitwPLMOuDY4KnSaAomBclNITuqs3lXWHhpsYm8Dfys0NwT4eCeDHroqQd79TRqBG1ne5VoOrfTis5Wi15wYSbW8Xh-w",
+            "children": ["Hart Highlands Winter Club (Hart Ski Hill)"]
+          },
+          " Family Pass (value $400) - winner Mike Jurcic",
+          {
+            "tag": "br"
+          }
+        ]
+      },
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "a",
+        "href": "/news/here-are-your-winners.html#comments",
+        "children": [" 2 Comments "]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "span",
+    "id": "comments"
+  },
+  {
+    "tag": "div",
+    "kind": "comment",
+    "children": [
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "a",
+        "href": "https://www.curtains-drapes.com/us/oklahoma-curtains/moore-drapery.shtml",
+        "children": ["Moore Drapery"]
+      },
+      " ",
+      {
+        "tag": "a",
+        "href": "https://www.curtains-drapes.com/us/oklahoma-curtains/moore-drapery.shtml",
+        "children": ["link"]
+      },
+      " ",
+      " ",
+      "1/9/2022 12:51:03 am",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "p",
+        "children": [" This was greatt to read "]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "comment",
+    "children": [
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "a",
+        "href": "https://www.curtains-drapes.com/us/texas-curtains/wichita-falls-drapery.shtml",
+        "children": ["Wichita Falls Drapery"]
+      },
+      " ",
+      {
+        "tag": "a",
+        "href": "https://www.curtains-drapes.com/us/texas-curtains/wichita-falls-drapery.shtml",
+        "children": ["link"]
+      },
+      " ",
+      " ",
+      "14/5/2024 05:11:18 am",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "p",
+        "children": [" Thanks greatt blog "]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "br"
+  },
+  {
+    "tag": "br"
+  },
+  {
+    "tag": "br"
+  },
+  {
+    "tag": "a",
+    "href": "https://www.hartskihill.com/news/here-are-your-winners#comments",
+    "children": ["Leave a comment on the live site"]
+  },
+  {
+    "tag": "td",
+    "children": [
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "ul",
+        "id": "403513660840306269-sidebar-list",
+        "children": [
+          " ",
+          {
+            "tag": "h2",
+            "children": ["Up Next.."]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": ["Will you be there? "]
+          },
+          " ",
+          {
+            "tag": "h2",
+            "children": ["Archives"]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": [
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/12-2018.html",
+                "children": ["December 2018"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/08-2018.html",
+                "children": ["August 2018"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/01-2018.html",
+                "children": ["January 2018"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/12-2017.html",
+                "children": ["December 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/11-2017.html",
+                "children": ["November 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/10-2017.html",
+                "children": ["October 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/09-2017.html",
+                "children": ["September 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " "
+            ]
+          },
+          " ",
+          {
+            "tag": "h2",
+            "children": ["Events"]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": [
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/category/all.html",
+                "children": ["All"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " "
+            ]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": [
+              " ",
+              " ",
+              {
+                "tag": "a",
+                "href": "/media/feed.xml",
+                "children": [" ", " RSS Feed "]
+              },
+              " "
+            ]
+          },
+          " "
+        ]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  }
+]

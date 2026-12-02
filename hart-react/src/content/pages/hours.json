@@ -1,0 +1,554 @@
+[
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "Holiday schedule 2025/26 (Hours and Dates are subject to change)"
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "table",
+    "children": [
+      {
+        "tag": "thead",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Days"]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["Opening"]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Half Day Start"]
+                      }
+                    ]
+                  }
+                ],
+                "scope": "col"
+              },
+              {
+                "tag": "th",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Closing"]
+                      }
+                    ]
+                  }
+                ],
+                "scope": "col"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Dec 20-23"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["10:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["1:00 pm"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["4:00 pm"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Dec 24"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["10:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["12:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["2:00 pm"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Dec 25"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["closed"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["closed"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      "closed",
+                      {
+                        "tag": "br"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Dec 26-30"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["10:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["1:00 pm"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["4:00 pm"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Dec 31"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["10:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["12:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["2:00 pm"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Jan 1-4"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["10:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["1:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["4:00 pm"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Jan 5 onward (weekdays)"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["9:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["3:00 pm"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["9:00 pm"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Jan 5 onward (weekends)"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["10:00 am"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["1:00 pm"]
+                  }
+                ]
+              },
+              {
+                "tag": "td",
+                "children": [
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": ["4:00 pm"]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/img-ed855942d097fca8ca55baa1bc10c734.png",
+                        "alt": "img ed855942d097fca8ca55baa1bc10c734"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/cpg-signature-c-rgb300p.jpg",
+                        "alt": "cpg signature c rgb300p"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  }
+]

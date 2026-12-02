@@ -1,0 +1,281 @@
+[
+  {
+    "tag": "h2",
+    "children": ["What's Happening at the Hart?"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "The fundraising committee is currently working on lots of events!"
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  {
+                    "tag": "h2",
+                    "children": ["December"]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["December 5th - "]
+                      },
+                      "Ladies Night FUN-raiser 6pm to 9pm",
+                      {
+                        "tag": "strong",
+                        "children": [
+                          {
+                            "tag": "br"
+                          },
+                          "December 20th"
+                        ]
+                      },
+                      " - Opening Day",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["December 20th-21st"]
+                      },
+                      " - PSIC Level 1 Course",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["December 23rd"]
+                      },
+                      " - Ski with Santa 10am to 2pm"
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  {
+                    "tag": "h2",
+                    "children": ["January"]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["January 1st-3rd"]
+                      },
+                      " - CSIA Level 1 Course",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["January 9th"]
+                      },
+                      " - Live Music with Brian Pataky 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["January 16th"]
+                      },
+                      " - Live Music with Chris Goodwin 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["January 19th to 22nd"]
+                      },
+                      " - CASI Level 1 Course",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["January 23rd"]
+                      },
+                      " - Live Music with Dean Chandler 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["January 30th"]
+                      },
+                      " - Live Music with Teresa Jordan 6pm to 9pm"
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  {
+                    "tag": "h2",
+                    "children": ["February"]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["February 6th"]
+                      },
+                      " - Live Music with John Heroux 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["February 6th-8th"]
+                      },
+                      " - CSIA Level 1 Course",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["February 13th"]
+                      },
+                      " - Live Music with G. Michael Peters 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["February 16th"]
+                      },
+                      " - Family Day! Lift Tickets 50% off, Season Pass Holders save 20% off food and 10% off Retail. Pancake Breakfast 9am to 11am!",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["February 20th"]
+                      },
+                      " - Live Music with Haywire Honky Tonk 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      "National Ski and Snowboard Day with the world #pushupchallenge",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["February 27th"]
+                      },
+                      " - Live Music with Beetlekill 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["February 28th"]
+                      },
+                      " - Retro Day with Remax 10am to 4pm - top 3 costumes win a 26/27 Season Pass. Judging at 1pm outside ReMax tent "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  {
+                    "tag": "h2",
+                    "children": ["March"]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["March 6th"]
+                      },
+                      " - Live Music with Rowan Siebert 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["March 7th"]
+                      },
+                      " - #HartSlamRailJam",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["March 13th"]
+                      },
+                      " - Live Music with Dean Chandler 6pm to 9pm",
+                      {
+                        "tag": "br"
+                      },
+                      "Shred the Night - Glow in the Dark Festival 4 to 9",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["March 23rd to 27th"]
+                      },
+                      " - Buddy Week (Seasons Pass Holders can bring a friend for free once a day)"
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  }
+]

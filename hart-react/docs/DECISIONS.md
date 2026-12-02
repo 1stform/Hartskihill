@@ -1,0 +1,91 @@
+# Decisions
+
+- D-001 **Superseded by D-018 (brand kit, 2026-12-02).** (2026-12-02): Brand colour taken from the logo pixels (`#00AEEF`, measured from `hart-ski-hill-blue-logo.png`). White text on cyan is 2.53:1, which fails AA, so cyan is used for fills and marks; text on cyan is ink `#0B2236`. Links on white use deep cyan `#00709E`.
+- D-002: **Superseded by D-018 (brand kit, 2026-12-02).**  Accent red `#C8222B` comes from the red "2026/27" season-year type on the 2026/27 pass posters. It is used only for the primary ticket action, with white text.
+- D-003: **Superseded by D-018 (brand kit, 2026-12-02).**  Typeface: Saira (heavy italic, lowercase) is the closest open-licence match to the squared, italic wordmark. Public Sans is used for body legibility.
+- D-004: **Superseded by D-018 (brand kit, 2026-12-02).**  The mountain silhouette is a vector traced from the logo PNG (contour trace plus Ramer–Douglas–Peucker simplification at 0.8 px), stored in `src/components/Mountain.jsx`, so it stays crisp at hero size.
+- D-005: Browser tests use Playwright with the installed Google Chrome (`channel: "chrome"`), so no browser download is needed.
+- D-006: AGENTS.md requires a `plan_guardian` subagent (defined in `~/.codex/agents/plan_guardian.toml`). Claude Code has no such named agent, so each audit runs as an independent general-purpose subagent given those exact auditor instructions. It runs read-only and does not edit files.
+- D-007: Git scope. The repository root is the parent `Hartskihill/` folder, which also holds the 291 MB raw archive. Milestone commits stage only `hart-react/` (excluding `node_modules`, `dist`, `test-results`, `playwright-report` via `hart-react/.gitignore`), on a branch `redesign/on-brand`. No secrets or local settings are committed.
+- D-008: Nav breakpoint 1000px. At 1000px and wider the inline nav shows; below it (including 768px), the menu button shows.
+- D-009: **Amended by D-031:** the axe scan runs page-wide with menus closed and header-scoped with a menu open. Contrast completeness uses two layers. The unit test checks the token pairs and confirms there are no colour literals outside `:root`. The e2e test runs an axe-core `color-contrast` scan, page-wide with menus closed and header-scoped with a menu open.
+- D-010: Day-ticket strip shows rows Adult, Student, Youth, Child and Family, with columns Full Day and Half Day/Night, parsed from the first table in rates.json. If the table has no "Full Day" header, or there is no Adult row, `getDayRates` returns [] and the strip is not rendered. Rows whose cells are not `$<digits>` are skipped.
+- D-011: **Superseded by D-018 (brand kit, 2026-12-02).**  Enumerated `CONTRAST_PAIRS` (foreground on background, minimum ratio):
+  - Text: ink/snow 4.5, ink/frost 4.5, ink-soft/snow 4.5, ink-soft/frost 4.5, link/snow 4.5, link/frost 4.5, ink/hart-cyan 4.5, snow/ink 4.5, hart-cyan/ink 4.5 (cyan text on ink), frost/ink 4.5, snow/season-red 4.5.
+  - Focus: focus/snow 3, focus/frost 3, focus/hart-cyan 3, focus-on-dark/ink 3.
+  - UI: control-edge/snow 3, control-edge/frost 3, season-red/snow 3 (button edge on white), ink/snow 3 (the dark button fill; already covered by the 4.5 text pair, kept as a UI pair).
+  - `--line` and cyan-on-white are decorative only. They are never used for text, a control boundary or focus, and AC-005c (axe) plus code review guard this.
+- D-012: Content immutability is proven by a SHA-256 manifest captured before M1 (`tests/fixtures/content-manifest.json`), not by a git baseline commit, because the repository has no commits and the user has not asked for one.
+- D-013: Home, shell and template copy is kept verbatim against the pre-change baseline `tests/fixtures/template-copy.json` (AC-014m). The only allowed exceptions (old → new), each required by the spec:
+  - (1) SPEC-002: the text wordmark span "HART SKI HILL" in the header and footer → the kit logo artwork (decorative `alt=""`). The kit forbids setting the name again in a typeface. The brand link's aria-label "Hart Ski Hill home" → "Hart Ski Hill" (AC-002 requires the exact name).
+  - (2) There is no other exception. The hero keeps "Plan your visit" (`#plan`) and "Hill hours", and SPEC-006 adds a "Tickets & passes" (`/rates.html`) link beside them.
+  - Everything else is kept, including the "Visitor guide" and "Hart Highlands Winter Club" labels (restyled in sentence case, not as all-caps eyebrows) and the trailing "." on headings.
+- D-014: Copy baseline evidence. The SHA-256 of the pre-change templates is recorded in STATUS.md, and copies are kept in `docs/baseline/` so the diff can be audited (there is no git baseline).
+- D-015: The brand component is imported as `Mountain` from `./Mountain`. The lucide icon of the same name is imported as `MountainIcon`.
+- D-016: **Superseded by D-018 (brand kit, 2026-12-02).**  Day-ticket red (`--season-red`) is used only on light surfaces. `--link` is never used on `.on-ink` surfaces, where links use snow or frost text. AC-005c (axe) guards text contrast.
+- D-017: Copy additions required by the spec are declared in the fixture's `additions` (Home "Tickets & passes" +1, from SPEC-006). The day-ticket strip labels and prices do not collide with any baseline string. The strip heading is "Day tickets", which is not a baseline string.
+- D-018 (2026-12-02): The user supplied the official brand kit and asked for it to be used. The kit (`brand/`) is the brand authority and supersedes D-001 to D-004, D-011 and D-016, which were inferred from the logo PNG and the season-pass posters before the kit was available. Spec r3 restates SPEC-001 to SPEC-005 and adds SPEC-015.
+- D-019: Enumerated `CONTRAST_PAIRS` (foreground on background, minimum ratio; kit colour names; computed ratio in brackets):
+  - Text (4.5): night/snow (14.83), night/frost (13.39), night/hart-blue (5.86), slate/snow (5.57), slate/frost (5.03), deep/snow (5.47), deep/frost (4.94), snow/night (14.83), frost/night (13.39), sky/night (8.81), hart-blue/night (5.86).
+  - Focus (3): night/snow, night/frost, night/hart-blue, hart-blue/night.
+  - UI (3): slate/snow and slate/frost for control edges; hart-blue/night for a primary button on night.
+  - Kit black `#000000` is not a web token: the one-dark-ink colourway uses night on screen. Translucent `color-mix` shadows and overlays built from tokens are allowed, but are never text grounds.
+  - Not used for text: snow on Hart blue (2.53). It fails AA even for large text, so snow lettering on Hart blue is limited to the kit logo artwork. Hart blue and sky are never text colours on light grounds (kit rule; AC-015c).
+- D-020: The mountain motif uses the kit's `symbol` path, not the earlier hand trace. `src/components/Mountain.jsx` is rebuilt from brand.json. AC-004b points were recomputed against the kit outline by point-in-polygon.
+- D-021: Fonts are Montserrat and Open Sans, self-hosted through `@fontsource` (latin woff2). They are the same Google Fonts upstream as the kit's static TTF instances, and they keep the payload small. The kit TTFs stay in the kit and are not shipped.
+- D-022: Logo use follows the kit: the horizontal Hart blue logo in the header (≥ 120 px wide), the primary night logo in the footer and club section on night, and the site icon as favicon. Kit SVGs are served byte-identical (AC-015a).
+- D-023 (corrected after audit PG-Y02; **mask files and geometry amended by D-034**: Range uses `range-tile.svg`, Night run `night-run.svg`, Treeline `treeline.svg`): Patterns are drawn with CSS masks of the kit SVGs, coloured with token backgrounds, so no colour literal enters `style.css`. Range is the mark (`hart-ski-hill-mark-blue.svg` as a mask) in `--line` on `--frost`. Night run is a large crop of the mark in `--deep` on `--night`. Treeline is the kit tree (`tree.svg`, from `symbols.tree`) in `--snow` at full opacity on `--hart-blue`.
+- D-024: Labels follow the kit: Montserrat Bold capitals with 0.06em tracking, through CSS `text-transform` only. DOM text stays as in the copy baseline, so AC-014m is unaffected. The kit's brand rule takes precedence over generic advice against capital labels.
+- D-025 (PG-Y01): Pattern layers never sit under text. Each pattern is a real `span.pattern-layer` element (not `::before`), so its box can be measured, and it is placed in a zone with no text, focusable element or logo: a band or corner beside the content. At narrow widths the layer moves to a band above or below the content, and it is never hidden (corrected after audit PG-Z02; AC-004g). AC-004f enforces the no-overlap rule at 375, 768 and 1440 px. Every text and focus ground is therefore a solid token colour, which D-019 covers, and axe can evaluate it, so AC-005c also requires 0 incomplete results.
+- D-026 (PG-Y04, prices and times): "Prices and times use Open Sans Bold" applies to the home day-ticket strip (`.rate-price`) and to content table cells whose whole text is a price or a time (class `figure`, added at render, with no copy change). Prices inside running prose paragraphs keep regular body weight. Bolding words inside archived prose would change the content markup, which SPEC-014 forbids, so prose is out of scope.
+- D-027 (PG-Y04, link colour): Links on light grounds are deep blue. Exclusions: buttons (`.button`, with their own fills) and `.visit-card` block links, whose titles are night headings and whose whole card is the target. The header nav and the dropdowns are outside `main` and use night text. That is the kit's text colour, and those are navigation labels rather than inline links.
+- D-028 (PG-Y03, corrected per N-Z1): The logo clear space is the height of the "h" of hart, measured from the kit's own PNG renders. It is 205/437 = 0.469 of the horizontal logo's image box height and 273/1269 = 0.215 of the primary logo's. The first measurement (208 and 278) took the tallest letter, the "l". The PNG aspect ratios match the SVG viewBoxes, so the fractions carry over. Logos that include the name are never shown below 120 px wide. The banner mountain mark is ≥ 20 px tall.
+- D-029 (PG-Y01, N-Y9; **rewritten after audit PG-AA01, see D-034 for the exact CSS geometry**): Kit placement parameters (brand.json `patterns`):
+  - Range: the mark at scale 0.5, repeating every 176 × 104
+  - Night run: one mark at translate(−230 96) scale(4.8) on a 960 × 600 tile
+  - Treeline: six trees at the listed translate and scale on a 960 × 600 tile
+  
+  All three are rendered as a single mask image each (no positioned masks).
+- D-030 (PG-Y05): The Hart blue "Tickets & passes" button has no 3:1 fill boundary against snow (2.53) or frost (2.28). WCAG 2.2 SC 1.4.11 does not require one when the control is identified by its text label: the label (night on Hart blue, 5.86) identifies it. This replaces the D-011 "season-red/snow button edge" pair, which existed only because the superseded design used a red button. The button's focus ring is night (3:1 on every ground, AC-011d).
+- D-031 (PG-Z01, PG-Z02 and N-Z3):
+  - Menus: the dropdown and the mobile menu stay overlays, which is the conventional pattern. When one is open, it covers page text, and axe reports that covered text as "incomplete" (bgOverlap). AC-005c therefore scans page-wide with menus closed, and scans only `header` with a menu open.
+  - Element set for the overlap checks (AC-004f, AC-002b): elements with a direct non-whitespace text-node child (axe's definition), focusable elements, and `img`. A pattern layer's and a logo's own ancestors and descendants are excluded.
+  - Minimum pattern-layer sizes, so that the D-034 motif boxes fit (derived in D-034):
+    - Range ≥ 176 × 104
+    - Night run ≥ 240 × 160, with width ≥ 1.17 × height
+    - Treeline height ≥ 96, with width ≥ max(320, 1.69 × height)
+- D-032 (PG-Z03; corrected after PG-AA02): "Names" for the kit rule "Open Sans Bold for names, prices and times" are:
+  - the day-ticket strip labels (`.rate-label`)
+  - on rates and hours: the first non-empty `td` or `th` of each `tbody` row (`.name-cell`), meaning pass types (rates: 9 rows) and days (hours: 8 rows). "Cell" means `td`/`th` only
+  - on reciprocals, which has no table cells (its `tbody > tr` rows hold two `column` blocks per hill): every non-empty `strong` hill name inside `tbody`. There are 51 non-empty names, plus 2 empty `strong` elements. The content already marks them `strong`; CSS sets them in Open Sans 700 with no markup change
+  
+  Names inside archived prose (people and venues in news posts) are out of scope, as D-026 explains: bolding them would change archived content markup, which SPEC-014 forbids.
+- D-033 (N-Z4): The banner mark is the kit mountain in Hart blue (the blue colourway, allowed on light grounds), set through the SVG `fill` property, not the text `color`. It sits on the far side of the banner from the kicker and h1, with ≥ 24 px between them, so it never reads as a re-typed lockup next to "Hart Ski Hill".
+- D-034 (N-Z2, PG-AA01, N-AA6): Exact pattern geometry. The kit ships no rendered pattern images, only brand.json `patterns`, so each placement {x, y, scale} is interpreted as `translate(x y) scale(scale)` applied to the origin-normalised symbol (the symbol's own markup, including its translate). `scripts/brand-assets.mjs` builds the tiles. CSS (per layer):
+
+  | Pattern | Mask image | mask-size | mask-position | mask-repeat |
+  |---|---|---|---|---|
+  | Range | `range-tile.svg` (cell 176 × 104, mark at the cell origin, scale 0.5) | `176px 104px` | `0px 0px` | `repeat` |
+  | Night run | `night-run.svg` (kit 960 × 600 tile) | `auto 100%` | `left top` (0% 0%) | `no-repeat` |
+  | Treeline | `treeline.svg` (kit tile cropped to y 230–600: viewBox `0 230 960 370`) | `auto 100%` | `left bottom` (0% 100%) | `no-repeat` (the kit tile is not seamless; per N-AB2, repeating would put cut trees at every seam) |
+
+  The Range lattice starts at the layer origin, not the kit's (−60, −22). The kit offset only crops its 960 × 600 sample, and starting at the origin keeps a whole mountain in the first cell.
+
+  Motif boxes in tile units, used by AC-004g to prove a whole motif renders:
+  - Range: the mountain at (0.2, 0.5)–(148.6, 71.7) inside each 176 × 104 cell, so a layer ≥ 176 × 104 holds the first cell whole
+  - Night run: the summit box (380, 90)–(700, 300), which contains the peak at about (392.8, 101.2) and the shoulder at about (682.7, 291.3). At scale k = H/600 this needs W ≥ 700k = 1.17H and H ≥ 300k (always true)
+  - Treeline: tree i spans x_i to x_i + 62.1·s_i, and y_i to the tile bottom (600; the kit trims each tree about 4 units). At scale k = H/370, bottom-aligned, trees 2 and 3 are whole when W ≥ 623.9k = 1.69H. At 320 × 96, trees 2 to 5 are whole. Tree 6 always crosses the tile's right edge (x 940–1182), so it is cut
+- D-035 (found during M1 implementation; affects AC-003e and AC-007a): The archive has invalid structures that React reports as HTML nesting errors (`console.error`, which AC-007a forbids). This is the N-AB6 risk.
+  - Orphan table parts, corrected per audit N-AC1. They come in two shapes:
+    - `columns > tbody > tr` in 17 content files (16 rendered; `index.json` is not rendered as a ContentPage)
+    - a top-level orphan `td` (the news "Up Next.." sidebar) in 17 news files
+
+    That makes 30 files in all. There is no `<table>` in either shape; both are the old site builder's layout scaffolding. The rendering fix is generic and covers both.
+  - A link nested inside another link with the same `mailto:` (4 news pages).
+
+  The fix is in rendering only. SPEC-014 forbids changing content, and the content JSON is unchanged (AC-014k).
+  - Table parts outside a `<table>` render as `div.orphan-<tag>` and are laid out like columns.
+  - A nested link renders as its text inside the outer link, which has the same destination.
+
+  The three real tables (rates ×2, hours) are unaffected. Consequence for AC-003e: the reciprocals hill names are now selected as `.orphan-tbody strong` (the same 51 non-empty `strong` elements that `tbody strong` matched).
+- D-036: The AC-014a hide-controls check runs at 1200 → 1199 px. At 1440 px the track is capped at 1240 px, so a 1 px viewport change does not resize the track or fire its ResizeObserver.

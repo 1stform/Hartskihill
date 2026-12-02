@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import Home from "../../src/components/Home";
+import { MOUNTAIN_CLIP_TRANSFORM, MOUNTAIN_PATH } from "../../src/components/Mountain";
+import { directions, donate } from "../../src/site";
+import sponsors from "../../src/content/sponsors.json";
+
+const hrefs = (root) => [...root.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+
+describe("hero (AC-004a, AC-006a)", () => {
+  it("defines the kit mountain clip", () => {
+    const { container } = render(<Home />);
+    const clip = container.querySelector("clipPath#hart-mountain-clip");
+    expect(clip.getAttribute("clipPathUnits")).toBe("objectBoundingBox");
+    const path = clip.querySelector("path");
+    expect(path.getAttribute("d")).toBe(MOUNTAIN_PATH);
+    expect(path.getAttribute("transform")).toBe(MOUNTAIN_CLIP_TRANSFORM);
+    const [sx, sy] = MOUNTAIN_CLIP_TRANSFORM.match(/scale\(([\d.]+) ([\d.]+)\)/).slice(1).map(Number);
+    expect(Math.abs(297.7 * sx - 1)).toBeLessThan(0.001);
+    expect(Math.abs(143.32 * sy - 1)).toBeLessThan(0.001);
+  });
+  it("has one h1 and the three hero links", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    const hero = container.querySelector(".hero");
+    const link = (name) => within(hero).getByRole("link", { name }).getAttribute("href");
+    expect(link("Tickets & passes")).toBe("/rates.html");
+    expect(link("Plan your visit")).toBe("#plan");
+    expect(link("Hill hours")).toBe("/hours.html");
+    expect(container.querySelector("#plan")).not.toBeNull();
+    expect(hero.querySelector("img").getAttribute("fetchpriority")).toBe("high");
+  });
+});
+
+describe("day-ticket strip (AC-006b)", () => {
+  it("shows the prices from rates.json", () => {
+    const { container } = render(<Home />);
+    const rows = [...container.querySelectorAll(".rate-table tbody tr")].map((tr) =>
+      [...tr.children].map((c) => c.textContent),
+    );
+    expect(rows).toEqual([
+      ["Adult", "$39", "$37"],
+      ["Student", "$36", "$34"],
+      ["Youth", "$33", "$31"],
+      ["Child", "$28", "$26"],
+      ["Family", "$109", "$99"],
+    ]);
+    expect(container.querySelectorAll(".rate-label")).toHaveLength(5);
+    expect(container.querySelectorAll(".rate-price")).toHaveLength(10);
+  });
+  it("is left out when there are no rates", () => {
+    const { container } = render(<Home dayRates={[]} />);
+    expect(container.querySelector(".day-rates")).toBeNull();
+    expect(container.querySelector("h1")).not.toBeNull();
+  });
+});
+
+describe("sections and links (AC-006d–g, AC-004d)", () => {
+  it("links the plan cards", () => {
+    const { container } = render(<Home />);
+    expect([...container.querySelectorAll(".visit-card")].map((a) => a.getAttribute("href"))).toEqual([
+      "/rates.html",
+      "/snow-school.html",
+      "/rentals.html",
+    ]);
+  });
+  it("has the club links and patterns", () => {
+    const { container } = render(<Home />);
+    const club = container.querySelector(".club");
+    expect(club.classList.contains("pattern-night-run")).toBe(true);
+    expect(hrefs(club)).toEqual(expect.arrayContaining(["/about.html", donate]));
+    expect(club.querySelector('img[alt="Hart Ski Hill"]').getAttribute("src")).toBe(
+      "/brand/hart-ski-hill-primary-night.svg",
+    );
+    const local = container.querySelector(".local");
+    expect(local.classList.contains("pattern-treeline")).toBe(true);
+    expect(hrefs(local)).toEqual(["/events.html", "/memorial-park.html", directions]);
+    expect(container.querySelector(".hero").classList.contains("pattern-range")).toBe(true);
+  });
+  it("lists every supporter", () => {
+    const { container } = render(<Home />);
+    const tiles = container.querySelectorAll("#supporter-logos li");
+    expect(tiles).toHaveLength(sponsors.length);
+    expect([...tiles].map((li) => li.querySelector("img").getAttribute("alt"))).toEqual(sponsors.map((s) => s.name));
+    expect(screen.getByRole("link", { name: "Sponsor archive" }).getAttribute("href")).toBe(
+      "/all-pages.html?group=Sponsors",
+    );
+  });
+});
+
+describe("accessibility (AC-011b, AC-011c)", () => {
+  it("gives every image alt text and hides decorative svgs", () => {
+    const { container } = render(<Home />);
+    for (const img of container.querySelectorAll("img")) expect(img.hasAttribute("alt")).toBe(true);
+    for (const svg of container.querySelectorAll("svg"))
+      if (!svg.hasAttribute("aria-label")) expect(svg.getAttribute("aria-hidden")).toBe("true");
+    for (const layer of container.querySelectorAll(".pattern-layer"))
+      expect(layer.getAttribute("aria-hidden")).toBe("true");
+  });
+});

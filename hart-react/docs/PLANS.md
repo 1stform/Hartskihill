@@ -1,0 +1,162 @@
+# Plan: Hart Ski Hill on-brand redesign
+
+Spec: `docs/SPEC.md`. Traceability: `docs/TRACEABILITY.md`. Status: `docs/STATUS.md`. Decisions: `docs/DECISIONS.md`.
+
+Revision 12 (2026-12-02). Change log r12: AC-003e reciprocals selector amended (D-035) and AC-014a resize width amended (D-036), both approved at the M1 completion audit (gate 6 PASS).
+
+Revision 11 (2026-12-02). Revision 7 passed the Plan Guardian. Revision 8 applied the user-supplied brand kit (SPEC r3; D-018 to D-024). Revisions 9 and 10 resolve the gate-6 audit findings PG-Y01 to PG-Y06 and PG-Z01 to PG-Z03 and PG-AA01 to PG-AA02 (D-025 to D-034). Behaviour and copy criteria are unchanged.
+
+Not applicable to this static site, which has no server: authentication, authorization, databases and migrations, uploads, OCR and training jobs, Persian/RTL, and backup and recovery. Security is limited to keeping the third-party destinations unchanged (AC-006e, AC-006f, AC-014c).
+
+## Validation commands (run from `hart-react/`)
+
+| Command | Layer | Purpose |
+|---|---|---|
+| `npm ci` | install | Clean install |
+| `npm test` | unit | Vitest (jsdom) tests in `tests/unit/` |
+| `npm run build` | build | Production build, including the per-page HTML entries |
+| `npm run test:e2e` | browser | Playwright with the installed Google Chrome. Runs `npm run build` and then `vite preview` on port 4173 as its web server. Tests are in `tests/e2e/` |
+
+Each milestone gate requires all four commands to exit 0, in this order: `npm ci && npm test && npm run build && npm run test:e2e`. After a Plan Guardian PASS, the milestone is committed on branch `redesign/on-brand`, staging only `hart-react/` (D-007).
+
+## Milestone M1: Brand foundation, shell and home page
+
+Depends on nothing. Delivers SPEC-001 to SPEC-006 (including AC-004d, because the shared PageBanner is built in M1), SPEC-008, SPEC-011, SPEC-015, the M1 part of SPEC-014, and the test harness.
+
+Deliverables:
+1. Test harness:
+   - vitest + jsdom + @testing-library/react, with `tests/setup.js`
+   - @playwright/test + @axe-core/playwright, with `playwright.config.js` (channel "chrome")
+   - package.json scripts: `"test": "vitest run"` and `"test:e2e": "playwright test"`
+   - `.gitignore` gains `test-results/` and `playwright-report/`
+   - `tests/fixtures/content-manifest.json`: SHA-256 of every file under `src/content/` and `public/media/`, captured before any M1 change, so unchanged content can be proven (AC-014k)
+   - `src/App.jsx` exports `App` and `titleFor(key)`, so they can be tested; `main.jsx` only mounts them
+2. Brand kit in the project (SPEC-015):
+   - `brand/`: `brand.json`, `USE.md`, `brandkit-pack.json`, `ARTWORK.md`, and `fonts/README.md` with both OFL licences, copied unchanged from the kit
+   - `public/brand/`: the kit SVGs `hart-ski-hill-horizontal-blue.svg`, `-primary-night.svg`, `-primary-blue.svg`, `-mark-blue.svg` and `-mark-reverse.svg` (byte-identical to the kit), plus the derived files `site-icon.svg`, `tree.svg`, `range-tile.svg`, `night-run.svg` and `treeline.svg`. These are built by `scripts/brand-assets.mjs` (`buildBrandAssets(brand)`) from brand.json `symbols` and `patterns`, using the kit's own scale and positions
+   - `tests/fixtures/brand-manifest.json`: SHA-256 of each kit file as extracted from the zip
+3. Design tokens in `src/style.css` `:root`, named after the kit colours:
+   - `--hart-blue #00AEEF`, `--sky #A0CDEF`, `--frost #EAF5FC`, `--deep #00719C`, `--night #0A2A3F`, `--slate #566B78`, `--line #D3E0E8`, `--snow #FFFFFF`
+   - Role aliases that reference those tokens with `var()`: `--ink: var(--night)`, `--paper: var(--snow)`, `--muted: var(--slate)`, `--link: var(--deep)`, `--focus: var(--night)`, `--focus-on-dark: var(--hart-blue)`, `--control-edge: var(--slate)`
+   - `src/tokens.js` exports `TOKENS` (the eight kit colours) and `CONTRAST_PAIRS` (exactly the D-019 list)
+   - No colour literals (`#hex`, `rgb(`, `hsl(`) in `style.css` outside the `:root` block. Translucent overlays use `color-mix` on tokens. The card-theme `--ink` overrides are removed
+   - `index.html`: `theme-color` `#00AEEF`, and `<link rel="icon" href="/brand/site-icon.svg" type="image/svg+xml">`
+4. Fonts: `@fontsource/montserrat` latin 600, 700 and 800, and `@fontsource/open-sans` latin 400 and 700, imported in `main.jsx`. Barlow Condensed and DM Sans are removed from package.json, `src/` and `index.html`. Saira and Public Sans are not added.
+5. `src/components/Mountain.jsx`, built from the kit symbol (D-020):
+   - `MOUNTAIN_PATH` is the `d` of brand.json `symbol.markup`
+   - `MOUNTAIN_OFFSET = "translate(-19.85 -16.32)"` and `MOUNTAIN_VIEWBOX = "0 0 297.7 143.32"`, from the kit
+   - A `Mountain` component (aria-hidden unless titled)
+   - `MountainClip`: an aria-hidden zero-size `svg` with `clipPath#hart-mountain-clip`, `clipPathUnits="objectBoundingBox"`, whose path has `d=MOUNTAIN_PATH` and `transform=MOUNTAIN_CLIP_TRANSFORM = "scale(0.0033591 0.0069774) translate(-19.85 -16.32)"` (1/297.7, 1/143.32)
+   - `PageBanner` (ContentPage.jsx) is the one banner for ContentPage, Directory and not-found. Its props are `group` (breadcrumb), `kicker` (label) and `period` (trailing "."; false for not-found). It renders `Mountain` with class `banner-mark` (≥ 20 px tall) and uses the Range pattern (class `pattern-range`)
+   - `PatternLayer` component (D-025): an aria-hidden `<span class="pattern-layer">` placed as a real element inside each pattern section. Its box never overlaps text, focusable elements or logos, and it is always rendered: never `display: none`, and at least the D-031 minimum size so that one whole motif shows. Kit placement is in D-029 and D-031
+   - The banner mark: `svg.banner-mark` path filled with `fill: var(--hart-blue)` (the kit's blue colourway on a light ground), on the side of the banner away from the title and kicker (D-033)
+   - Content tables:
+     - ContentNode adds class `figure` to a `td` or `th` whose whole text matches a price (`^\$\d[\d,.]*$`) or a time (`^\d{1,2}:\d{2}\s?(am|pm)$`, case-insensitive)
+     - It adds class `name-cell` to the first non-empty cell of each `tbody` row (the row's name: pass type, day, hill)
+     - CSS sets both in Open Sans 700 (D-026, D-032). No copy changes
+6. Shell:
+   - Header: snow ground; the kit horizontal logo `img[src="/brand/hart-ski-hill-horizontal-blue.svg"]` (`alt=""`), with a rendered width of at least 120 px, inside a link with `aria-label="Hart Ski Hill"` and no text node
+   - Header nav: two dropdowns, plus Snow school, Events and Contact links, in the kit label style (Montserrat Bold capitals, 0.06em tracking), as on the kit Type page
+   - The open dropdown and the expanded mobile menu stay overlays (D-031)
+   - Header actions: search link; "Tickets & passes" button (Hart blue fill, night text); mobile menu (breakpoint D-008)
+   - Footer (class `on-night`): night ground with the kit primary night logo `img[src="/brand/hart-ski-hill-primary-night.svg"]` in the same kind of link; Visit links (rates, hours, rentals, all pages), address, phone, contact, Instagram and Facebook links
+   - Every lucide icon gets `aria-hidden="true"`
+7. Home (all existing copy is kept verbatim, except the changes listed in D-013):
+   - Hero on frost with the Range pattern in a band below the hero copy, and `hart-winter.webp` (keeping `fetchPriority="high"`) clipped by `#hart-mountain-clip`. A single load animation (`hart-rise`: the masked photo rises 24px and fades in over 700ms), disabled under reduced motion. Any overlay has `pointer-events: none`
+   - The h1 "Ride the Hart." (the kit tagline) in Montserrat Bold, the location line as a capital label, and the intro "Your community ski and snowboard hill, just 15 minutes from downtown Prince George."
+   - Hero links: "Tickets & passes" (`/rates.html`, new per SPEC-006), "Plan your visit" (`#plan`, kept) and "Hill hours" (`/hours.html`, kept)
+   - Fact strip with the existing facts: "22+ acres of terrain", "15 minutes from downtown", "Community run"
+   - Day-ticket strip (class `on-night`) from `getDayRates()` in `src/rates.js` (D-010): night ground, with labels (`.rate-label`, names) and prices (`.rate-price`) in Open Sans Bold
+   - Plan-your-day list
+   - Club section (classes `on-night pattern-night-run`) with the kit primary night logo `img[alt="Hart Ski Hill"]` on plain night, clear of the pattern layer
+   - Local links on the Treeline pattern (class `pattern-treeline`, Hart blue ground, night text and links)
+   - The supporters carousel, restyled with its behaviour unchanged
+
+Acceptance criteria (binary, with the verifying test):
+
+| AC | Criterion | Test file | Command |
+|---|---|---|---|
+| AC-001a | `style.css` `:root` declares the eight kit colour tokens with values equal (case-insensitive) to brand.json `colours` (hart-blue = blue, sky, frost, deep, night, slate, line, snow = white) | tests/unit/brand-source.test.js | npm test |
+| AC-001b | A case-insensitive search of `src/**` and `index.html` finds none of `#122e27`, `#102920`, `#def777`, `#f8f8f0`, `#102e28`, `#0b2236`, `#c8222b` | tests/unit/brand-source.test.js | npm test |
+| AC-002 | Header renders a link with `href="/"` and accessible name exactly "Hart Ski Hill", containing `img[src="/brand/hart-ski-hill-horizontal-blue.svg"]` and no text node. Footer does the same with `img[src="/brand/hart-ski-hill-primary-night.svg"]` | tests/unit/shell.test.jsx | npm test |
+| AC-002b | In the browser at 375 and 1440 px, for every logo image that includes the name (header horizontal, footer primary, club primary):<br>• rendered width ≥ 120 px<br>• the box, inflated on every side by the clear space, intersects no element from the D-031 element set in the same section other than the logo's own ancestors and descendants, and stays inside the section. Clear space is 0.469 × the image box height for the horizontal logo and 0.215 × for the primary logo (the "h", D-028)<br>• the nearest ancestor background-color is snow (header) or night (footer, club)<br>• computed `filter: none`, `opacity: 1`, `mix-blend-mode: normal`<br>Every `svg.banner-mark` is ≥ 20 px tall, its path computes `fill` to Hart blue, and its box is ≥ 24 px from the banner's h1 and kicker boxes | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-003a | `main.jsx` font imports all start with `@fontsource/montserrat/` or `@fontsource/open-sans/` | tests/unit/brand-source.test.js | npm test |
+| AC-003b | `package.json` has no `barlow-condensed`, `dm-sans`, `saira` or `public-sans` dependency, and has `@fontsource/montserrat` and `@fontsource/open-sans` | tests/unit/brand-source.test.js | npm test |
+| AC-003c | A case-insensitive search of `src/**` and `index.html` finds no "Barlow", "DM Sans", "Saira" or "Public Sans" | tests/unit/brand-source.test.js | npm test |
+| AC-003d | In the browser, the h1 on `/` and on `/rates.html` and a sampled h2 on each (Home "Plan your day.", rates first content h2) have computed font-family starting with "Montserrat" (quotes stripped), weight 700, style normal, and letter-spacing within 0.2px of −0.01 × font-size. Label elements (the hero location line, the "Visitor guide" and "Hart Highlands Winter Club" kickers, and the header nav "Snow school" link) have Montserrat 700, text-transform uppercase, and letter-spacing within 0.2px of 0.06 × font-size | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-003e | In the browser:<br>• a `p` inside `main` has computed font-family starting with "Open Sans" and weight 400<br>• on `/`, the strip has ≥ 5 `.rate-label` and ≥ 10 `.rate-price`, all Open Sans 700<br>• on `/rates.html`, every `td` or `th` whose text matches the price pattern has class `figure` (≥ 30 such cells), and the first non-empty `td`/`th` of every `tbody` row has class `name-cell` (≥ 9)<br>• on `/hours.html`, every `td` or `th` whose text matches the time pattern has class `figure` (≥ 20), and the first non-empty `td`/`th` of every `tbody` row has class `name-cell` (≥ 8)<br>• all `.figure` and `.name-cell` elements are Open Sans 700<br>• on `/reciprocals.html`, every non-empty `.orphan-tbody strong` hill name (≥ 50; rendered from the content's `tbody`, D-035) computes Open Sans 700 (D-032) | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-003f | After `document.fonts.ready` on `/`, `[...document.fonts]` contains loaded FontFaces for Montserrat 700 and Open Sans 400 and 700. Same-origin `.woff2` responses return 200, and no request goes to fonts.googleapis.com or fonts.gstatic.com | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-004a | Home renders a `clipPath#hart-mountain-clip` with `clipPathUnits="objectBoundingBox"` containing a `path` whose `d === MOUNTAIN_PATH` and `transform === MOUNTAIN_CLIP_TRANSFORM`. 297.7 × 0.0033591 and 143.32 × 0.0069774 are each within 0.001 of 1 | tests/unit/home.test.jsx | npm test |
+| AC-004c2 | In the browser at 375 and 1440 px, `document.elementFromPoint` at the centre of each hero CTA ("Tickets & passes", "Hill hours") returns that link or one of its descendants, so no overlay intercepts clicks | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-004b | In the browser at 1440 px, the hero image's computed `clip-path` contains `hart-mountain-clip`. Geometric check with `document.elementFromPoint` on the image box:<br>• inside the mountain, so they hit the hero `img`: (43.5%, 10%) and (20%, 85%)<br>• outside, so they do not: (3%, 5%), (97%, 5%), and (52%, 70%) inside the middle tree notch | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-004c | `MOUNTAIN_PATH` equals the `d` attribute in brand.json `symbol.markup`, `MOUNTAIN_OFFSET` equals that markup's `transform`, and `MOUNTAIN_VIEWBOX` equals brand.json `symbol.viewBox` joined by spaces | tests/unit/brand-source.test.js | npm test |
+| AC-005a | `CONTRAST_PAIRS` equals the D-019 list exactly. `TOKENS` keys equal the eight kit colour custom properties in `:root` in both directions, and every role alias in `:root` is a `var()` of a kit token. Every pair meets its minimum WCAG ratio. Every `TOKENS` value equals both `style.css` `:root` and brand.json. Pattern layers carry no text (AC-004f), so their colours are not text grounds | tests/unit/contrast.test.js | npm test |
+| AC-005b | `style.css` contains no `#hex`, `rgb(` or `hsl(` literals outside the `:root` block, and no `src/**/*.jsx` file contains an inline `style` with a colour literal | tests/unit/contrast.test.js | npm test |
+| AC-005c | axe-core `color-contrast` with menus closed: 0 violations and 0 incomplete results page-wide on `/`, `/rates.html`, `/reciprocals.html` and `/all-pages.html` at 375 and 1440 px. With menus open (a dropdown at 1440, the mobile menu at 375), the run is scoped to `header` (`include`), which contains the open menu: 0 violations and 0 incomplete there (D-031) | tests/e2e/a11y.spec.js | npm run test:e2e |
+| AC-005d | Link colour (kit rule): on `/`, `/rates.html` and `/all-pages.html`, every `main a` on a light ground (nearest background snow or frost) has computed color deep, except the D-027 exclusions (`.button`, `.visit-card`). Links inside `.on-night` compute to snow or sky, and links inside `.pattern-treeline` compute to night | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-006a | Home has exactly one h1. The hero has links named "Tickets & passes" → `/rates.html`, "Plan your visit" → `#plan` and "Hill hours" → `/hours.html`. An element with `id="plan"` exists. The hero image has `fetchpriority="high"` | tests/unit/home.test.jsx | npm test |
+| AC-006b | `getDayRates(nodes = rates)` returns `{label, full, half}` objects for the allowlist Adult, Student, Youth, Child and Family (labels normalised to the text before " (" ; Infant and Senior are excluded by the allowlist). It returns Adult {full:"$39", half:"$37"}, Student $36/$34, Youth $33/$31, Child $28/$26, Family $109/$99, in that order. The strip renders those values. `getDayRates([])` returns [], a table with no "Full Day" header returns [], a table with no Adult row returns [], a row with a non-`$` cell is skipped, and Home rendered with the prop `dayRates={[]}` renders no strip and does not throw (Home takes an optional `dayRates` prop that defaults to `getDayRates()`) | tests/unit/rates.test.js, tests/unit/home.test.jsx | npm test |
+| AC-006c | `Home.jsx` and `rates.js` contain no `$<digit>` literal | tests/unit/brand-source.test.js | npm test |
+| AC-006d | Plan links go to `/rates.html`, `/snow-school.html` and `/rentals.html` | tests/unit/home.test.jsx | npm test |
+| AC-006e | The club section has an `/about.html` link and a link whose href equals `donate` from `site.js` | tests/unit/home.test.jsx | npm test |
+| AC-006f | Links to `/events.html`, `/memorial-park.html` and `directions` from `site.js` are present | tests/unit/home.test.jsx | npm test |
+| AC-006g | The supporters list renders one `li` per sponsors.json entry, each `img` alt equal to the sponsor name | tests/unit/home.test.jsx | npm test |
+| AC-008a | For each dropdown ("Plan your visit", "The hill"): a click sets aria-expanded=true and shows its links; a second click sets it to false and removes them; Escape closes it and focus returns to the trigger; a pointerdown outside the header closes it | tests/unit/shell.test.jsx | npm test |
+| AC-008b | Opening one dropdown closes the other | tests/unit/shell.test.jsx | npm test |
+| AC-008c | The mobile switch toggles `#main-nav` class `expanded`, and its aria-label switches between "Open menu" and "Close menu" | tests/unit/shell.test.jsx | npm test |
+| AC-008d | The search link `/all-pages.html#search` (named "Search all pages") and the "Tickets & passes" link `/rates.html` exist | tests/unit/shell.test.jsx | npm test |
+| AC-011a | The App skip link has href `#main`, and `main#main` exists | tests/unit/pages.test.jsx | npm test |
+| AC-011b | Every `svg` without an aria-label in the rendered Header, Footer, Home, ContentPage (all pages) and Directory has aria-hidden="true" | tests/unit/shell.test.jsx, home.test.jsx, pages.test.jsx | npm test |
+| AC-011c | Every `img` in Header, Footer, Home and the 43 ContentPages (every catalog entry except `index`, which is Home) has an `alt` attribute. Each image rendered from page JSON has an alt equal to its source JSON `alt`. The one template image, the photos-page figure, keeps its baseline alt (AC-014m) | tests/unit/home.test.jsx, pages.test.jsx | npm test |
+| AC-011d | In the browser, keyboard-focused elements have computed outline-style other than none, outline-width ≥ 2px, and an outline colour with at least 3:1 contrast against their solid ground (the nearest ancestor background-color; AC-004f keeps patterns away from focus rings). Elements checked:<br>• the header Tickets & passes link and the "Plan your visit" trigger (snow)<br>• a hero CTA (frost)<br>• a footer link (night)<br>• the club-section About link (night)<br>• a plan-list link (snow)<br>• a local link (Hart blue) | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-011e | With `reducedMotion: 'reduce'`, the supporter track's computed `scroll-behavior` is `auto`, the hero photo's `animation-name` is `none` (without reduced motion it is `hart-rise`), and `.button` transition-duration is `0s` | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-014a | Carousel (behaviour unchanged): Next and Previous buttons move the range and wrap; ArrowRight, ArrowLeft, Home and End keys work; the status reads "x–y of N"; controls are hidden when all logos fit (reached by `page.addStyleTag` setting `#supporter-logos { --visible-logos: 20 !important }`, then resizing the viewport by 1px, 1200 → 1199, so the track's ResizeObserver fires; D-036). The "Sponsor archive" link goes to `/all-pages.html?group=Sponsors` | tests/e2e/features.spec.js | npm run test:e2e |
+| AC-014b | Mobile menu: Escape closes it and focus returns to `.mobile-switch`. A pointerdown outside the header also closes it | tests/unit/shell.test.jsx | npm test |
+| AC-014c | Footer has the Visit links (`/rates.html`, `/hours.html`, `/rentals.html`, `/all-pages.html`), the Google Maps directions link (3740 Winslow Crescent), `tel:+12509628006`, `/contact.html`, the Instagram URL and the Facebook URL | tests/unit/shell.test.jsx | npm test |
+| AC-014m | Using `tests/fixtures/template-copy.json`:<br>• for every region and state in `counts`, under the root selector in `regions`, the number of innermost elements whose normalised text (textContent with `<br>` as a space) equals each string is ≥ its baseline count plus any `additions` entry. The only addition is Home "Tickets & passes" +1, the SPEC-006 hero link, so Home must have ≥ 2. Header states are checked separately: default, each dropdown open, mobile menu open<br>• every `alts` entry exists as `img[alt]` in its region<br>• every `ariaLabels` entry exists as an `[aria-label]` on its route<br>• ContentPage shows `contentPending` while its loader is pending<br>• the directory input placeholder equals `directoryPlaceholder`<br>• `index.html` meta description equals `metaDescription`<br>• `#supporters` keeps `aria-roledescription="carousel"`<br>Negative checks in the same test file, run against the redesigned Home with the hero "Tickets & passes" link present: removing the club kicker, the "15 minutes from downtown" fact, or the "Tickets & passes" card title from the rendered tree each makes the count assertion fail. Other spec-required additions were checked: the logo image adds no text, and the day-ticket strip adds rate labels (Adult, Student, Youth, Child, Family), none of which is a baseline string | tests/unit/copy.test.jsx | npm test |
+| AC-015a | Every entry in `tests/fixtures/brand-manifest.json` exists with the recorded SHA-256, which was taken from the extracted kit | tests/unit/brand-source.test.js | npm test |
+| AC-015b | `buildBrandAssets(brand.json)` from `scripts/brand-assets.mjs` returns content byte-equal to each of `public/brand/site-icon.svg`, `tree.svg`, `range-tile.svg`, `night-run.svg` and `treeline.svg`. Those files contain the kit markup (`symbols.favicon.markup`, `symbols.tree.markup`, `symbol.markup`) unchanged. The tile transforms equal the brand.json `patterns` values: Range scale 0.5 in a 176 × 104 cell; Night run translate(−230 96) scale(4.8); the six Treeline placements | tests/unit/brand-source.test.js | npm test |
+| AC-015c | Kit colour rules hold:<br>• after resolving `var()` aliases, no rule in `style.css` sets `color` to Hart blue or sky unless every selector in the rule is scoped under `.on-night`<br>• `.on-night` is on exactly the footer, the club section and the day-ticket strip<br>• in the browser, text inside `.pattern-treeline` and on `.button-primary` (Hart blue ground) computes to night | tests/unit/contrast.test.js, tests/e2e/brand.spec.js | npm test; npm run test:e2e |
+| AC-014k | Every file in `tests/fixtures/content-manifest.json` still exists with an identical SHA-256, so page copy, prices, dates and media are unchanged | tests/unit/brand-source.test.js | npm test |
+| AC-004d | The banners of ContentPage, Directory and the not-found route each render an `svg.banner-mark` with aria-hidden="true" inside a `.page-banner.pattern-range`. The Home club section has class `pattern-night-run`, and the local links have class `pattern-treeline` | tests/unit/pages.test.jsx, tests/unit/home.test.jsx | npm test |
+| AC-004e | In the browser at 375, 768 and 1440 px:<br>• `.pattern-range`, `.pattern-night-run` and `.pattern-treeline` have computed background-color frost, night and Hart blue<br>• their `.pattern-layer` has background-color line, deep and snow, and `opacity: 1`<br>• the layer's mask-image, mask-size, mask-position and mask-repeat equal the D-034 table for its pattern | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-004g | At 375, 768 and 1440 px on `/`, `/rates.html` and `/all-pages.html`, every `.pattern-layer`:<br>• computes `display` other than `none` and `visibility: visible`<br>• meets its D-031 minimum size<br>• has a box that lies inside its section's padding box, so it is not clipped<br>• renders a whole motif: from the layer box, the computed mask geometry and the D-034 motif boxes (read from brand.json and the tile viewBoxes), the test maps the first Range cell's mountain, the Night run summit box, or Treeline trees 2 and 3 into page coordinates, and asserts each lies inside the layer box | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-004f | At 375, 768 and 1440 px on `/`, `/rates.html` and `/all-pages.html`, no `.pattern-layer` box intersects the box of any element in the D-031 element set in the same section. Focusable elements are inflated by 6px for their focus outline | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-001c | `index.html` has `<meta name="theme-color" content="#00AEEF">` (case-insensitive) and `<link rel="icon" href="/brand/site-icon.svg">`. `style.css` declares `--ink` only in `:root` | tests/unit/brand-source.test.js | npm test |
+
+Unhappy paths in M1: missing or malformed rates (AC-006b); outside click and Escape (AC-008a, AC-014b).
+
+## Milestone M2: Interior pages, directory, responsive and docs
+
+Depends on M1. Delivers SPEC-007, SPEC-009, SPEC-010, SPEC-012, SPEC-013, and the M2 part of SPEC-014.
+
+Deliverables:
+1. Interior template restyled (the PageBanner is built in M1):
+   - Readable content column
+   - Branded tables, buttons and aside
+2. Directory restyled with behaviour unchanged.
+3. Responsive pass at 375, 768 and 1440 px. (AC-010a and AC-010b are also run at the M1 gate as an early warning; they are formally verified at M2.)
+4. README rewritten.
+
+| AC | Criterion | Test file | Command |
+|---|---|---|---|
+| AC-007a | For every catalog entry except `index`, ContentPage renders. After the content loads there is no "could not be loaded" text. The h1's text, with the trailing "." removed, equals the catalog title. `console.error` is not called | tests/unit/pages.test.jsx | npm test |
+| AC-007b | After the build, `dist/index.html`, `dist/all-pages.html`, `dist/<key>.html` for every non-index key, and `dist/<key>/index.html` for every key starting with `news/` (including nested keys such as `news/archives/01-2018`) all exist. Each non-index entry's `<title>` is "<title> · Hart Ski Hill", and `dist/index.html`'s title is "Hart Ski Hill · Prince George, BC". Each non-index route served by preview shows an h1 matching its title | tests/e2e/routes.spec.js | npm run test:e2e |
+| AC-007c | If the content loader rejects, "Page content could not be loaded" is shown with a "Reload this page" link | tests/unit/pages.test.jsx | npm test |
+| AC-009a | Typing "rental" in the directory search reduces the count below 44 and every result title or search text contains "rental" | tests/unit/pages.test.jsx | npm test |
+| AC-009b | The "Sponsors" filter shows exactly the 8 sponsor pages | tests/unit/pages.test.jsx | npm test |
+| AC-009c | The query "zzzqqq" shows "0 pages" and a "Clear filters" button; clicking it restores "44 pages" | tests/unit/pages.test.jsx | npm test |
+| AC-010a | `scrollWidth <= innerWidth` at 375, 768 and 1440 px on `/`, `/rates.html`, `/reciprocals.html` and `/all-pages.html` | tests/e2e/responsive.spec.js | npm run test:e2e |
+| AC-010b | At 375 and 768 px, `.mobile-switch` is visible and `#main-nav` links are hidden until it is clicked. At 1440 px the nav links are visible and `.mobile-switch` is hidden | tests/e2e/responsive.spec.js | npm run test:e2e |
+| AC-012 | `npm ci`, `npm test`, `npm run build` and `npm run test:e2e` all exit 0 in sequence | (command log in STATUS.md) | all four |
+| AC-013 | README has the headings "Brand system", "Run locally", "Tests" and "Edit the site". Brand system names the kit (`brand/brand.json`), the colour tokens, Montserrat and Open Sans, `public/brand/` and `Mountain.jsx`. Edit the site names `src/style.css`, `src/tokens.js`, `src/content/` and `public/media/`. Tests names `npm test` and `npm run test:e2e` | tests/unit/brand-source.test.js | npm test |
+| AC-014d | Directory reads `?q=` and `?group=` on load, and writes them back with replaceState when they change | tests/unit/pages.test.jsx | npm test |
+| AC-014e | `/all-pages.html#search` autofocuses the search input | tests/unit/pages.test.jsx | npm test |
+| AC-014f | The ContentPage breadcrumb links to `/` and to `/all-pages.html?group=<group>` | tests/unit/pages.test.jsx | npm test |
+| AC-014g | An unknown key renders the "Page not found" heading and a link to `/all-pages.html`. `titleFor` returns "Tickets & passes · Hart Ski Hill" for rates, "Hart Ski Hill · Prince George, BC" for index, "All pages · Hart Ski Hill" for all-pages, and "Page not found · Hart Ski Hill" for an unknown key. Rendering `App` for key `rates` sets `document.title` to "Tickets & passes · Hart Ski Hill" | tests/unit/pages.test.jsx | npm test |
+| AC-014h | A hash in the URL scrolls to its element after content loads (`scrollIntoView` called on `#id`) | tests/unit/pages.test.jsx | npm test |
+| AC-014i | Tables are wrapped in `.table-scroll` with tabIndex 0, role region and an aria-label | tests/unit/pages.test.jsx | npm test |
+| AC-014j | The Memorial Park page renders a `video` with `controls` | tests/unit/pages.test.jsx | npm test |
+| AC-014l | The interior "At the hill" aside on a Visitor guide page (rates) links to hours, rentals, pre-book-equipment, snow-school, contact and `/all-pages.html`, and not to rates itself. On a The hill page (about), it links to events, memorial-park, news, contact and `/all-pages.html` | tests/unit/pages.test.jsx | npm test |
+
+Manual-only check (documented, not a substitute for a test): visual brand review of screenshots at 375 and 1440 px against the kit (brand.json guide pages and `USE.md`). Taste cannot be asserted automatically, so this is recorded in STATUS.md as supplementary evidence only.

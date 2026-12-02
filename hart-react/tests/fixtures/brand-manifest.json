@@ -1,0 +1,17 @@
+{
+ "_about": "SHA-256 of each file as extracted from the user-supplied brand kit hart-ski-hill.zip (zip SHA-256 6aadfc7a6661848d58d814cb0b04de6eee6137313226d331f1ca34565ce861ea), keyed by its path in this project. Taken from the extracted kit, not from the project copy.",
+ "files": {
+  "brand/brand.json": "12c8d0948348be15449595032deec4002b67bbfc526e446c612d6842548a6d42",
+  "brand/USE.md": "2292d200c5d1f0b9f864fcd50ef5915a1239b1e946c71ce1995096098663f08c",
+  "brand/ARTWORK.md": "b26ef7b2d17a65b91a6ce3eb5cbdd1374e386a940a6fac8cb1f04cd1321ba8ac",
+  "brand/fonts/README.md": "977c56251fc0b733b1e3db90f20011b21d5f0425dd6d7ec72bcbf918636053d9",
+  "brand/fonts/Montserrat-OFL.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+  "brand/fonts/OpenSans-OFL.txt": "fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602",
+  "brand/brandkit-pack.json": "e21aa141d67a4b16bb22978ef98b86bc652c8311217ccfe24960f63429717e6e",
+  "public/brand/hart-ski-hill-horizontal-blue.svg": "3b10f5a308c486f7e307deec91b6766362a8691fa6346cf8a0010ccc522307bb",
+  "public/brand/hart-ski-hill-mark-blue.svg": "289118297d60742dc0fb584c2371fa7870efe3a4b39570ef8982f3dcaba4670e",
+  "public/brand/hart-ski-hill-mark-reverse.svg": "7c8d2dcfea23cd47a5efb0abe4088dc524680d389258841fa0f0daa80244f37e",
+  "public/brand/hart-ski-hill-primary-blue.svg": "1104a0f677b4b935954895e2240b14517e914b88260ff134c7dc3d2347b0fede",
+  "public/brand/hart-ski-hill-primary-night.svg": "27c2270babfdfedb3fa108f68bc6408d30a2e0f13fce1f9a03300c6571419ff3"
+ }
+}

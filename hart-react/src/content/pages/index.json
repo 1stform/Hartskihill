@@ -1,0 +1,148 @@
+[
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "img",
+        "src": "/media/hart-ski-hill-blue-logo.png",
+        "alt": "hart ski hill blue logo"
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "The Hart Highlands Winter Club (Hart Ski Hill) is a not-for-profit society that has been providing winter fun to the Prince George area for 57 years! ",
+          {
+            "tag": "br"
+          },
+          "The Hart Ski Hill is Prince George's only local ski and snowboard hill located inside city limits just 15 minutes from downtown Prince George, British Columbia. ",
+          {
+            "tag": "br"
+          }
+        ]
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "strong",
+        "children": [
+          "We offer over 22 acres of ski and snowboard trails, including one of the best Terrain parks in Northern British Columbia. Looking to improve your skills? Our Snow School provides lessons for all ages and ability levels, making skiing and snowboarding fun and accessible for everyone.",
+          {
+            "tag": "br"
+          },
+          {
+            "tag": "br"
+          },
+          "The Hart Highlands Winter Club accepts cash, cheque, credit, and debit payments."
+        ]
+      },
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "figure",
+    "children": [
+      " ",
+      {
+        "tag": "a",
+        "href": "https://checkout.square.site/merchant/ML52P9BRBGM6W/checkout/DNLZ4ZOUNHYC2VFIZRXIMEEQ",
+        "kind": "button",
+        "children": ["Donate to the club"]
+      },
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.google.com/maps/search/?api=1&query=53.9836278,-122.79250739999998",
+    "children": ["View Hart Ski Hill on Google Maps (online)"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": ["#57years #RideTheHart #HartFamily"]
+      }
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/img-ed855942d097fca8ca55baa1bc10c734.png",
+                        "alt": "img ed855942d097fca8ca55baa1bc10c734"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/cpg-signature-c-rgb300p.jpg",
+                        "alt": "cpg signature c rgb300p"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  }
+]

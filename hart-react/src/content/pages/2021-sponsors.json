@@ -1,0 +1,389 @@
+[
+  {
+    "tag": "h2",
+    "children": ["Double Black Diamond Sponsors"]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "http://www.sprucecu.bc.ca/",
+                    "children": [
+                      {
+                        "tag": "img",
+                        "src": "/media/sculogo-vert-wtag.gif",
+                        "alt": "sculogo vert wtag"
+                      }
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "br"
+                      },
+                      "The Spruce Credit Union has donated the use of outbuildings for the 2020/21 Season to help our community ski hill be able to operate under the new COVID Safety and Protocols. "
+                    ]
+                  },
+                  " ",
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "https://www.finning.com/en_CA/contact/branch-locator/finning-canada-of-prince-george.html",
+                    "children": [
+                      {
+                        "tag": "img",
+                        "src": "/media/finning-cat.png",
+                        "alt": "finning cat"
+                      }
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      "Finning Prince George has very generrously donated many different pieces of equipment to us through the year to help us complete many different projects. "
+                    ]
+                  },
+                  " ",
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "http://www.mcelhanney.com",
+                    "children": [
+                      {
+                        "tag": "img",
+                        "src": "/media/mcelhanneylogo-ver-cmyk-161743.png",
+                        "alt": "mcelhanneylogo ver cmyk 161743"
+                      }
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      "McElhanney has donated countless hours of time and financial support annually with engineering and surveying work."
+                    ]
+                  },
+                  " ",
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "https://www.lakewoodelectric.ca/",
+                    "children": [
+                      {
+                        "tag": "img",
+                        "src": "/media/lakewood-electric-500x160.png",
+                        "alt": "lakewood electric 500x160"
+                      }
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      "Nick and the team at Lakewood Electric oversee and manage all of our electrical needs and upgrades annually. "
+                    ]
+                  },
+                  " ",
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "http://www.telus.com/princegeorge",
+                    "children": [
+                      {
+                        "tag": "img",
+                        "src": "/media/telus-2020-en-digital-rgb.png",
+                        "alt": "telus 2020 en digital rgb"
+                      }
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      "Thank you to Telus for supporting us this year, their generous donation is helping support the running of the school district programs!"
+                    ]
+                  },
+                  " ",
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "https://www.princegeorge.ca/Pages/default.aspx",
+                    "children": [
+                      {
+                        "tag": "img",
+                        "src": "/media/cpg-signature-c-rgb300p.jpg",
+                        "alt": "cpg signature c rgb300p"
+                      }
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      "Thank you to the City of Prince George for their very generous financial support this season! We could not do this without them!"
+                    ]
+                  },
+                  " ",
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "figure",
+                    "children": [
+                      " ",
+                      " ",
+                      {
+                        "tag": "img",
+                        "src": "/media/hart-for-sale_orig.jpg",
+                        "alt": "hart for sale"
+                      },
+                      " ",
+                      " ",
+                      " "
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Black Diamond Sponsors"]
+  },
+  {
+    "tag": "a",
+    "href": "https://jepsonpetro.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/copy-of-jepson-petroleum-ltd.png",
+        "alt": "copy of jepson petroleum ltd"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Jepson Petroleum sponsors our Groomer fuel for the season starting with snowmaking through to grooming for the season."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.pgmr.ca",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/logo.png",
+        "alt": "logo"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Precision Machinery takes care of our lift maintenance management and parts planning annually."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "http://www.ttpowergroup.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/t-t-logo-grey-text.png",
+        "alt": "t t logo grey text"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      {
+        "tag": "br"
+      },
+      "T&T Power Group supplied electrical upgrades including a new drive and control panel for Platter 1."
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.scoutenengineering.com/index.php",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/scouten-clr-h-p.jpg",
+        "alt": "scouten clr h p"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      "Scouten Engineering has helped us not only financially but also with surveying services in the past. "
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.peterbiltpacific.com/",
+    "children": [
+      {
+        "tag": "img",
+        "src": "/media/peterbilt.jpg",
+        "alt": "peterbilt"
+      }
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "br"
+      },
+      " Peterbilt Pacific Inc. has helped us out financially this season and has been a great support to the hill. ",
+      {
+        "tag": "br"
+      }
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Blue Square Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          {
+            "tag": "a",
+            "href": "https://www.everguardbc.ca/",
+            "children": ["Everguard Fire Equipment"]
+          },
+          " "
+        ]
+      },
+      " donates all their services for our annual fire equipment inspections. "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "https://www.ominecafabricating.com/",
+        "children": ["Omineca Fabricating "]
+      },
+      " donates their time to help repair and maintain our hard working equipment."
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "a",
+        "href": "http://www.premiumtruck.ca",
+        "children": ["Premium Truck and Trailer Inc. "]
+      },
+      " has helped us out financially to help keep our season going."
+    ]
+  },
+  {
+    "tag": "h2",
+    "children": ["Green Circle Sponsors"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      "Geotech Drilling Services Ltd.",
+      {
+        "tag": "br"
+      },
+      "WestBin Waste Management",
+      {
+        "tag": "br"
+      },
+      "Wasabi Sushi",
+      {
+        "tag": "br"
+      },
+      "Hart Home Hardware",
+      {
+        "tag": "br"
+      },
+      "Canadian Western Bank",
+      {
+        "tag": "br"
+      },
+      "Alpine Pub & Grill",
+      {
+        "tag": "br"
+      },
+      "Prince George Portable Toilets",
+      {
+        "tag": "br"
+      },
+      "Centerra Gold Services Inc.",
+      {
+        "tag": "br"
+      }
+    ]
+  }
+]

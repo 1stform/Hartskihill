@@ -1,0 +1,23 @@
+[
+  {
+    "tag": "h2",
+    "children": ["About Us"]
+  },
+  {
+    "tag": "div",
+    "kind": "paragraph",
+    "children": [
+      {
+        "tag": "strong",
+        "children": [
+          "The Hart Highlands Winter Club (Hart Ski Hill) accepts cash, cheque, credit, and debit"
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "a",
+    "href": "https://www.google.com/maps/search/?api=1&query=53.9836278,-122.79250739999998",
+    "children": ["View Hart Ski Hill on Google Maps (online)"]
+  }
+]

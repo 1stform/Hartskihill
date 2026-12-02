@@ -1,0 +1,289 @@
+# Status
+
+| Date | Gate | Scope | Verdict | Notes |
+|---|---|---|---|---|
+| 2026-12-02 | 1–2 | Plan completeness and M1 readiness | FAIL | 7 blocking findings; plan revised to revision 2 |
+| 2026-12-02 | 1–2 (re-audit) | Plan revision 2 | FAIL | 4 blocking findings; plan revised to revision 3 |
+| 2026-12-02 | 1–2 (re-audit 2) | Plan revision 3 | FAIL | 1 blocking finding (PG-T01); plan revised to revision 4 |
+| 2026-12-02 | 1–2 (re-audit 3) | Plan revision 4 | FAIL | 2 blocking findings (PG-U01, PG-U02); plan revised to revision 5 |
+| 2026-12-02 | 1–2 (re-audit 4) | Plan revision 5 | FAIL | 2 blocking findings (PG-V01, PG-V02); plan revised to revision 6 |
+| 2026-12-02 | 1–2 (re-audit 5) | Plan revision 6 | FAIL | 1 blocking finding (PG-W01); plan revised to revision 7 |
+| 2026-12-02 | 1–2 (re-audit 6) | Plan revision 7 | PASS | Plan approved; M1 ready. Non-blocking N-X1 to N-X5 to be handled in M1 |
+| 2026-12-02 | 6 (brand kit) | Plan revision 8 | FAIL | PG-Y01 to PG-Y06 |
+| 2026-12-02 | 6 (re-audit) | Plan revision 9 | FAIL | PG-Z01 to PG-Z03 |
+| 2026-12-02 | 6 (re-audit 2) | Plan revision 10 | FAIL | PG-AA01, PG-AA02; plan revised to revision 11 |
+| 2026-12-02 | 6 (re-audit 3) | Plan revision 11 | PASS | Plan approved against SPEC r3 and the kit; M1 ready. N-AB1 to N-AB7 non-blocking |
+| 2026-12-02 | 3, 4, 5 (+6) | M1 completion, plus amendments D-035 and D-036 | PASS | M1 requirements VERIFIED; N-AC1 to N-AC7 non-blocking |
+
+## Findings log
+
+### Audit 1: FAIL
+
+| ID | Finding | Resolution (plan revision 2) |
+|---|---|---|
+| PG-001 | "Keep every working feature" was not extracted | SPEC-014 and AC-014a–j added |
+| PG-002 | No verification command or test file per AC | Every AC names its test file and command; traceability column filled |
+| PG-003 | SPEC-003 coverage gaps | AC-003c–f |
+| PG-004 | Contrast relied on a self-chosen pair list | AC-005b and AC-005c added; AC-001b made case-insensitive |
+| PG-005 | Images, SVGs, focus and motion | AC-011b–e |
+| PG-006 | Banners and clip definition | AC-004a, b and d |
+| PG-007 | Click-close and second dropdown | AC-008a and b |
+| NB-1 | Git scope | D-007 |
+| NB-2 | Strip contents unspecified | D-010, AC-006b |
+| NB-3 | "Not retyped" unchecked | AC-006c |
+| NB-4 | theme-color and favicon | Deliverable 2; AC-001b and AC-001c. The favicon stays `hart-mark.png`, which is the official mark |
+| NB-5 | Nav breakpoint | D-008, AC-010b |
+| NB-6 | M1 exit commands | Four-command gate per milestone |
+| NB-7 | Traced shape unchecked | AC-004c, AC-004b geometric check |
+| NB-8 | AC-007a clarifications | AC-007a (excludes index, strips the "." and checks console.error); AC-007b includes dist/index.html |
+| NB-9 | `--ink` clash | Deliverable 2; AC-001c |
+| NB-10 | Saira 800 italic | Confirmed: fontsource 5.3.0 supports weights 100–900 and italic; asserted by AC-003f |
+| NB-11 | Performance and privacy | Latin subsets only; fetchPriority stays on the hero image; no Google Fonts requests (AC-003f) |
+| NB-12 | AC-002 accessible name | AC-002 requires the exact name "Hart Ski Hill" |
+
+### Audit 2: FAIL
+
+| ID | Finding | Resolution (plan revision 3) |
+|---|---|---|
+| PG-R01 | AC-004d milestone contradiction | AC-004d and the shared PageBanner moved to M1; TRACEABILITY.md agrees |
+| PG-R02 | Focus invisible on ink; pairs not enumerated | `--focus-on-dark` token; D-011 enumerates the pairs; AC-005a requires an exact match; AC-011d checks focus on ink, white and snow with ≥ 3:1 |
+| PG-R03 | Mask geometry unverified | `MOUNTAIN_CLIP_TRANSFORM` scale; AC-004a asserts it; AC-004b adds elementFromPoint geometry |
+| PG-R04 | SPEC-014 features missing | SPEC-014 extended (addition only); AC-014b (outside click), AC-014c (Visit links), AC-014a (Sponsor archive), AC-007c (Reload link), AC-014l (aside) |
+| NB-R1 | fonts.check can pass vacuously | AC-003f uses the FontFace status and a woff2 200 response |
+| NB-R2 | Strip allowlist and label shape | AC-006b states the allowlist, normalisation and `{label, full, half}` |
+| NB-R3 | main.jsx cannot be tested | `src/App.jsx` with `App` and `titleFor` (deliverable 1) |
+| NB-R4 | Watch mode | `"test": "vitest run"` |
+| NB-R5 | .gitignore | test-results/ and playwright-report/ added (deliverable 1) |
+| NB-R6 | No content baseline | D-012 content manifest; AC-014k |
+| NB-R7 | Unreachable carousel branch | AC-014a uses addStyleTag |
+| NB-R8 | Titles | AC-014g covers all-pages and not-found; AC-007b checks dist `<title>` |
+| NB-R9 | theme-color and `--ink` without AC | AC-001c |
+| NB-R10 | NB mapping | Itemised above |
+| NB-R11 | Nested news keys | AC-007b wording |
+| NB-R12 | Inline style literals | Accepted as non-blocking; the JSX uses no inline colour styles (checked under AC-005b by also scanning `src/**/*.jsx` for `style=` colour literals) |
+| NB-R13 | Performance | Optional; latin subsets and hero fetchPriority are kept |
+
+### Audit 3: FAIL
+
+| ID | Finding | Resolution (plan revision 4) |
+|---|---|---|
+| PG-T01 | Home and shell copy unprotected; fact strip dropped | D-013; AC-014m; fact strip restored in M1 deliverable 6; header label kept as "Tickets & passes" |
+| N-T1 | dist/index.html title | AC-007b states the index title |
+| N-T2 | 43 vs 44 pages | AC-011c says 43 ContentPages plus Home |
+| N-T3 | 2.4 vs 2.53 | D-001 corrected |
+| N-T4 | Token set in both directions | AC-005a; the duplicate ink/snow pair is explained |
+| N-T5 | Quoted font-family | AC-003d and AC-003e strip quotes |
+| N-T6 | Undefined animation | `hart-rise` defined in deliverable 6; AC-011e checks both states |
+| N-T7 | Overlay pointer events | Deliverable 6: overlays use `pointer-events: none` |
+| N-T8 | Alt values | AC-011c compares against the source JSON |
+| N-T9 | No "Full Day" branch | AC-006b |
+| N-T10 | Runtime document.title | AC-014g renders App |
+| N-T11 | SPEC revision | SPEC.md revision 2 with change log |
+| N-T12 | Not-applicable categories | Statement at the top of PLANS.md |
+| N-T13 | Milestone commits | Commit step in the validation section (D-007) |
+| N-T14 | Saira 800 italic | Verified at install and by AC-003f |
+
+### Audit 4: FAIL
+
+| ID | Finding | Resolution (plan revision 5) |
+|---|---|---|
+| PG-U01 | Copy baseline incomplete | `tests/fixtures/template-copy.json` was captured from the running pre-change build (header with both dropdowns and the mobile menu opened, footer, home, rates banner and aside, photos figure, directory, not-found). AC-014m now asserts the whole fixture with defined normalisation. Pre-change hashes are below and copies are in `docs/baseline/` |
+| PG-U02 | Kicker removal not spec-based | D-013(3) removed. Both labels are kept and are in the baseline |
+| N-U1 | Mountain.jsx created before the gate | Recorded here. It is audited as part of the M1 diff |
+| N-U2 | Mountain name clash | D-015 |
+| N-U3 | Overlay clicks untested | AC-004c2 |
+| N-U4 | Template copy and photos figure | Included in the baseline now (before M1). AC-011c names the photos exception |
+| N-U5 | Responsive at M1 | AC-010a and AC-010b run at the M1 gate as an early warning |
+| N-U6 | Red or link on ink | D-016 |
+| N-U7 | Carousel override | AC-014a uses `!important` plus a 1px resize |
+| N-U8 | Empty-rates mechanism | `dayRates` prop (AC-006b) |
+| N-U9 | Manifest timing | Accepted (D-012) |
+
+### Pre-change baseline (captured before any template edit)
+
+| File | SHA-256 |
+|---|---|
+| src/components/Home.jsx | ddf5b59ecc85928ccad89981e306396dbdff960d0f114131b171a986a144aec2 |
+| src/components/Shell.jsx | a1cdb05bc72adff8fd2e9644af2ee3c82713fe96448889790f832d1a387543ef |
+| src/main.jsx | 2b4d0504b5520b318aefbb9616e082a96b1c10d928ec8012713c187068ef13a2 |
+| src/components/ContentPage.jsx | 447cab6de8cdde83e8c0a92de9e2b7787d24cabd18ed937e87f0dd4f8945fb2a |
+| src/components/SupporterCarousel.jsx | 680f203bd06acc87befa58117034afe08aa27b8731a2f78c777e9527076167c4 |
+| src/style.css | 3433859c4054bd9f050cbc81e4e01e2431b0c603180e93b18a2d3c18c720d3cb |
+| index.html | 983feb467d8daa82664a2603bd874100c6ee8632a7caf088cabf878444e70517 |
+
+### Audit 5: FAIL
+
+| ID | Finding | Resolution (plan revision 6) |
+|---|---|---|
+| PG-V01 | Substring matching cannot detect removal of repeated strings; "Loading page…" missing | The fixture was re-captured from the unchanged pre-change build as element-anchored counts (innermost element whose normalised text equals the string), with full fact strings. AC-014m uses ≥ counts per region and state, plus negative checks. `contentPending` added |
+| PG-V02 | Hero `#plan` link removed without spec basis | D-013(2) removed. The hero keeps "Plan your visit" → `#plan` and adds "Tickets & passes". AC-006a asserts all three |
+| N-V1 | Accessible names | `ariaLabels` in the fixture |
+| N-V2 | Undocumented exclusions | Listed in the fixture's `_about` |
+| N-V3 | Meta description | `metaDescription` in the fixture (AC-014m) |
+| N-V4 | Header states | Each state is checked separately |
+| N-V5 | Mountain.jsx | Audited with the M1 diff |
+| N-V6 | Audit 5 row | Added |
+
+### Audit 6: FAIL
+
+| ID | Finding | Resolution (plan revision 7) |
+|---|---|---|
+| PG-W01 | The spec-required hero "Tickets & passes" hides removal of the card title | Option (a): the fixture `additions` map (Home "Tickets & passes" +1). AC-014m asserts ≥ baseline + additions, and its negative checks run with the hero link present. Other additions checked (D-017) |
+| N-W1 | Region roots | `regions` selectors added to the fixture and AC-014m |
+| N-W2 | Exclusion (d) wording | Corrected |
+| N-W3 | textContent vs innerText | Stated in the fixture and AC-014m |
+| N-W4 | aria-roledescription | `roleDescriptions` in the fixture; AC-014m |
+| N-W5 | Mountain.jsx | Audited with the M1 diff |
+
+### Audit 7: PASS
+
+Non-blocking items, handled in M1:
+- N-X1: PageBanner props (optional trailing period; kicker or breadcrumb)
+- N-X2: jsdom ResizeObserver stub; carousel controls render in jsdom
+- N-X3: README paths (M2)
+- N-X4: commit scope and `.gitignore`
+- N-X5: the build is regenerated by the e2e web server
+
+## Brand kit received (2026-12-02)
+
+The user moved the kit to `~/Downloads/hart-ski-hill.zip`, and later also copied it into the project root (both copies have SHA-256 6aadfc7a…61ea). It was extracted to a scratch folder, read, and checked: the SVGs contain no scripts, external references or foreignObject. The kit files were copied into `brand/` and `public/brand/`.
+
+Spec r3 and plan revision 8 applied the kit (D-018 to D-024). Under AGENTS.md gate 6, the plan went back to the Plan Guardian.
+
+### M1 work done so far (none marked complete)
+
+Brand-independent:
+- Test harness: devDependencies; vitest and playwright configs; `tests/setup.js`; `test` and `test:e2e` scripts; `.gitignore`
+- `src/App.jsx` (`App`, `titleFor`). `src/main.jsx` now mounts `App` from `src/App.jsx`; it was switched after audit 8, which noted that the shipped entry still used its own copy. The old font imports stay in main.jsx until the brand work
+- `src/rates.js` (`getDayRates`) and `tests/unit/rates.test.js` (6 passing)
+- Brand assets: `brand/` (kit files), `public/brand/` (kit SVGs), `tests/fixtures/brand-manifest.json` (hashes from the zip), and `scripts/brand-assets.mjs`, which generated `site-icon.svg`, `tree.svg`, `range-tile.svg`, `night-run.svg` and `treeline.svg`
+- ContentPage:
+  - `PageBanner` with the `group`/`kicker`/`period` props, and `NotFound`
+  - `aria-hidden` on its lucide icons
+  - a `loadPage(key)` export and a `load` prop on `ContentPage`. This is a test seam, with one behaviour change: a missing content file now shows the "could not be loaded" message instead of throwing a TypeError
+  - the not-found heading now renders through `PageBanner` (no trailing period)
+  - the decorative `<span />` before the directory kicker is removed (no text)
+- `tests/unit/pages.test.jsx` and `tests/unit/shell.test.jsx`: behaviour tests pass. The brand assertions fail until the brand work is done
+
+Brand-dependent, done before the kit arrived:
+- `PageBanner` renders `<Mountain className="banner-mark" />` from the hand-traced `src/components/Mountain.jsx` (superseded, D-004). It is pending a rebuild from the kit symbol (D-020)
+
+### Audit 8 (gate 6, plan revision 8): FAIL
+
+| ID | Finding | Resolution (plan revision 9) |
+|---|---|---|
+| PG-Y01 | Text and focus over pattern layers not covered | D-025: patterns are real elements kept clear of text, focus and logos; AC-004f measures this; AC-005c also requires 0 incomplete; AC-011d measures against the solid ground |
+| PG-Y02 | Treeline contradicted the kit | `public/brand/tree.svg` built from `symbols.tree`; D-023 corrected; AC-004e checks the mask file, layer colour and opacity 1; AC-015b covers tree.svg |
+| PG-Y03 | Logo rules partly tested | AC-002b: every name-bearing logo ≥ 120 px, clear space (D-028, measured from the kit PNGs), ground colour, no recolouring, banner mark ≥ 20 px |
+| PG-Y04 | Prices, times and link colour | D-026 and AC-003e (content table figures); D-027 and AC-005d (deep-blue links, with listed exclusions) |
+| PG-Y05 | Button-edge pair dropped | D-030 (WCAG 1.4.11 exemption for text-identified controls; replaces the D-011 pair) |
+| PG-Y06 | STATUS inaccurate | This section lists the work accurately, including the old-trace banner mark, the `load` seam and main.jsx (now switched) |
+| N-Y1 | AC-015a list | "every entry in brand-manifest.json" |
+| N-Y2 | SPEC-002 command | `npm run test:e2e` added |
+| N-Y3 | `.on-night` | Assigned in deliverables 6–7; AC-015c resolves aliases and checks the assignment |
+| N-Y4 | Tree point | (52%, 70%) |
+| N-Y5 | Frost focus | A hero CTA added to AC-011d |
+| N-Y6 | Black and overlays | Stated in D-019 |
+| N-Y7 | Headline sampling | h2 and kickers added to AC-003d |
+| N-Y8 | appIcon | Optional; not used. The site icon serves as the favicon |
+| N-Y9 | Placement parameters | D-029 |
+
+### Audit 9 (plan revision 9): FAIL
+
+| ID | Finding | Resolution (plan revision 10) |
+|---|---|---|
+| PG-Z01 | "0 incomplete" cannot be met with overlay menus open | D-031; AC-005c checks page-wide with menus closed and scopes to `header` with a menu open |
+| PG-Z02 | D-025 allowed hidden motifs | "or hidden" removed (D-025 corrected); AC-004g requires visible layers at the D-031 minimum sizes at 375, 768 and 1440 px |
+| PG-Z03 | Kit "names" rule unmapped | D-032; AC-003e covers `.rate-label` and `.name-cell` |
+| N-Z1 | "h" measurement | D-028 corrected to 0.469 and 0.215; AC-002b updated |
+| N-Z2 | Range placement | D-034; `range-tile.svg` built from the kit cell; AC-004e checks mask-size; AC-015b checks the transforms |
+| N-Z3 | Element sets | D-031 |
+| N-Z4 | Banner mark colour and placement | D-033; AC-002b |
+| N-Z5 | 2.28 | D-030 corrected |
+| N-Z6 | STATUS omissions | Itemised |
+| N-Z7 | fetchPriority | Deliverable 7; AC-006a |
+| N-Z8 | Nav labels | Kit label style adopted; AC-003d |
+
+### Audit 10 (plan revision 10): FAIL
+
+| ID | Finding | Resolution (plan revision 11) |
+|---|---|---|
+| PG-AA01 | Minimum layer sizes did not guarantee a whole motif; placement was contradictory | D-034 sets one geometry per pattern (mask-size, mask-position, mask-repeat) plus motif boxes and the derivation of the minimums. D-029 rewritten (no "positioned masks"); D-031 minimums derived; generator comments aligned; Treeline tile cropped to the tree band (viewBox 0 230 960 370). AC-004e checks the full mask geometry and opacity at 3 widths. AC-004g maps the motif boxes into the layer and checks that the layer is inside its section |
+| PG-AA02 | Reciprocals names mis-mapped; vacuous checks | D-032: cells are `td`/`th` on rates and hours; reciprocals hill names are `tbody strong` (50). AC-003e has minimum counts |
+| N-AA1 | D-009 | Marked as amended by D-031 |
+| N-AA2 | 2.29 vs 2.28 | D-030 now reads 2.28 |
+| N-AA3 | Summary table | Rows added for audits 8 to 10 |
+| N-AA4 | Traceability status | SPEC-006, SPEC-014 and SPEC-015 set to IN PROGRESS |
+| N-AA5 | Table-scroll incomplete risk | Noted. If it occurs, it returns through gate 6 as a plan amendment |
+| N-AA6 | Placement interpretation | Recorded in D-034 |
+| N-AA7 | Generator idempotence | Implied by AC-015b byte-equality |
+
+### Audit 11 (plan revision 11): PASS
+
+Non-blocking items:
+- N-AB1: D-023 marked as amended by D-034
+- N-AB2: tree count corrected (trees 2 to 5 are whole). Treeline `mask-repeat` changed to `no-repeat` in D-034 and the generator comment, for the reason the auditor gave. The tile file is unchanged. This is a one-value change in the D-034 table that AC-004e checks; it will be re-checked at the M1 completion audit
+- N-AB3: D-032 count corrected (51 non-empty); AC-003e now says "every non-empty"
+- N-AB4: D-009 sentence rewritten
+- N-AB5: SVG load check to be added in brand.spec.js alongside AC-004e
+- N-AB6: DOM-nesting console.error risk, to be checked by AC-007a in M2 (already running in pages.test.jsx)
+- N-AB7: accepted
+
+## M1 implementation (2026-12-02)
+
+Implemented per plan revision 11 plus D-035 and D-036:
+- Kit tokens and fonts
+- Kit Mountain, clip and pattern layers
+- Shell with kit logos
+- Home (hero mask, facts, day-ticket strip, plan, Night run club, Treeline links, supporters)
+- Interior banner with Range and the mark
+- Figure and name-cell styling
+- Full stylesheet rewrite
+
+Found during implementation and fixed:
+- Archive markup produced React nesting errors (D-035). Fixed in rendering only; the content is unchanged
+- The jsdom accessible name for the split "Tickets & passes" label was wrong. Fixed with an explicit `aria-label`, which also gives the same name on mobile where "& passes" is hidden
+- At 375 px the header overflowed and the search link fell inside the logo clear space. The logo is now 132 px (≥ 120) and the button icon is hidden below 560 px
+- At 375 px the footer and club logo clear space extended past the screen edge. Both now have a 12 px inset
+- The e2e layout checks ran during the load animation. The helper now waits for animations to finish
+
+Two plan amendments made during M1, to be audited at the M1 completion gate (gate 6 scope):
+- AC-003e reciprocals selector (D-035)
+- AC-014a resize width (D-036)
+
+### M1 gate (clean environment, 2026-12-02)
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0, 0 vulnerabilities |
+| `npm test` | 7 files, 136 tests passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 102 passed (Chrome) |
+
+The M2 tests (pages, directory, routes, responsive) already run and pass. The M2 deliverables still open are the README (AC-013) and the M2 completion audit.
+
+Manual brand review (supplementary only): screenshots at 1024 and 375 px checked against the kit guide. Header, hero, day tickets, plan, Night run club, Treeline links, supporters, footer and the rates interior all follow the kit.
+
+### Audit 12 (M1 completion): PASS
+
+The auditor:
+- re-ran the four commands from clean (136 unit, 102 e2e), twice
+- re-hashed the kit from the zip
+- probed 7 routes in the browser (0 console errors)
+- approved the D-035 and D-036 amendments under gate 6
+
+SPEC-001 to 006, SPEC-008, SPEC-011 and SPEC-015 are now VERIFIED. SPEC-014 stays IN PROGRESS: AC-014a, b, c, k and m are verified; d–j and l belong to M2.
+
+| ID | Note | Resolution |
+|---|---|---|
+| N-AC1 | D-035 understated the orphan shapes | D-035 corrected (both shapes, 30 files) |
+| N-AC2 | PLANS.md header | Revision 12 with change log |
+| N-AC3 | Swallowed wait in pages.test.jsx | Replaced with an explicit settle assertion |
+| N-AC4 | The orphan path drops attributes and ctx | Unit test proves orphan nodes have no attributes; inLink ctx is passed through; comment added |
+| N-AC5 | Not-found banner mark not measured | `/no-such-page.html` added to the AC-002b e2e |
+| N-AC6 | SPEC-014 traceability presentation | Consolidated |
+| N-AC7 | Vite chunk notice | Information only (expected) |
+
+## Open findings
+
+None. M1 is complete and committed on `redesign/on-brand`. M2 is next.

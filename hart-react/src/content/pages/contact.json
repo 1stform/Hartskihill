@@ -1,0 +1,220 @@
+[
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["Mailing Address"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      "PO Box 10058 Prince George, BC V2K 5Y1",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["Physical Address"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      "3740 Winslow Cres. Prince George BC",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["Telephone"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      "250-962-8006",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["Email"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "a",
+                        "href": "mailto:manager@hartskihill.com",
+                        "children": ["manager@hartskihill.com"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": [
+                          "Facebook",
+                          {
+                            "tag": "br"
+                          }
+                        ]
+                      },
+                      "Hart Highlands Winter Club (Hart Ski Hill)",
+                      {
+                        "tag": "br"
+                      }
+                    ]
+                  },
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "div",
+                    "kind": "paragraph",
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "children": ["2023/24 "]
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["Board of Directors"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      "President - Bernadette Kipping",
+                      {
+                        "tag": "br"
+                      },
+                      "Vice President - Matt Pacholko",
+                      {
+                        "tag": "br"
+                      },
+                      "Secretary-Treasurer - Pam Reimer",
+                      {
+                        "tag": "br"
+                      },
+                      "Head Patrol - Rosmarie Vonah",
+                      {
+                        "tag": "br"
+                      },
+                      "Director - Myrna Lemky",
+                      {
+                        "tag": "br"
+                      },
+                      "Director - Chris Bertucci",
+                      {
+                        "tag": "br"
+                      },
+                      "Director - Kristi Francis",
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      {
+                        "tag": "strong",
+                        "children": ["Fundraising Committee"]
+                      },
+                      {
+                        "tag": "br"
+                      },
+                      "Jen Coleman",
+                      {
+                        "tag": "br"
+                      },
+                      "Allesha Dodorico",
+                      {
+                        "tag": "br"
+                      }
+                    ]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  },
+  {
+    "tag": "columns",
+    "children": [
+      " ",
+      {
+        "tag": "tbody",
+        "children": [
+          {
+            "tag": "tr",
+            "children": [
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "https://www.hartskihill.com/contact.html",
+                    "kind": "button",
+                    "children": ["Open the live form"]
+                  },
+                  " ",
+                  " ",
+                  " "
+                ]
+              },
+              {
+                "tag": "column",
+                "children": [
+                  " ",
+                  {
+                    "tag": "a",
+                    "href": "https://www.google.com/maps/search/?api=1&query=53.9836278,-122.79250739999998",
+                    "children": ["View Hart Ski Hill on Google Maps (online)"]
+                  },
+                  " "
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      " "
+    ]
+  }
+]

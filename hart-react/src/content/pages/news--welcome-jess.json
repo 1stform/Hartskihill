@@ -1,0 +1,317 @@
+[
+  {
+    "tag": "article",
+    "kind": "post",
+    "children": [
+      " ",
+      " ",
+      {
+        "tag": "h2",
+        "children": [
+          " ",
+          {
+            "tag": "a",
+            "href": "/news/welcome-jess.html",
+            "children": ["Welcome Jess"]
+          },
+          " "
+        ]
+      },
+      " ",
+      {
+        "tag": "p",
+        "children": [" ", " 28/8/2018 ", " "]
+      },
+      " ",
+      {
+        "tag": "p",
+        "children": [
+          " ",
+          {
+            "tag": "a",
+            "href": "/news/welcome-jess.html#comments",
+            "children": [" 2 Comments "]
+          },
+          " "
+        ]
+      },
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "div",
+        "kind": "paragraph",
+        "children": [
+          "We welcome Jess Koppe as (our) manager of the Hart Ski Hill. ",
+          {
+            "tag": "br"
+          },
+          "Jess is a professional ski instructor, freestyle ski coach and former Snow School Director of Tabor Mountain Ski Resort. Jess brings her many years of experience from several different mountains and resorts and has been a large part of last years activity at the Hart Highlands Winter Club.",
+          {
+            "tag": "br"
+          },
+          "In May, of 2017 we started a 10 year development plan to bring in much needed assistance for our hill like snowmaking to help keep us going for another 50 years. Jess jumped into the role of a director with our board, her expertise in the ski industry, marketing and connections helped us with many new programs like bringing in the school district programming and, after a successful winter season, we are thrilled to have hired her on permanently as our Hill Manager. She brings many years of skiing, marketing and administrative experience to the Hart Ski Hill, as well as deep-seated dedication to promoting and growing the sports of skiing and snowboarding and their culture in our community. She can’t imagine life without being on a ski hill. "
+        ]
+      },
+      " ",
+      {
+        "tag": "figure",
+        "children": [
+          " ",
+          " ",
+          {
+            "tag": "img",
+            "src": "/media/404617440_orig.jpg",
+            "alt": "404617440"
+          },
+          " ",
+          " ",
+          " "
+        ]
+      },
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "a",
+        "href": "/news/welcome-jess.html#comments",
+        "children": [" 2 Comments "]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "span",
+    "id": "comments"
+  },
+  {
+    "tag": "div",
+    "kind": "comment",
+    "children": [
+      " ",
+      " ",
+      " ",
+      " ",
+      "Tricia Wright",
+      " ",
+      " ",
+      "8/1/2021 02:22:54 pm",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "p",
+        "children": [
+          " I am interested in registering my son in freestyle skiing. Who do I contact? "
+        ]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "div",
+    "kind": "comment",
+    "children": [
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "a",
+        "href": "https://thefundraisingresource.blogspot.com/",
+        "children": ["The Fundraising Resource"]
+      },
+      " ",
+      {
+        "tag": "a",
+        "href": "https://thefundraisingresource.blogspot.com/",
+        "children": ["link"]
+      },
+      " ",
+      " ",
+      "27/10/2026 12:57:21 pm",
+      " ",
+      " ",
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "p",
+        "children": [
+          " This is wonderful news; I'm excited about all that she will accomplish. "
+        ]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  },
+  {
+    "tag": "br"
+  },
+  {
+    "tag": "br"
+  },
+  {
+    "tag": "br"
+  },
+  {
+    "tag": "a",
+    "href": "https://www.hartskihill.com/news/welcome-jess#comments",
+    "children": ["Leave a comment on the live site"]
+  },
+  {
+    "tag": "td",
+    "children": [
+      " ",
+      " ",
+      " ",
+      {
+        "tag": "ul",
+        "id": "403513660840306269-sidebar-list",
+        "children": [
+          " ",
+          {
+            "tag": "h2",
+            "children": ["Up Next.."]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": ["Will you be there? "]
+          },
+          " ",
+          {
+            "tag": "h2",
+            "children": ["Archives"]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": [
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/12-2018.html",
+                "children": ["December 2018"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/08-2018.html",
+                "children": ["August 2018"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/01-2018.html",
+                "children": ["January 2018"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/12-2017.html",
+                "children": ["December 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/11-2017.html",
+                "children": ["November 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/10-2017.html",
+                "children": ["October 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/archives/09-2017.html",
+                "children": ["September 2017"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " "
+            ]
+          },
+          " ",
+          {
+            "tag": "h2",
+            "children": ["Events"]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": [
+              " ",
+              {
+                "tag": "a",
+                "href": "/news/category/all.html",
+                "children": ["All"]
+              },
+              " ",
+              {
+                "tag": "br"
+              },
+              " "
+            ]
+          },
+          " ",
+          {
+            "tag": "p",
+            "children": [
+              " ",
+              " ",
+              {
+                "tag": "a",
+                "href": "/media/feed.xml",
+                "children": [" ", " RSS Feed "]
+              },
+              " "
+            ]
+          },
+          " "
+        ]
+      },
+      " ",
+      " ",
+      " "
+    ]
+  }
+]
