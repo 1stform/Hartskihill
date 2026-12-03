@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "./render";
 import { Header, Footer } from "../../src/components/Shell";
 import { directions } from "../../src/site";
 
@@ -14,8 +14,8 @@ const dropdownLinks = (container) =>
 
 describe("brand links (AC-002)", () => {
   it.each([
-    ["Header", Header, "/brand/hart-ski-hill-horizontal-blue.svg"],
-    ["Footer", Footer, "/brand/hart-ski-hill-primary-night.svg"],
+    ["Header", Header, "/brand/hart-ski-hill-horizontal-blue.png"],
+    ["Footer", Footer, "/brand/hart-ski-hill-primary-blue.png"],
   ])("%s shows the kit logo in a link named Hart Ski Hill", (_, Part, src) => {
     const { container } = render(<Part />);
     const link = within(container).getByRole("link", { name: "Hart Ski Hill" });
@@ -88,11 +88,40 @@ describe("mobile menu (AC-008c, AC-014b)", () => {
 });
 
 describe("header actions (AC-008d)", () => {
-  it("has search and tickets links", () => {
+  it("opens a search popover in place instead of leaving the page", () => {
+    render(<Header />, { route: "/rates" });
+    const button = screen.getByRole("button", { name: "Search" });
+    expect(screen.queryByRole("search")).toBeNull();
+    fireEvent.click(button);
+    expect(location.pathname).toBe("/rates");
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    const input = screen.getByLabelText("Search the site");
+    expect(document.activeElement).toBe(input);
+    fireEvent.change(input, { target: { value: "rental" } });
+    const results = within(screen.getByRole("search")).getAllByRole("link");
+    expect(results.length).toBeGreaterThan(0);
+    expect(results[0].textContent).toContain("Equipment rentals");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("search")).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+  it("search: Enter opens the full results, an outside click closes", () => {
+    render(<Header />, { route: "/rates" });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("search")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    fireEvent.change(screen.getByLabelText("Search the site"), { target: { value: "zzzz" } });
+    expect(screen.getByRole("status").textContent).toContain("No pages match");
+    fireEvent.change(screen.getByLabelText("Search the site"), { target: { value: "hours" } });
+    fireEvent.submit(screen.getByRole("search"));
+    expect(location.pathname + location.search).toBe("/all-pages?q=hours");
+    expect(screen.queryByRole("search")).toBeNull();
+  });
+  it("has a tickets link", () => {
     render(<Header />);
-    expect(screen.getByRole("link", { name: "Search all pages" }).getAttribute("href")).toBe("/all-pages.html#search");
     const tickets = screen.getAllByRole("link", { name: "Tickets & passes" });
-    expect(tickets.some((a) => a.getAttribute("href") === "/rates.html")).toBe(true);
+    expect(tickets.some((a) => a.getAttribute("href") === "/rates")).toBe(true);
   });
 });
 
@@ -100,17 +129,24 @@ describe("footer links (AC-014c)", () => {
   it("keeps visit, contact and social links", () => {
     const { container } = render(<Footer />);
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    for (const href of ["/rates.html", "/hours.html", "/rentals.html", "/all-pages.html", directions, "tel:+12509628006", "/contact.html", "https://www.instagram.com/hart_ski_hill_hhwc/", "https://www.facebook.com/HartSkiHill/"])
+    for (const href of ["/rates", "/hours", "/rentals", "/all-pages", directions, "tel:+12509628006", "/contact", "https://www.instagram.com/hart_ski_hill_hhwc/", "https://www.facebook.com/HartSkiHill/"])
       expect(hrefs).toContain(href);
     expect(screen.getByRole("link", { name: /3740 Winslow Crescent/ }).getAttribute("href")).toBe(directions);
   });
 });
 
-describe("decorative icons (AC-011b)", () => {
-  it.each([["Header", Header], ["Footer", Footer]])("%s hides unlabeled svgs", (_, Part) => {
+describe("no icons (D-053)", () => {
+  it.each([["Header", Header], ["Footer", Footer]])("%s uses words, not icons", (_, Part) => {
     const { container } = render(<Part />);
     fireEvent.click(screen.queryByRole("button", { name: "Plan your visit" }) || document.body);
-    for (const svg of container.querySelectorAll("svg"))
-      if (!svg.hasAttribute("aria-label")) expect(svg.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("svg")).toBeNull();
+  });
+  it("names the header buttons in words", () => {
+    const { container } = render(<Header />);
+    expect(screen.getByRole("button", { name: "Search" }).textContent).toBe("Search");
+    const menu = container.querySelector(".mobile-switch");
+    expect(menu.textContent).toBe("Menu");
+    fireEvent.click(menu);
+    expect(menu.textContent).toBe("Close");
   });
 });

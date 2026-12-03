@@ -68,8 +68,8 @@ test.describe("supporters logo strip (SPEC-016)", () => {
     await page.waitForFunction(() =>
       [...document.querySelectorAll(".supporter-logo img")].every((img) => img.complete && img.naturalWidth > 0),
     );
-    await expect(page.locator("#supporter-title")).toHaveText("Our supporters.");
-    await expect(page.getByRole("link", { name: "Sponsor archive" })).toHaveAttribute("href", "/all-pages.html?group=Sponsors");
+    await expect(page.locator("#supporter-title")).toHaveText("Our supporters");
+    await expect(page.getByRole("link", { name: "Sponsor archive" })).toHaveAttribute("href", "/all-pages?group=Sponsors");
     const heights = await page.$$eval(".supporter-logo img", (els) => els.map((el) => el.getBoundingClientRect().height));
     expect(heights.length).toBe(28);
     for (const h of heights) {

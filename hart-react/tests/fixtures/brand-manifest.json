@@ -8,10 +8,9 @@
   "brand/fonts/Montserrat-OFL.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
   "brand/fonts/OpenSans-OFL.txt": "fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602",
   "brand/brandkit-pack.json": "e21aa141d67a4b16bb22978ef98b86bc652c8311217ccfe24960f63429717e6e",
-  "public/brand/hart-ski-hill-horizontal-blue.svg": "3b10f5a308c486f7e307deec91b6766362a8691fa6346cf8a0010ccc522307bb",
-  "public/brand/hart-ski-hill-mark-blue.svg": "289118297d60742dc0fb584c2371fa7870efe3a4b39570ef8982f3dcaba4670e",
-  "public/brand/hart-ski-hill-mark-reverse.svg": "7c8d2dcfea23cd47a5efb0abe4088dc524680d389258841fa0f0daa80244f37e",
-  "public/brand/hart-ski-hill-primary-blue.svg": "1104a0f677b4b935954895e2240b14517e914b88260ff134c7dc3d2347b0fede",
-  "public/brand/hart-ski-hill-primary-night.svg": "27c2270babfdfedb3fa108f68bc6408d30a2e0f13fce1f9a03300c6571419ff3"
+  "public/brand/hart-ski-hill-horizontal-blue.png": "6c5bce712523b467f287a6acfa0200d1c42ec18a3d8cd35d2a5f7b41e7eb7d57",
+  "public/brand/hart-ski-hill-mark-blue.png": "024342e962c9f9aa3e49a03b356bfcab90e9b768929133403c0855f9637b3c07",
+  "public/brand/hart-ski-hill-primary-blue.png": "c59c7d6e223f0baa432fb88717c98525fce35320235451835e80e4d861d08d60",
+  "public/brand/hart-ski-hill-avatar-blue.png": "a926981e81413d63e379ce9d83711650572616a4e393d2f41738f039ef79fcb6"
  }
 }

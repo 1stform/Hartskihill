@@ -5,7 +5,7 @@ import {
   render,
   screen,
   waitFor,
-} from "@testing-library/react";
+} from "./render";
 import fs from "node:fs";
 import path from "node:path";
 import App, { titleFor } from "../../src/App";
@@ -59,17 +59,10 @@ describe("every archived page (AC-007a, AC-011b, AC-011c, AC-004d)", () => {
     expect(rendered.map((img) => img.getAttribute("alt"))).toEqual(
       jsonAlts(sourceOf(key)),
     );
-    for (const svg of container.querySelectorAll("svg"))
-      if (!svg.hasAttribute("aria-label"))
-        expect(svg.getAttribute("aria-hidden")).toBe("true");
-
-    const mark = container.querySelector(".page-banner svg.banner-mark");
-    expect(mark).not.toBeNull();
-    expect(mark.getAttribute("aria-hidden")).toBe("true");
+    // No icons or drawn artwork: the title band is type on Hart blue.
+    expect(container.querySelector("svg")).toBeNull();
     expect(
-      container
-        .querySelector(".page-banner")
-        .classList.contains("pattern-range"),
+      container.querySelector(".page-banner").classList.contains("on-blue"),
     ).toBe(true);
   });
 });
@@ -118,7 +111,7 @@ describe("content loading (AC-007c, AC-014h)", () => {
     history.replaceState(
       null,
       "",
-      "/news/archives/08-2018.html#403513660840306269-sidebar-list",
+      "/news/archives/08-2018#403513660840306269-sidebar-list",
     );
     const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
     await renderPage("news/archives/08-2018");
@@ -136,7 +129,7 @@ describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () =
     const hrefs = [...crumb.querySelectorAll("a")].map((a) =>
       a.getAttribute("href"),
     );
-    expect(hrefs).toEqual(["/", "/all-pages.html?group=Visitor%20guide"]);
+    expect(hrefs).toEqual(["/", "/all-pages?group=Visitor%20guide"]);
   });
   it("wraps tables in a focusable scroll region", async () => {
     const { container } = await renderPage("rates");
@@ -160,22 +153,22 @@ describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () =
     [
       "rates",
       [
-        "/hours.html",
-        "/rentals.html",
-        "/pre-book-equipment.html",
-        "/snow-school.html",
-        "/contact.html",
-        "/all-pages.html",
+        "/hours",
+        "/rentals",
+        "/pre-book-equipment",
+        "/snow-school",
+        "/contact",
+        "/all-pages",
       ],
     ],
     [
       "about",
       [
-        "/events.html",
-        "/memorial-park.html",
-        "/news.html",
-        "/contact.html",
-        "/all-pages.html",
+        "/events",
+        "/memorial-park",
+        "/news",
+        "/contact",
+        "/all-pages",
       ],
     ],
   ])("the %s aside links to related pages", async (key, expected) => {
@@ -184,7 +177,7 @@ describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () =
       a.getAttribute("href"),
     );
     expect(links).toEqual(expected);
-    expect(links).not.toContain("/" + key + ".html");
+    expect(links).not.toContain("/" + key);
   });
 });
 
@@ -251,7 +244,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     expect(location.search).toBe("?q=hours&group=The+hill");
   });
   it("falls back to All pages for an unknown group", () => {
-    history.replaceState(null, "", "/all-pages.html?group=Nonsense");
+    history.replaceState(null, "", "/all-pages?group=Nonsense");
     render(<Directory />);
     expect(
       screen
@@ -264,7 +257,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     history.replaceState(
       null,
       "",
-      "/all-pages.html?q=2017&group=News%20archive",
+      "/all-pages?q=2017&group=News%20archive",
     );
     render(<Directory />);
     expect(screen.getByLabelText("Search site pages").value).toBe("2017");
@@ -275,19 +268,18 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     ).toBe("true");
   });
   it("autofocuses search for #search", () => {
-    history.replaceState(null, "", "/all-pages.html#search");
+    history.replaceState(null, "", "/all-pages#search");
     render(<Directory />);
     expect(document.activeElement).toBe(
       screen.getByLabelText("Search site pages"),
     );
   });
-  it("uses the shared banner with the mountain mark", () => {
+  it("uses the shared title band, with no drawn artwork", () => {
     const { container } = render(<Directory />);
     const banner = container.querySelector(".page-banner");
-    expect(banner.classList.contains("pattern-range")).toBe(true);
-    expect(
-      banner.querySelector("svg.banner-mark").getAttribute("aria-hidden"),
-    ).toBe("true");
+    expect(banner.classList.contains("on-blue")).toBe(true);
+    expect(banner.querySelector("h1").textContent).toBe("All pages");
+    expect(container.querySelector("svg")).toBeNull();
   });
 });
 
@@ -299,7 +291,7 @@ describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
     expect(titleFor("no-such-page")).toBe("Page not found · Hart Ski Hill");
   });
   it("sets document.title and keeps the skip link", async () => {
-    const { container } = render(<App pageKey="rates" />);
+    const { container } = render(<App />, { route: "/rates" });
     await waitFor(() =>
       expect(document.title).toBe("Tickets & passes · Hart Ski Hill"),
     );
@@ -312,7 +304,7 @@ describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
     );
   });
   it("renders the not-found route", () => {
-    const { container } = render(<App pageKey="no-such-page" />);
+    const { container } = render(<App />, { route: "/no-such-page" });
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       "Page not found",
     );
@@ -320,8 +312,8 @@ describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
       screen
         .getByRole("link", { name: "Browse all pages" })
         .getAttribute("href"),
-    ).toBe("/all-pages.html");
-    const mark = container.querySelector(".page-banner svg.banner-mark");
-    expect(mark.getAttribute("aria-hidden")).toBe("true");
+    ).toBe("/all-pages");
+    expect(container.querySelector(".page-banner.on-blue")).not.toBeNull();
+    expect(container.querySelector("svg")).toBeNull();
   });
 });

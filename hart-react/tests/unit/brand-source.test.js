@@ -3,12 +3,6 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { rootVars, splitRoot } from "../helpers/css";
-import {
-  MOUNTAIN_OFFSET,
-  MOUNTAIN_PATH,
-  MOUNTAIN_VIEWBOX,
-} from "../../src/components/Mountain";
-import { buildBrandAssets } from "../../scripts/brand-assets.mjs";
 
 const brand = JSON.parse(fs.readFileSync("brand/brand.json", "utf8"));
 const read = (file) => fs.readFileSync(file, "utf8");
@@ -37,40 +31,51 @@ describe("kit colours (AC-001)", () => {
   it("sets the theme colour, site icon and a single --ink (AC-001c)", () => {
     const html = read("index.html");
     expect(html).toMatch(/<meta name="theme-color" content="#00AEEF"/i);
-    expect(html).toMatch(/<link rel="icon" href="\/brand\/site-icon\.svg"/);
+    expect(html).toMatch(/<link rel="icon" href="\/brand\/hart-ski-hill-avatar-blue\.png"/);
     const { rest } = splitRoot();
     expect(rest).not.toMatch(/--ink\s*:/);
     expect(rootVars().ink).toBe("var(--night)");
   });
 });
 
-describe("kit fonts (AC-003a–c)", () => {
-  it("imports only Montserrat and Open Sans (AC-003a)", () => {
-    const imports = [...read("src/main.jsx").matchAll(/import\s+"(@fontsource\/[^"]+)"/g)].map((m) => m[1]);
-    expect(imports.length).toBeGreaterThan(0);
-    for (const spec of imports) expect(spec).toMatch(/^@fontsource\/(montserrat|open-sans)\//);
+describe("one typeface (AC-003a–c, D-053)", () => {
+  it("imports only Archivo, upright and italic, with its width axis (AC-003a)", () => {
+    const imports = [...read("src/main.jsx").matchAll(/import\s+"(@fontsource[^"]+)"/g)].map((m) => m[1]);
+    expect(imports.sort()).toEqual([
+      "@fontsource-variable/archivo/wdth-italic.css",
+      "@fontsource-variable/archivo/wdth.css",
+    ]);
   });
-  it("depends on the kit families only (AC-003b)", () => {
+  it("depends on no other family (AC-003b)", () => {
     const pkg = JSON.parse(read("package.json"));
     const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
-    for (const name of ["barlow-condensed", "dm-sans", "saira", "public-sans"])
-      expect(deps.some((d) => d.includes(name)), name).toBe(false);
-    expect(deps).toContain("@fontsource/montserrat");
-    expect(deps).toContain("@fontsource/open-sans");
+    expect(deps.filter((d) => d.includes("fontsource"))).toEqual(["@fontsource-variable/archivo"]);
   });
   it("mentions no other family (AC-003c)", () => {
     const text = sourceText().toLowerCase();
-    for (const family of ["barlow", "dm sans", "saira", "public sans"])
+    for (const family of ["barlow", "dm sans", "saira", "public sans", "montserrat", "open sans"])
       expect(text, family).not.toContain(family);
+    expect(rootVars().font).toMatch(/^"Archivo Variable"/);
   });
 });
 
-describe("kit mountain (AC-004c)", () => {
-  it("uses the brand.json symbol exactly", () => {
-    const markup = brand.symbol.markup;
-    expect(MOUNTAIN_PATH).toBe(markup.match(/d="([^"]+)"/)[1]);
-    expect(MOUNTAIN_OFFSET).toBe(markup.match(/transform="([^"]+)"/)[1]);
-    expect(MOUNTAIN_VIEWBOX).toBe(brand.symbol.viewBox.join(" "));
+describe("no icons or drawn artwork (D-053)", () => {
+  it("ships no SVG file in public/brand", () => {
+    expect(fs.readdirSync("public/brand").filter((f) => !f.endsWith(".png"))).toEqual([]);
+  });
+  it("draws no SVG and loads no icon library in the source", () => {
+    const text = sourceText().toLowerCase();
+    for (const sign of ["<svg", ".svg", "lucide", "mask-image", "pattern-"])
+      expect(text, sign).not.toContain(sign);
+    const pkg = JSON.parse(read("package.json"));
+    const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
+    expect(deps.filter((d) => /icon|lucide|heroicons|feather/.test(d))).toEqual([]);
+  });
+  it("uses no template chrome: capital labels, arrows or gradients", () => {
+    const { rest } = splitRoot();
+    expect(rest).not.toMatch(/text-transform\s*:\s*uppercase/);
+    expect(rest).not.toMatch(/gradient\(/);
+    expect(sourceText()).not.toMatch(/[→↗›»]|&rarr;|&rsaquo;/);
   });
 });
 
@@ -88,29 +93,14 @@ describe("content and kit integrity (AC-014k, AC-015a, AC-015b)", () => {
   });
   it("keeps the kit files byte-identical to the zip (AC-015a)", () => {
     const { files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
-    expect(Object.keys(manifest).length).toBe(12);
+    expect(Object.keys(manifest).length).toBe(11);
     for (const [file, hash] of Object.entries(manifest)) expect(sha(file), file).toBe(hash);
   });
-  it("builds the derived SVGs from brand.json (AC-015b)", () => {
-    const built = buildBrandAssets(brand);
-    expect(Object.keys(built).sort()).toEqual(
-      ["night-run", "range-tile", "site-icon", "tree", "treeline"].map((n) => `public/brand/${n}.svg`),
+  it("serves only kit logo artwork from public/brand (AC-015b)", () => {
+    const { files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
+    expect(files("public/brand").sort()).toEqual(
+      Object.keys(manifest).filter((f) => f.startsWith("public/brand/")).sort(),
     );
-    for (const [file, content] of Object.entries(built)) expect(read(file), file).toBe(content);
-    expect(read("public/brand/site-icon.svg")).toContain(brand.symbols.favicon.markup);
-    expect(read("public/brand/tree.svg")).toContain(brand.symbols.tree.markup);
-    const range = read("public/brand/range-tile.svg");
-    expect(range).toContain('viewBox="0 0 176 104"');
-    expect(range).toContain(`<g transform="translate(0 0) scale(0.5)">${brand.symbol.markup}</g>`);
-    expect(read("public/brand/night-run.svg")).toContain(
-      `<g transform="translate(-230 96) scale(4.8)">${brand.symbol.markup}</g>`,
-    );
-    const treeline = read("public/brand/treeline.svg");
-    const field = brand.patterns.find((p) => p.id === "field");
-    expect(field.place).toHaveLength(6);
-    for (const { x, y, scale } of field.place)
-      expect(treeline).toContain(`<g transform="translate(${x} ${y}) scale(${scale})">${brand.symbols.tree.markup}</g>`);
-    expect(treeline).toContain('viewBox="0 230 960 370"');
   });
 });
 
@@ -126,7 +116,7 @@ export function readmeSections(text) {
   return sections;
 }
 const README_RULES = {
-  "Brand system": ["brand/brand.json", "--hart-blue", "--sky", "--frost", "--deep", "--night", "--slate", "--line", "--snow", "Montserrat", "Open Sans", "public/brand/", "Mountain.jsx"],
+  "Brand system": ["brand/brand.json", "--hart-blue", "--sky", "--frost", "--deep", "--night", "--slate", "--line", "--snow", "Archivo", "public/brand/", ".png"],
   "Run locally": [],
   Tests: ["npm test", "npm run test:e2e", "Google Chrome"],
   "Edit the site": ["src/style.css", "src/tokens.js", "src/content/", "public/media/", "src/pages/", "fallback"],

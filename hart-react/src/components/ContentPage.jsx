@@ -1,14 +1,29 @@
-import { createElement, useEffect, useState } from "react";
-import { ChevronRight, Mountain as MountainIcon, Search } from "lucide-react";
-import { Mountain, PatternLayer } from "./Mountain";
+import {
+  createContext,
+  createElement,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { groups, pages, pathFor } from "../site";
 import { customModelFor } from "../pages";
 import CustomPage from "../pages/CustomPage";
+import SiteLink from "./SiteLink";
+import { AboutLead } from "./Club";
+import sponsors from "../content/sponsors.json";
+
+// Logos drawn in white for dark grounds (flagged in sponsors.json) get a
+// night ground wherever page content shows them.
+const lightLogos = new Set(
+  sponsors.filter((s) => s.darkBackground).map((s) => s.src),
+);
 
 const contentFiles = import.meta.glob("../content/pages/*.json", {
   import: "default",
 });
-// Whole-cell prices and times are set in Open Sans Bold (kit rule; D-026).
+// Whole-cell prices and times are set bold, with tabular figures (D-026).
 const FIGURE = /^(\$\d[\d,.]*|\d{1,2}:\d{2}\s?(am|pm))$/i;
 function plainText(node) {
   if (typeof node === "string") return node;
@@ -22,10 +37,27 @@ const isCell = (node) => node && (node.tag === "td" || node.tag === "th");
 const TABLE_PARTS = ["thead", "tbody", "tr", "td", "th"];
 const cellText = (node) => plainText(node).replace(/\s+/g, " ").trim();
 
+// Each table's scroll region is a landmark and needs its own name: the first
+// on a page is "Scrollable table", later ones are numbered.
+const TableLabels = createContext(null);
+function tableLabels(nodes, map = new Map()) {
+  for (const n of nodes) {
+    if (!n || typeof n === "string") continue;
+    if (n.tag === "table")
+      map.set(
+        n,
+        map.size ? "Scrollable table " + (map.size + 1) : "Scrollable table",
+      );
+    else tableLabels(n.children || [], map);
+  }
+  return map;
+}
+
 // Renders one archived content node. `ctx.decorate(node)` may return an extra
 // class name for a node (custom layouts use it, e.g. closed hours rows); it
 // never changes text, links or images.
 export function ContentNode({ node, ctx = {} }) {
+  const labels = useContext(TableLabels);
   if (typeof node === "string") return node;
   const { tag, children = [], kind, ...attrs } = node;
   const extra = ctx.decorate?.(node);
@@ -60,13 +92,35 @@ export function ContentNode({ node, ctx = {} }) {
       }}
     />
   ));
+  // A list whose children are not list items (the news sidebar holds
+  // headings and paragraphs) renders as a div, so the HTML stays valid; the
+  // content JSON is unchanged (D-035).
+  if (
+    (tag === "ul" || tag === "ol") &&
+    children.some((child) => typeof child !== "string" && child.tag !== "li")
+  )
+    return (
+      <div
+        {...attrs}
+        className={["loose-list", kind, extra].filter(Boolean).join(" ")}
+      >
+        {contents}
+      </div>
+    );
   switch (tag) {
     case "columns":
       return <div className="content-columns">{contents}</div>;
     case "column":
       return <div>{contents}</div>;
     case "img":
-      return <img {...attrs} loading="lazy" decoding="async" />;
+      return (
+        <img
+          {...attrs}
+          className={lightLogos.has(attrs.src) ? "light-logo" : undefined}
+          loading="lazy"
+          decoding="async"
+        />
+      );
     case "video":
       return (
         <video
@@ -84,7 +138,7 @@ export function ContentNode({ node, ctx = {} }) {
           className="table-scroll"
           tabIndex={0}
           role="region"
-          aria-label="Scrollable table"
+          aria-label={labels?.get(node) || "Scrollable table"}
         >
           <table>{contents}</table>
         </div>
@@ -93,13 +147,14 @@ export function ContentNode({ node, ctx = {} }) {
       // A link nested in another link (same mailto in four archived posts)
       // renders as its text inside the outer link (D-035).
       if (ctx.inLink) return <>{contents}</>;
+      // Links to the site's own pages navigate inside the app (SiteLink).
       return (
-        <a
+        <SiteLink
           {...attrs}
           className={kind === "button" ? "button button-dark" : undefined}
         >
           {contents}
-        </a>
+        </SiteLink>
       );
     case "td":
     case "th": {
@@ -126,43 +181,53 @@ export function ContentNode({ node, ctx = {} }) {
       );
   }
 }
-// One banner for every interior route. `group` renders the breadcrumb;
-// `kicker` renders a short label instead; `period` keeps the trailing dot.
-export function PageBanner({ title, group, kicker, period = true }) {
+// The title band that opens every interior route. `group` adds the
+// breadcrumb back to the home page and the page's category.
+export function PageBanner({ title, group }) {
   return (
-    <div className="page-banner pattern-range">
-      <div className="wrap banner-layout">
-        <div className="banner-text">
-          {group ? (
-            <nav className="crumb" aria-label="Breadcrumb">
-              <a href="/">Home</a>
-              <ChevronRight size={14} aria-hidden="true" />
-              <a href={"/all-pages.html?group=" + encodeURIComponent(group)}>
-                {group}
-              </a>
-            </nav>
-          ) : (
-            kicker && <p className="kicker label">{kicker}</p>
-          )}
-          <h1>
-            {title}
-            {period && <span>.</span>}
-          </h1>
-        </div>
-        <Mountain className="banner-mark" />
+    <div className="page-banner on-blue">
+      <div className="wrap">
+        {group && (
+          <nav className="crumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link to={"/all-pages?group=" + encodeURIComponent(group)}>
+              {group}
+            </Link>
+          </nav>
+        )}
+        <h1>{title}</h1>
       </div>
-      <PatternLayer className="banner-range" />
     </div>
   );
 }
 export function NotFound() {
   return (
     <>
-      <PageBanner title="Page not found" period={false} />
-      <section className="wrap directory">
-        <a className="text-link" href="/all-pages.html">
-          Browse all pages
-        </a>
+      <PageBanner title="Page not found" />
+      <section className="wrap directory not-found">
+        <p className="not-found-lead">
+          We couldn’t find that page. It may have moved, or the address may
+          have a typo.
+        </p>
+        <div className="not-found-actions">
+          <Link className="button button-dark" to="/">
+            Back to the home page
+          </Link>
+          <Link className="text-link" to="/all-pages">
+            Browse all pages
+          </Link>
+        </div>
+        <h2>Most visited</h2>
+        <div className="directory-links">
+          {["rates", "hours", "rentals", "snow-school", "events", "contact"].map(
+            (key) => (
+              <Link to={pathFor(key)} key={key}>
+                {pages.find((p) => p.key === key).title}
+              </Link>
+            ),
+          )}
+        </div>
       </section>
     </>
   );
@@ -175,6 +240,7 @@ export function loadPage(key) {
 export function ContentPage({ page, load = loadPage }) {
   const [blocks, setBlocks] = useState(null);
   const [failed, setFailed] = useState(false);
+  const { hash } = useLocation();
   useEffect(() => {
     let active = true;
     load(page.key)
@@ -192,12 +258,13 @@ export function ContentPage({ page, load = loadPage }) {
       active = false;
     };
   }, [page.key, load]);
+  // Scroll to an anchor (e.g. /rentals#sizing-guide) once the content is in.
   useEffect(() => {
-    if (blocks && location.hash)
+    if (blocks && hash)
       document
-        .getElementById(decodeURIComponent(location.hash.slice(1)))
+        .getElementById(decodeURIComponent(hash.slice(1)))
         ?.scrollIntoView();
-  }, [blocks]);
+  }, [blocks, hash]);
   const related =
     page.group === "Visitor guide"
       ? [
@@ -210,10 +277,12 @@ export function ContentPage({ page, load = loadPage }) {
         ]
       : ["about", "events", "memorial-park", "news", "contact"];
   const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
+  const labels = useMemo(() => (blocks ? tableLabels(blocks) : null), [blocks]);
   return (
-    <>
+    <TableLabels.Provider value={labels}>
       <PageBanner title={page.title} group={page.group} />
       <div className={model ? "wrap interior is-custom" : "wrap interior"}>
+        {model && page.key === "about" && <AboutLead />}
         {model ? (
           <CustomPage pageKey={page.key} model={model} />
         ) : (
@@ -259,27 +328,29 @@ export function ContentPage({ page, load = loadPage }) {
           </article>
         )}
         <aside className="page-aside">
-          <MountainIcon size={27} aria-hidden="true" />
           <h2>At the hill</h2>
           {related
             .filter((k) => k !== page.key)
             .map((key) => (
-              <a key={key} href={pathFor(key)}>
+              <Link key={key} to={pathFor(key)}>
                 {pages.find((p) => p.key === key).title}
-              </a>
+              </Link>
             ))}
-          <a href="/all-pages.html">All pages</a>
+          <Link to="/all-pages">All pages</Link>
         </aside>
       </div>
-    </>
+    </TableLabels.Provider>
   );
 }
 export function Directory() {
-  const params = new URLSearchParams(location.search);
-  const [query, setQuery] = useState(params.get("q") || "");
-  const [group, setGroup] = useState(
-    groups.includes(params.get("group")) ? params.get("group") : "All pages",
-  );
+  const [params, setParams] = useSearchParams();
+  const { hash } = useLocation();
+  // The search and category live in the URL, so links such as a breadcrumb's
+  // "/all-pages?group=Sponsors" update the list even on this page.
+  const query = params.get("q") || "";
+  const group = groups.includes(params.get("group"))
+    ? params.get("group")
+    : "All pages";
   const terms = query.trim().toLowerCase().split(/\s+/);
   const hits = pages.filter(
     (p) =>
@@ -289,26 +360,21 @@ export function Directory() {
       ),
   );
   function update(q, g) {
-    setQuery(q);
-    setGroup(g);
-    const url = new URL(location.href);
-    if (q) url.searchParams.set("q", q);
-    else url.searchParams.delete("q");
-    if (g !== "All pages") url.searchParams.set("group", g);
-    else url.searchParams.delete("group");
-    history.replaceState(null, "", url);
+    const next = new URLSearchParams();
+    if (q) next.set("q", q);
+    if (g !== "All pages") next.set("group", g);
+    setParams(next, { replace: true });
   }
   return (
     <>
-      <PageBanner title="All pages" kicker="Hart Ski Hill" />
+      <PageBanner title="All pages" />
       <section className="wrap directory">
         <label htmlFor="search">Search site pages</label>
         <div className="search-box">
-          <Search size={21} aria-hidden="true" />
           <input
             id="search"
             type="search"
-            autoFocus={location.hash === "#search"}
+            autoFocus={hash === "#search"}
             placeholder="Search tickets, rentals, news…"
             value={query}
             onChange={(e) => update(e.target.value, group)}
@@ -338,9 +404,9 @@ export function Directory() {
                 <h2>{groupName}</h2>
                 <div className="directory-links">
                   {rows.map((p) => (
-                    <a href={pathFor(p.key)} key={p.key}>
+                    <Link to={pathFor(p.key)} key={p.key}>
                       {p.title}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </section>

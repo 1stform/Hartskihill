@@ -1,13 +1,15 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-// Brand kit faces (brand/fonts/README.md): Montserrat for headlines and
-// labels, Open Sans for text. Self-hosted, latin subset (D-021).
-import "@fontsource/montserrat/latin-600.css";
-import "@fontsource/montserrat/latin-700.css";
-import "@fontsource/montserrat/latin-800.css";
-import "@fontsource/open-sans/latin-400.css";
-import "@fontsource/open-sans/latin-700.css";
+// One family, self-hosted: Archivo, a variable face with a width axis. Wide
+// heavy italics set the headlines; the normal width sets text and prices.
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/archivo/wdth-italic.css";
 import "./style.css";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>,
+);

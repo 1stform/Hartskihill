@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Link } from "react-router-dom";
 import sponsors from "../content/sponsors.json";
 
 // A continuously scrolling row of supporter logos (D-037). The first list is
@@ -39,9 +39,7 @@ export default function SupporterStrip() {
       aria-labelledby="supporter-title"
     >
       <div className="wrap section-top">
-        <h2 id="supporter-title">
-          Our supporters<span>.</span>
-        </h2>
+        <h2 id="supporter-title">Our supporters</h2>
         <div className="supporter-actions">
           <button
             type="button"
@@ -49,16 +47,11 @@ export default function SupporterStrip() {
             aria-controls="supporter-logos"
             onClick={() => setPaused(!paused)}
           >
-            {paused ? (
-              <Play size={16} aria-hidden="true" />
-            ) : (
-              <Pause size={16} aria-hidden="true" />
-            )}
             {paused ? "Play logos" : "Pause logos"}
           </button>
-          <a className="text-link" href="/all-pages.html?group=Sponsors">
+          <Link className="text-link" to="/all-pages?group=Sponsors">
             Sponsor archive
-          </a>
+          </Link>
         </div>
       </div>
       <div

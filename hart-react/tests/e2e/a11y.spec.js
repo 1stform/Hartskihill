@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { open } from "./helpers";
 
-const ROUTES = ["/", "/rates.html", "/reciprocals.html", "/all-pages.html", "/hours.html", "/news/welcome-jess.html"];
+const ROUTES = ["/", "/rates", "/reciprocals", "/all-pages", "/hours", "/news/welcome-jess"];
 const summarise = (results) =>
   results.map((r) => ({ id: r.id, nodes: r.nodes.map((n) => n.target.join(" ") + " " + (n.any[0]?.message || "")) }));
 

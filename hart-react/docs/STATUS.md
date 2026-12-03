@@ -719,6 +719,14 @@ All AGENTS.md final conditions are met:
 5. No mandatory finding is open.
 6. Implementation, docs, tests and git history agree.
 
+## Polish pass (2026-12-03, D-052)
+
+A page-by-page review after M4 fixed the problems listed in D-052 (SPEC-019). The four commands pass: 421 unit, 176 e2e. This pass was not independently audited (D-050).
+
+## Redesign (2026-12-03, D-053)
+
+At the user's request the site was redesigned without icons, SVG, patterns or repeated blocks (SPEC r13, SPEC-020). `npm test` (428 unit), `npm run test:e2e` (184 browser) and `npm run build` pass. This pass was not independently audited (D-050); the reworded requirements are marked IMPLEMENTED in `docs/TRACEABILITY.md`.
+
 ## Open findings
 
 None. The project is complete.

@@ -206,11 +206,16 @@ export function rentalsModel(nodes) {
   const intro = [node(nodes[i++])];
   if (isParagraph(nodes[i])) intro.push(node(nodes[i++]));
   blocks.push(group("div", "intro-panel", intro));
-  // Cards: one per source column of the column blocks before the sizing guide.
+  // Before the sizing guide: a column block that holds links (safety site,
+  // donate) is an action row, as on the rates page; picture-only column
+  // blocks become one gear card per source column.
+  const hasLink = (n) => isNode(n) && (n.tag === "a" || kids(n).some(hasLink));
   while (i < sizing) {
-    if (isTag(nodes[i], "columns")) {
+    if (isTag(nodes[i], "columns") && hasLink(nodes[i])) {
+      blocks.push(group("div", "action-row", [node(nodes[i++])]));
+    } else if (isTag(nodes[i], "columns")) {
       const cards = [];
-      while (i < sizing && isTag(nodes[i], "columns")) {
+      while (i < sizing && isTag(nodes[i], "columns") && !hasLink(nodes[i])) {
         for (const col of columnsOf(nodes[i]))
           cards.push(
             group(
@@ -221,7 +226,7 @@ export function rentalsModel(nodes) {
           );
         i += 1;
       }
-      blocks.push(group("div", "card-grid", cards));
+      blocks.push(group("div", "card-grid gear-grid", cards));
     } else blocks.push(node(nodes[i++]));
   }
   // Sizing guide: steps, the example lines, the image, tips and guide cards.

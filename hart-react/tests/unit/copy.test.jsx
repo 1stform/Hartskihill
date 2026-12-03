@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "./render";
 import fs from "node:fs";
 import App from "../../src/App";
 import { ContentPage, Directory } from "../../src/components/ContentPage";
@@ -30,7 +30,7 @@ const settle = (container) =>
 
 describe("template copy is kept (AC-014m)", () => {
   it("keeps the home, footer and skip-link copy", () => {
-    const { container } = render(<App pageKey="index" />);
+    const { container } = render(<App />, { route: "/" });
     expect(shortfalls(container.querySelector(fixture.regions.home), "home")).toEqual([]);
     expect(shortfalls(container.querySelector("footer"), "footer")).toEqual([]);
     expect(shortfalls(container, "skip")).toEqual([]);
@@ -42,7 +42,7 @@ describe("template copy is kept (AC-014m)", () => {
       expect(container.querySelector(selector).getAttribute("aria-roledescription")).toBe(value);
   });
   it("keeps the header copy in every state", () => {
-    const { container } = render(<App pageKey="index" />);
+    const { container } = render(<App />, { route: "/" });
     const header = container.querySelector("header");
     const trigger = (name) => [...header.querySelectorAll(".nav-trigger")].find((b) => norm(b) === name);
     expect(shortfalls(header, "header")).toEqual([]);
@@ -84,7 +84,7 @@ describe("template copy is kept (AC-014m)", () => {
     for (const label of fixture.ariaLabels.directory)
       expect(dir.container.querySelector(`[aria-label="${label}"]`), label).not.toBeNull();
     dir.unmount();
-    const missing = render(<App pageKey="no-such-page" />);
+    const missing = render(<App />, { route: "/no-such-page" });
     expect(shortfalls(missing.container.querySelector("main"), "notFound")).toEqual([]);
   });
   it("shows the loading message while content is pending", () => {
@@ -99,20 +99,20 @@ describe("template copy is kept (AC-014m)", () => {
 
 describe("the copy check catches removals (AC-014m negative checks)", () => {
   const removing = (pick) => {
-    const { container } = render(<App pageKey="index" />);
+    const { container } = render(<App />, { route: "/" });
     const main = container.querySelector("main");
-    expect(count(main, "Tickets & passes")).toBeGreaterThanOrEqual(2); // hero link present
+    expect(count(main, "Tickets & passes")).toBeGreaterThanOrEqual(1); // hero link present
     expect(shortfalls(main, "home")).toEqual([]);
     pick(main).remove();
     return shortfalls(main, "home").map(([text]) => text);
   };
-  it("flags a removed club kicker", () => {
-    expect(removing((m) => m.querySelector(".club .kicker"))).toContain("Hart Highlands Winter Club");
+  it("flags a removed club statement", () => {
+    expect(removing((m) => m.querySelector(".club h2"))).toContain("A hill built by a community.");
   });
-  it("flags a removed fact", () => {
-    expect(removing((m) => m.querySelectorAll(".facts > div")[1])).toContain("15 minutes from downtown");
+  it("flags a removed plan line", () => {
+    expect(removing((m) => m.querySelectorAll(".plan-copy")[1])).toContain("Find your size and reserve your gear.");
   });
-  it("flags a removed card title", () => {
-    expect(removing((m) => m.querySelector(".visit-card h3"))).toContain("Tickets & passes");
+  it("flags a removed hero link", () => {
+    expect(removing((m) => m.querySelector(".hero .button"))).toContain("Tickets & passes");
   });
 });

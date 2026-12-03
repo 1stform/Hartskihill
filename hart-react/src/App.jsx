@@ -1,5 +1,6 @@
-import { useEffect } from "react";
-import { currentKey, pageByKey } from "./site";
+import { useEffect, useRef } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { keyFromPath, pageByKey, pathFor } from "./site";
 import { Header, Footer } from "./components/Shell";
 import Home from "./components/Home";
 import { ContentPage, Directory, NotFound } from "./components/ContentPage";
@@ -12,27 +13,48 @@ export function titleFor(key) {
   return name + " · Hart Ski Hill";
 }
 
-export default function App({ pageKey = currentKey() }) {
-  const page = pageByKey[pageKey];
+function PageRoute() {
+  const key = keyFromPath(useLocation().pathname);
+  const page = pageByKey[key];
+  // `key` remounts the page so a new route never shows the last page's body.
+  return page ? <ContentPage key={page.key} page={page} /> : <NotFound />;
+}
+
+export default function App() {
+  const { pathname, search, hash } = useLocation();
+  const key = keyFromPath(pathname);
+  const main = useRef(null);
+  const first = useRef(true);
   useEffect(() => {
-    document.title = titleFor(pageKey);
-  }, [pageKey]);
+    document.title = titleFor(key);
+  }, [key]);
+  // After an in-app navigation, start at the top of the new page and move
+  // keyboard focus to it, as a full page load would. Anchors (#…) are
+  // scrolled to by the page once its content is in.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (!hash) window.scrollTo(0, 0);
+    main.current?.focus({ preventScroll: true });
+  }, [pathname]);
+  // Old addresses ("/rates.html", "/news/x/index.html", trailing slashes)
+  // redirect to the clean path, so existing links and bookmarks still work.
+  if (pathname !== pathFor(key) && decodeURI(pathname) !== pathFor(key))
+    return <Navigate replace to={{ pathname: pathFor(key), search, hash }} />;
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
       <Header />
-      <main id="main">
-        {pageKey === "index" ? (
-          <Home />
-        ) : pageKey === "all-pages" ? (
-          <Directory />
-        ) : page ? (
-          <ContentPage page={page} />
-        ) : (
-          <NotFound />
-        )}
+      <main id="main" ref={main} tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/all-pages" element={<Directory />} />
+          <Route path="*" element={<PageRoute />} />
+        </Routes>
       </main>
       <Footer />
     </>

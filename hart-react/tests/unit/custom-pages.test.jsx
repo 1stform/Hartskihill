@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { render, waitFor } from "@testing-library/react";
+import { render, waitFor } from "./render";
 import fs from "node:fs";
 import path from "node:path";
 import { ContentPage } from "../../src/components/ContentPage";
 import { MODELS, faithful, node } from "../../src/pages/models";
 import { CUSTOM_KEYS } from "../../src/pages";
-import { pages, pageByKey } from "../../src/site";
+import { pages, pageByKey, routeFor } from "../../src/site";
 
 const source = (key) =>
   JSON.parse(
@@ -45,8 +45,11 @@ function sourceLists(nodes) {
       return;
     }
     if (node.tag === "a" && node.href) {
-      hrefs.push(node.href);
-      tokens.push("a:" + node.href);
+      // Links to the site's own pages render at their clean in-app path
+      // ("/2627-rates.html" -> "/2627-rates"); every other link is unchanged.
+      const href = routeFor(node.href) ?? node.href;
+      hrefs.push(href);
+      tokens.push("a:" + href);
     }
     if (node.tag === "img") {
       imgs.push([node.src, node.alt]);
@@ -144,7 +147,7 @@ function fidelityProblems(root, nodes) {
   same("ids", d.ids, s.ids);
   if (
     d.labels.some(
-      (l) => !["Scrollable table", "Memorial Park film"].includes(l),
+      (l) => !/^(Scrollable table( \d+)?|Memorial Park film)$/.test(l),
     )
   )
     problems.push("aria-labels");
@@ -481,7 +484,9 @@ describe("layout markers and counts (AC-017e)", () => {
     },
     rentals: {
       ".intro-panel": 1,
-      ".card-grid .info-card": 7,
+      ".action-row a": 2,
+      ".gear-grid .info-card": 3,
+      ".card-grid .info-card": 5,
       ".step-list .step": 3,
       ".step-example": 1,
       "#sizing-guide": 1,

@@ -1,5 +1,5 @@
 {
- "_about": "Pre-change copy baseline captured 2026-12-02 from the running pre-redesign build (browser DOM at 1440px). The `counts` regions map each string to the number of elements whose normalised text equals it exactly, counting the innermost element only. Normalisation uses textContent, never innerText (innerText would apply the CSS text-transform): <br> counts as a space, whitespace is collapsed and trimmed, matching is case-sensitive. After the redesign, each count in each region and state must be >= the baseline. Header states: default, Plan-your-visit dropdown open, The-hill dropdown open, mobile menu open (each state is checked separately). Exclusions, each covered elsewhere: (a) D-013 exception 1, the 'HART SKI HILL' text span replaced by the logo image; (b) the old carousel's dynamic status 'x–y of N' (the carousel was replaced by the logo strip in r14, D-037); (c) 'Clear filters' and the '0 pages' and '1 page' counts (AC-009c); 'Page content could not be loaded.' and 'Reload this page' (AC-007c); (d) directory page-link titles, which come from catalog data (AC-014k manifest, AC-009). The group names are counted twice in directoryLabels: once for the filter button and once for the section h2; (e) sponsor logo alts (AC-006g); (f) empty decorative alts; (g) 'Open menu' and 'Close menu' (AC-008c); 'Search all pages' (AC-008d). Documented additions: `additions` lists strings that a spec requirement adds to a region. For those strings the assertion is count >= baseline + addition, so a new copy cannot hide the removal of an old one. r14 (D-037, user request): the carousel's 'Previous supporters'/'Next supporters' labels and aria-roledescription 'carousel' were removed with the carousel. r21 (D-044, user request): the hero location line 'Prince George, British Columbia' was removed from the home region; the footer keeps its 'Hart Highlands Winter Club Prince George, British Columbia' line.",
+ "_about": "Pre-change copy baseline captured 2026-12-02 from the running pre-redesign build (browser DOM at 1440px). The `counts` regions map each string to the number of elements whose normalised text equals it exactly, counting the innermost element only. Normalisation uses textContent, never innerText (innerText would apply the CSS text-transform): <br> counts as a space, whitespace is collapsed and trimmed, matching is case-sensitive. After the redesign, each count in each region and state must be >= the baseline. Header states: default, Plan-your-visit dropdown open, The-hill dropdown open, mobile menu open (each state is checked separately). Exclusions, each covered elsewhere: (a) D-013 exception 1, the 'HART SKI HILL' text span replaced by the logo image; (b) the old carousel's dynamic status 'x–y of N' (the carousel was replaced by the logo strip in r14, D-037); (c) 'Clear filters' and the '0 pages' and '1 page' counts (AC-009c); 'Page content could not be loaded.' and 'Reload this page' (AC-007c); (d) directory page-link titles, which come from catalog data (AC-014k manifest, AC-009). The group names are counted twice in directoryLabels: once for the filter button and once for the section h2; (e) sponsor logo alts (AC-006g); (f) empty decorative alts; (g) 'Open menu' and 'Close menu' (AC-008c); 'Search all pages' (AC-008d). Documented additions: `additions` lists strings that a spec requirement adds to a region. For those strings the assertion is count >= baseline + addition, so a new copy cannot hide the removal of an old one. r14 (D-037, user request): the carousel's 'Previous supporters'/'Next supporters' labels and aria-roledescription 'carousel' were removed with the carousel. r21 (D-044, user request): the hero location line 'Prince George, British Columbia' was removed from the home region; the footer keeps its 'Hart Highlands Winter Club Prince George, British Columbia' line. r25 (D-053, user request: redesign without stock icons, drawn artwork or repeated blocks): the home region drops the hero 'Plan your visit' button, the 'Visitor guide' label, 'View hill hours', the Tickets & passes card and its line, the club label 'Hart Highlands Winter Club' and the three facts (the facts and the club name now open About the club, checked in polish.test.jsx); headings lose their trailing full stop ('Plan your day', 'Our supporters', 'Tickets & passes', 'All pages'); the directory banner drops its 'Hart Ski Hill' label; the club logo image leaves the home page.",
  "counts": {
   "header": {
    "Plan your visit": 1,
@@ -48,21 +48,12 @@
   "home": {
    "Ride the Hart.": 1,
    "Your community ski and snowboard hill, just 15 minutes from downtown Prince George.": 1,
-   "Plan your visit": 1,
    "Hill hours": 1,
-   "22+ acres of terrain": 1,
-   "15 minutes from downtown": 1,
-   "Community run": 1,
-   "Visitor guide": 1,
-   "Plan your day.": 1,
-   "View hill hours": 1,
    "Tickets & passes": 1,
-   "Day tickets, night skiing and season passes.": 1,
    "Snow school": 1,
    "Ski and snowboard lessons for every level.": 1,
    "Equipment rentals": 1,
    "Find your size and reserve your gear.": 1,
-   "Hart Highlands Winter Club": 1,
    "A hill built by a community.": 1,
    "For 57 years, the Hart Highlands Winter Club has brought winter fun to Prince George. Our not-for-profit hill has ski and snowboard trails, a terrain park, and a snow school for all ages.": 1,
    "About the club": 1,
@@ -70,8 +61,11 @@
    "Events at the Hart": 1,
    "Memorial Park": 1,
    "Get directions": 1,
-   "Our supporters.": 1,
-   "Sponsor archive": 1
+   "Sponsor archive": 1,
+   "Plan your day": 1,
+   "Our supporters": 1,
+   "Day tickets": 1,
+   "All rates & season passes": 1
   },
   "skip": {
    "Skip to content": 1
@@ -79,7 +73,7 @@
   "ratesBanner": {
    "Home": 1,
    "Visitor guide": 1,
-   "Tickets & passes.": 1
+   "Tickets & passes": 1
   },
   "ratesAside": {
    "At the hill": 1,
@@ -94,8 +88,7 @@
    "Hart Ski Hill, Prince George": 1
   },
   "directoryBanner": {
-   "Hart Ski Hill": 1,
-   "All pages.": 1
+   "All pages": 1
   },
   "directoryLabels": {
    "Search site pages": 1,
@@ -113,8 +106,7 @@
  },
  "alts": {
   "home": [
-   "Skiers at the tow below the snow-covered evergreens at Hart Ski Hill",
-   "Hart Ski Hill"
+   "Skiers at the tow below the snow-covered evergreens at Hart Ski Hill"
   ],
   "photosFigure": [
    "Skiers lining up at the tow at Hart Ski Hill"
@@ -155,9 +147,7 @@
   "notFound": "main"
  },
  "additions": {
-  "home": {
-   "Tickets & passes": 1
-  }
+  "home": {}
  },
  "roleDescriptions": {
   "home": {}

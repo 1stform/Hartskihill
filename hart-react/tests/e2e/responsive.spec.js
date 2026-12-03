@@ -5,7 +5,7 @@ import { open, WIDTHS } from "./helpers";
 const REFLOW_WIDTHS = [320, ...WIDTHS];
 
 test.describe("no sideways scrolling (AC-010a)", () => {
-  for (const path of ["/", "/rates.html", "/reciprocals.html", "/all-pages.html"]) {
+  for (const path of ["/", "/rates", "/reciprocals", "/all-pages"]) {
     for (const width of REFLOW_WIDTHS) {
       test(`${path} at ${width}px`, async ({ page }) => {
         await open(page, path, width);
@@ -21,14 +21,14 @@ test.describe("menu button below the breakpoint (AC-010b)", () => {
     test(`uses the menu button at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
       await expect(page.locator(".mobile-switch")).toBeVisible();
-      await expect(page.locator('#main-nav a[href="/snow-school.html"]')).toBeHidden();
+      await expect(page.locator('#main-nav a[href="/snow-school"]')).toBeHidden();
       await page.click(".mobile-switch");
-      await expect(page.locator('#main-nav a[href="/snow-school.html"]')).toBeVisible();
+      await expect(page.locator('#main-nav a[href="/snow-school"]')).toBeVisible();
     });
   }
   test("shows the nav at 1440px", async ({ page }) => {
     await open(page, "/", 1440);
     await expect(page.locator(".mobile-switch")).toBeHidden();
-    await expect(page.locator('#main-nav a[href="/snow-school.html"]')).toBeVisible();
+    await expect(page.locator('#main-nav a[href="/snow-school"]')).toBeVisible();
   });
 });
