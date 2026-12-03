@@ -103,7 +103,6 @@ test.describe("type (AC-003d–f)", () => {
     await open(page, "/");
     await check("h1", "headline");
     await check("#plan-title", "headline");
-    await check(".hero .location", "label");
     await check(".plan-section .kicker", "label");
     await check(".club .kicker", "label");
     await check('.main-nav > a[href="/snow-school.html"]', "label");

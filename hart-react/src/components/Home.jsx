@@ -74,10 +74,6 @@ export default function Home({ dayRates = getDayRates() }) {
     <>
       <section className="hero on-night" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="location label">
-            <MapPin size={16} aria-hidden="true" />
-            Prince George, British Columbia
-          </p>
           <h1 id="hero-title">
             Ride the
             <br />

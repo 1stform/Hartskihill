@@ -12,7 +12,7 @@ describe("hero (AC-004a, AC-006a)", () => {
     const hero = container.querySelector("section.hero");
     expect(hero.classList.contains("on-night")).toBe(true);
     const copy = hero.querySelector(".hero-copy");
-    for (const selector of [".location.label", "h1", ".hero-intro", ".hero-actions"])
+    for (const selector of ["h1", ".hero-intro", ".hero-actions"])
       expect(copy.querySelector(selector), selector).not.toBeNull();
     const photo = hero.querySelector(".hero-photo img");
     expect(photo.getAttribute("src")).toBe("/media/hart-winter.webp");
@@ -21,6 +21,9 @@ describe("hero (AC-004a, AC-006a)", () => {
     expect(trees).not.toBeNull();
     expect(trees.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector("clipPath")).toBeNull();
+    // The location line above the headline was removed at the user's request (D-044).
+    expect(hero.querySelector(".location")).toBeNull();
+    expect(hero.textContent).not.toContain("Prince George, British Columbia");
   });
   it("has one h1 and the three hero links", () => {
     const { container } = render(<Home />);

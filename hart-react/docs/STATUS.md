@@ -493,6 +493,38 @@ All 16 requirements are VERIFIED. What the auditor checked:
 | NB-AJ6 | The suite times out on an overloaded machine (12 workers, outside load) | Information only. Reliable at default workers |
 | NB-AJ7 | "hover-capable pointers" is faithful to SPEC-016 | Recorded |
 
+Committed: 4afb2ba.
+
+## Change D-044: hero location line removed (user request)
+
+The user asked to "remove this" for the hero's "Prince George, British Columbia" line. It is removed, along with its CSS. Recorded in SPEC r9 and PLANS r21; AC-003d, AC-004a and the AC-014m fixture are updated; SPEC-003, 004, 006 and 014 are reopened.
+
+Clean gate (Home.jsx 699cc7e17379…, style.css 7b449ea59958…, template-copy.json 1d7827ef3773…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 141 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 119 passed |
+
+### Audit 20 (gate 6 for D-044): FAIL, documentation only
+
+The code, tests and fixture were approved. The auditor tried three mutations (footer line removed, hero line restored, h1 changed) and the tests caught each one.
+
+| ID | Finding | Resolution |
+|---|---|---|
+| PG-AK01 | PLANS M1 Home deliverable and D-013 still required the hero location line | PLANS §7 bullet and copy-exception note updated; D-013 marked as amended by D-037 and D-044 |
+| NB-AK1 | D-040 mentions the location label | Annotated "later removed by D-044" |
+| NB-AK2 | h1 spacing as first child | No criterion; geometry and axe pass |
+| NB-AK3 | Fixture `_about` wording | Amendment recorded at the end; accepted |
+
+`npm test` re-run after the doc fixes: 141 passed. There were no code changes, so the e2e evidence (119 passed) stands.
+
+### Audit 21 (re-audit of D-044): PASS
+
+PG-AK01 is resolved, and all 16 requirements are VERIFIED. NB-AL1 (refresh the TRACEABILITY intro and STATUS) is done.
+
 ## Open findings
 
-None. The project is complete.
+None.

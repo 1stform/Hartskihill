@@ -2,7 +2,9 @@
 
 Spec: `docs/SPEC.md`. Traceability: `docs/TRACEABILITY.md`. Status: `docs/STATUS.md`. Decisions: `docs/DECISIONS.md`.
 
-Revision 20 (2026-12-02). Change log r20 (D-043):
+Revision 21 (2026-12-02). Change log r21: user-requested removal of the hero location line (SPEC r9, D-044). AC-003d, AC-004a and the AC-014m fixture are updated. The M1 Home deliverable and its copy-exception note now match (audit PG-AK01).
+
+Change log r20 (D-043):
 - AC-016c adds a touch-screen clause
 - the hover pause is limited to hover-capable pointers
 - the compact header applies at ≤ 360 px
@@ -97,13 +99,13 @@ Deliverables:
    - Header actions: search link; "Tickets & passes" button (Hart blue fill, night text); mobile menu (breakpoint D-008)
    - Footer (class `on-night`): night ground with the kit primary night logo `img[src="/brand/hart-ski-hill-primary-night.svg"]` in the same kind of link; Visit links (rates, hours, rentals, all pages), address, phone, contact, Instagram and Facebook links
    - Every lucide icon gets `aria-hidden="true"`
-7. Home (all existing copy is kept verbatim, except the changes listed in D-013):
+7. Home (all existing copy is kept verbatim, except the changes listed in D-013 and the user-requested removals in D-037 (carousel controls) and D-044 (hero location line)):
    - (r17/r18, D-040/D-041) Split hero:
      - The copy is on a solid night ground (`.hero.on-night`)
      - `hart-winter.webp` (keeping `fetchPriority="high"`) fills the other column, capped at min(54%, 880px), from the header to the window edge with `object-fit: cover`. At ≤ 800 px it comes first, full width, in a 4:5 frame (max 70svh)
      - The kit spruce (Treeline tile, ending before tree 6, in Hart blue) rise from the foot of the night column, in a zone the copy reserves
      - The single load animation `hart-rise` is a fade and scale, disabled under reduced motion
-   - The h1 "Ride the Hart." (the kit tagline) in Montserrat Bold, the location line as a capital label, and the intro "Your community ski and snowboard hill, just 15 minutes from downtown Prince George."
+   - The h1 "Ride the Hart." (the kit tagline) in Montserrat Bold and the intro "Your community ski and snowboard hill, just 15 minutes from downtown Prince George."
    - Hero links: "Tickets & passes" (`/rates.html`, new per SPEC-006), "Plan your visit" (`#plan`, kept) and "Hill hours" (`/hours.html`, kept)
    - Fact strip with the existing facts: "22+ acres of terrain", "15 minutes from downtown", "Community run"
    - Day-ticket strip (class `on-night`) from `getDayRates()` in `src/rates.js` (D-010): night ground, with labels (`.rate-label`, names) and prices (`.rate-price`) in Open Sans Bold
@@ -123,10 +125,10 @@ Acceptance criteria (binary, with the verifying test):
 | AC-003a | `main.jsx` font imports all start with `@fontsource/montserrat/` or `@fontsource/open-sans/` | tests/unit/brand-source.test.js | npm test |
 | AC-003b | `package.json` has no `barlow-condensed`, `dm-sans`, `saira` or `public-sans` dependency, and has `@fontsource/montserrat` and `@fontsource/open-sans` | tests/unit/brand-source.test.js | npm test |
 | AC-003c | A case-insensitive search of `src/**` and `index.html` finds no "Barlow", "DM Sans", "Saira" or "Public Sans" | tests/unit/brand-source.test.js | npm test |
-| AC-003d | In the browser, the h1 on `/` and on `/rates.html` and a sampled h2 on each (Home "Plan your day.", rates first content h2) have computed font-family starting with "Montserrat" (quotes stripped), weight 700, style normal, and letter-spacing within 0.2px of −0.01 × font-size. Label elements (the hero location line, the "Visitor guide" and "Hart Highlands Winter Club" kickers, and the header nav "Snow school" link) have Montserrat 700, text-transform uppercase, and letter-spacing within 0.2px of 0.06 × font-size | tests/e2e/brand.spec.js | npm run test:e2e |
+| AC-003d | In the browser, the h1 on `/` and on `/rates.html` and a sampled h2 on each (Home "Plan your day.", rates first content h2) have computed font-family starting with "Montserrat" (quotes stripped), weight 700, style normal, and letter-spacing within 0.2px of −0.01 × font-size. Label elements (the "Visitor guide" and "Hart Highlands Winter Club" kickers and the header nav "Snow school" link; the hero location line was removed in r21, D-044) have Montserrat 700, text-transform uppercase, and letter-spacing within 0.2px of 0.06 × font-size | tests/e2e/brand.spec.js | npm run test:e2e |
 | AC-003e | In the browser:<br>• a `p` inside `main` has computed font-family starting with "Open Sans" and weight 400<br>• on `/`, the strip has ≥ 5 `.rate-label` and ≥ 10 `.rate-price`, all Open Sans 700<br>• on `/rates.html`, every `td` or `th` whose text matches the price pattern has class `figure` (≥ 30 such cells), and the first non-empty `td`/`th` of every `tbody` row has class `name-cell` (≥ 9)<br>• on `/hours.html`, every `td` or `th` whose text matches the time pattern has class `figure` (≥ 20), and the first non-empty `td`/`th` of every `tbody` row has class `name-cell` (≥ 8)<br>• all `.figure` and `.name-cell` elements are Open Sans 700<br>• on `/reciprocals.html`, every non-empty `.orphan-tbody strong` hill name (≥ 50; rendered from the content's `tbody`, D-035) computes Open Sans 700 (D-032) | tests/e2e/brand.spec.js | npm run test:e2e |
 | AC-003f | After `document.fonts.ready` on `/`, `[...document.fonts]` contains loaded FontFaces for Montserrat 700 and Open Sans 400 and 700. Same-origin `.woff2` responses return 200, and no request goes to fonts.googleapis.com or fonts.gstatic.com | tests/e2e/brand.spec.js | npm run test:e2e |
-| AC-004a | Home renders `section.hero.on-night` containing `.hero-copy` (with `.location.label`, `h1`, `.hero-intro` and `.hero-actions`) and `.hero-photo img` (`/media/hart-winter.webp`, outside the copy). `.hero-copy` holds an aria-hidden `.pattern-layer.hero-trees`. No `clipPath` is rendered (D-040) | tests/unit/home.test.jsx | npm test |
+| AC-004a | Home renders `section.hero.on-night` containing `.hero-copy` (with `h1`, `.hero-intro` and `.hero-actions`, and no location line since r21) and `.hero-photo img` (`/media/hart-winter.webp`, outside the copy). `.hero-copy` holds an aria-hidden `.pattern-layer.hero-trees`. No `clipPath` is rendered (D-040) | tests/unit/home.test.jsx | npm test |
 | AC-004c2 | In the browser at 375 and 1440 px, `document.elementFromPoint` at the centre of each hero CTA ("Tickets & passes", "Hill hours") returns that link or one of its descendants, so no overlay intercepts clicks | tests/e2e/brand.spec.js | npm run test:e2e |
 | AC-004b | In the browser:<br>• At 1440 × 900 the hero photo's top is within 2 px of the header's bottom, its right edge within 1 px of the viewport edge, and its bottom within 1 px of the hero's bottom. Computed with object-fit: cover, it shows ≥ 75% of the photo's height and ≥ 90% of its width, with `clip-path: none`<br>• At 375 px the photo's top is within 2 px of the header's bottom, its left edge within 1 px of 0, its width within 1 px of the viewport (full width), it sits above the h1, and it shows ≥ 80% of the photo's height<br>• Both widths compute `object-fit: cover` | tests/e2e/brand.spec.js | npm run test:e2e |
 | AC-004c | `MOUNTAIN_PATH` equals the `d` attribute in brand.json `symbol.markup`, `MOUNTAIN_OFFSET` equals that markup's `transform`, and `MOUNTAIN_VIEWBOX` equals brand.json `symbol.viewBox` joined by spaces | tests/unit/brand-source.test.js | npm test |

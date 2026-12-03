@@ -347,12 +347,6 @@ h3 {
   padding-left: max(24px, (100vw - 1240px) / 2);
   padding-right: clamp(28px, 5vw, 72px);
 }
-.on-night .location {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--sky);
-}
 .hero h1 {
   margin: 20px 0 22px;
   font-size: clamp(3.2rem, 6.6vw, 6.2rem);

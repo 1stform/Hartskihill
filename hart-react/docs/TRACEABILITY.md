@@ -2,7 +2,7 @@
 
 Acceptance criteria and test files are defined in `docs/PLANS.md`.
 
-SPEC-005, SPEC-006 and SPEC-011 were VERIFIED at the M1 audit. They were reopened to IMPLEMENTED after r13/r14 and returned to VERIFIED at Audit 16 (M2 completion and final project: PASS). SPEC-004, SPEC-005, SPEC-010, SPEC-011, SPEC-013, SPEC-015 and SPEC-016 were reopened for the user-requested hero redesign and Pause-button removal (D-040 to D-042). They returned to VERIFIED at Audit 18 (PASS), which also re-checked SPEC-002, 006, 008 and 014. All 16 requirements were VERIFIED at Audit 18 (commit 79a2bf6). SPEC-002, 004, 008, 010 and 016 were reopened for D-043 and returned to VERIFIED at Audit 19 (PASS). All 16 requirements are VERIFIED.
+SPEC-005, SPEC-006 and SPEC-011 were VERIFIED at the M1 audit. They were reopened to IMPLEMENTED after r13/r14 and returned to VERIFIED at Audit 16 (M2 completion and final project: PASS). SPEC-004, SPEC-005, SPEC-010, SPEC-011, SPEC-013, SPEC-015 and SPEC-016 were reopened for the user-requested hero redesign and Pause-button removal (D-040 to D-042). They returned to VERIFIED at Audit 18 (PASS), which also re-checked SPEC-002, 006, 008 and 014. All 16 requirements were VERIFIED at Audit 18 (commit 79a2bf6). SPEC-002, 004, 008, 010 and 016 were reopened for D-043 and returned to VERIFIED at Audit 19 (PASS). SPEC-003, 004, 006 and 014 were reopened for D-044 (hero location line removed) and returned to VERIFIED at Audit 21 (PASS). All 16 requirements are VERIFIED.
 
 | Requirement ID | Source | Mandatory | Milestone | Acceptance criterion | Implementation evidence | Test evidence | Verification command | Status |
 |---|---|---:|---|---|---|---|---|---|
