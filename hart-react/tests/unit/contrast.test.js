@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { CONTRAST_PAIRS, TOKENS } from "../../src/tokens";
+import path from "node:path";
 import { contrast, rootVars, rules, splitRoot } from "../helpers/css";
+
+// Every .js and .jsx file under src, except archived content.
+function sourceFiles(dir = "src") {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) return full.includes("content") ? [] : sourceFiles(full);
+    return /\.(js|jsx)$/.test(e.name) ? [full] : [];
+  });
+}
 
 const brand = JSON.parse(fs.readFileSync("brand/brand.json", "utf8"));
 const KIT = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white" };
@@ -54,9 +64,9 @@ describe("no stray colours (AC-005b)", () => {
     expect(rest).not.toMatch(/#[0-9a-f]{3,8}\b/i);
     expect(rest).not.toMatch(/\b(rgba?|hsla?)\(/i);
   });
-  it("uses no inline colour styles in components", () => {
-    for (const file of fs.readdirSync("src/components")) {
-      const text = fs.readFileSync("src/components/" + file, "utf8");
+  it("uses no inline colour styles in src (components and pages)", () => {
+    for (const file of sourceFiles()) {
+      const text = fs.readFileSync(file, "utf8");
       expect(text, file).not.toMatch(/style=\{\{[^}]*(#[0-9a-f]{3,8}|rgb|hsl)/i);
     }
   });
@@ -77,10 +87,21 @@ describe("kit colour rules (AC-015c, static part)", () => {
       );
     expect(offenders.map((r) => r.selector)).toEqual([]);
   });
-  it("puts .on-night on exactly the hero, footer, club and day-ticket strip", () => {
-    const uses = fs.readdirSync("src/components").flatMap((f) =>
-      [...fs.readFileSync("src/components/" + f, "utf8").matchAll(/className="([^"]*\bon-night\b[^"]*)"/g)].map((m) => m[1]),
+  it("puts .on-night on exactly the hero, footer, club, day-ticket strip and CTA panels", () => {
+    // Every string literal in src that mentions on-night, however it is written.
+    // The three CTA-panel literals are in src/pages/models.js (rates, snow
+    // school, contact); the AC-017e DOM check covers the panels at runtime.
+    const uses = sourceFiles().flatMap((file) =>
+      [...fs.readFileSync(file, "utf8").matchAll(/["'`]([^"'`\n]*\bon-night\b[^"'`\n]*)["'`]/g)].map((m) => m[1]),
     );
-    expect(uses.sort()).toEqual(["club on-night pattern-night-run", "day-rates on-night", "hero on-night", "site-footer on-night"]);
+    expect(uses.sort()).toEqual([
+      "club on-night pattern-night-run",
+      "cta-panel on-night",
+      "cta-panel on-night",
+      "cta-panel on-night",
+      "day-rates on-night",
+      "hero on-night",
+      "site-footer on-night",
+    ]);
   });
 });

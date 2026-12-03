@@ -108,7 +108,7 @@ test.describe("type (AC-003d–f)", () => {
     await check('.main-nav > a[href="/snow-school.html"]', "label");
     await open(page, "/rates.html");
     await check("h1", "headline");
-    await check(".page-copy h2", "headline");
+    await check("article h2", "headline");
   });
 
   test("text, prices, times and names", async ({ page }) => {
@@ -391,7 +391,7 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
       ".local-links a",
       ".motion-toggle",
     ];
-    for (const selector of targets) {
+    const check = async (selector) => {
       await page.focus(selector);
       const ring = await page.$eval(selector, (el) => {
         const cs = getComputedStyle(el);
@@ -404,7 +404,17 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
       expect(ring.style, selector).not.toBe("none");
       expect(ring.width, selector).toBeGreaterThanOrEqual(2);
       expect(ring.ratio, selector).toBeGreaterThanOrEqual(3);
-    }
+    };
+    for (const selector of targets) await check(selector);
+    // M3 grounds: a link in a night CTA panel, and a link on a contact card.
+    await open(page, "/rates.html");
+    await installHelpers(page);
+    await page.keyboard.press("Tab");
+    await check(".cta-panel a");
+    await open(page, "/contact.html");
+    await installHelpers(page);
+    await page.keyboard.press("Tab");
+    await check(".contact-card a");
   });
   test("reduced motion stops animation and smooth scrolling", async ({ browser }) => {
     const still = await browser.newPage({ reducedMotion: "reduce" });

@@ -2,6 +2,8 @@ import { createElement, useEffect, useState } from "react";
 import { ChevronRight, Mountain as MountainIcon, Search } from "lucide-react";
 import { Mountain, PatternLayer } from "./Mountain";
 import { groups, pages, pathFor } from "../site";
+import { customModelFor } from "../pages";
+import CustomPage from "../pages/CustomPage";
 
 const contentFiles = import.meta.glob("../content/pages/*.json", {
   import: "default",
@@ -20,15 +22,23 @@ const isCell = (node) => node && (node.tag === "td" || node.tag === "th");
 const TABLE_PARTS = ["thead", "tbody", "tr", "td", "th"];
 const cellText = (node) => plainText(node).replace(/\s+/g, " ").trim();
 
-function ContentNode({ node, ctx = {} }) {
+// Renders one archived content node. `ctx.decorate(node)` may return an extra
+// class name for a node (custom layouts use it, e.g. closed hours rows); it
+// never changes text, links or images.
+export function ContentNode({ node, ctx = {} }) {
   if (typeof node === "string") return node;
   const { tag, children = [], kind, ...attrs } = node;
+  const extra = ctx.decorate?.(node);
   const inTable = ctx.inTable || tag === "table";
   if (TABLE_PARTS.includes(tag) && !inTable) {
     // Orphan table parts carry no attributes in the archive (checked by
     // tests/unit/pages.test.jsx), so only their children need rendering.
     const contents = children.map((child, i) => (
-      <ContentNode key={i} node={child} ctx={{ inLink: ctx.inLink }} />
+      <ContentNode
+        key={i}
+        node={child}
+        ctx={{ inLink: ctx.inLink, decorate: ctx.decorate }}
+      />
     ));
     return <div className={"orphan-" + tag}>{contents}</div>;
   }
@@ -46,6 +56,7 @@ function ContentNode({ node, ctx = {} }) {
         inTable,
         inBody: tag === "tbody" || (ctx.inBody && tag !== "thead"),
         nameCell: i === nameIndex,
+        decorate: ctx.decorate,
       }}
     />
   ));
@@ -94,6 +105,7 @@ function ContentNode({ node, ctx = {} }) {
     case "th": {
       const classes = [
         kind,
+        extra,
         FIGURE.test(cellText(node)) && "figure",
         ctx.nameCell && "name-cell",
       ].filter(Boolean);
@@ -104,7 +116,14 @@ function ContentNode({ node, ctx = {} }) {
       );
     }
     default:
-      return createElement(tag, { ...attrs, className: kind }, contents);
+      return createElement(
+        tag,
+        {
+          ...attrs,
+          className: [kind, extra].filter(Boolean).join(" ") || undefined,
+        },
+        contents,
+      );
   }
 }
 // One banner for every interior route. `group` renders the breadcrumb;
@@ -160,7 +179,11 @@ export function ContentPage({ page, load = loadPage }) {
     let active = true;
     load(page.key)
       .then((nodes) => {
-        if (active) setBlocks(nodes);
+        if (!active) return;
+        // Content must be a list of nodes; anything else is a load failure
+        // (D-047), never an endless "Loading" or a render error.
+        if (Array.isArray(nodes)) setBlocks(nodes);
+        else setFailed(true);
       })
       .catch(() => {
         if (active) setFailed(true);
@@ -186,50 +209,55 @@ export function ContentPage({ page, load = loadPage }) {
           "contact",
         ]
       : ["about", "events", "memorial-park", "news", "contact"];
+  const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
   return (
     <>
       <PageBanner title={page.title} group={page.group} />
-      <div className="wrap interior">
-        <article className={"page-copy page-" + page.key.split("/")[0]}>
-          {page.heading &&
-            ![
-              "news",
-              "events",
-              "rentals",
-              "rates",
-              "photos",
-              "about",
-              "snow-school",
-              "hours",
-              "reciprocals",
-              "contact",
-              "events1",
-              "index",
-            ].includes(page.key) &&
-            !page.key.startsWith("news/") &&
-            page.heading.toLowerCase() !== page.title.toLowerCase() && (
-              <h2>{page.heading}</h2>
+      <div className={model ? "wrap interior is-custom" : "wrap interior"}>
+        {model ? (
+          <CustomPage pageKey={page.key} model={model} />
+        ) : (
+          <article className={"page-copy page-" + page.key.split("/")[0]}>
+            {page.heading &&
+              ![
+                "news",
+                "events",
+                "rentals",
+                "rates",
+                "photos",
+                "about",
+                "snow-school",
+                "hours",
+                "reciprocals",
+                "contact",
+                "events1",
+                "index",
+              ].includes(page.key) &&
+              !page.key.startsWith("news/") &&
+              page.heading.toLowerCase() !== page.title.toLowerCase() && (
+                <h2>{page.heading}</h2>
+              )}
+            {failed ? (
+              <p>
+                Page content could not be loaded.{" "}
+                <a href={location.href}>Reload this page</a>.
+              </p>
+            ) : !blocks ? (
+              <p role="status">Loading page…</p>
+            ) : (
+              blocks.map((node, i) => <ContentNode key={i} node={node} />)
             )}
-          {failed ? (
-            <p>
-              Page content could not be loaded.{" "}
-              <a href={location.href}>Reload this page</a>.
-            </p>
-          ) : !blocks ? (
-            <p role="status">Loading page…</p>
-          ) : (
-            blocks.map((node, i) => <ContentNode key={i} node={node} />)
-          )}
-          {page.key === "photos" && (
-            <figure className="hill-photo">
-              <img
-                src="/media/hart-winter.webp"
-                alt="Skiers lining up at the tow at Hart Ski Hill"
-              />
-              <figcaption>Hart Ski Hill, Prince George</figcaption>
-            </figure>
-          )}
-        </article>
+            {page.key === "photos" && (
+              <figure className="hill-photo">
+                <img
+                  src="/media/hart-winter.webp"
+                  alt="Skiers lining up at the tow at Hart Ski Hill"
+                />
+                <figcaption>Hart Ski Hill, Prince George</figcaption>
+              </figure>
+            )}
+          </article>
+        )}
         <aside className="page-aside">
           <MountainIcon size={27} aria-hidden="true" />
           <h2>At the hill</h2>

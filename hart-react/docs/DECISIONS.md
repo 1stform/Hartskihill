@@ -141,3 +141,22 @@
   - The footer line "Hart Highlands Winter Club / Prince George, British Columbia" is unchanged, so the location still appears on every page
   - AC-003d no longer samples the hero location label. It still checks the two kickers and the nav label
   - AC-004a no longer lists `.location.label` in the hero copy, and the unit test asserts the line is gone
+- D-045 (2026-12-02, user request): The user said "all pages are supposed to be vite react not only the home page". All 44 pages already rendered in the React app, so I explained this and asked what they wanted. They chose "Redesign inner pages (Recommended)": custom React layouts for the eight main pages, built from current content, with the news and sponsor archives on the template. This is M3 (SPEC-017).
+  - **Single source.** Models read the existing content JSON at runtime, so nothing is retyped and SPEC-014 (unchanged copy) holds. AC-017b proves that no text, link or image is lost.
+  - **Fallback.** If content changes shape and a model returns `null`, the page falls back to the generic template instead of breaking.
+  - **Kept as real tables.** Rates and hours stay real `<table>`s, the right semantics for prices and times, inside custom layouts.
+  - **Pages that stay on the template.** Besides the 25 news and sponsor archive pages, these 10 stay on the template: 2627-rates, canfor-rates, northwood-rates, reciprocals, pre-book-equipment, photos, auction, nbc-freestyle, covid-19-safety-plan and events1. They are outside the eight pages the user chose; the user is told and offered more.
+- D-046 (plan audit 22, PG-AM02 to PG-AM06): M3 layouts are order-preserving projections of the source content. They render the original nodes, in order, through `ContentNode`, and only wrap them. They add no text and no aria-labels, and unknown nodes render generically in place. This makes an exact sequence test possible: the rendered text nodes, links, images and ids must equal the source's. That catches drops, edits, swaps and additions ("$39" inside "$399", repeated "closed"), which a substring test could not. Pass cards that would have repeated the price table are dropped, because duplicating prices adds risk without adding information.
+- D-047 (plan audit 23, PG-AN02 and N-AN10):
+  - **ContentPage guard.** The generic page treats a load that resolves to anything other than an array as a failure. It shows the existing AC-007c state ("Page content could not be loaded" with "Reload this page") instead of loading forever (`null`) or throwing during render (`{}`, a string). This is new hardening of the approved generic template. AC-007a and AC-014m are unaffected, because every real page loads an array.
+  - **Night CTA buttons.** Inside a night `.cta-panel`, button links (archive `kind: button`) use the Hart blue `.button-primary` style with night text (5.86:1), so they stand out on night.
+- D-048 (M3 completion audit 25, PG-AP01; tokens extended by audit 26, PG-AQ01): **Fidelity safety net.** After a model builds a layout, `customModelFor` compares the layout's in-order text, link, image (src and alt), video and element-id tokens with the source's (`faithful()` in `src/pages/models.js`). On any difference, such as a drop or a reorder, the page uses the generic template. This makes "never silently lose or reorder content" hold for any future content shape, not only for the shapes each model anticipates. Image-only and link-only lines also count as content now, so they render in place.
+
+  Measured on the drift tests:
+  - all eight pages stay custom with an added image-link line
+  - an extra columns row falls back on rentals, events, contact and memorial-park
+  - a leading heading in a column falls back on rentals, contact and memorial-park
+  - current content is custom on all eight pages
+- D-049 (audit 26, PG-AQ01 and N-AQ1):
+  - **Ids are content.** Element ids are hash-link targets, such as `#comments` in the news pages and `#sizing-guide`, so they count as content. They are part of the safety-net tokens, and an id-only line is not blank, so it renders in place.
+  - **Line wrappers are `div`s.** Custom-layout line wrappers (event rows, contact values, people headings, contributor labels, example lines) are `div`s, not `p`s, so block content inside a line, such as a heading, never produces invalid HTML.

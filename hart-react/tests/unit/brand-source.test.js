@@ -129,7 +129,7 @@ const README_RULES = {
   "Brand system": ["brand/brand.json", "--hart-blue", "--sky", "--frost", "--deep", "--night", "--slate", "--line", "--snow", "Montserrat", "Open Sans", "public/brand/", "Mountain.jsx"],
   "Run locally": [],
   Tests: ["npm test", "npm run test:e2e", "Google Chrome"],
-  "Edit the site": ["src/style.css", "src/tokens.js", "src/content/", "public/media/"],
+  "Edit the site": ["src/style.css", "src/tokens.js", "src/content/", "public/media/", "src/pages/", "fallback"],
 };
 const readmeProblems = (text) => {
   const sections = readmeSections(text);
@@ -148,5 +148,6 @@ describe("README (AC-013)", () => {
     const text = read("README.md");
     expect(readmeProblems(text.replace("--deep", "--dp"))).toEqual(["Brand system: --deep"]);
     expect(readmeProblems(text.replace("## Tests", "### Tests"))).toContain("missing ## Tests");
+    expect(readmeProblems(text.replaceAll("src/pages/", "src/x/"))).toContain("Edit the site: src/pages/");
   });
 });

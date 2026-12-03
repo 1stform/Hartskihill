@@ -72,6 +72,7 @@ rm -rf node_modules dist test-results && npm ci && npm test && npm run build && 
 - **Home page.** The layout and copy live in `src/components/Home.jsx`. The day-ticket prices are read from the rates page by `src/rates.js`, so change prices only in the rates content.
 - **Navigation and footer.** These live in `src/components/Shell.jsx`.
 - **Page records.** The 44 records in `src/content/catalog.json` provide titles, categories and full-text search. Page bodies are editable JSON in `src/content/pages/`. Update the search text when you change a page body.
+- **Custom page layouts.** Eight pages have their own layouts in `src/pages/`: tickets & passes, hours, rentals, snow school, events, contact, about and Memorial Park. Each layout is built at runtime from the page's JSON by its page model in `src/pages/models.js`, so edit those pages' text, prices and dates in the JSON as usual. If a page's JSON changes shape so its model can no longer read it, or the layout would drop or reorder anything, the page shows the generic template as a fallback instead of breaking, with all its content still visible.
 - **Styles.** `src/style.css` contains every style. Change colours only through the tokens in `:root`, and keep `src/tokens.js` in step. The tests check both against the kit.
 - **Media.** Photos, documents, sponsor logos and the Memorial Park video are in `public/media/`.
 - **Production output.** The build goes to `dist/`. Serve it at the root of a static web server. It includes HTML entry points for the archived page URLs and the extensionless news URLs.

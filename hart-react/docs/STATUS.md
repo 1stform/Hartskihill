@@ -525,6 +525,200 @@ The code, tests and fixture were approved. The auditor tried three mutations (fo
 
 PG-AK01 is resolved, and all 16 requirements are VERIFIED. NB-AL1 (refresh the TRACEABILITY intro and STATUS) is done.
 
+Committed: 654a67c.
+
+## M3: custom inner-page layouts (SPEC-017; user request, D-045)
+
+### Audit 22 (M3 plan and readiness): FAIL
+
+| ID | Finding | Resolution (PLANS r23, D-046) |
+|---|---|---|
+| PG-AM01 | Event counts wrong; other counts undefined | Counts fixed from the JSON: 4 months, 23 event rows, 21 dated; 7 board members, 2 committee names; 15 + 15 contributors; snow-school CTA = 3 links, SD57 separate; the paragraph count is replaced by "story column holds the story paragraph" |
+| PG-AM02 | Substring fidelity misses drops, swaps and repeats | Exact in-order sequence test of text nodes, hrefs, images and ids, plus cell-by-cell table checks, plus negative tests (AC-017b); pass cards dropped (D-046); values passed through |
+| PG-AM03 | Runtime source not tested | Injected-JSON mutation test, appended-node test, static literal scan of `src/pages/` (AC-017c) |
+| PG-AM04 | Fallback undefined | Required anchors per page; unknown nodes become generic blocks; malformed-input tests (AC-017d) |
+| PG-AM05 | Hash anchor and video not protected | ids in the sequence test; video attributes; `#sizing-guide` e2e; AC-014h and AC-014j in AC-017g |
+| PG-AM06 | Added copy uncontrolled | No added text or aria-labels; enforced by exact sequence equality and the aria-label allow-list |
+| PG-AM07 | Existing criteria conflicts and test reach | AC-005b, 011c, 011d, 013 and 015c amended in r23; scans cover `src/**/*.jsx`; styles stay in `src/style.css`; link-colour exclusions are the D-027 set; no new price displays (pass cards dropped) |
+| PG-AM08 | README criterion | AC-013 amended (`src/pages/`, "fallback") |
+| N-AM1 | 10 other pages stay on the template | Named in D-045; the user is told |
+| N-AM2 | Wording against the source | Fixed: 2 hour images, unlinked waiver, picture1 and thea.jpg named |
+| N-AM3 | StepList numbering | Source numbers as text, no list numbering |
+| N-AM4 | Contributor pairing | Two lists keeping source order |
+| N-AM5 | `scope` | Preserved by `ContentNode` |
+| N-AM6 | Full axe | Not adopted (archive content headings out of scope); colour contrast kept |
+| N-AM7 to N-AM9 | Commands, touched requirements, change log | Added |
+
+### Audit 23 (M3 plan re-audit): FAIL
+
+| ID | Finding | Resolution (PLANS r24, D-047) |
+|---|---|---|
+| PG-AN01 | AC-013 amendment was claimed but not made. My text replacement silently matched nothing, so the PG-AM08 resolution logged above was untrue at the time | The AC-013 row is now amended (`src/pages/` and "fallback" in Edit the site, plus a negative check); verified by grep |
+| PG-AN02 | AC-017d's page leg was unachievable for non-array input | AC-017d is split. Non-array loads show the AC-007c failure state through the planned ContentPage guard (D-047) |
+| N-AN1 | Rentals example and height image | Placed after the step list |
+| N-AN2 | Memorial order | Source order (photo before the lists); interleaved token check added to AC-017b |
+| N-AN3 | Events line rule | Stated |
+| N-AN4 | Wrappers and emphasis | Stated |
+| N-AN5 | Negative tests | They change the DOM, not the source |
+| N-AN6 | Mutation value | Must occur exactly once, with exact text-node comparison |
+| N-AN7 | Anchor counts | Stated as non-anchors |
+| N-AN8 | Rentals cards | 5 `.info-card` |
+| N-AN9 | `.on-night` reach | DOM converse check in AC-017e |
+| N-AN10 | Buttons on night | `.button-primary` inside CTA panels (D-047) |
+| N-AN11 | Touched list | SPEC-004 and SPEC-012 added |
+| N-AN12 | Traceability | AC-017g added |
+
+### Audit 24 (M3 plan re-audit): PASS
+
+Non-blocking notes, handled in implementation:
+
+| ID | Note | Handling |
+|---|---|---|
+| N-AO1 | AC-003d rates selector `.page-copy h2` | Now `article h2`, with the full check kept (brand.spec.js) |
+| N-AO2 | Link-colour exclusion covers both clauses | custom-pages.spec.js filters `.button` and `.visit-card` before both clauses. CTA buttons keep class `button button-dark` from the renderer, and `.cta-panel .button` restyles them Hart blue with night text |
+| N-AO3 | Guard in a deliverable | Implemented in ContentPage (`Array.isArray`), with tests in AC-017d |
+| N-AO4 | Childless-node fixture | `[{ tag: "p" }]` |
+| N-AO5 | Mutation value not an anchor | The chosen value occurs once, matches no anchor pattern, and `.page-custom` is asserted present |
+| N-AO6 | Memorial markers | `.media-feature`, `.story-column`, 2 `.contributor-list` (15 `li` each) |
+| N-AO7 | Events leading `br` | Not rendered; it ends the previous line |
+| N-AO8 | Scans cover `.js` | The AC-005b and AC-015c scans cover `src/**/*.{js,jsx}`, except archived content |
+
+## M3 implementation (2026-12-02)
+
+Built per PLANS r24:
+- page models (`src/pages/models.js`)
+- the CustomPage renderer and registry
+- ContentPage routing, a decorate hook and the non-array guard
+- custom-page styles in `src/style.css`
+- the README section on custom layouts and the fallback
+
+Found and fixed during implementation:
+- Test helpers: news keys are invalid CSS selectors, and cell text needed text nodes joined with spaces
+- The snow-school booking button overflowed at 320 px; CTA buttons now wrap
+- The contact cards are allowed five across
+- The `.on-night` literal count is 3 (in models.js)
+- The anchor e2e uses a 2 px tolerance for sub-pixel tops
+
+Measured on the eight pages (dev): every count in the layout table matches, and none overflows sideways.
+
+Clean gate (models.js 0a858d145a4b…, CustomPage.jsx 0e3168b6aca2…, index.js 9b9f50d3c11a…, ContentPage.jsx 0ed182d341f1…, style.css 9d044b190218…, custom-pages.test.jsx 91916995b018…, custom-pages.spec.js 288a217f4c58…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 8 files, 255 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 128 passed |
+
+### Audit 25 (M3 completion): FAIL
+
+| ID | Finding | Resolution (PLANS r25, D-048) |
+|---|---|---|
+| PG-AP01 | Models could silently drop or reorder content on drift: extra rows, image-only lines, non-paragraph children, leading siblings | `faithful()` safety net in `customModelFor`: any token difference falls back to the template. Image and link lines count as content. Drift tests for 3 mutations × 8 pages (AC-017h). README sentence corrected |
+| PG-AP02 | AC-017d page leg partly tested | Page-leg tests for every anchor on every page (plus rentals steps) and the array inputs on every page, with text assertions |
+| N-AP1 | try/catch hides model bugs | Tests call `MODELS[key]` directly (no catch) on current content, malformed input and anchor removals, so a throwing model fails them |
+| N-AP2 | Link colours only at 1440 | Accepted; the criterion sets no width |
+| N-AP3 | h2 check vacuous on hours and contact | Accepted; noted in the test |
+| N-AP4 | `kind` replaced | Claimed here as done, but the edit had not landed: my text replacement silently matched nothing, and audit 26 caught it (PG-AQ02). Now merged in models.js for real (`[kind, "event-date"]` and `[kind, "contact-label"]`), with a test. Every scripted edit now asserts that it matched |
+| N-AP5 | Probe as a template | Used for the drift tests |
+
+Clean gate (models.js 9dcc59c1d75f…, index.js a374b8d4e2ba…, custom-pages.test.jsx 0c45363fb500…, README.md 05949a89c7be…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 8 files, 313 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 128 passed |
+
+### Audit 26 (M3 completion re-audit): FAIL
+
+| ID | Finding | Resolution (PLANS r26, D-049) |
+|---|---|---|
+| PG-AQ01 | Safety net ignored ids, so anchors could drop while the page stayed custom | Ids (and image alts) are in the tokens; id-only lines render. Drift tests added for anchors at the end of every `strong` and the start of every paragraph; on fallback, ids are checked in order. **Correction (audit 27, PG-AR01):** the revert check removed both the id token and the `hasMedia` id rule together, and that made 6 tests fail. Removing only the id token made 0 fail at the time, so this row overstated the evidence. See Audit 27 for the fix |
+| PG-AQ02 | N-AP4 record untrue | `kind` merge implemented with a test; the N-AP4 record is corrected above |
+| N-AQ1 | `p` line wrappers produced invalid nesting with block content | Line wrappers are `div`s (D-049). A mid-paragraph heading drift test checks there is no `console.error` |
+| N-AQ2 | img alt not compared | Alt is in the image token |
+| N-AQ3 | Nested link href counted | Noted; both sides count it, so no bypass |
+| N-AQ4 | 285 of 288 probe variants clean | The remaining 3 are fixed above |
+| N-AQ5 | Archive files untracked | Outside scope (D-007) |
+
+Clean gate (models.js 92814cec4524…, style.css 341fe56642c9…, custom-pages.test.jsx 96895ab2a2cc…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 8 files, 338 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 128 passed |
+
+### Audit 27 (M3 completion re-audit): FAIL
+
+| ID | Finding | Resolution (PLANS r27) |
+|---|---|---|
+| PG-AR01 | The id and alt clause of the safety net had no test that failed when it was removed; the PG-AQ01 record overstated the evidence | Added drift cases: an id on every paragraph wrapper, and an id on every `strong`. Added direct `faithful()` tests that reject an id-only difference and an alt-only difference. Mutation-checked in the project, then restored: removing only the id token makes 7 tests fail; removing only the alt part makes 1 test fail. The PG-AQ01 record is corrected above |
+| N-AR1 | `column`, `columns` and `br` are rendered without attributes | The pages.test.jsx attribute guard is extended to `column`, `columns` and `br` (all 44 pages clean) |
+| N-AR2 | Interleaved token list uses src only | Accepted; alt is compared through the `imgs` list |
+| N-AR3, N-AR4 | Carried notes | Noted |
+
+Clean gate (models.js 92814cec4524…, custom-pages.test.jsx 273da82ea39f…, pages.test.jsx 0f4179f11db7…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 8 files, 357 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 128 passed |
+
+### Audit 28 (M3 completion re-audit): FAIL
+
+| ID | Finding | Resolution (PLANS r28) |
+|---|---|---|
+| PG-AS01 | The video and link clauses of `faithful` had no failing test when removed | Every token clause now has a direct test: changed text, lost id, omitted empty link, different href, omitted image, different src, different alt, omitted video, different video src |
+| N-AS1 | "id-only lines render" was not proven | Test: an id-only line keeps rates, rentals, events, contact and memorial-park custom, with `#only-anchor` rendered and full fidelity |
+
+Mutation matrix, run in the project with models.js restored byte-for-byte afterwards (`cmp` OK). Each row removes one clause; the count is the number of failing tests in custom-pages.test.jsx:
+
+| Clause removed | Failing tests |
+|---|---|
+| text token | 8 |
+| link token | 2 |
+| image token | 4 |
+| alt part of the image token | 2 |
+| video token | 2 |
+| id token | 8 |
+| `Boolean(n.id)` in `hasMedia` | 1 |
+
+Clean gate (models.js 92814cec4524… (unchanged since audit 27), custom-pages.test.jsx afdfa68c6d62…):
+
+| Command | Result |
+|---|---|
+| `rm -rf node_modules dist test-results && npm ci` | exit 0 |
+| `npm test` | 8 files, 372 passed |
+| `npm run build` | built |
+| `npm run test:e2e` | 128 passed |
+
+### Audit 29 (M3 completion, gate 6, final project): PASS
+
+All 17 requirements are VERIFIED. The auditor reproduced the mutation matrix exactly, ran 11 further mutations of its own, and repeated the drift probes and the four-command gate from clean.
+
+| ID | Note | Handling |
+|---|---|---|
+| N-AT1 | Image-only and link-only lines counting as content (`hasMedia` media tags) have no regression test; dropping them only forces a lossless fallback | Accepted as non-blocking (fallback is lossless and `faithful` catches it). Candidate follow-up test |
+| N-AT2 | The `customModelFor` catch is an equivalent mutant | Accepted (N-AP1) |
+| N-AT3 | Only contact exercises the split-line path in the N-AS1 test | Accepted; the criterion text is met |
+| N-AT4 | Order and length checks are caught by only 1–2 tests | Accepted; the bar is met |
+
+## Final completion (M3)
+
+All AGENTS.md final conditions are met:
+1. All 17 requirements are VERIFIED.
+2. Milestones M1 (Audit 12), M2 (Audit 16) and M3 (Audit 29) each have a PASS.
+3. The final project audit passed (Audit 29).
+4. The four commands pass from clean: 372 unit, 128 e2e.
+5. No mandatory finding is open.
+6. Implementation, docs, tests and git history agree.
+
 ## Open findings
 
-None.
+None. The project is complete.
