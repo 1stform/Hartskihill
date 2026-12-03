@@ -4,6 +4,13 @@ export { pages };
 // Pages live at clean paths ("/rates", "/news/welcome-jess"). React Router
 // handles every route inside the one app; nothing is copied per page.
 export const pathFor = (key) => (key === "index" ? "/" : "/" + key);
+// The served URL of a file in public/ ("/media/x.png"). Content keeps
+// root paths; this adds the base path when the site runs under a sub-path
+// (GitHub Pages). Other URLs pass through unchanged.
+export const asset = (url) =>
+  typeof url === "string" && url.startsWith("/") && !url.startsWith("//")
+    ? import.meta.env.BASE_URL + url.slice(1)
+    : url;
 // The page key for a URL path. Old ".html" addresses from the previous site
 // map to the same key, and App redirects them to the clean path.
 export function keyFromPath(pathname) {

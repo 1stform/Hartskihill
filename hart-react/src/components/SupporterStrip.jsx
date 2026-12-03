@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import sponsors from "../content/sponsors.json";
+import { asset } from "../site";
 
 // A continuously scrolling row of supporter logos (D-037). The first list is
 // what assistive technology reads; the second is a visual copy that makes the
@@ -23,7 +24,7 @@ function LogoList({ copy }) {
           }
           key={src}
         >
-          <img src={src} alt={copy ? "" : name} decoding="async" />
+          <img src={asset(src)} alt={copy ? "" : name} decoding="async" />
         </li>
       ))}
     </ul>

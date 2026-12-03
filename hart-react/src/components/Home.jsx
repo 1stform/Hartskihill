@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { directions, donate } from "../site";
+import { asset, directions, donate } from "../site";
 import { getDayRates, getFreeRates } from "../rates";
 import { HoursLink } from "./Shell";
 import { club } from "./Club";
@@ -113,7 +113,7 @@ export default function Home({
         {/* The hill stays in view beside the column while it scrolls. */}
         <figure className="hill-view">
           <img
-            src="/media/hart-winter.webp"
+            src={asset("/media/hart-winter.webp")}
             alt="Skiers at the tow below the snow-covered evergreens at Hart Ski Hill"
             fetchPriority="high"
             width="1125"

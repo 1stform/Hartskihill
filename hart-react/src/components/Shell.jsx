@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { directions, keyFromPath, pages, pathFor } from "../site";
+import { asset, directions, keyFromPath, pages, pathFor } from "../site";
 
 const navGroups = [
   {
@@ -30,12 +30,12 @@ const topLevel = ["snow-school", "events", "contact"];
 // shows the mountain alone (`phoneSrc`), which leaves room for the header
 // buttons; the link keeps its name.
 function Brand({ src, phoneSrc, className, width, height }) {
-  const image = <img src={src} alt="" width={width} height={height} />;
+  const image = <img src={asset(src)} alt="" width={width} height={height} />;
   return (
     <Link className={"brand " + className} to="/" aria-label="Hart Ski Hill">
       {phoneSrc ? (
         <picture>
-          <source media="(max-width: 560px)" srcSet={phoneSrc} />
+          <source media="(max-width: 560px)" srcSet={asset(phoneSrc)} />
           {image}
         </picture>
       ) : (

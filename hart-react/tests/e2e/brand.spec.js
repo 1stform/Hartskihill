@@ -277,7 +277,7 @@ test.describe("the hill stays in view (AC-004b, AC-004c2, D-053)", () => {
   }
 });
 
-test.describe("no icons, drawn artwork or patterns (D-053)", () => {
+test.describe("no icons or drawn artwork (D-053)", () => {
   for (const path of ["/", "/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
     for (const width of WIDTHS) {
       test(`${path} at ${width}px`, async ({ page }) => {
@@ -297,6 +297,57 @@ test.describe("no icons, drawn artwork or patterns (D-053)", () => {
       });
     }
   }
+});
+
+test.describe("one pattern, used once (D-054)", () => {
+  for (const path of ["/", "/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
+    for (const width of WIDTHS) {
+      test(`${path} at ${width}px`, async ({ page }) => {
+        await open(page, path, width);
+        const found = await page.evaluate(() => {
+          const painted = (el, pseudo) => getComputedStyle(el, pseudo).backgroundImage !== "none";
+          return [...document.querySelectorAll("body *")]
+            .filter((el) => painted(el, "::before") || painted(el, "::after"))
+            .map((el) => {
+              const band = el.getBoundingClientRect();
+              const strip = getComputedStyle(el, "::after");
+              const height = parseFloat(strip.height);
+              const content = Math.max(...[...el.children].map((c) => c.getBoundingClientRect().bottom));
+              return {
+                onBlue: el.classList.contains("on-blue"),
+                before: painted(el, "::before"),
+                image: /\/pattern\/hart-treeline-snow\.png"\)$/.test(strip.backgroundImage),
+                repeat: strip.backgroundRepeat,
+                position: strip.backgroundPosition,
+                height,
+                // The strip is the last thing in the band; the content ends above it.
+                clearOfContent: content <= band.bottom - height + 0.5,
+                fullWidth: Math.abs(band.width - document.documentElement.clientWidth) <= 1,
+              };
+            });
+        });
+        expect(found).toHaveLength(1);
+        const [strip] = found;
+        expect(strip).toMatchObject({
+          onBlue: true,
+          before: false,
+          image: true,
+          // The trees stand on the band's lower edge and repeat sideways only.
+          repeat: "repeat-x",
+          position: "0% 100%",
+          clearOfContent: true,
+          fullWidth: true,
+        });
+        expect(strip.height).toBeGreaterThanOrEqual(48);
+        expect(strip.height).toBeLessThanOrEqual(128);
+      });
+    }
+  }
+  test("the Treeline artwork loads", async ({ request }) => {
+    const res = await request.get("/pattern/hart-treeline-snow.png");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/png");
+  });
 });
 
 test.describe("colour rules (AC-005d, AC-015c)", () => {

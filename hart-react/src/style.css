@@ -6,7 +6,8 @@
  * Type: one family, Archivo. Headlines are wide, heavy and italic, like the
  * lettering on a ski; text and prices use the normal width.
  * Structure: heavy night rules open a block, hairlines separate its rows.
- * No icons, patterns or drawn artwork: the club logo and photographs only.
+ * No icons: the club logo and photographs only. One pattern, the brand kit's
+ * Treeline, closes each Hart blue band and appears nowhere else.
  */
 :root {
   --hart-blue: #00aeef;
@@ -156,6 +157,17 @@ h4 {
 }
 .on-blue .text-link {
   color: var(--night);
+}
+/* A Hart blue band ends in the kit's Treeline pattern: the tree from the
+   logo, in snow, standing on the band's lower edge. It is a layer of its own
+   under the band's content, so nothing is ever set on top of it. This is the
+   site's one pattern and its one use. */
+.on-blue::after {
+  content: "";
+  display: block;
+  height: clamp(48px, 9vw, 128px);
+  background: url("/pattern/hart-treeline-snow.png") left bottom / auto 100%
+    repeat-x;
 }
 .link-row {
   display: flex;
@@ -738,7 +750,7 @@ h4 {
 }
 
 /* Interior pages open with the title on Hart blue. */
-.page-banner {
+.page-banner > .wrap {
   padding-block: clamp(28px, 4vw, 44px) clamp(30px, 4.5vw, 56px);
 }
 .crumb {

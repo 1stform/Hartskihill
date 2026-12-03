@@ -6,7 +6,7 @@ The Hart Ski Hill website: a single-page Vite + React app with the 44 pages from
 
 The brand kit supplies the colours and the logo. Its definition, `brand/brand.json`, is stored in `brand/` with the kit's `USE.md`, `ARTWORK.md` and font licences. The kit's logo artwork is served unmodified from `public/brand/`.
 
-The site has no icons, no drawn artwork and no patterns (D-053). It is built from four things: the hill's own photograph, the logo, the kit colours and one typeface.
+The site has no icons (D-053). It is built from the hill's own photograph, the logo, the kit colours and one typeface. It has one pattern, the kit's Treeline (the tree from the logo, in snow, on Hart blue), used once per page: a row of trees along the foot of the Hart blue band (D-054). The artwork is `public/pattern/hart-treeline-snow.png`, drawn from the tree and the placements in `brand/brand.json` by `npm run make:treeline` (`scripts/treeline.mjs`).
 
 - **Colours.** These are CSS custom properties in `src/style.css` `:root`, mirrored in `src/tokens.js`:
   - `--hart-blue` (#00AEEF), the logo colour, used as a full field behind every page title and the club statement
@@ -56,6 +56,7 @@ Open the local URL that Vite prints. To check the production build, run `npm run
   - type
   - the home photograph: shown whole, and staying in view while the page scrolls
   - no SVG, background image, mask or card shadow on any page
+  - the Treeline pattern: one per page, at the foot of the Hart blue band, clear of the text
   - axe colour contrast
   - focus rings
   - reduced motion
@@ -81,5 +82,6 @@ rm -rf node_modules dist test-results && npm ci && npm test && npm run build && 
 - **Styles.** `src/style.css` contains every style. Change colours only through the tokens in `:root`, and keep `src/tokens.js` in step. The tests check both against the kit.
 - **Media.** Photos, documents, sponsor logos and the Memorial Park video are in `public/media/`.
 - **Production output.** The build goes to `dist/`, with one HTML file, `dist/index.html`. Serve it at the root of a web server that answers every path with `/index.html` (one rewrite rule, for example `/* /index.html 200` on Netlify or a `rewrites` entry on Vercel), so a visit straight to `/rates` loads the app. `npm run dev` and `npm run preview` already do this.
+- **GitHub Pages.** `.github/workflows/pages.yml` (at the repository root) tests and builds the site on every push to `main` and publishes it to `https://<owner>.github.io/<repo>/`. The build gets that sub-path through `BASE_PATH`; content keeps root paths such as `/media/x.png`, and `asset()` in `src/site.js` adds the base when it renders them. A copy of `index.html` saved as `404.html` lets a visit straight to `/<repo>/rates` load the app. In the repository's settings, set Pages → Source to **GitHub Actions** once.
 
 The local site uses the dates and prices in the archive. Checkout, rental bookings, contact forms, maps and other third-party services open their existing online destinations.

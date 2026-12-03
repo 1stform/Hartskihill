@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { rootVars, splitRoot } from "../helpers/css";
+import { css, rootVars, rules, splitRoot, stripComments } from "../helpers/css";
 
 const brand = JSON.parse(fs.readFileSync("brand/brand.json", "utf8"));
 const read = (file) => fs.readFileSync(file, "utf8");
@@ -76,6 +76,37 @@ describe("no icons or drawn artwork (D-053)", () => {
     expect(rest).not.toMatch(/text-transform\s*:\s*uppercase/);
     expect(rest).not.toMatch(/gradient\(/);
     expect(sourceText()).not.toMatch(/[→↗›»]|&rarr;|&rsaquo;/);
+  });
+});
+
+describe("one pattern, used once (D-054)", () => {
+  const file = "public/pattern/hart-treeline-snow.png";
+  it("is the kit's Treeline: the kit tree at the kit's placements, in snow", async () => {
+    const { treeline, TOP } = await import("../../scripts/treeline.mjs");
+    const field = brand.patterns.find((p) => p.id === "field");
+    const { width, height, markup } = treeline(brand);
+    expect([field.title, field.background, width, height]).toEqual(["Treeline", "blue", 1222, 370]);
+    expect(markup).toContain(`fill="${brand.colours.white}"`);
+    // Six trees, and the same six again one repeat on, so the row has no seam.
+    expect(markup.split(brand.symbols.tree.markup)).toHaveLength(2 * field.place.length + 1);
+    for (const { x, y, scale } of field.place) {
+      expect(markup, `tree at ${x}`).toContain(`translate(${x} ${y - TOP}) scale(${scale})`);
+      expect(markup, `tree at ${x}`).toContain(`translate(${x + width} ${y - TOP}) scale(${scale})`);
+    }
+  });
+  it("ships as one PNG the size of the kit row", () => {
+    expect(files("public/pattern")).toEqual([file]);
+    const png = fs.readFileSync(file);
+    expect(png.subarray(1, 4).toString()).toBe("PNG");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1222, 370]);
+  });
+  it("is the stylesheet's only image, used in one rule, with no gradient", () => {
+    const text = stripComments(css());
+    expect(text.match(/url\(([^)]*)\)/g)).toEqual(['url("/pattern/hart-treeline-snow.png")']);
+    expect(text).not.toMatch(/gradient\(/);
+    const users = rules().filter(({ body }) => body.includes("url("));
+    expect(users.map((r) => r.selector)).toEqual([".on-blue::after"]);
+    expect(sourceText().match(/hart-treeline-snow/g)).toHaveLength(1);
   });
 });
 

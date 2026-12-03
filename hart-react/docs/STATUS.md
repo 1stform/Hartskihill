@@ -727,6 +727,10 @@ A page-by-page review after M4 fixed the problems listed in D-052 (SPEC-019). Th
 
 At the user's request the site was redesigned without icons, SVG, patterns or repeated blocks (SPEC r13, SPEC-020). `npm test` (428 unit), `npm run test:e2e` (184 browser) and `npm run build` pass. This pass was not independently audited (D-050); the reworded requirements are marked IMPLEMENTED in `docs/TRACEABILITY.md`.
 
+## One pattern (2026-12-03, D-054)
+
+The user allowed patterns again, used sparingly, and asked for the brand kit's trees (SPEC r14). One was added: the kit's Treeline along the foot of each Hart blue band, once per page. `npm test` (431 unit) and `npm run test:e2e` (200 browser, which builds the site first) pass. This pass was not independently audited (D-050).
+
 ## Open findings
 
 None. The project is complete.

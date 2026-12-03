@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { groups, pages, pathFor } from "../site";
+import { asset, groups, pages, pathFor } from "../site";
 import { customModelFor } from "../pages";
 import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
@@ -116,6 +116,7 @@ export function ContentNode({ node, ctx = {} }) {
       return (
         <img
           {...attrs}
+          src={asset(attrs.src)}
           className={lightLogos.has(attrs.src) ? "light-logo" : undefined}
           loading="lazy"
           decoding="async"
@@ -125,6 +126,8 @@ export function ContentNode({ node, ctx = {} }) {
       return (
         <video
           {...attrs}
+          src={asset(attrs.src)}
+          poster={asset(attrs.poster)}
           aria-label="Memorial Park film"
           controls
           preload="metadata"
@@ -319,7 +322,7 @@ export function ContentPage({ page, load = loadPage }) {
             {page.key === "photos" && (
               <figure className="hill-photo">
                 <img
-                  src="/media/hart-winter.webp"
+                  src={asset("/media/hart-winter.webp")}
                   alt="Skiers lining up at the tow at Hart Ski Hill"
                 />
                 <figcaption>Hart Ski Hill, Prince George</figcaption>
