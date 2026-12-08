@@ -1,0 +1,118 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f1435364-960.jpg",
+   "files": [
+    "photo-f1435364-500.jpg",
+    "photo-f1435364-960.jpg"
+   ],
+   "id": "f1435364",
+   "alt": "Magic carpet P1179",
+   "by": "EncMstr",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Magic_carpet_P1179.jpeg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f1664646-960.jpg",
+   "files": [
+    "photo-f1664646-500.jpg",
+    "photo-f1664646-960.jpg"
+   ],
+   "id": "f1664646",
+   "alt": "Praeparierte Skipiste Nahaufnahme",
+   "by": "Zefram",
+   "licence": "CC BY 2.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/de/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Praeparierte_Skipiste_Nahaufnahme.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f14897993.jpg",
+   "files": [
+    "photo-f14897993-500.jpg",
+    "photo-f14897993-960.jpg",
+    "photo-f14897993.jpg"
+   ],
+   "id": "f14897993",
+   "alt": "Ski pole",
+   "by": "Paul Carroll from Minneapolis, USA",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ski_pole.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f8381555.jpg",
+   "files": [
+    "photo-f8381555-500.jpg",
+    "photo-f8381555-960.jpg",
+    "photo-f8381555.jpg"
+   ],
+   "id": "f8381555",
+   "alt": "Spruce and snow",
+   "by": "kallerna",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spruce_and_snow.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f14640519.jpg",
+   "files": [
+    "photo-f14640519-500.jpg",
+    "photo-f14640519-960.jpg",
+    "photo-f14640519.jpg"
+   ],
+   "id": "f14640519",
+   "alt": "Children skiing IMG 3920",
+   "by": "Anneli Salo",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Children_skiing_IMG_3920.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f1498312-500.jpg",
+   "files": [
+    "photo-f1498312-500.jpg"
+   ],
+   "id": "f1498312",
+   "alt": "Magic carpet uphill loaded P1437",
+   "by": "EncMstr",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Magic_carpet_uphill_loaded_P1437.jpeg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f116536950-960.jpg",
+   "files": [
+    "photo-f116536950-500.jpg",
+    "photo-f116536950-960.jpg"
+   ],
+   "id": "f116536950",
+   "alt": "SAKIKO enjoyed skiing. (51935415511)",
+   "by": "MIKI Yoshihito from Sapporo City, Hokkaido, Japan",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SAKIKO_enjoyed_skiing._(51935415511).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f37625117-500.jpg",
+   "files": [
+    "photo-f37625117-500.jpg"
+   ],
+   "id": "f37625117",
+   "alt": "Spruces covered in snow, Finland, Kangasala",
+   "by": "Trogain",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spruces_covered_in_snow,_Finland,_Kangasala.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

@@ -15,6 +15,8 @@ function files(dir) {
 }
 const sources = () => [...files("src"), "index.html"].filter((f) => !f.includes("/content/"));
 const sourceText = () => sources().map((f) => read(f)).join("\n");
+// The kit (public/assets, the taste-skill system, D-060) draws the page; these
+// checks cover the app's own source: src/ and index.html.
 
 describe("kit colours (AC-001)", () => {
   it("declares the eight kit colours in :root (AC-001a)", () => {
@@ -30,7 +32,8 @@ describe("kit colours (AC-001)", () => {
   });
   it("sets the theme colour, site icon and a single --ink (AC-001c)", () => {
     const html = read("index.html");
-    expect(html).toMatch(/<meta name="theme-color" content="#00AEEF"/i);
+    // The bar is white (the kit's nav-split, D-060), so the browser's chrome is too.
+    expect(html).toMatch(/<meta name="theme-color" content="#ffffff"/i);
     expect(html).toMatch(/<link rel="icon" href="\/brand\/hart-ski-hill-avatar-blue\.png"/);
     const { rest } = splitRoot();
     expect(rest).not.toMatch(/--ink\s*:/);
@@ -38,24 +41,24 @@ describe("kit colours (AC-001)", () => {
   });
 });
 
-describe("one typeface (AC-003a–c, D-053)", () => {
-  it("imports only Archivo, upright and italic, with its width axis (AC-003a)", () => {
-    const imports = [...read("src/main.jsx").matchAll(/import\s+"(@fontsource[^"]+)"/g)].map((m) => m[1]);
-    expect(imports.sort()).toEqual([
-      "@fontsource-variable/archivo/wdth-italic.css",
-      "@fontsource-variable/archivo/wdth.css",
-    ]);
+describe("the dealt pairing (AC-003a–c, D-060)", () => {
+  it("loads Gabarito for display and Figtree for text, and nothing else", () => {
+    const html = read("index.html");
+    const families = [...html.matchAll(/family=([A-Za-z+]+)/g)].map((m) => m[1]);
+    expect(families).toEqual(["Gabarito", "Figtree"]);
+    expect(html).toMatch(/--font-display:\s*"Gabarito"/);
+    expect(html).toMatch(/--font-text:\s*"Figtree"/);
+    expect(read("src/main.jsx")).not.toMatch(/@fontsource/);
   });
-  it("depends on no other family (AC-003b)", () => {
+  it("depends on no font package (AC-003b)", () => {
     const pkg = JSON.parse(read("package.json"));
     const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
-    expect(deps.filter((d) => d.includes("fontsource"))).toEqual(["@fontsource-variable/archivo"]);
+    expect(deps.filter((d) => d.includes("fontsource"))).toEqual([]);
   });
   it("mentions no other family (AC-003c)", () => {
     const text = sourceText().toLowerCase();
-    for (const family of ["barlow", "dm sans", "saira", "public sans", "montserrat", "open sans"])
+    for (const family of ["archivo", "barlow", "dm sans", "saira", "public sans", "montserrat", "open sans"])
       expect(text, family).not.toContain(family);
-    expect(rootVars().font).toMatch(/^"Archivo Variable"/);
   });
 });
 
@@ -64,18 +67,53 @@ describe("no icons or drawn artwork (D-053)", () => {
     expect(fs.readdirSync("public/brand").filter((f) => !f.endsWith(".png"))).toEqual([]);
   });
   it("draws no SVG and loads no icon library in the source", () => {
+    // The one exception: the kit's two menu bars in the phone toggle, which
+    // the kit's script owns (D-060).
+    const svgs = sources().filter((f) => read(f).includes("<svg"));
+    expect(svgs).toEqual(["src/components/Shell.jsx"]);
+    expect(read("src/components/Shell.jsx").match(/<svg/g)).toHaveLength(1);
+    expect(read("src/components/Shell.jsx")).toMatch(/className="nav__toggle"[\s\S]{0,200}<svg/);
     const text = sourceText().toLowerCase();
-    for (const sign of ["<svg", ".svg", "lucide", "mask-image", "pattern-"])
+    for (const sign of [".svg", "lucide", "mask:", "mask-size", "pattern-"])
       expect(text, sign).not.toContain(sign);
     const pkg = JSON.parse(read("package.json"));
     const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
     expect(deps.filter((d) => /icon|lucide|heroicons|feather/.test(d))).toEqual([]);
   });
-  it("uses no template chrome: capital labels, arrows or gradients", () => {
+  it("uses no template chrome: capital labels, typed arrows or gradients", () => {
     const { rest } = splitRoot();
     expect(rest).not.toMatch(/text-transform\s*:\s*uppercase/);
     expect(rest).not.toMatch(/gradient\(/);
+    // The kit's .link draws its own arrow; the source never types one.
     expect(sourceText()).not.toMatch(/[→↗›»]|&rarr;|&rsaquo;/);
+  });
+});
+
+describe("one system of controls (D-058, D-059)", () => {
+  it("rounds nothing of its own: the kit's square place radius stands", () => {
+    const round = rules().filter(({ body }) => body.includes("border-radius"));
+    expect(round.map((r) => r.selector)).toEqual([]);
+  });
+  it("times every transition and menu with the motion tokens", () => {
+    const vars = rootVars();
+    expect([vars["m-in"], vars["m-out"], vars["m-press"], vars["m-panel"]]).toEqual(["150ms", "120ms", "90ms", "200ms"]);
+    const { rest } = splitRoot();
+    const timed = [...rest.matchAll(/transition(?:-duration)?\s*:\s*([^;]+);/g)].map((m) => m[1]);
+    expect(timed.length).toBeGreaterThan(5);
+    // A literal time is allowed only as the reduced-motion zero.
+    expect(timed.filter((v) => /\d(ms|s)\b/.test(v) && !/^0s/.test(v.trim()))).toEqual([]);
+  });
+  it("moves a control only by transform, and a hover only where a pointer can hover", () => {
+    const { rest } = splitRoot();
+    expect(rest).not.toMatch(/transition[^;]*\b(width|height|margin|padding|top|left)\b/);
+    // One button, the kit's .btn (D-061): this stylesheet draws none of its
+    // own. The kit's motion layer steps it up only where a pointer can hover
+    // and presses it on click.
+    expect(rest).not.toMatch(/\.button\b/);
+    const motion = fs.readFileSync("public/assets/motion/motion.css", "utf8");
+    const step = motion.split("@media (hover: hover) and (pointer: fine)")[1];
+    expect(step).toContain(".btn:hover { transform: translateY(-1px); }");
+    expect(motion).toContain(".btn:active { transform: translateY(1px) scale(.985); }");
   });
 });
 
@@ -105,13 +143,13 @@ describe("one pattern, used once (D-054)", () => {
     expect(text.match(/url\(([^)]*)\)/g)).toEqual(['url("/pattern/hart-treeline-snow.png")']);
     expect(text).not.toMatch(/gradient\(/);
     const users = rules().filter(({ body }) => body.includes("url("));
-    expect(users.map((r) => r.selector)).toEqual([".on-blue::after"]);
+    expect(users.map((r) => r.selector)).toEqual([".site-footer::before"]);
     expect(sourceText().match(/hart-treeline-snow/g)).toHaveLength(1);
   });
 });
 
 describe("no retyped prices (AC-006c)", () => {
-  it.each(["src/components/Home.jsx", "src/rates.js"])("%s has no $<digit> literal", (file) => {
+  it.each(["src/components/Home.jsx", "src/components/Shell.jsx", "src/rates.js"])("%s has no $<digit> literal", (file) => {
     expect(read(file)).not.toMatch(/\$\d/);
   });
 });
@@ -129,9 +167,17 @@ describe("content and kit integrity (AC-014k, AC-015a, AC-015b)", () => {
   });
   it("serves only kit logo artwork from public/brand (AC-015b)", () => {
     const { files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
+    // The kit's files, and the horizontal logo scaled down for the bar
+    // (280 and 440 wide: the kit's file is 2400 wide, D-060).
+    const scaled = ["public/brand/hart-ski-hill-horizontal-blue-280.png", "public/brand/hart-ski-hill-horizontal-blue-440.png"];
     expect(files("public/brand").sort()).toEqual(
-      Object.keys(manifest).filter((f) => f.startsWith("public/brand/")).sort(),
+      [...Object.keys(manifest).filter((f) => f.startsWith("public/brand/")), ...scaled].sort(),
     );
+    for (const [file, width] of [[scaled[0], 280], [scaled[1], 440]]) {
+      const png = fs.readFileSync(file);
+      expect(png.subarray(1, 4).toString()).toBe("PNG");
+      expect(png.readUInt32BE(16)).toBe(width);
+    }
   });
 });
 
@@ -147,7 +193,7 @@ export function readmeSections(text) {
   return sections;
 }
 const README_RULES = {
-  "Brand system": ["brand/brand.json", "--hart-blue", "--sky", "--frost", "--deep", "--night", "--slate", "--line", "--snow", "Archivo", "public/brand/", ".png"],
+  "Brand system": ["brand/brand.json", "--hart-blue", "--sky", "--frost", "--deep", "--night", "--slate", "--line", "--snow", "Gabarito", "public/brand/", ".png"],
   "Run locally": [],
   Tests: ["npm test", "npm run test:e2e", "Google Chrome"],
   "Edit the site": ["src/style.css", "src/tokens.js", "src/content/", "public/media/", "src/pages/", "fallback"],

@@ -1,7 +1,7 @@
 // Checks for the site-wide polish pass (D-052): current-page navigation, the
 // footer bar, the not-found page, the About lead and white logos on night.
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "./render";
+import { render, waitFor, within } from "./render";
 import App from "../../src/App";
 import { Header, Footer } from "../../src/components/Shell";
 import { ContentPage } from "../../src/components/ContentPage";
@@ -9,53 +9,41 @@ import { club } from "../../src/components/Club";
 import { pageByKey } from "../../src/site";
 import sponsors from "../../src/content/sponsors.json";
 
-const trigger = (name) => screen.getByRole("button", { name });
 const loaded = (container) =>
   waitFor(() =>
     expect(container.querySelector('[role="status"]')).toBeNull(),
   );
 
 describe("current page in the navigation", () => {
-  it("marks a top-level link with aria-current", () => {
+  const current = (container) =>
+    [...container.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent);
+  it("marks a word in the bar with aria-current", () => {
+    const { container } = render(<Header />, { route: "/hours" });
+    // The bar's word and the panel's link to the same page.
+    expect(current(container)).toEqual(["Hours", "Hill hours"]);
+  });
+  it("marks The club on the pages of its own list, and the link inside it", () => {
     const { container } = render(<Header />, { route: "/events" });
-    const current = [...container.querySelectorAll('[aria-current="page"]')];
-    expect(current.map((a) => a.textContent)).toEqual(["Events"]);
-    expect(container.querySelector(".nav-trigger.is-current")).toBeNull();
+    expect(current(container)).toEqual(["The club", "Events"]);
   });
-  it("marks the menu that holds the page, and the link inside it", () => {
+  it("leaves The club unmarked on a visit page", () => {
     const { container } = render(<Header />, { route: "/rates" });
-    expect(trigger("Plan your visit").classList.contains("is-current")).toBe(
-      true,
-    );
-    expect(trigger("The hill").classList.contains("is-current")).toBe(false);
-    fireEvent.click(trigger("Plan your visit"));
-    const current = container.querySelector('.dropdown [aria-current="page"]');
-    expect(current.textContent).toBe("Tickets & passes");
-  });
-  it("marks Contact once, not its menu shortcut's group", () => {
-    const { container } = render(<Header />, { route: "/contact" });
-    expect(container.querySelector(".nav-trigger.is-current")).toBeNull();
-    expect(
-      container.querySelector('#main-nav > a[aria-current="page"]').textContent,
-    ).toBe("Contact");
+    expect(current(container)).toEqual(["Tickets & passes"]);
+    expect(container.querySelector('.nav__links > .nav__item > [aria-current="page"]')).toBeNull();
   });
   it("marks nothing on the home page", () => {
     const { container } = render(<Header />, { route: "/" });
     expect(container.querySelector('[aria-current="page"]')).toBeNull();
-    expect(container.querySelector(".is-current")).toBeNull();
   });
 });
 
 describe("footer bar", () => {
-  it("shows the club name with the current year and a way back up", () => {
+  it("shows the club name with the current year", () => {
     const { container } = render(<Footer />);
-    const bar = container.querySelector(".footer-bottom");
+    const bar = container.querySelector(".site-footer__legal");
     expect(bar.textContent).toContain(
       `© ${new Date().getFullYear()} Hart Highlands Winter Club`,
     );
-    expect(
-      within(bar).getByRole("link", { name: "Back to top" }).getAttribute("href"),
-    ).toBe("#top");
     expect(
       [...container.querySelectorAll("a")].map((a) => a.getAttribute("href")),
     ).toContain("/snow-school");
@@ -69,25 +57,28 @@ describe("not-found page", () => {
     const hrefs = [...main.querySelectorAll("a")].map((a) =>
       a.getAttribute("href"),
     );
+    // The breadcrumb's Home, the two ways on, then the visitor pages.
     expect(hrefs).toEqual([
+      "/",
       "/",
       "/all-pages",
       "/rates",
       "/hours",
-      "/rentals",
       "/snow-school",
-      "/events",
+      "/rentals",
+      "/pre-book-equipment",
+      "/reciprocals",
       "/contact",
     ]);
   });
 });
 
 describe("home page links", () => {
-  it("links the day-ticket strip to the full rates", () => {
+  it("links the day tickets to the full rates", () => {
     const { container } = render(<App />, { route: "/" });
-    const link = within(container.querySelector(".day-rates")).getByRole(
+    const link = within(container.querySelector("#tickets")).getByRole(
       "link",
-      { name: "All rates & season passes" },
+      { name: "See all rates" },
     );
     expect(link.getAttribute("href")).toBe("/rates");
   });
@@ -114,9 +105,7 @@ describe("About the club lead", () => {
   });
   it("repeats nothing from the home page (D-053)", async () => {
     const home = render(<App />, { route: "/" });
-    const club_ = home.container.querySelector(".club");
-    expect(club_.querySelector("h2").textContent).toBe(club.title);
-    expect(club_.textContent).toContain(club.body);
+    const club_ = home.container.querySelector("#club");
     for (const fact of club.facts)
       expect(club_.textContent).not.toContain(fact);
     home.unmount();

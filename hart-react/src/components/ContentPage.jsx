@@ -4,10 +4,21 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { asset, groups, pages, pathFor } from "../site";
+import {
+  archived,
+  asset,
+  groupOf,
+  groups,
+  listed,
+  pathFor,
+  sectionFor,
+  sections,
+  summaries,
+} from "../site";
 import { customModelFor } from "../pages";
 import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
@@ -53,6 +64,19 @@ function tableLabels(nodes, map = new Map()) {
   return map;
 }
 
+// A table with a header row and four or more columns is stacked on a phone:
+// each row becomes a block, each value under its column's name (D-061). The
+// names come from the header row; the roles keep the table a table to
+// assistive technology when CSS changes its display.
+function headerCells(table) {
+  const kidsOf = (n) => (n && typeof n !== "string" ? n.children || [] : []);
+  const head = kidsOf(table).find((c) => c?.tag === "thead");
+  if (!head) return null;
+  const row = kidsOf(head).find((c) => c?.tag === "tr");
+  const cells = kidsOf(row).filter(isCell).map(cellText);
+  return cells.length >= 4 ? cells : null;
+}
+
 // Renders one archived content node. `ctx.decorate(node)` may return an extra
 // class name for a node (custom layouts use it, e.g. closed hours rows); it
 // never changes text, links or images.
@@ -62,6 +86,7 @@ export function ContentNode({ node, ctx = {} }) {
   const { tag, children = [], kind, ...attrs } = node;
   const extra = ctx.decorate?.(node);
   const inTable = ctx.inTable || tag === "table";
+  const heads = tag === "table" ? headerCells(node) : ctx.heads;
   if (TABLE_PARTS.includes(tag) && !inTable) {
     // Orphan table parts carry no attributes in the archive (checked by
     // tests/unit/pages.test.jsx), so only their children need rendering.
@@ -79,19 +104,27 @@ export function ContentNode({ node, ctx = {} }) {
     tag === "tr" && ctx.inBody
       ? children.findIndex((child) => isCell(child) && cellText(child))
       : -1;
-  const contents = children.map((child, i) => (
-    <ContentNode
-      key={i}
-      node={child}
-      ctx={{
-        inLink: ctx.inLink || tag === "a",
-        inTable,
-        inBody: tag === "tbody" || (ctx.inBody && tag !== "thead"),
-        nameCell: i === nameIndex,
-        decorate: ctx.decorate,
-      }}
-    />
-  ));
+  // The column each cell of a row stands in, for its label when stacked.
+  let column = -1;
+  const contents = children.map((child, i) => {
+    if (tag === "tr" && isCell(child)) column += 1;
+    return (
+      <ContentNode
+        key={i}
+        node={child}
+        ctx={{
+          inLink: ctx.inLink || tag === "a",
+          inTable,
+          inBody: tag === "tbody" || (ctx.inBody && tag !== "thead"),
+          nameCell: i === nameIndex,
+          decorate: ctx.decorate,
+          heads,
+          label:
+            tag === "tr" && isCell(child) && heads ? heads[column] : undefined,
+        }}
+      />
+    );
+  });
   // A list whose children are not list items (the news sidebar holds
   // headings and paragraphs) renders as a div, so the HTML stays valid; the
   // content JSON is unchanged (D-035).
@@ -143,8 +176,25 @@ export function ContentNode({ node, ctx = {} }) {
           role="region"
           aria-label={labels?.get(node) || "Scrollable table"}
         >
-          <table>{contents}</table>
+          <table
+            className={heads ? "table-stack" : undefined}
+            role={heads ? "table" : undefined}
+          >
+            {contents}
+          </table>
         </div>
+      );
+    case "thead":
+    case "tbody":
+    case "tr":
+      return createElement(
+        tag,
+        {
+          ...attrs,
+          className: [kind, extra].filter(Boolean).join(" ") || undefined,
+          role: heads ? (tag === "tr" ? "row" : "rowgroup") : undefined,
+        },
+        contents,
       );
     case "a":
       // A link nested in another link (same mailto in four archived posts)
@@ -154,7 +204,7 @@ export function ContentNode({ node, ctx = {} }) {
       return (
         <SiteLink
           {...attrs}
-          className={kind === "button" ? "button button-dark" : undefined}
+          className={kind === "button" ? "btn btn--primary" : undefined}
         >
           {contents}
         </SiteLink>
@@ -167,9 +217,21 @@ export function ContentNode({ node, ctx = {} }) {
         FIGURE.test(cellText(node)) && "figure",
         ctx.nameCell && "name-cell",
       ].filter(Boolean);
+      const role = !ctx.heads
+        ? undefined
+        : !ctx.inBody
+          ? "columnheader"
+          : ctx.nameCell
+            ? "rowheader"
+            : "cell";
       return createElement(
         tag,
-        { ...attrs, className: classes.join(" ") || undefined },
+        {
+          ...attrs,
+          className: classes.join(" ") || undefined,
+          role,
+          "data-label": ctx.inBody && !ctx.nameCell ? ctx.label : undefined,
+        },
         contents,
       );
     }
@@ -184,54 +246,143 @@ export function ContentNode({ node, ctx = {} }) {
       );
   }
 }
-// The title band that opens every interior route. `group` adds the
-// breadcrumb back to the home page and the page's category.
-export function PageBanner({ title, group }) {
+// The head of every interior route: a breadcrumb, the title, one line on what
+// the page holds, and the links of the page's section, so the next page is
+// one step away on any screen (D-061). It replaces the Hart blue title band
+// and the "At the hill" rail.
+export function PageHeader({ title, pageKey, summary, group }) {
+  const section = pageKey ? sectionFor(pageKey) : null;
+  const current = pageKey?.split("/")[0];
+  // On a narrow screen the row scrolls sideways: bring the current page's
+  // link into view, without moving the page itself.
+  const row = useRef(null);
+  useEffect(() => {
+    const nav = row.current;
+    const link = nav?.querySelector('[aria-current="page"]');
+    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
+    const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    nav.scrollLeft = Math.max(0, left);
+  }, [current]);
   return (
-    <div className="page-banner on-blue">
+    <header className="page-head">
       <div className="wrap">
-        {group && (
-          <nav className="crumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link to={"/all-pages?group=" + encodeURIComponent(group)}>
-              {group}
-            </Link>
-          </nav>
-        )}
+        <nav className="crumb" aria-label="Breadcrumb">
+          <Link to="/">Home</Link>
+          {section ? (
+            <>
+              <span aria-hidden="true">/</span>
+              <span>{section.title}</span>
+            </>
+          ) : (
+            group && (
+              <>
+                <span aria-hidden="true">/</span>
+                <Link
+                  to={"/all-pages?group=" + encodeURIComponent(group)}
+                >
+                  {group}
+                </Link>
+              </>
+            )
+          )}
+        </nav>
         <h1>{title}</h1>
+        {summary && <p className="page-head__lead">{summary}</p>}
       </div>
-    </div>
+      {section && (
+        <nav className="section-nav" aria-label={section.title} ref={row}>
+          <ul className="wrap">
+            {section.links.map(([key, text]) => (
+              <li key={key}>
+                <Link
+                  to={pathFor(key)}
+                  aria-current={key === current ? "page" : undefined}
+                >
+                  {text}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 }
+
+// A page that holds several news posts (the news page, a month of the
+// archive) lists them: title, date and opening line, each linking to the post
+// itself, instead of printing every post in full (D-061). What else the page
+// holds (the archive's month links) follows the list.
+const isPost = (n) => n && n.tag === "article" && n.kind === "post";
+function postSummary(post) {
+  const nodes = (post.children || []).filter((c) => c && typeof c !== "string");
+  const heading = nodes.find((c) => c.tag === "h2");
+  const link = (heading?.children || []).find((c) => c?.tag === "a");
+  const date = nodes.find((c) => c.tag === "p" && /\d{1,2}\/\d{1,2}\/\d{4}/.test(cellText(c)));
+  const body = nodes.find((c) => c.kind === "paragraph");
+  let excerpt = body ? cellText(body) : "";
+  if (excerpt.length > 220)
+    excerpt = excerpt.slice(0, 220).replace(/\s+\S*$/, "") + "…";
+  return {
+    title: cellText(heading || ""),
+    href: link?.href,
+    date: date ? cellText(date) : "",
+    excerpt,
+  };
+}
+function NewsIndex({ nodes }) {
+  const posts = nodes.filter(isPost).map(postSummary);
+  const rest = nodes.filter((n) => !isPost(n));
+  return (
+    <>
+      <ol className="news-list">
+        {posts.map((post) => (
+          <li key={post.href || post.title}>
+            <h2>
+              <SiteLink href={post.href}>{post.title}</SiteLink>
+            </h2>
+            {post.date && <p className="news-list__date">{post.date}</p>}
+            {post.excerpt && <p>{post.excerpt}</p>}
+          </li>
+        ))}
+      </ol>
+      {rest.length > 0 && (
+        <div className="news-more">
+          {rest.map((node, i) => (
+            <ContentNode key={i} node={node} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 export function NotFound() {
   return (
     <>
-      <PageBanner title="Page not found" />
-      <section className="wrap directory not-found">
+      <PageHeader title="Page not found" />
+      <div className="wrap directory not-found">
         <p className="not-found-lead">
           We couldn’t find that page. It may have moved, or the address may
           have a typo.
         </p>
         <div className="not-found-actions">
-          <Link className="button button-dark" to="/">
+          <Link className="btn btn--primary" to="/">
             Back to the home page
           </Link>
-          <Link className="text-link" to="/all-pages">
+          <Link className="link" to="/all-pages">
             Browse all pages
           </Link>
         </div>
-        <h2>Most visited</h2>
+        <h2>{sections[0].title}</h2>
         <div className="directory-links">
-          {["rates", "hours", "rentals", "snow-school", "events", "contact"].map(
-            (key) => (
-              <Link to={pathFor(key)} key={key}>
-                {pages.find((p) => p.key === key).title}
-              </Link>
-            ),
-          )}
+          {sections[0].links.map(([key, text]) => (
+            <Link to={pathFor(key)} key={key}>
+              {text}
+            </Link>
+          ))}
         </div>
-      </section>
+      </div>
     </>
   );
 }
@@ -268,23 +419,32 @@ export function ContentPage({ page, load = loadPage }) {
         .getElementById(decodeURIComponent(hash.slice(1)))
         ?.scrollIntoView();
   }, [blocks, hash]);
-  const related =
-    page.group === "Visitor guide"
-      ? [
-          "hours",
-          "rates",
-          "rentals",
-          "pre-book-equipment",
-          "snow-school",
-          "contact",
-        ]
-      : ["about", "events", "memorial-park", "news", "contact"];
   const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
   const labels = useMemo(() => (blocks ? tableLabels(blocks) : null), [blocks]);
+  const isIndex = blocks && blocks.filter(isPost).length > 1;
   return (
     <TableLabels.Provider value={labels}>
-      <PageBanner title={page.title} group={page.group} />
+      <PageHeader
+        title={page.title}
+        pageKey={page.key}
+        summary={summaries[page.key]}
+        group={groupOf(page)}
+      />
       <div className={model ? "wrap interior is-custom" : "wrap interior"}>
+        {archived[page.key] && (
+          <p className="archive-note" role="note">
+            {archived[page.key].note}
+            {archived[page.key].link && (
+              <>
+                {" "}
+                <Link to={pathFor(archived[page.key].link[0])}>
+                  {archived[page.key].link[1]}
+                </Link>
+                .
+              </>
+            )}
+          </p>
+        )}
         {model && page.key === "about" && <AboutLead />}
         {model ? (
           <CustomPage pageKey={page.key} model={model} />
@@ -316,6 +476,8 @@ export function ContentPage({ page, load = loadPage }) {
               </p>
             ) : !blocks ? (
               <p role="status">Loading page…</p>
+            ) : isIndex ? (
+              <NewsIndex nodes={blocks} />
             ) : (
               blocks.map((node, i) => <ContentNode key={i} node={node} />)
             )}
@@ -325,22 +487,10 @@ export function ContentPage({ page, load = loadPage }) {
                   src={asset("/media/hart-winter.webp")}
                   alt="Skiers lining up at the tow at Hart Ski Hill"
                 />
-                <figcaption>Hart Ski Hill, Prince George</figcaption>
               </figure>
             )}
           </article>
         )}
-        <aside className="page-aside">
-          <h2>At the hill</h2>
-          {related
-            .filter((k) => k !== page.key)
-            .map((key) => (
-              <Link key={key} to={pathFor(key)}>
-                {pages.find((p) => p.key === key).title}
-              </Link>
-            ))}
-          <Link to="/all-pages">All pages</Link>
-        </aside>
       </div>
     </TableLabels.Provider>
   );
@@ -355,9 +505,9 @@ export function Directory() {
     ? params.get("group")
     : "All pages";
   const terms = query.trim().toLowerCase().split(/\s+/);
-  const hits = pages.filter(
+  const hits = listed.filter(
     (p) =>
-      (group === "All pages" || group === p.group) &&
+      (group === "All pages" || group === groupOf(p)) &&
       terms.every((term) =>
         (p.title + " " + p.search).toLowerCase().includes(term),
       ),
@@ -370,61 +520,66 @@ export function Directory() {
   }
   return (
     <>
-      <PageBanner title="All pages" />
-      <section className="wrap directory">
-        <label htmlFor="search">Search site pages</label>
-        <div className="search-box">
-          <input
-            id="search"
-            type="search"
-            autoFocus={hash === "#search"}
-            placeholder="Search tickets, rentals, news…"
-            value={query}
-            onChange={(e) => update(e.target.value, group)}
-          />
+      <PageHeader title="All pages" />
+      <div className="wrap directory">
+        {/* The search and the categories: a rail beside the list on a desktop. */}
+        <div className="directory-tools">
+          <label htmlFor="search">Search site pages</label>
+          <div className="search-box">
+            <input
+              id="search"
+              type="search"
+              autoFocus={hash === "#search"}
+              placeholder="Search tickets, rentals, news…"
+              value={query}
+              onChange={(e) => update(e.target.value, group)}
+            />
+          </div>
+          <div className="filters" aria-label="Page categories">
+            {["All pages", ...groups].map((g) => (
+              <button
+                key={g}
+                aria-pressed={g === group}
+                onClick={() => update(query, g)}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+          <p className="count" role="status">
+            {hits.length} {hits.length === 1 ? "page" : "pages"}
+          </p>
         </div>
-        <div className="filters" aria-label="Page categories">
-          {["All pages", ...groups].map((g) => (
+        <div className="directory-results">
+          {groups.map((groupName) => {
+            const rows = hits
+              .filter((p) => groupOf(p) === groupName)
+              .sort((a, b) => a.title.localeCompare(b.title));
+            return (
+              rows.length > 0 && (
+                <section key={groupName}>
+                  <h2>{groupName}</h2>
+                  <div className="directory-links">
+                    {rows.map((p) => (
+                      <Link to={pathFor(p.key)} key={p.key}>
+                        {p.title}
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )
+            );
+          })}
+          {!hits.length && (
             <button
-              key={g}
-              aria-pressed={g === group}
-              onClick={() => update(query, g)}
+              className="btn btn--primary"
+              onClick={() => update("", "All pages")}
             >
-              {g}
+              Clear filters
             </button>
-          ))}
+          )}
         </div>
-        <p className="count" role="status">
-          {hits.length} {hits.length === 1 ? "page" : "pages"}
-        </p>
-        {groups.map((groupName) => {
-          const rows = hits
-            .filter((p) => p.group === groupName)
-            .sort((a, b) => a.title.localeCompare(b.title));
-          return (
-            rows.length > 0 && (
-              <section key={groupName}>
-                <h2>{groupName}</h2>
-                <div className="directory-links">
-                  {rows.map((p) => (
-                    <Link to={pathFor(p.key)} key={p.key}>
-                      {p.title}
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            )
-          );
-        })}
-        {!hits.length && (
-          <button
-            className="button button-dark"
-            onClick={() => update("", "All pages")}
-          >
-            Clear filters
-          </button>
-        )}
-      </section>
+      </div>
     </>
   );
 }

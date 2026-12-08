@@ -1,21 +1,25 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-CA" data-type="place" data-radius="soft" data-buttons="block" data-motion>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#00AEEF" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="place" />
+    <meta name="page-kind" content="place" />
     <meta
       name="description"
-      content="Plan your day at Hart Ski Hill, Prince George’s community ski and snowboard hill. Explore lift tickets, snow school, rentals and hill hours."
+      content="Day tickets, season passes, lessons and rentals at the not-for-profit ski and snowboard hill on Winslow Crescent, 15 minutes from downtown Prince George."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hart Ski Hill" />
-    <meta property="og:title" content="Hart Ski Hill · Prince George, BC" />
+    <meta property="og:title" content="Hart Ski Hill: community ski hill in Prince George" />
     <meta
       property="og:description"
-      content="Prince George’s community ski and snowboard hill. Lift tickets, snow school, rentals and hill hours."
+      content="Ski and snowboard runs and a terrain park, run by the Hart Highlands Winter Club."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="%BASE_URL%share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/brand/hart-ski-hill-avatar-blue.png" type="image/png" />
     <link rel="apple-touch-icon" href="/brand/hart-ski-hill-avatar-blue.png" />
     <script type="application/ld+json">
@@ -43,7 +47,34 @@
         ]
       }
     </script>
-    <title>Hart Ski Hill · Prince George, BC</title>
+    <!-- <link rel="canonical" href="https://www.hartskihill.com/"> once the domain this build serves is confirmed -->
+    <!-- The taste-skill kit (public/assets, plain files, never edited): fonts dealt by
+         start.mjs (Gabarito / Figtree), then system.css and its partners in the
+         starter's order, then the client's colours as start.mjs brand printed them. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..600&family=Figtree:wght@400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="%BASE_URL%assets/system.css" />
+    <link rel="stylesheet" href="%BASE_URL%assets/motion/motion.css" />
+    <link rel="stylesheet" href="%BASE_URL%assets/layout/layout.css" />
+    <style>
+      :root {
+        --p-bg: #ffffff; --p-surface: #eaf5fc; --p-ink: #0a2a3f; --p-muted: #566b78;
+        --p-accent: #00719c; --p-accent-ink: #ffffff; --p-action: #00719c; --p-action-ink: #ffffff;
+        --p-inv-bg: #0a2a3f; --p-inv-surface: #1b374b; --p-inv-ink: #ffffff; --p-inv-muted: #9ba8b2;
+        --p-inv-accent: #ffffff; --p-inv-accent-ink: #0a2a3f; --p-inv-action: #ffffff; --p-inv-action-ink: #0a2a3f;
+        --font-display: "Gabarito", system-ui, sans-serif;
+        --font-text: "Figtree", system-ui, sans-serif;
+        --display-weight: 400;
+        --display-tracking: -0.03em;
+      }
+    </style>
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="%BASE_URL%assets/moments/moments.js" />
+    <link rel="modulepreload" href="%BASE_URL%assets/moments/lib.js" />
+    <link rel="modulepreload" href="%BASE_URL%assets/moments/picture-develops/moment.js" />
+    <title>Hart Ski Hill: community ski hill in Prince George</title>
   </head>
   <body>
     <div id="root"></div>

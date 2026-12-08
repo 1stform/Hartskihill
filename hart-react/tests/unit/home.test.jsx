@@ -1,128 +1,190 @@
+// The home page (D-060): the kit's place plan. The hill's photograph with the
+// words under it, the visit block on screen two, the day tickets and season
+// passes, then the club and its snow school. One layout at every width: the
+// kit's grid restacks it, so nothing here depends on the window.
 import { describe, expect, it } from "vitest";
-import { render, screen, within } from "./render";
+import { render, within } from "./render";
 import Home from "../../src/components/Home";
-import { directions, donate } from "../../src/site";
-import sponsors from "../../src/content/sponsors.json";
+import { directions, mainAction } from "../../src/site";
+import { getDayRates } from "../../src/rates";
 
 const hrefs = (root) => [...root.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+const sections = (container) => [...container.children].filter((el) => el.tagName === "SECTION");
 
-describe("hero (AC-004a, AC-006a)", () => {
-  it("sets the copy beside the hill's photograph, with no drawn artwork (AC-004a)", () => {
+describe("the page's shape", () => {
+  it("is four sections, side by side under main, the hero first", () => {
     const { container } = render(<Home />);
-    const top = container.querySelector(".home-top");
-    const hero = top.querySelector(".home-column > section.hero");
-    for (const selector of ["h1", ".hero-intro", ".hero-actions"])
-      expect(hero.querySelector(selector), selector).not.toBeNull();
-    expect(hero.classList.contains("on-night")).toBe(false);
-    // The photograph is a sibling of the scrolling column, so it can stay in view.
-    const photo = top.querySelector(":scope > figure.hill-view img");
-    expect(photo.getAttribute("src")).toBe("/media/hart-winter.webp");
-    expect(photo.getAttribute("alt")).toMatch(/Hart Ski Hill/);
-    expect(photo.getAttribute("fetchpriority")).toBe("high");
-    expect(container.querySelectorAll("main img, .home-top img")).toHaveLength(1);
-    expect(container.querySelector("svg")).toBeNull();
-    expect(container.querySelector(".pattern-layer")).toBeNull();
-    // The location line above the headline was removed at the user's request (D-044).
-    expect(hero.querySelector(".location")).toBeNull();
-    expect(hero.textContent).not.toContain("Prince George, British Columbia");
+    expect(sections(container).map((s) => s.id || s.className)).toEqual(["hero hero--place", "visit", "tickets", "club"]);
+    expect(container.children).toHaveLength(4);
   });
-  it("has one h1 and the two hero links", () => {
+  it("names every section, by its heading or its own label", () => {
     const { container } = render(<Home />);
-    expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(container.querySelector("h1").textContent).toBe("Ride the Hart.");
-    const hero = container.querySelector(".hero");
-    expect(hrefs(hero)).toEqual(["/rates", "/hours"]);
-    const link = (name) => within(hero).getByRole("link", { name }).getAttribute("href");
-    expect(link("Tickets & passes")).toBe("/rates");
-    expect(link("Hill hours")).toBe("/hours");
+    for (const section of sections(container)) {
+      const id = section.getAttribute("aria-labelledby");
+      if (id) expect(container.querySelector("#" + id)?.tagName, id).toMatch(/^H[12]$/);
+      else expect(section.getAttribute("aria-label")).toBeTruthy();
+    }
+    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
+      "Day tickets and season passes",
+      "Lessons and rentals for all ages",
+    ]);
   });
 });
 
-describe("day-ticket strip (AC-006b)", () => {
-  it("shows the prices from rates.json", () => {
+describe("hero (AC-004a, AC-006a)", () => {
+  it("shows the club's own photograph of the hill, with nothing laid over it", () => {
     const { container } = render(<Home />);
-    const rows = [...container.querySelectorAll(".rate-table tbody tr")].map((tr) =>
-      [...tr.children].map((c) => c.textContent),
-    );
-    expect(rows).toEqual([
-      ["Adult", "$39", "$37"],
-      ["Student", "$36", "$34"],
-      ["Youth", "$33", "$31"],
-      ["Child", "$28", "$26"],
-      ["Family", "$109", "$99"],
+    const hero = container.querySelector("section.hero.hero--place[data-enter]");
+    const photo = hero.querySelector(":scope > img.hero__bg");
+    expect(photo.getAttribute("src")).toBe("/media/hart-winter.webp");
+    expect(photo.getAttribute("srcset")).toContain("/media/hart-winter-750.jpg 750w");
+    expect(photo.getAttribute("alt")).toMatch(/Hart Ski Hill/);
+    expect(photo.getAttribute("fetchpriority")).toBe("high");
+    expect(photo.dataset.source).toBe("client");
+    expect(hero.querySelectorAll("img")).toHaveLength(1);
+  });
+  it("names the category and the place, with one hard fact and one button", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    expect(container.querySelector("h1").textContent).toBe("Community ski hill in Prince George");
+    const hero = container.querySelector(".hero");
+    expect(hero.querySelector(".hero__lead").textContent).toContain("15 minutes from downtown");
+    const action = within(hero).getByRole("link", { name: mainAction.label });
+    expect(action.getAttribute("href")).toBe("/rates");
+    expect(hrefs(hero)).toEqual(["/rates"]);
+    // The location line above the headline stays removed (D-044).
+    expect(hero.querySelector(".location")).toBeNull();
+  });
+});
+
+describe("visit (the second screen)", () => {
+  it("keeps the real address, phone and the way there", () => {
+    const { container } = render(<Home />);
+    const visit = container.querySelector("#visit[data-place='visit']");
+    const address = visit.querySelector("address.visit__address a");
+    expect(address.textContent).toBe("3740 Winslow CrescentPrince George, BC");
+    expect(address.getAttribute("href")).toBe(directions);
+    expect(visit.querySelector("a.visit__phone").getAttribute("href")).toBe("tel:+12509628006");
+    expect(within(visit).getByRole("link", { name: "Get directions" }).getAttribute("href")).toBe(directions);
+    expect(within(visit).getByRole("link", { name: "See holiday hours" }).getAttribute("href")).toBe("/hours");
+  });
+  it("gives the hours from the hours page and how to pay", () => {
+    const { container } = render(<Home />);
+    const hours = [...container.querySelectorAll("#visit dl.hours > *")].map((el) => el.textContent);
+    expect(hours).toEqual(["Weekdays", "9:00 am to 9:00 pm", "Weekends", "10:00 am to 4:00 pm"]);
+    expect(container.querySelector("#visit .visit__rows").textContent).toContain("Cash, cheque, credit or debit");
+  });
+  it("holds the page's one moment, on its photograph", () => {
+    const { container } = render(<Home />);
+    const moments = container.querySelectorAll("[data-moment]");
+    expect(moments).toHaveLength(1);
+    expect(moments[0].dataset.moment).toBe("picture-develops");
+    expect(moments[0].closest("#visit")).toBeTruthy();
+  });
+});
+
+describe("day tickets and season passes (AC-006b)", () => {
+  it("shows the prices from rates.json, nothing retyped", () => {
+    const { container } = render(<Home />);
+    const rates = getDayRates();
+    const group = (id) =>
+      [...container.querySelectorAll(`ul[aria-labelledby='${id}'] > li`)].map((li) => [
+        li.querySelector(".rows__name").textContent,
+        li.querySelector(".rows__value").textContent,
+      ]);
+    expect(group("full-day")).toEqual(rates.map((r) => [r.label, r.full]));
+    expect(group("half-day")).toEqual(rates.map((r) => [r.label, r.half]));
+    expect(group("season-pass")).toEqual(rates.map((r) => [r.label, r.season]));
+    expect(group("full-day")).toEqual([
+      ["Adult", "$39"],
+      ["Student", "$36"],
+      ["Youth", "$33"],
+      ["Child", "$28"],
+      ["Family", "$109"],
     ]);
-    expect(container.querySelectorAll(".rate-label")).toHaveLength(5);
-    expect(container.querySelectorAll(".rate-price")).toHaveLength(10);
   });
   it("says who skis free, in the rates page's own words", () => {
     const { container } = render(<Home />);
-    expect(container.querySelector(".rate-free").textContent).toBe(
+    expect(container.querySelector("#tickets .head-row__side p").textContent).toBe(
       "Free all day: Infant Pass (under 5yrs) and Senior (65 years +).",
     );
-    expect(render(<Home freeRates={[]} />).container.querySelector(".rate-free")).toBeNull();
+    const none = render(<Home freeRates={[]} />).container;
+    expect(none.querySelector("#tickets .head-row__side p")).toBeNull();
   });
   it("links to the full rates page", () => {
     const { container } = render(<Home />);
-    expect(hrefs(container.querySelector(".day-rates"))).toEqual(["/rates"]);
-    expect(container.querySelector(".day-rates").classList.contains("on-night")).toBe(false);
+    expect(hrefs(container.querySelector("#tickets"))).toEqual(["/rates"]);
+  });
+  it("leaves the season passes out when the rates have none", () => {
+    const rates = getDayRates().map(({ label, full, half }) => ({ label, full, half }));
+    const { container } = render(<Home dayRates={rates} />);
+    expect(container.querySelector("#season-pass")).toBeNull();
+    expect(container.querySelector("#full-day")).not.toBeNull();
   });
   it("is left out when there are no rates", () => {
     const { container } = render(<Home dayRates={[]} />);
-    expect(container.querySelector(".day-rates")).toBeNull();
+    expect(container.querySelector("#tickets")).toBeNull();
     expect(container.querySelector("h1")).not.toBeNull();
   });
 });
 
-describe("sections and links (AC-006d–g, AC-004d)", () => {
-  it("lists the rest of a visit once, one line each", () => {
+describe("lessons and rentals (D-061)", () => {
+  it("links the snow school and the rental pre-booking", () => {
     const { container } = render(<Home />);
-    const plan = container.querySelector("#plan");
-    expect(hrefs(plan)).toEqual(["/snow-school", "/rentals", "/events", "/memorial-park", directions]);
-    for (const a of plan.querySelectorAll("a")) {
-      expect(a.querySelector(".plan-title").textContent).toBeTruthy();
-      expect(a.querySelector(".plan-copy").textContent).toBeTruthy();
-    }
-    // The list repeats nothing the hero and the price list already link to.
-    const above = [".hero", ".day-rates"].flatMap((sel) => hrefs(container.querySelector(sel)));
-    expect(hrefs(plan).filter((href) => above.includes(href))).toEqual([]);
-  });
-  it("has the club statement on Hart blue, with its two links", () => {
-    const { container } = render(<Home />);
-    const club = container.querySelector(".club");
-    expect(club.classList.contains("on-blue")).toBe(true);
-    expect(hrefs(club)).toEqual(["/about", donate]);
-    expect(club.querySelector("img")).toBeNull();
-  });
-  it("lists every supporter once for assistive technology (AC-006g, AC-016a)", () => {
-    const { container } = render(<Home />);
-    const list = container.querySelector("ul#supporter-logos");
-    expect(list.getAttribute("aria-label")).toBe("Supporter logos");
-    expect(list.getAttribute("aria-hidden")).toBeNull();
-    const items = list.querySelectorAll("li");
-    expect(items).toHaveLength(sponsors.length);
-    expect([...items].map((li) => li.querySelector("img").getAttribute("alt"))).toEqual(sponsors.map((s) => s.name));
-    const lists = container.querySelectorAll(".supporter-list");
-    expect(lists).toHaveLength(2);
-    const copy = [...lists].find((ul) => ul !== list);
-    expect(copy.getAttribute("aria-hidden")).toBe("true");
-    const copyImgs = copy.querySelectorAll("img");
-    expect(copyImgs).toHaveLength(sponsors.length);
-    for (const img of copyImgs) expect(img.getAttribute("alt")).toBe("");
-    expect(screen.getByRole("link", { name: "Sponsor archive" }).getAttribute("href")).toBe(
-      "/all-pages?group=Sponsors",
+    const club = container.querySelector("#club");
+    expect(club.textContent).toContain("Hart Snow School");
+    expect(club.textContent).toContain("24 hours ahead");
+    expect(new Set(hrefs(club))).toEqual(
+      new Set(["/snow-school", "/pre-book-equipment"]),
     );
-    const toggle = screen.getByRole("button", { name: "Pause logos" });
-    expect(toggle.getAttribute("aria-controls")).toBe("supporter-logos");
+    expect(club.querySelectorAll(".trio a.pl-photo")).toHaveLength(3);
   });
 });
 
-describe("accessibility (AC-011b, AC-011c)", () => {
-  it("gives every image alt text and labels every section", () => {
+describe("hours and the beginners' lift come from their pages (D-061)", () => {
+  it("prints the schedule's regular hours and its season", () => {
     const { container } = render(<Home />);
-    for (const img of container.querySelectorAll("img")) expect(img.hasAttribute("alt")).toBe(true);
-    for (const section of container.querySelectorAll("section")) {
-      const id = section.getAttribute("aria-labelledby");
-      expect(container.querySelector("#" + id)?.tagName, id).toMatch(/^H[12]$/);
+    const visit = container.querySelector("#visit");
+    expect(visit.textContent).toContain("Regular hours, 2025/26 season");
+    const rows = [...visit.querySelectorAll(".hours dt")].map((dt) => [
+      dt.textContent,
+      dt.nextElementSibling.textContent,
+    ]);
+    expect(rows).toEqual([
+      ["Weekdays", "9:00 am to 9:00 pm"],
+      ["Weekends", "10:00 am to 4:00 pm"],
+    ]);
+  });
+  it("leaves the hours out when the schedule cannot be read", () => {
+    const { container } = render(<Home hours={null} />);
+    expect(container.querySelector("#visit .hours")).toBeNull();
+  });
+  it("quotes the conveyor-only tickets from the rates page", () => {
+    const { container } = render(<Home />);
+    const note = container.querySelector(".tickets__note").textContent;
+    expect(note).toContain("Adult $20 full day, $15 half day or night");
+    expect(note).toContain("6 to 12 years $15 full day, $10 half day or night");
+  });
+});
+
+describe("photographs (D-060)", () => {
+  it("gives every image alt text, a size, and says whose it is", () => {
+    const { container } = render(<Home />);
+    const imgs = [...container.querySelectorAll("img")];
+    // The hero, the visit photograph and the lessons trio; the strip of four
+    // details carried no information and left in D-061.
+    expect(imgs).toHaveLength(5);
+    for (const img of imgs) {
+      expect(img.getAttribute("alt")).toBeTruthy();
+      expect(img.getAttribute("width")).toBeTruthy();
+      expect(img.getAttribute("height")).toBeTruthy();
+      expect(["client", "stand-in"]).toContain(img.dataset.source);
     }
+    // Every photograph below the first screen waits to load.
+    for (const img of imgs.slice(1)) expect(img.getAttribute("loading")).toBe("lazy");
+  });
+  it("draws nothing: no SVG on the page", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelector("svg")).toBeNull();
   });
 });

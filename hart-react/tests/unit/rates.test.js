@@ -18,14 +18,20 @@ const table = (rows) => [
 const header = ["Type", "Full Day", "Half Day/Night", "Seasons Pass"];
 
 describe("getDayRates (AC-006b)", () => {
-  it("reads the day-pass table from rates.json in allowlist order", () => {
+  it("reads the day-pass table from rates.json in allowlist order, with the season pass", () => {
     expect(getDayRates()).toEqual([
-      { label: "Adult", full: "$39", half: "$37" },
-      { label: "Student", full: "$36", half: "$34" },
-      { label: "Youth", full: "$33", half: "$31" },
-      { label: "Child", full: "$28", half: "$26" },
-      { label: "Family", full: "$109", half: "$99" },
+      { label: "Adult", full: "$39", half: "$37", season: "$399" },
+      { label: "Student", full: "$36", half: "$34", season: "$369" },
+      { label: "Youth", full: "$33", half: "$31", season: "$339" },
+      { label: "Child", full: "$28", half: "$26", season: "$299" },
+      { label: "Family", full: "$109", half: "$99", season: "$959" },
     ]);
+  });
+
+  it("leaves the season out when the table has no season column", () => {
+    expect(
+      getDayRates(table([["Type", "Full Day", "Half Day/Night"], ["Adult", "$39", "$37"]])),
+    ).toEqual([{ label: "Adult", full: "$39", half: "$37" }]);
   });
 
   it("excludes rows outside the allowlist (Infant, Senior)", () => {
@@ -63,8 +69,8 @@ describe("getDayRates (AC-006b)", () => {
         ]),
       ),
     ).toEqual([
-      { label: "Adult", full: "$39", half: "$37" },
-      { label: "Child", full: "$28", half: "$26" },
+      { label: "Adult", full: "$39", half: "$37", season: "$399" },
+      { label: "Child", full: "$28", half: "$26", season: "$299" },
     ]);
   });
 });

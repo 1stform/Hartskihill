@@ -22,8 +22,11 @@ function watchErrors(page) {
 }
 
 test.describe("one React app (AC-007b)", () => {
+  // The site is one page. Beside it: the photo credits (a static page the
+  // footer links to) and the design kit's own files under dist/assets (D-060).
   test("the build has a single HTML page, no copies per route", () => {
-    expect(htmlFiles("dist")).toEqual([path.join("dist", "index.html")]);
+    const own = htmlFiles("dist").filter((f) => !f.startsWith(path.join("dist", "assets") + path.sep));
+    expect(own.sort()).toEqual([path.join("dist", "credits.html"), path.join("dist", "index.html")]);
   });
 
   for (const page of pages.filter((p) => p.key !== "index")) {
@@ -65,11 +68,11 @@ test.describe("one React app (AC-007b)", () => {
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => (window.__sameDocument = true));
     const steps = [
-      [() => page.locator(".hero-actions").getByRole("link", { name: "Tickets & passes" }).click(), "/rates", "Tickets & passes"],
+      [() => page.locator(".hero").getByRole("link", { name: "Buy tickets and passes" }).click(), "/rates", "Tickets & passes"],
       [() => page.locator("main article a[href='/2627-rates']").first().click(), "/2627-rates", "26/27 Rates"],
       [() => page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Visitor guide" }).click(), "/all-pages", "All pages"],
       [() => page.locator(".directory-links").getByRole("link", { name: "Hill hours" }).click(), "/hours", "Hill hours"],
-      [() => page.locator(".mast .brand").click(), "/", "Ride the Hart."],
+      [() => page.locator("header .nav__logo").click(), "/", "Community ski hill in Prince George"],
     ];
     for (const [act, pathname, title] of steps) {
       await act();

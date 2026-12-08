@@ -22,10 +22,10 @@ export function AboutLead() {
         ))}
       </ul>
       <div className="link-row">
-        <Link className="button button-dark" to="/contact">
+        <Link className="btn btn--primary" to="/contact">
           Contact the club
         </Link>
-        <a className="text-link" href={donate}>
+        <a className="link" href={donate}>
           Donate to the hill
         </a>
       </div>

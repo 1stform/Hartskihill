@@ -6,25 +6,25 @@ The Hart Ski Hill website: a single-page Vite + React app with the 44 pages from
 
 The brand kit supplies the colours and the logo. Its definition, `brand/brand.json`, is stored in `brand/` with the kit's `USE.md`, `ARTWORK.md` and font licences. The kit's logo artwork is served unmodified from `public/brand/`.
 
-The site has no icons (D-053). It is built from the hill's own photograph, the logo, the kit colours and one typeface. It has one pattern, the kit's Treeline (the tree from the logo, in snow, on Hart blue), used once per page: a row of trees along the foot of the Hart blue band (D-054). The artwork is `public/pattern/hart-treeline-snow.png`, drawn from the tree and the placements in `brand/brand.json` by `npm run make:treeline` (`scripts/treeline.mjs`).
+The home page, header and footer are built on the Taste Skill's design kit, copied into `public/assets` and loaded as plain files (D-060). The kit is not edited: page rules go in `src/style.css`. The site has no icons; the only SVG is the kit's own menu bars and chevrons inside their buttons. It has one pattern, the kit's Treeline (the tree from the logo, in snow, on Hart blue), on the strip that opens the footer of every page (D-054, D-061). The site's map (its two groups of pages) is kept once in `src/site.js` › `sections`; the header, the footer, the section links under each inner page's title and the not-found page all read it (D-061). The artwork is `public/pattern/hart-treeline-snow.png`, drawn from `brand/brand.json` by `npm run make:treeline`.
 
-- **Colours.** These are CSS custom properties in `src/style.css` `:root`, mirrored in `src/tokens.js`:
-  - `--hart-blue` (#00AEEF), the logo colour, used as a full field behind every page title and the club statement
+- **Colours.** The club's own colours, as CSS custom properties in `src/style.css` `:root`, mirrored in `src/tokens.js`; the kit's tokens in `index.html` are set from them:
+  - `--hart-blue` (#00AEEF), the logo colour, used as the field behind every inner page title
   - `--sky`
   - `--frost` and `--snow`, the light grounds
-  - `--night`, for text, heavy rules and the footer
-  - `--deep`, for links
+  - `--night`, for text and rules
+  - `--deep`, for the main action and links on inner pages (white on Hart blue fails contrast)
   - `--slate`, for muted text and control edges
   - `--line`, for hairlines
 
   Never use Hart blue or sky for text on a light ground. Text on Hart blue is night.
-- **Type.** One family, Archivo, self-hosted through `@fontsource-variable/archivo` with its width axis. Headlines are wide (125%), heavy and italic, like the lettering on a ski. Text, prices and times use the normal width. The kit names Montserrat and Open Sans; D-053 records why the site departs from it and how to go back.
+- **Type.** Gabarito for headings and Figtree for text, the kit's dealt pairing, from Google Fonts (D-060). Archivo, the previous single family (D-053), is removed.
 - **Logo.**
-  - The header uses `public/brand/hart-ski-hill-horizontal-blue.png`, and the mark alone (`hart-ski-hill-mark-blue.png`) on phones. The footer uses `hart-ski-hill-primary-blue.png`. The browser tab uses `hart-ski-hill-avatar-blue.png`.
+  - The header and the footer use the kit's horizontal blue logo, served as `public/brand/hart-ski-hill-horizontal-blue-280.png` and `-440.png` (scaled from the kit's `.png` artwork). The browser tab uses `hart-ski-hill-avatar-blue.png`.
   - Never re-type the name, recolour the artwork, or show a logo with the name below 120 px wide.
-  - Keep the height of the "h" clear on every side.
-- **Photograph.** The home page shows `public/media/hart-winter.webp` whole, in a column that stays in view while the rest of the page scrolls beside it. Replace that one file to change the picture.
-- **Rules.** A heavy night rule opens a block and hairlines separate its rows. There are no cards, shadows or rounded panels.
+  - Keep a quarter of the logo's height clear on every side.
+- **Photographs.** The hill on the first screen is the club's own, `public/media/hart-winter.webp`. The other home photographs are licensed stand-ins (`data-source="stand-in"` in `src/components/Home.jsx`), credited on `public/credits.html`; replace each with the club's own photograph of the same subject.
+- **Rules.** Hairlines separate rows. Photographs and buttons are square (2 px at most); there are no card shadows.
 
 The decisions behind the design are in `docs/DECISIONS.md`. The requirements and their evidence are in `docs/SPEC.md`, `docs/PLANS.md` and `docs/TRACEABILITY.md`.
 
@@ -56,7 +56,7 @@ Open the local URL that Vite prints. To check the production build, run `npm run
   - type
   - the home photograph: shown whole, and staying in view while the page scrolls
   - no SVG, background image, mask or card shadow on any page
-  - the Treeline pattern: one per page, at the foot of the Hart blue band, clear of the text
+  - the Treeline pattern: one per page, on the strip above the footer, clear of the text
   - axe colour contrast
   - focus rings
   - reduced motion
@@ -73,12 +73,13 @@ rm -rf node_modules dist test-results && npm ci && npm test && npm run build && 
 
 ## Edit the site
 
-- **Home page.** The layout and copy live in `src/components/Home.jsx`. The day-ticket prices are read from the rates page by `src/rates.js`, so change prices only in the rates content.
+- **Home page.** The layout and copy live in `src/components/Home.jsx`. From 1000px wide it uses the desktop layout (`src/useDesktop.js`, and the `min-width: 1000px` block in `src/style.css`): the first screen is the Hart blue band and the day tickets are a board; below that width the photograph leads and the tickets are a list. The day-ticket prices are read from the rates page by `src/rates.js`, so change prices only in the rates content.
 - **Routes and links.** `src/App.jsx` holds the routes and `src/site.js` the paths (`pathFor`). Use React Router's `<Link to="/rates">` for links to the site's own pages. Links inside page content go through `src/components/SiteLink.jsx`, which keeps them in the app. Old addresses such as `/rates.html` redirect to `/rates`.
 - **Navigation and footer.** These live in `src/components/Shell.jsx`. The header is sticky, and the link (or menu) of the page on screen is marked with `aria-current`.
 - **The club's description.** The "A hill built by a community." copy and the three facts are written once in `src/components/Club.jsx`. The home page and the top of About the club both read them from there.
 - **Page records.** The 44 records in `src/content/catalog.json` provide titles, categories and full-text search. Page bodies are editable JSON in `src/content/pages/`. Update the search text when you change a page body.
 - **Custom page layouts.** Eight pages have their own layouts in `src/pages/`: tickets & passes, hours, rentals, snow school, events, contact, about and Memorial Park. Each layout is built at runtime from the page's JSON by its page model in `src/pages/models.js`, so edit those pages' text, prices and dates in the JSON as usual. If a page's JSON changes shape so its model can no longer read it, or the layout would drop or reorder anything, the page shows the generic template as a fallback instead of breaking, with all its content still visible.
+- **Inner pages on a desktop.** From 1180px wide every inner page uses one grid (the `min-width: 1180px` block in `src/style.css`): the breadcrumb and "At the hill" stand in a rail at the left, the title and the page beside them, and on All pages the search and filters are the rail. Narrower windows keep the single column with "At the hill" after the page. The markup is the same at every width (`src/components/ContentPage.jsx`).
 - **Styles.** `src/style.css` contains every style. Change colours only through the tokens in `:root`, and keep `src/tokens.js` in step. The tests check both against the kit.
 - **Media.** Photos, documents, sponsor logos and the Memorial Park video are in `public/media/`.
 - **Production output.** The build goes to `dist/`, with one HTML file, `dist/index.html`. Serve it at the root of a web server that answers every path with `/index.html` (one rewrite rule, for example `/* /index.html 200` on Netlify or a `rewrites` entry on Vercel), so a visit straight to `/rates` loads the app. `npm run dev` and `npm run preview` already do this.

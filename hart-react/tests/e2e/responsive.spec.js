@@ -20,15 +20,15 @@ test.describe("menu button below the breakpoint (AC-010b)", () => {
   for (const width of [375, 768]) {
     test(`uses the menu button at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
-      await expect(page.locator(".mobile-switch")).toBeVisible();
-      await expect(page.locator('#main-nav a[href="/snow-school"]')).toBeHidden();
-      await page.click(".mobile-switch");
-      await expect(page.locator('#main-nav a[href="/snow-school"]')).toBeVisible();
+      await expect(page.locator(".nav__toggle")).toBeVisible();
+      await expect(page.locator('.nav__links > .nav__item > a[href="/snow-school"]')).toBeHidden();
+      await page.click(".nav__toggle");
+      await expect(page.locator('.nav__links > .nav__item > a[href="/snow-school"]')).toBeVisible();
     });
   }
   test("shows the nav at 1440px", async ({ page }) => {
     await open(page, "/", 1440);
-    await expect(page.locator(".mobile-switch")).toBeHidden();
-    await expect(page.locator('#main-nav a[href="/snow-school"]')).toBeVisible();
+    await expect(page.locator(".nav__toggle")).toBeHidden();
+    await expect(page.locator('.nav__links > .nav__item > a[href="/snow-school"]')).toBeVisible();
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen, waitFor } from "./render";
+import { fireEvent, render, screen, waitFor, within } from "./render";
 import App from "../../src/App";
 import { ContentPage } from "../../src/components/ContentPage";
 import { keyFromPath, pageByKey, pathFor, routeFor } from "../../src/site";
@@ -53,7 +53,7 @@ describe("old addresses redirect to clean paths", () => {
     ["/rates.html", "/rates", "Tickets & passes"],
     ["/hours/", "/hours", "Hill hours"],
     ["/news/welcome-jess/index.html", "/news/welcome-jess", "Welcome Jess"],
-    ["/index.html", "/", "Ride the Hart."],
+    ["/index.html", "/", "Community ski hill in Prince George"],
   ])("%s becomes %s", async (from, to, title) => {
     render(<App />, { route: from });
     await waitFor(() => expect(location.pathname).toBe(to));
@@ -103,20 +103,35 @@ describe("links navigate inside the app", () => {
     );
   });
   it("opens the directory filtered by the link's category", async () => {
-    render(<App />, { route: "/" });
-    fireEvent.click(screen.getByRole("link", { name: "Sponsor archive" }));
-    await waitFor(() =>
-      expect(screen.getByRole("status").textContent).toBe("8 pages"),
-    );
+    render(<App />, { route: "/2425-sponsors" });
+    const crumb = await screen.findByRole("link", { name: "Sponsors" });
+    fireEvent.click(crumb);
+    await waitFor(() => expect(location.pathname).toBe("/all-pages"));
     expect(location.search).toBe("?group=Sponsors");
+    expect(screen.getByRole("button", { name: "Sponsors" }).getAttribute("aria-pressed")).toBe("true");
   });
-  it("closes the mobile menu after a link is used", async () => {
+  it("follows a link in The club's panel inside the app", async () => {
     render(<App />, { route: "/" });
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(document.querySelector(".main-nav.expanded")).not.toBeNull();
-    fireEvent.click(screen.getByRole("link", { name: "Events" }));
+    const panel = document.querySelector("header .nav__menu");
+    fireEvent.click(within(panel).getByRole("link", { name: "Events" }));
     await waitFor(() => expect(location.pathname).toBe("/events"));
-    expect(document.querySelector(".main-nav.expanded")).toBeNull();
-    expect(screen.getByRole("button", { name: "Open menu" })).toBeTruthy();
+    expect(document.querySelector('header [aria-current="page"]').textContent).toBe("The club");
+  });
+});
+
+describe("page descriptions (D-061)", () => {
+  it("sets the meta description from the page's summary, and restores the site's", async () => {
+    const { descriptionFor } = await import("../../src/App");
+    const meta = document.createElement("meta");
+    meta.name = "description";
+    meta.content = "The site's own description.";
+    document.head.appendChild(meta);
+    const { unmount } = render(<App />, { route: "/hours" });
+    await waitFor(() => expect(meta.content).toBe(descriptionFor("hours")));
+    expect(meta.content).toMatch(/^Opening times/);
+    unmount();
+    render(<App />, { route: "/2425-sponsors" });
+    await waitFor(() => expect(meta.content).toBe("The site's own description."));
+    meta.remove();
   });
 });

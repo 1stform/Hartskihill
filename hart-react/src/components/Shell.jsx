@@ -1,51 +1,50 @@
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { asset, directions, keyFromPath, pages, pathFor } from "../site";
+import {
+  address,
+  asset,
+  directions,
+  groupOf,
+  keyFromPath,
+  listed,
+  mainAction,
+  pathFor,
+  phone,
+  sections,
+} from "../site";
 
-const navGroups = [
-  {
-    title: "Plan your visit",
-    links: [
-      ["rates", "Tickets & passes"],
-      ["hours", "Hill hours"],
-      ["rentals", "Equipment rentals"],
-      ["reciprocals", "Reciprocal hills"],
-      ["contact", "Getting here"],
-    ],
-  },
-  {
-    title: "The hill",
-    links: [
-      ["about", "About the club"],
-      ["memorial-park", "Memorial Park"],
-      ["news", "Club news"],
-      ["all-pages", "All pages"],
-    ],
-  },
+// The header follows the design kit's nav-split (sections.md, D-060): four
+// words on the left, the club's logo in the middle, Search and the main action
+// on the right. "The club" opens a panel with the site's two sections
+// (site.js `sections`, D-061).
+const words = [
+  ["hours", "Hours"],
+  ["snow-school", "Lessons"],
+  ["rentals", "Rentals"],
 ];
-// Pages with their own top-level link; they do not mark a dropdown as current.
-const topLevel = ["snow-school", "events", "contact"];
-// The club logo is artwork, never re-typed. Header: the horizontal logo in
-// Hart blue on snow. Footer: the stacked logo on night. On phones the header
-// shows the mountain alone (`phoneSrc`), which leaves room for the header
-// buttons; the link keeps its name.
-function Brand({ src, phoneSrc, className, width, height }) {
-  const image = <img src={asset(src)} alt="" width={width} height={height} />;
+// The club logo is artwork, never re-typed: the horizontal logo in the bar,
+// the stacked logo in the footer.
+const logo = "/brand/hart-ski-hill-horizontal-blue";
+function Brand({ className, lazy }) {
   return (
-    <Link className={"brand " + className} to="/" aria-label="Hart Ski Hill">
-      {phoneSrc ? (
-        <picture>
-          <source media="(max-width: 560px)" srcSet={asset(phoneSrc)} />
-          {image}
-        </picture>
-      ) : (
-        image
-      )}
+    <Link className={className} to="/" aria-label="Hart Ski Hill">
+      <img
+        src={asset(`${logo}-280.png`)}
+        srcSet={`${asset(`${logo}-280.png`)} 280w, ${asset(`${logo}-440.png`)} 440w`}
+        sizes="(max-width: 639px) 132px, 198px"
+        alt=""
+        width="280"
+        height="51"
+        loading={lazy ? "lazy" : undefined}
+      />
     </Link>
   );
 }
-// The header search: a popover under the search button. It lists the best
-// matches as you type; Enter (or "See all") opens the full list on All pages.
+// The header search. On a desktop it is a popover under the word "Search"; on
+// a phone the button is a magnifier and the field expands from it across the
+// header, with a Close button (D-059). It lists the best matches as you type;
+// Enter (or "See all") opens the full list on All pages.
 const maxHits = 6;
 function SearchPanel({ onClose }) {
   const [query, setQuery] = useState("");
@@ -54,7 +53,7 @@ function SearchPanel({ onClose }) {
   const inTitle = (p) => terms.every((t) => p.title.toLowerCase().includes(t));
   // Same matching as the All pages directory; title matches come first.
   const hits = query.trim()
-    ? pages
+    ? listed
         .filter((p) =>
           terms.every((t) =>
             (p.title + " " + p.search).toLowerCase().includes(t),
@@ -87,6 +86,14 @@ function SearchPanel({ onClose }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <button
+          type="button"
+          className="search-close"
+          aria-label="Close search"
+          onClick={() => onClose(true)}
+        >
+          Close
+        </button>
       </div>
       <p className="search-status" role="status">
         {query.trim()
@@ -100,7 +107,7 @@ function SearchPanel({ onClose }) {
           {hits.slice(0, maxHits).map((p) => (
             <Link key={p.key} to={pathFor(p.key)} onClick={onClose}>
               {p.title}
-              <span>{p.group}</span>
+              <span>{groupOf(p)}</span>
             </Link>
           ))}
           {hits.length > maxHits && (
@@ -114,38 +121,23 @@ function SearchPanel({ onClose }) {
   );
 }
 export function Header() {
-  const [mobile, setMobile] = useState(false);
-  const [open, setOpen] = useState("");
+  const [search, setSearch] = useState(false);
   const header = useRef(null);
-  const { pathname, search } = useLocation();
+  const { pathname, search: query } = useLocation();
   const currentKey = keyFromPath(pathname);
-  // Close the menus when a link takes the app to another page.
+  // Close the search when a link takes the app to another page.
+  useEffect(() => setSearch(false), [pathname, query]);
   useEffect(() => {
-    setOpen("");
-    setMobile(false);
-  }, [pathname, search]);
-  useEffect(() => {
+    if (!search) return;
     const outside = (event) => {
-      if (!header.current?.contains(event.target)) {
-        setOpen("");
-        setMobile(false);
-      }
+      if (!header.current?.contains(event.target)) setSearch(false);
     };
     const escape = (event) => {
-      if (event.key === "Escape") {
-        if (open)
-          header.current
-            ?.querySelector(
-              '[aria-expanded="true"]:is(.nav-trigger, .search-link)',
-            )
-            ?.focus({ preventScroll: true });
-        else if (mobile)
-          header.current
-            ?.querySelector(".mobile-switch")
-            ?.focus({ preventScroll: true });
-        setOpen("");
-        setMobile(false);
-      }
+      if (event.key !== "Escape") return;
+      setSearch(false);
+      header.current
+        ?.querySelector(".search-link")
+        ?.focus({ preventScroll: true });
     };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
@@ -153,143 +145,176 @@ export function Header() {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, [open, mobile]);
-  function dropdown(group) {
-    const active = open === group.title;
-    // The group holding the page on screen is marked, like a current link.
-    const current = group.links.some(
-      ([key]) => key === currentKey && !topLevel.includes(key),
-    );
-    return (
-      <div className="nav-group">
-        <button
-          className={current ? "nav-trigger is-current" : "nav-trigger"}
-          aria-expanded={active}
-          onClick={() => setOpen(active ? "" : group.title)}
-        >
-          {group.title}
-          <span className="caret" aria-hidden="true" />
-        </button>
-        {active && (
-          <div className="dropdown">
-            {group.links.map(([key, text]) => (
-              <NavLink key={key} to={pathFor(key)} end>
-                {text}
-              </NavLink>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
+  }, [search]);
+  // "The club" is current on the pages of the club's own list.
+  const inClub = sections[1].links.some(
+    ([key]) => key === currentKey.split("/")[0],
+  );
   return (
-    <header className="mast" ref={header}>
-      <div className="mast-inner">
-        <Brand
-          className="brand-header"
-          src="/brand/hart-ski-hill-horizontal-blue.png"
-          phoneSrc="/brand/hart-ski-hill-mark-blue.png"
-          width="2400"
-          height="437"
-        />
-        <nav
-          className={mobile ? "main-nav expanded" : "main-nav"}
-          aria-label="Main navigation"
-          id="main-nav"
-        >
-          {dropdown(navGroups[0])}
-          <NavLink to="/snow-school">Snow school</NavLink>
-          <NavLink to="/events">Events</NavLink>
-          {dropdown(navGroups[1])}
-          <NavLink to="/contact">Contact</NavLink>
+    <header className="nav nav--split" ref={header}>
+      <div className="wrap nav__bar">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Brand className="nav__logo" />
+        <nav className="nav__links" aria-label="Main">
+          {words.map(([key, word]) => (
+            <div className="nav__item" key={key}>
+              <NavLink className="nav__link" to={pathFor(key)} end>
+                {word}
+              </NavLink>
+            </div>
+          ))}
+          <div className="nav__item">
+            <Link
+              className="nav__link"
+              to="/about"
+              aria-current={inClub ? "page" : undefined}
+            >
+              The club
+            </Link>
+            <div className="nav__menu">
+              <div className="wrap grid">
+                {sections.map((group) => (
+                  <div className="menu-col span-3" key={group.id}>
+                    <p className="t-label">{group.title}</p>
+                    {group.links.map(([key, text]) => (
+                      <NavLink key={key} to={pathFor(key)} end>
+                        {text}
+                      </NavLink>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </nav>
-        <div className="header-actions">
+        <div className="nav__actions">
           <button
-            className="search-link"
-            aria-expanded={open === "search"}
+            type="button"
+            className="nav__link search-link"
+            aria-expanded={search}
             aria-controls="site-search"
-            onClick={() => {
-              setOpen(open === "search" ? "" : "search");
-              setMobile(false);
-            }}
+            onClick={() => setSearch(!search)}
           >
             Search
           </button>
-          <Link
-            className="button button-primary small"
-            to="/rates"
-            aria-label="Tickets &amp; passes"
-          >
-            <span className="ticket-label">
-              Tickets<span className="wide-label"> &amp; passes</span>
-            </span>
+          <Link className="btn btn--primary" to={mainAction.to}>
+            {mainAction.label}
           </Link>
-          <button
-            className="mobile-switch"
-            aria-controls="main-nav"
-            aria-expanded={mobile}
-            aria-label={mobile ? "Close menu" : "Open menu"}
-            onClick={() => {
-              setMobile(!mobile);
-              setOpen("");
-            }}
-          >
-            {mobile ? "Close" : "Menu"}
-          </button>
         </div>
-        {open === "search" && <SearchPanel onClose={() => setOpen("")} />}
+        {/* The phone sheet is the kit's (assets/system.js): it owns this
+            button, its aria-expanded and its drawing, so React never
+            re-renders what is inside it. */}
+        <button
+          className="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-label="Menu"
+          dangerouslySetInnerHTML={{
+            __html:
+              '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+          }}
+        />
+        {search && (
+          <SearchPanel
+            onClose={(refocus) => {
+              setSearch(false);
+              // The Close button hands focus back to the button that opened it.
+              if (refocus === true)
+                header.current
+                  ?.querySelector(".search-link")
+                  ?.focus({ preventScroll: true });
+            }}
+          />
+        )}
       </div>
     </header>
   );
 }
+// The footer: the kit's Treeline on a strip of Hart blue, the site's one
+// pattern (D-054, D-061), then the club, the two sections of the site map and
+// a line of small print. It holds no call to action: the header and the
+// page already carry the main one.
 export function Footer() {
+  // One .wrap, as the kit builds a footer: the club and the site map on the
+  // grid's columns, then the small print. The Treeline strip is the footer's
+  // own ground, drawn above the wrap (style.css), so it holds nothing.
   return (
-    <footer className="site-footer on-night">
-      <div className="wrap footer-grid">
-        <div className="footer-brand">
-          <Brand
-            className="brand-footer"
-            src="/brand/hart-ski-hill-primary-blue.png"
-            width="2000"
-            height="1269"
-          />
-          <p>
-            Hart Highlands Winter Club
-            <br />
-            Prince George, British Columbia
-          </p>
+    <footer className="site-footer">
+      <div className="wrap">
+        <h2 className="sr-only">Site map</h2>
+        <div className="grid site-footer__body">
+          <div className="site-footer__club span-4">
+            <Brand className="nav__logo footer__logo" lazy />
+            <p>
+              The not-for-profit Hart Highlands Winter Club has run the hill for
+              57 years.
+            </p>
+            <address className="footer__visit">
+              <a href={directions}>
+                {address.street}, {address.town}
+              </a>
+              <br />
+              <a href={phone.href}>{phone.text}</a>
+            </address>
+          </div>
+          {sections.map((group, i) => (
+            <nav
+              className={"site-footer__col span-3" + (i === 0 ? " start-7" : "")}
+              aria-labelledby={"footer-" + group.id}
+              key={group.id}
+            >
+              <h3 id={"footer-" + group.id}>{group.title}</h3>
+              <ul>
+                {group.links.map(([key, text]) => (
+                  <li key={key}>
+                    <Link to={pathFor(key)}>{text}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <div>
-          <h2>Visit</h2>
-          <Link to="/rates">Tickets &amp; passes</Link>
-          <Link to="/hours">Hill hours</Link>
-          <Link to="/rentals">Rentals</Link>
-          <Link to="/snow-school">Snow school</Link>
-          <Link to="/all-pages">All pages</Link>
+        <div className="site-footer__legal">
+          <span>
+            <span>© {new Date().getFullYear()} Hart Highlands Winter Club</span>
+            <a href="https://www.instagram.com/hart_ski_hill_hhwc/">Instagram</a>
+            <a href="https://www.facebook.com/HartSkiHill/">Facebook</a>
+            <Link to="/all-pages">All pages</Link>
+          </span>
+          <Credits />
         </div>
-        <div>
-          <h2>Find the hill</h2>
-          <a href={directions}>3740 Winslow Crescent</a>
-          <a href="tel:+12509628006">250-962-8006</a>
-          <Link to="/contact">Contact the club</Link>
-        </div>
-        <div>
-          <h2>Follow along</h2>
-          <a href="https://www.instagram.com/hart_ski_hill_hhwc/">Instagram</a>
-          <a href="https://www.facebook.com/HartSkiHill/">Facebook</a>
-        </div>
-      </div>
-      <div className="wrap footer-bottom">
-        <p>© {new Date().getFullYear()} Hart Highlands Winter Club</p>
-        <a href="#top">Back to top</a>
       </div>
     </footer>
   );
 }
-export function HoursLink() {
+// The photographs' sources: one line that opens their own page
+// (public/credits.html, from photos.mjs credits); the hill photograph on the
+// first screen is the club's own.
+function Credits() {
   return (
-    <Link className="text-link hero-hours" to="/hours">
-      Hill hours
-    </Link>
+    <a className="credits" href={asset("/credits.html")}>
+      Photographs via Wikimedia Commons
+    </a>
+  );
+}
+// The phone bar: the main action at the foot of a phone's screen, a child of
+// <body> as the kit asks (system.js shows it once the hero's button has
+// scrolled away).
+export function ActionBar() {
+  // On the tickets page itself the bar would point to the page on screen.
+  const here = useLocation().pathname === mainAction.to;
+  return createPortal(
+    <nav
+      className="actionbar"
+      aria-label="Quick actions"
+      data-current={here ? "" : undefined}
+    >
+      <Link className="btn btn--primary" to={mainAction.to}>
+        {mainAction.label}
+      </Link>
+    </nav>,
+    document.body,
   );
 }

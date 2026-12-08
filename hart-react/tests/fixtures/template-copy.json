@@ -1,155 +1,170 @@
 {
- "_about": "Pre-change copy baseline captured 2026-12-02 from the running pre-redesign build (browser DOM at 1440px). The `counts` regions map each string to the number of elements whose normalised text equals it exactly, counting the innermost element only. Normalisation uses textContent, never innerText (innerText would apply the CSS text-transform): <br> counts as a space, whitespace is collapsed and trimmed, matching is case-sensitive. After the redesign, each count in each region and state must be >= the baseline. Header states: default, Plan-your-visit dropdown open, The-hill dropdown open, mobile menu open (each state is checked separately). Exclusions, each covered elsewhere: (a) D-013 exception 1, the 'HART SKI HILL' text span replaced by the logo image; (b) the old carousel's dynamic status 'x–y of N' (the carousel was replaced by the logo strip in r14, D-037); (c) 'Clear filters' and the '0 pages' and '1 page' counts (AC-009c); 'Page content could not be loaded.' and 'Reload this page' (AC-007c); (d) directory page-link titles, which come from catalog data (AC-014k manifest, AC-009). The group names are counted twice in directoryLabels: once for the filter button and once for the section h2; (e) sponsor logo alts (AC-006g); (f) empty decorative alts; (g) 'Open menu' and 'Close menu' (AC-008c); 'Search all pages' (AC-008d). Documented additions: `additions` lists strings that a spec requirement adds to a region. For those strings the assertion is count >= baseline + addition, so a new copy cannot hide the removal of an old one. r14 (D-037, user request): the carousel's 'Previous supporters'/'Next supporters' labels and aria-roledescription 'carousel' were removed with the carousel. r21 (D-044, user request): the hero location line 'Prince George, British Columbia' was removed from the home region; the footer keeps its 'Hart Highlands Winter Club Prince George, British Columbia' line. r25 (D-053, user request: redesign without stock icons, drawn artwork or repeated blocks): the home region drops the hero 'Plan your visit' button, the 'Visitor guide' label, 'View hill hours', the Tickets & passes card and its line, the club label 'Hart Highlands Winter Club' and the three facts (the facts and the club name now open About the club, checked in polish.test.jsx); headings lose their trailing full stop ('Plan your day', 'Our supporters', 'Tickets & passes', 'All pages'); the directory banner drops its 'Hart Ski Hill' label; the club logo image leaves the home page.",
- "counts": {
-  "header": {
-   "Plan your visit": 1,
-   "Snow school": 1,
-   "Events": 1,
-   "The hill": 1,
-   "Contact": 1,
-   "Tickets & passes": 1
+  "_about": "Pre-change copy baseline captured 2026-12-02 from the running pre-redesign build (browser DOM at 1440px). The `counts` regions map each string to the number of elements whose normalised text equals it exactly, counting the innermost element only. Normalisation uses textContent, never innerText (innerText would apply the CSS text-transform): <br> counts as a space, whitespace is collapsed and trimmed, matching is case-sensitive. After the redesign, each count in each region and state must be >= the baseline. Header states: default, Plan-your-visit dropdown open, The-hill dropdown open, mobile menu open (each state is checked separately). Exclusions, each covered elsewhere: (a) D-013 exception 1, the 'HART SKI HILL' text span replaced by the logo image; (b) the old carousel's dynamic status 'x–y of N' (the carousel was replaced by the logo strip in r14, D-037); (c) 'Clear filters' and the '0 pages' and '1 page' counts (AC-009c); 'Page content could not be loaded.' and 'Reload this page' (AC-007c); (d) directory page-link titles, which come from catalog data (AC-014k manifest, AC-009). The group names are counted twice in directoryLabels: once for the filter button and once for the section h2; (e) sponsor logo alts (AC-006g); (f) empty decorative alts; (g) 'Open menu' and 'Close menu' (AC-008c); 'Search all pages' (AC-008d). Documented additions: `additions` lists strings that a spec requirement adds to a region. For those strings the assertion is count >= baseline + addition, so a new copy cannot hide the removal of an old one. r14 (D-037, user request): the carousel's 'Previous supporters'/'Next supporters' labels and aria-roledescription 'carousel' were removed with the carousel. r21 (D-044, user request): the hero location line 'Prince George, British Columbia' was removed from the home region; the footer keeps its 'Hart Highlands Winter Club Prince George, British Columbia' line. r25 (D-053, user request: redesign without stock icons, drawn artwork or repeated blocks): the home region drops the hero 'Plan your visit' button, the 'Visitor guide' label, 'View hill hours', the Tickets & passes card and its line, the club label 'Hart Highlands Winter Club' and the three facts (the facts and the club name now open About the club, checked in polish.test.jsx); headings lose their trailing full stop ('Plan your day', 'Our supporters', 'Tickets & passes', 'All pages'); the directory banner drops its 'Hart Ski Hill' label; the club logo image leaves the home page. r30 (D-060, the taste-skill redesign the user asked for: the kit's place plan): the copy was written again from the fact sheet, so the home, header and footer regions take a new baseline. The home region is the hero (category and place, one fact, the main action), the visit block, the day tickets and season passes, and the club with its snow school; the header is the kit's nav-split bar with The club's panel always in the page (one state); the footer is the closing screen and its columns. Removed with the old design: 'Ride the Hart.', the plan list and its lines, the club statement on blue, the supporters strip ('Our supporters', 'Sponsor archive', 'Supporter logos'; the sponsors keep their archive in the directory), 'Find the hill', 'Follow along', 'Contact the club' (Getting here and Contact remain). The meta description and the hero photograph's alt text were rewritten. The directory's labels region is .directory (a div now, so the kit's one-screen sections leave it alone). r31 (D-061, the user's restructuring brief): the inner pages open on a page head (breadcrumb, title, one line on what the page holds, the section's links) in place of the Hart blue title band and the 'At the hill' rail, so 'ratesBanner'/'ratesAside' become 'ratesHead' and 'directoryBanner' becomes 'directoryHead'; the header's panel and the footer read one site map (site.js sections), so the footer loses its closing screen ('Season passes for 2026/27' and its button) and its four columns ('Visit', 'Lessons', 'Rentals', 'The club') for the two sections 'Plan your visit' and 'The club'; the panel's 'Equipment rentals' is 'Rentals' and 'All pages' moved to the footer's small print; the home page's hours line reads the hours page ('Regular hours, 2025/26 season'), the lessons section is 'Lessons and rentals for all ages', and the beginners' conveyor tickets are quoted from the rates page; the photos figure loses its caption. Prices are not counted here: rates.test.js and home.test.jsx check them against the rates page.",
+  "counts": {
+    "header": {
+      "Hours": 1,
+      "Lessons": 2,
+      "Rentals": 2,
+      "The club": 2,
+      "Plan your visit": 1,
+      "Tickets & passes": 1,
+      "Hill hours": 1,
+      "Pre-book equipment": 1,
+      "Reciprocal hills": 1,
+      "Getting here": 1,
+      "About the club": 1,
+      "Events": 1,
+      "Memorial Park": 1,
+      "Club news": 1,
+      "Auction": 1,
+      "Search": 1,
+      "Buy tickets and passes": 1
+    },
+    "footer": {
+      "The not-for-profit Hart Highlands Winter Club has run the hill for 57 years.": 1,
+      "3740 Winslow Crescent, Prince George, BC": 1,
+      "250-962-8006": 1,
+      "Plan your visit": 1,
+      "Tickets & passes": 1,
+      "Hill hours": 1,
+      "Lessons": 1,
+      "Rentals": 1,
+      "Pre-book equipment": 1,
+      "Reciprocal hills": 1,
+      "Getting here": 1,
+      "The club": 1,
+      "About the club": 1,
+      "Events": 1,
+      "Memorial Park": 1,
+      "Club news": 1,
+      "Auction": 1,
+      "Instagram": 1,
+      "Facebook": 1,
+      "All pages": 1,
+      "Photographs via Wikimedia Commons": 1
+    },
+    "home": {
+      "Community ski hill in Prince George": 1,
+      "Ski and snowboard runs and a terrain park, 15 minutes from downtown.": 1,
+      "Buy tickets and passes": 1,
+      "Visit": 1,
+      "3740 Winslow Crescent Prince George, BC": 1,
+      "250-962-8006": 1,
+      "Get directions": 1,
+      "Regular hours, 2025/26 season": 1,
+      "Weekdays": 1,
+      "9:00 am to 9:00 pm": 1,
+      "Weekends": 1,
+      "10:00 am to 4:00 pm": 1,
+      "Pay with": 1,
+      "Cash, cheque, credit or debit": 1,
+      "Holidays": 1,
+      "See holiday hours": 1,
+      "Day tickets and season passes": 1,
+      "Free all day: Infant Pass (under 5yrs) and Senior (65 years +).": 1,
+      "See all rates": 1,
+      "Full day": 1,
+      "Adult": 3,
+      "Student": 3,
+      "Youth": 3,
+      "Child": 3,
+      "Family": 3,
+      "Half day or night": 1,
+      "Season pass": 1,
+      "Passenger conveyor only, for beginners: Adult $20 full day, $15 half day or night; 6 to 12 years $15 full day, $10 half day or night.": 1,
+      "Passenger conveyor only": 1,
+      "Lessons and rentals for all ages": 1,
+      "Book ski and snowboard lessons with the Hart Snow School. Rental skis and boards can be pre-booked online 24 hours ahead, and sizes changed when you arrive.": 1,
+      "See lessons": 1,
+      "Pre-book equipment": 1
+    },
+    "skip": {
+      "Skip to content": 1
+    },
+    "ratesHead": {
+      "Home": 1,
+      "Plan your visit": 1,
+      "Tickets & passes": 2,
+      "Day ticket and season pass prices for 2026/27. Season passes are bought online once you accept the exclusion of liability.": 1,
+      "Hill hours": 1,
+      "Lessons": 1,
+      "Rentals": 1,
+      "Pre-book equipment": 1,
+      "Reciprocal hills": 1,
+      "Getting here": 1
+    },
+    "photosFigure": {
+      "Photos": 1
+    },
+    "directoryHead": {
+      "Home": 1,
+      "All pages": 1
+    },
+    "directoryLabels": {
+      "All pages": 1,
+      "Visitor guide": 1,
+      "The hill": 1,
+      "News archive": 1,
+      "Sponsors": 1,
+      "Archive": 1
+    },
+    "notFound": {
+      "Home": 1,
+      "Page not found": 1,
+      "We couldn’t find that page. It may have moved, or the address may have a typo.": 1,
+      "Back to the home page": 1,
+      "Plan your visit": 1,
+      "Tickets & passes": 1,
+      "Hill hours": 1,
+      "Lessons": 1,
+      "Rentals": 1,
+      "Pre-book equipment": 1,
+      "Reciprocal hills": 1,
+      "Getting here": 1
+    }
   },
-  "headerPlanOpen": {
-   "Tickets & passes": 2,
-   "Hill hours": 1,
-   "Equipment rentals": 1,
-   "Reciprocal hills": 1,
-   "Getting here": 1
+  "alts": {
+    "home": [
+      "Skiers and snowboarders lining up at the lift at Hart Ski Hill, under snow-covered spruce"
+    ],
+    "photosFigure": [
+      "Skiers lining up at the tow at Hart Ski Hill"
+    ]
   },
-  "headerHillOpen": {
-   "About the club": 1,
-   "Memorial Park": 1,
-   "Club news": 1,
-   "All pages": 1
+  "ariaLabels": {
+    "home": [
+      "Main",
+      "Visit"
+    ],
+    "rates": [
+      "Breadcrumb",
+      "Scrollable table"
+    ],
+    "memorialPark": [
+      "Memorial Park film"
+    ],
+    "directory": [
+      "Page categories"
+    ]
   },
-  "headerMobileOpen": {
-   "Plan your visit": 1,
-   "Snow school": 1,
-   "Events": 1,
-   "The hill": 1,
-   "Contact": 1,
-   "Tickets & passes": 1
+  "contentPending": "Loading page…",
+  "directoryPlaceholder": "Search tickets, rentals, news…",
+  "metaDescription": "Day tickets, season passes, lessons and rentals at the not-for-profit ski and snowboard hill on Winslow Crescent, 15 minutes from downtown Prince George.",
+  "regions": {
+    "header": "header",
+    "footer": "footer",
+    "home": "main",
+    "skip": "body",
+    "ratesHead": ".page-head",
+    "photosFigure": "main",
+    "directoryHead": ".page-head",
+    "directoryLabels": ".directory",
+    "notFound": "main"
   },
-  "footer": {
-   "Hart Highlands Winter Club Prince George, British Columbia": 1,
-   "Visit": 1,
-   "Tickets & passes": 1,
-   "Hill hours": 1,
-   "Rentals": 1,
-   "All pages": 1,
-   "Find the hill": 1,
-   "3740 Winslow Crescent": 1,
-   "250-962-8006": 1,
-   "Contact the club": 1,
-   "Follow along": 1,
-   "Instagram": 1,
-   "Facebook": 1
+  "additions": {
+    "home": {}
   },
-  "home": {
-   "Ride the Hart.": 1,
-   "Your community ski and snowboard hill, just 15 minutes from downtown Prince George.": 1,
-   "Hill hours": 1,
-   "Tickets & passes": 1,
-   "Snow school": 1,
-   "Ski and snowboard lessons for every level.": 1,
-   "Equipment rentals": 1,
-   "Find your size and reserve your gear.": 1,
-   "A hill built by a community.": 1,
-   "For 57 years, the Hart Highlands Winter Club has brought winter fun to Prince George. Our not-for-profit hill has ski and snowboard trails, a terrain park, and a snow school for all ages.": 1,
-   "About the club": 1,
-   "Donate to the hill": 1,
-   "Events at the Hart": 1,
-   "Memorial Park": 1,
-   "Get directions": 1,
-   "Sponsor archive": 1,
-   "Plan your day": 1,
-   "Our supporters": 1,
-   "Day tickets": 1,
-   "All rates & season passes": 1
-  },
-  "skip": {
-   "Skip to content": 1
-  },
-  "ratesBanner": {
-   "Home": 1,
-   "Visitor guide": 1,
-   "Tickets & passes": 1
-  },
-  "ratesAside": {
-   "At the hill": 1,
-   "Hill hours": 1,
-   "Equipment rentals": 1,
-   "Pre-Book Equipment": 1,
-   "Snow school": 1,
-   "Contact": 1,
-   "All pages": 1
-  },
-  "photosFigure": {
-   "Hart Ski Hill, Prince George": 1
-  },
-  "directoryBanner": {
-   "All pages": 1
-  },
-  "directoryLabels": {
-   "Search site pages": 1,
-   "All pages": 1,
-   "Visitor guide": 2,
-   "The hill": 2,
-   "News archive": 2,
-   "Sponsors": 2,
-   "44 pages": 1
-  },
-  "notFound": {
-   "Page not found": 1,
-   "Browse all pages": 1
+  "roleDescriptions": {
+    "home": {}
   }
- },
- "alts": {
-  "home": [
-   "Skiers at the tow below the snow-covered evergreens at Hart Ski Hill"
-  ],
-  "photosFigure": [
-   "Skiers lining up at the tow at Hart Ski Hill"
-  ]
- },
- "ariaLabels": {
-  "home": [
-   "Main navigation",
-   "Supporter logos"
-  ],
-  "rates": [
-   "Breadcrumb",
-   "Scrollable table"
-  ],
-  "memorialPark": [
-   "Memorial Park film"
-  ],
-  "directory": [
-   "Page categories"
-  ]
- },
- "contentPending": "Loading page…",
- "directoryPlaceholder": "Search tickets, rentals, news…",
- "metaDescription": "Plan your day at Hart Ski Hill, Prince George’s community ski and snowboard hill. Explore lift tickets, snow school, rentals and hill hours.",
- "regions": {
-  "header": "header",
-  "headerPlanOpen": "header",
-  "headerHillOpen": "header",
-  "headerMobileOpen": "header",
-  "footer": "footer",
-  "home": "main",
-  "skip": "body",
-  "ratesBanner": ".page-banner",
-  "ratesAside": ".page-aside",
-  "photosFigure": "main",
-  "directoryBanner": ".page-banner",
-  "directoryLabels": "section.directory",
-  "notFound": "main"
- },
- "additions": {
-  "home": {}
- },
- "roleDescriptions": {
-  "home": {}
- }
 }

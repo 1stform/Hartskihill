@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
-import { installHelpers, KIT, open } from "./helpers";
+import { contrast, installHelpers, KIT, open } from "./helpers";
 
 const CUSTOM = [
   "rates",
@@ -28,17 +27,11 @@ test.describe("custom inner pages in the browser (AC-017f)", () => {
         ]);
         expect(scroll, `overflow at ${width}`).toBeLessThanOrEqual(inner);
         if (width === 375 || width === 1440) {
-          const axe = await new AxeBuilder({ page })
-            .withRules(["color-contrast"])
-            .analyze();
-          expect(
-            axe.violations.map((v) => v.id),
-            `axe violations at ${width}`,
-          ).toEqual([]);
-          expect(
-            axe.incomplete.map((v) => v.nodes.map((n) => n.target.join(" "))),
-            `axe incomplete at ${width}`,
-          ).toEqual([]);
+          expect(await contrast(page), `contrast at ${width}`).toEqual({
+            violations: [],
+            incomplete: [],
+            low: [],
+          });
         }
       }
       await installHelpers(page);
@@ -46,7 +39,7 @@ test.describe("custom inner pages in the browser (AC-017f)", () => {
         const { ground, visible } = window.__hart;
         return [...document.querySelectorAll(".page-custom a")]
           .filter(visible)
-          .filter((a) => !a.matches(".button, .visit-card"))
+          .filter((a) => !a.matches(".btn, .visit-card"))
           .map((a) => ({
             color: getComputedStyle(a).color,
             ground: ground(a),
@@ -64,11 +57,14 @@ test.describe("custom inner pages in the browser (AC-017f)", () => {
           getComputedStyle(el).fontWeight,
         ]),
       );
+      const display = await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue("--display-weight").trim(),
+      );
       // Pages without an h2 in their content (hours, contact) have none to check.
       // A sentence set as a heading inside a night panel is text, not a headline.
       for (const [family, weight] of h2) {
-        expect(family.startsWith("Archivo Variable")).toBe(true);
-        expect(weight).toBe("800");
+        expect(family.startsWith("Gabarito")).toBe(true);
+        expect(weight).toBe(display);
       }
       expect(errors).toEqual([]);
     });

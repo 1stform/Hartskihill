@@ -21,8 +21,14 @@ export async function open(page, path, width = 1440) {
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => !document.querySelector('[role="status"]')?.textContent?.startsWith("Loading"));
-  // Let the load animation (hart-rise) settle before measuring layout. The
-  // supporters marquee loops forever, so only finite animations are awaited.
+  // Let the first screen's entrance settle before measuring layout.
+  await settled(page);
+}
+
+// Waits for every finite animation to end: the home page's entrance, or a menu
+// opening (it fades in as it drops). The supporters marquee loops forever, so
+// it is not awaited.
+export async function settled(page) {
   await page.evaluate(() =>
     Promise.all(
       document
@@ -88,4 +94,47 @@ export async function installHelpers(page) {
     };
     window.__hart = { visible, elementSet, box, overlaps, inside, paddingBox, ground, ratio };
   });
+}
+
+// Colour contrast through axe. The kit draws a link's underline as a
+// background gradient (assets/motion/motion.css), so axe cannot tell the
+// ground behind those links and lists them as "incomplete". Each of those is
+// measured here instead: its text colour against the first solid ground
+// behind it, at the WCAG AA ratio for its size (D-060).
+export async function contrast(page, include) {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  let axe = new AxeBuilder({ page }).withRules(["color-contrast"]);
+  if (include) axe = axe.include(include);
+  const results = await axe.analyze();
+  // axe leaves two cases undecided: text over a gradient, and a link scrolled
+  // out of view inside a sideways-scrolling row (the section links on a phone,
+  // D-061), which it reads as obscured. Both are measured here instead,
+  // against the ground the element actually sits on.
+  const gradient = /background gradient|partially obscured/;
+  const summarise = (list) =>
+    list
+      .map((r) => ({
+        id: r.id,
+        nodes: r.nodes
+          .filter((n) => !gradient.test(n.any[0]?.message || ""))
+          .map((n) => n.target.join(" ") + " " + (n.any[0]?.message || "")),
+      }))
+      .filter((r) => r.nodes.length);
+  const measured = results.incomplete.flatMap((r) =>
+    r.nodes.filter((n) => gradient.test(n.any[0]?.message || "")).map((n) => n.target[0]),
+  );
+  await installHelpers(page);
+  const low = await page.evaluate((selectors) => {
+    const { ground, ratio } = window.__hart;
+    return selectors.flatMap((selector) => {
+      const el = document.querySelector(selector);
+      if (!el) return [];
+      const cs = getComputedStyle(el);
+      const size = parseFloat(cs.fontSize);
+      const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
+      const r = ratio(cs.color, ground(el));
+      return r < (large ? 3 : 4.5) ? [`${selector} ${r.toFixed(2)}`] : [];
+    });
+  }, measured);
+  return { violations: summarise(results.violations), incomplete: summarise(results.incomplete), low };
 }

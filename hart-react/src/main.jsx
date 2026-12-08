@@ -1,9 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-// One family, self-hosted: Archivo, a variable face with a width axis. Wide
-// heavy italics set the headlines; the normal width sets text and prices.
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/archivo/wdth-italic.css";
+// The faces (Gabarito and Figtree) and the design kit load from index.html.
 import "./style.css";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";

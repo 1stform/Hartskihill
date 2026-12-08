@@ -35,11 +35,17 @@ function dayRows(nodes) {
   const half = header.findIndex((cell) =>
     /^half day\s*\/\s*night$/i.test(cell),
   );
+  const season = header.findIndex((cell) => /^seasons? pass$/i.test(cell));
   if (full < 0 || half < 0) return [];
   return rows
     .slice(1)
     .filter((row) => PRICE.test(row[full] || "") && PRICE.test(row[half] || ""))
-    .map((row) => ({ name: row[0] || "", full: row[full], half: row[half] }));
+    .map((row) => ({
+      name: row[0] || "",
+      full: row[full],
+      half: row[half],
+      season: season >= 0 && PRICE.test(row[season] || "") ? row[season] : null,
+    }));
 }
 
 /**
@@ -49,10 +55,10 @@ function dayRows(nodes) {
  */
 export function getDayRates(nodes = rates) {
   const found = new Map();
-  for (const { name, full, half } of dayRows(nodes)) {
+  for (const { name, full, half, season } of dayRows(nodes)) {
     const label = name.split(" (")[0].trim();
     if (!ALLOWED.includes(label) || found.has(label)) continue;
-    found.set(label, { label, full, half });
+    found.set(label, season ? { label, full, half, season } : { label, full, half });
   }
   if (!found.has("Adult")) return [];
   return ALLOWED.filter((label) => found.has(label)).map((label) =>
@@ -69,4 +75,43 @@ export function getFreeRates(nodes = rates) {
   return dayRows(nodes)
     .filter((row) => isFree(row.full) && isFree(row.half))
     .map((row) => row.name);
+}
+
+/**
+ * The passenger-conveyor-only tickets (the beginners' lift), from the second
+ * table on the rates page: [{ label, full, half }], with the label shortened
+ * to who the ticket is for ("Adult", "6 to 12 years"). [] when the table is
+ * missing (D-061).
+ */
+export function getConveyorRates(nodes = rates) {
+  const tables = (Array.isArray(nodes) ? nodes : []).flatMap((node) =>
+    findAll(node, "table"),
+  );
+  const table = tables[1];
+  if (!table) return [];
+  const rows = findAll(table, "tr").map((row) =>
+    row.children
+      .filter((cell) => cell.tag === "td" || cell.tag === "th")
+      .map(clean),
+  );
+  const header = rows[0] || [];
+  const full = header.findIndex((cell) => /^full day$/i.test(cell));
+  const half = header.findIndex((cell) => /^half day\s*\/\s*night$/i.test(cell));
+  if (full < 0 || half < 0) return [];
+  return rows
+    .slice(1)
+    .filter(
+      (row) =>
+        /conveyor/i.test(row[0] || "") &&
+        PRICE.test(row[full] || "") &&
+        PRICE.test(row[half] || ""),
+    )
+    .map((row) => ({
+      label: row[0]
+        .replace(/^passenger conveyor only\s*[-–]?\s*/i, "")
+        .replace(/^\((.*)\)$/, (_, inner) => inner)
+        .trim(),
+      full: row[full],
+      half: row[half],
+    }));
 }

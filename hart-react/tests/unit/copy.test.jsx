@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, waitFor } from "./render";
+import { render, waitFor } from "./render";
 import fs from "node:fs";
 import App from "../../src/App";
 import { ContentPage, Directory } from "../../src/components/ContentPage";
@@ -41,24 +41,14 @@ describe("template copy is kept (AC-014m)", () => {
     for (const [selector, value] of Object.entries(fixture.roleDescriptions.home))
       expect(container.querySelector(selector).getAttribute("aria-roledescription")).toBe(value);
   });
-  it("keeps the header copy in every state", () => {
+  it("keeps the header copy, The club's panel included", () => {
     const { container } = render(<App />, { route: "/" });
-    const header = container.querySelector("header");
-    const trigger = (name) => [...header.querySelectorAll(".nav-trigger")].find((b) => norm(b) === name);
-    expect(shortfalls(header, "header")).toEqual([]);
-    fireEvent.click(trigger("Plan your visit"));
-    expect(shortfalls(header, "headerPlanOpen")).toEqual([]);
-    fireEvent.click(trigger("The hill"));
-    expect(shortfalls(header, "headerHillOpen")).toEqual([]);
-    fireEvent.click(trigger("The hill"));
-    fireEvent.click(header.querySelector(".mobile-switch"));
-    expect(shortfalls(header, "headerMobileOpen")).toEqual([]);
+    expect(shortfalls(container.querySelector("header"), "header")).toEqual([]);
   });
   it("keeps the interior template copy", async () => {
     const rates = render(<ContentPage page={pageByKey.rates} />);
     await settle(rates.container);
-    expect(shortfalls(rates.container.querySelector(".page-banner"), "ratesBanner")).toEqual([]);
-    expect(shortfalls(rates.container.querySelector(".page-aside"), "ratesAside")).toEqual([]);
+    expect(shortfalls(rates.container.querySelector(".page-head"), "ratesHead")).toEqual([]);
     for (const label of fixture.ariaLabels.rates)
       expect(rates.container.querySelector(`[aria-label="${label}"]`), label).not.toBeNull();
     rates.unmount();
@@ -78,8 +68,8 @@ describe("template copy is kept (AC-014m)", () => {
   });
   it("keeps the directory and not-found copy", () => {
     const dir = render(<Directory />);
-    expect(shortfalls(dir.container.querySelector(".page-banner"), "directoryBanner")).toEqual([]);
-    expect(shortfalls(dir.container.querySelector("section.directory"), "directoryLabels")).toEqual([]);
+    expect(shortfalls(dir.container.querySelector(".page-head"), "directoryHead")).toEqual([]);
+    expect(shortfalls(dir.container.querySelector(".directory"), "directoryLabels")).toEqual([]);
     expect(dir.container.querySelector("#search").getAttribute("placeholder")).toBe(fixture.directoryPlaceholder);
     for (const label of fixture.ariaLabels.directory)
       expect(dir.container.querySelector(`[aria-label="${label}"]`), label).not.toBeNull();
@@ -101,18 +91,18 @@ describe("the copy check catches removals (AC-014m negative checks)", () => {
   const removing = (pick) => {
     const { container } = render(<App />, { route: "/" });
     const main = container.querySelector("main");
-    expect(count(main, "Tickets & passes")).toBeGreaterThanOrEqual(1); // hero link present
+    expect(count(main, "Buy tickets and passes")).toBeGreaterThanOrEqual(1); // hero link present
     expect(shortfalls(main, "home")).toEqual([]);
     pick(main).remove();
     return shortfalls(main, "home").map(([text]) => text);
   };
-  it("flags a removed club statement", () => {
-    expect(removing((m) => m.querySelector(".club h2"))).toContain("A hill built by a community.");
+  it("flags a removed club heading", () => {
+    expect(removing((m) => m.querySelector("#club h2"))).toContain("Lessons and rentals for all ages");
   });
-  it("flags a removed plan line", () => {
-    expect(removing((m) => m.querySelectorAll(".plan-copy")[1])).toContain("Find your size and reserve your gear.");
+  it("flags a removed visit line", () => {
+    expect(removing((m) => m.querySelector(".visit__rows li"))).toContain("Cash, cheque, credit or debit");
   });
   it("flags a removed hero link", () => {
-    expect(removing((m) => m.querySelector(".hero .button"))).toContain("Tickets & passes");
+    expect(removing((m) => m.querySelector(".hero .btn"))).toContain("Buy tickets and passes");
   });
 });

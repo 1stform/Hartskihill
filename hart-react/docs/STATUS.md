@@ -19,6 +19,7 @@
 | 2026-12-02 | 3–8 | M2 completion and final project | FAIL | Documentation only: PG-AF01, PG-AF02. All behavioural ACs passed in two clean auditor runs |
 | 2026-12-02 | 3–8 (re-audit) | M2 completion, gate 6 (r13–r15, D-038), final project | PASS | All 16 requirements VERIFIED; NB-AG1 to NB-AG5 non-blocking |
 | 2026-12-02 | — | Committed 3b81e67 (M2 and project complete) | — | — |
+| 2026-12-08 | — | D-060 home page redesign on the Taste Skill kit (SPEC r18) | not audited | Taste gate run on the dev server; unit and e2e suites updated and passing; not committed |
 
 ## Findings log
 
@@ -730,6 +731,26 @@ At the user's request the site was redesigned without icons, SVG, patterns or re
 ## One pattern (2026-12-03, D-054)
 
 The user allowed patterns again, used sparingly, and asked for the brand kit's trees (SPEC r14). One was added: the kit's Treeline along the foot of each Hart blue band, once per page. `npm test` (431 unit) and `npm run test:e2e` (200 browser, which builds the site first) pass. This pass was not independently audited (D-050).
+
+## One fade (2026-12-03, D-055)
+
+The user asked for a gradient at the foot of the home photograph so it blends into the block under it (SPEC r15). Where the photograph leads the page, 860 px and narrower, its lower part now fades out into the page; on wider screens it is unchanged. `npm test` (432 unit) and `npm run test:e2e` (200 browser, which builds the site first) pass. This pass was not independently audited (D-050).
+
+## Desktop redesign (2026-12-03, D-056)
+
+The user asked for the desktop mode to be redesigned (SPEC r16). From 1000 px wide the home page opens on the Hart blue band, with the headline spanning its column, the kit's Treeline at its foot and the photograph whole beside it; the day tickets are a board, the plan list has its heading in a rail, and the club statement is on frost. Below 1000 px the page is unchanged, except that the photograph-first layout now runs up to 999 px and the photograph is full width on tablets. `npm test` (436 unit) and `npm run test:e2e` (203 browser, which builds the site first) pass. This pass was not independently audited (D-050).
+
+## Inner pages on a desktop (2026-12-03, D-057)
+
+The user asked for the inner pages' desktop layouts to be redesigned too (SPEC r17). From 1180 px wide every interior page shares one grid: the breadcrumb and "At the hill" in a rail at the left, the title and the page beside them; the rail stays in view while the page scrolls. All pages has its search and filters in the rail. Events shows its months two to a row, About's facts are larger, and the snow school and contact addresses stay on one line. Below 1180 px the pages are unchanged, apart from Events (two months to a row from 621 px). `npm test` (436 unit) and `npm run test:e2e` (223 browser) pass. This pass was not independently audited (D-050).
+
+## Home page on the Taste Skill kit (2026-12-08, D-060)
+
+The home page, header and footer are rebuilt on the Taste Skill's design kit (SPEC r18): the place plan, the club's colours with a deep blue action, Gabarito and Figtree, the nav-split header and the closing footer. The supporters strip leaves the home page. Eight stand-in photographs wait for the club's own. `npx vitest run` (438 unit) and `npx playwright test` (230 browser) pass. Not committed; not independently audited (D-050).
+
+## Site-wide restructure (2026-12-08, D-061)
+
+Every page is restructured from an audit (SPEC r19): one site map in `src/site.js` read by the header, footer, section links and not-found page; a short page head with breadcrumb, summary and section links on every inner page in place of the title band and rail; a compact footer with the Treeline strip; a news index; an Archive group for dated pages; unlisted empty pages; stacked phone tables; per-page meta descriptions; home hours read from the schedule; one button and one link style; three unused kit stylesheets unlinked. `npx vitest run` (451 unit) and `npx playwright test` (231 browser) pass. The Taste Skill gate ends `OPEN 5` with each open finding explained in D-061. Not committed; not independently audited (D-050).
 
 ## Open findings
 

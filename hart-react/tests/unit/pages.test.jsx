@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import App, { titleFor } from "../../src/App";
 import { ContentPage, Directory } from "../../src/components/ContentPage";
-import { pages, pageByKey } from "../../src/site";
+import { listed, pages, pageByKey, sectionFor } from "../../src/site";
 
 const contentPages = pages.filter((page) => page.key !== "index");
 const sourceOf = (key) =>
@@ -56,14 +56,45 @@ describe("every archived page (AC-007a, AC-011b, AC-011c, AC-004d)", () => {
     const rendered = [...container.querySelectorAll("article img")].filter(
       (img) => !img.closest(".hill-photo"),
     );
+    // A page of several posts lists them (D-061): its pictures are on each
+    // post's own page, so only what is not a post is drawn here.
+    const source = sourceOf(key);
+    const posts = source.filter((n) => n?.tag === "article" && n.kind === "post");
+    const drawn = posts.length > 1 ? source.filter((n) => !posts.includes(n)) : source;
     expect(rendered.map((img) => img.getAttribute("alt"))).toEqual(
-      jsonAlts(sourceOf(key)),
+      jsonAlts(drawn),
     );
-    // No icons or drawn artwork: the title band is type on Hart blue.
+    // No icons or drawn artwork: the page head is type on the page ground.
     expect(container.querySelector("svg")).toBeNull();
-    expect(
-      container.querySelector(".page-banner").classList.contains("on-blue"),
-    ).toBe(true);
+    expect(container.querySelector(".page-head")).not.toBeNull();
+    expect(container.querySelector(".on-blue")).toBeNull();
+  });
+});
+
+describe("news index (D-061)", () => {
+  it.each(["news", "news/archives/11-2017", "news/category/all"])(
+    "%s lists its posts, each linking to a page of its own",
+    async (key) => {
+      const { container } = await renderPage(key);
+      const items = [...container.querySelectorAll(".news-list li")];
+      const posts = sourceOf(key).filter(
+        (n) => n?.tag === "article" && n.kind === "post",
+      );
+      expect(items).toHaveLength(posts.length);
+      for (const item of items) {
+        const href = item.querySelector("h2 a").getAttribute("href");
+        expect(href).toMatch(/^\/news\/[a-z0-9-]+$/);
+        expect(pageByKey[href.slice(1)]).toBeTruthy();
+        expect(item.querySelector(".news-list__date").textContent).toMatch(
+          /^\d{1,2}\/\d{1,2}\/\d{4}$/,
+        );
+      }
+    },
+  );
+  it("prints a single post in full", async () => {
+    const { container } = await renderPage("news/welcome-jess");
+    expect(container.querySelector(".news-list")).toBeNull();
+    expect(container.querySelector("article.post")).not.toBeNull();
   });
 });
 
@@ -123,13 +154,30 @@ describe("content loading (AC-007c, AC-014h)", () => {
 });
 
 describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () => {
-  it("links the breadcrumb to home and the group listing", async () => {
+  it("names the page's section in the breadcrumb", async () => {
     await renderPage("rates");
     const crumb = screen.getByRole("navigation", { name: "Breadcrumb" });
     const hrefs = [...crumb.querySelectorAll("a")].map((a) =>
       a.getAttribute("href"),
     );
-    expect(hrefs).toEqual(["/", "/all-pages?group=Visitor%20guide"]);
+    expect(hrefs).toEqual(["/"]);
+    expect(crumb.textContent).toContain("Plan your visit");
+  });
+  it("links the breadcrumb of a page outside the sections to its group", async () => {
+    await renderPage("2425-sponsors");
+    const crumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+    const hrefs = [...crumb.querySelectorAll("a")].map((a) =>
+      a.getAttribute("href"),
+    );
+    expect(hrefs).toEqual(["/", "/all-pages?group=Sponsors"]);
+  });
+  it("opens an archived page with its date, under the Archive group", async () => {
+    const { container } = await renderPage("canfor-rates");
+    const note = container.querySelector(".archive-note");
+    expect(note.textContent).toMatch(/2022\/23 season/);
+    expect(note.querySelector("a").getAttribute("href")).toBe("/rates");
+    const crumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(crumb.textContent).toContain("Archive");
   });
   it("wraps tables in a focusable scroll region", async () => {
     const { container } = await renderPage("rates");
@@ -149,35 +197,28 @@ describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () =
     expect(video).not.toBeNull();
     expect(video.hasAttribute("controls")).toBe(true);
   });
-  it.each([
-    [
-      "rates",
-      [
-        "/hours",
-        "/rentals",
-        "/pre-book-equipment",
-        "/snow-school",
-        "/contact",
-        "/all-pages",
-      ],
-    ],
-    [
-      "about",
-      [
-        "/events",
-        "/memorial-park",
-        "/news",
-        "/contact",
-        "/all-pages",
-      ],
-    ],
-  ])("the %s aside links to related pages", async (key, expected) => {
-    const { container } = await renderPage(key);
-    const links = [...container.querySelectorAll(".page-aside a")].map((a) =>
-      a.getAttribute("href"),
+  it.each(["rates", "about", "news/welcome-jess"])(
+    "%s links every page of its section, marking its own",
+    async (key) => {
+      const { container } = await renderPage(key);
+      const section = sectionFor(key);
+      const nav = screen.getByRole("navigation", { name: section.title });
+      const links = [...nav.querySelectorAll("a")];
+      expect(links.map((a) => a.getAttribute("href"))).toEqual(
+        section.links.map(([k]) => "/" + k),
+      );
+      const current = links.filter((a) => a.getAttribute("aria-current"));
+      expect(current.map((a) => a.getAttribute("href"))).toEqual([
+        "/" + key.split("/")[0],
+      ]);
+      expect(container.querySelector(".page-aside")).toBeNull();
+    },
+  );
+  it("says what the page holds under its title", async () => {
+    const { container } = await renderPage("hours");
+    expect(container.querySelector(".page-head__lead").textContent).toMatch(
+      /^Opening times/,
     );
-    expect(links).toEqual(expected);
-    expect(links).not.toContain("/" + key);
   });
 });
 
@@ -185,13 +226,13 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
   const count = () => screen.getByRole("status").textContent;
   it("filters by search text", () => {
     render(<Directory />);
-    expect(count()).toBe("44 pages");
+    expect(count()).toBe(listed.length + " pages");
     fireEvent.change(screen.getByLabelText("Search site pages"), {
       target: { value: "rental" },
     });
     const n = Number(count().split(" ")[0]);
     expect(n).toBeGreaterThan(0);
-    expect(n).toBeLessThan(44);
+    expect(n).toBeLessThan(listed.length);
     const titles = [...document.querySelectorAll(".directory-links a")].map(
       (a) => a.textContent,
     );
@@ -226,7 +267,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     });
     expect(count()).toBe("0 pages");
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(count()).toBe("44 pages");
+    expect(count()).toBe(listed.length + " pages");
     expect(location.search).toBe("");
   });
   it("writes filters back with replaceState, not pushState", () => {
@@ -251,7 +292,24 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
         .getByRole("button", { name: "All pages" })
         .getAttribute("aria-pressed"),
     ).toBe("true");
-    expect(screen.getByRole("status").textContent).toBe("44 pages");
+    expect(screen.getByRole("status").textContent).toBe(
+      listed.length + " pages",
+    );
+  });
+  it("leaves out empty and repeated pages, and files old ones under Archive", () => {
+    render(<Directory />);
+    const titles = [...document.querySelectorAll(".directory-links a")].map(
+      (a) => a.textContent,
+    );
+    for (const gone of ["Home", "Photos", "NBC Freestyle", "All news categories"])
+      expect(titles).not.toContain(gone);
+    fireEvent.click(screen.getByRole("button", { name: "Archive" }));
+    const archive = [...document.querySelectorAll(".directory-links a")].map(
+      (a) => a.textContent,
+    );
+    expect(archive.sort()).toEqual(
+      ["COVID-19 Safety Plan", "Canfor Rates", "Northwood Rates"].sort(),
+    );
   });
   it("reads q and group from the URL", () => {
     history.replaceState(
@@ -274,11 +332,10 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
       screen.getByLabelText("Search site pages"),
     );
   });
-  it("uses the shared title band, with no drawn artwork", () => {
+  it("uses the shared page head, with no drawn artwork", () => {
     const { container } = render(<Directory />);
-    const banner = container.querySelector(".page-banner");
-    expect(banner.classList.contains("on-blue")).toBe(true);
-    expect(banner.querySelector("h1").textContent).toBe("All pages");
+    const head = container.querySelector(".page-head");
+    expect(head.querySelector("h1").textContent).toBe("All pages");
     expect(container.querySelector("svg")).toBeNull();
   });
 });
@@ -286,7 +343,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
 describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
   it("titles every kind of route", () => {
     expect(titleFor("rates")).toBe("Tickets & passes · Hart Ski Hill");
-    expect(titleFor("index")).toBe("Hart Ski Hill · Prince George, BC");
+    expect(titleFor("index")).toBe("Hart Ski Hill: community ski hill in Prince George");
     expect(titleFor("all-pages")).toBe("All pages · Hart Ski Hill");
     expect(titleFor("no-such-page")).toBe("Page not found · Hart Ski Hill");
   });
@@ -295,7 +352,7 @@ describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
     await waitFor(() =>
       expect(document.title).toBe("Tickets & passes · Hart Ski Hill"),
     );
-    expect(container.querySelector("a.skip").getAttribute("href")).toBe(
+    expect(container.querySelector("a.skip-link").getAttribute("href")).toBe(
       "#main",
     );
     expect(container.querySelector("main#main")).not.toBeNull();
@@ -313,7 +370,8 @@ describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
         .getByRole("link", { name: "Browse all pages" })
         .getAttribute("href"),
     ).toBe("/all-pages");
-    expect(container.querySelector(".page-banner.on-blue")).not.toBeNull();
-    expect(container.querySelector("svg")).toBeNull();
+    expect(container.querySelector(".page-head")).not.toBeNull();
+    // The only SVG is the kit's menu bars in the header's phone toggle.
+    expect(container.querySelector("main svg")).toBeNull();
   });
 });

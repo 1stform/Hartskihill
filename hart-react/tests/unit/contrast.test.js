@@ -87,7 +87,7 @@ describe("kit colour rules (AC-015c, static part)", () => {
       );
     expect(offenders.map((r) => r.selector)).toEqual([]);
   });
-  it("puts .on-night on exactly the footer and the CTA panels", () => {
+  it("puts .on-night on exactly the CTA panels (the footer is the kit's closing screen, D-060)", () => {
     // Every string literal in src that mentions on-night, however it is written.
     // The three CTA-panel literals are in src/pages/models.js (rates, snow
     // school, contact); the AC-017e DOM check covers the panels at runtime.
@@ -98,19 +98,21 @@ describe("kit colour rules (AC-015c, static part)", () => {
       "cta-panel on-night",
       "cta-panel on-night",
       "cta-panel on-night",
-      "site-footer on-night",
     ]);
   });
-  it("puts .on-blue on exactly the home club band and the page title band", () => {
+  it("puts no element on a Hart blue band: the footer's Treeline strip is its ground (D-061)", () => {
     const uses = sourceFiles().flatMap((file) =>
       [...fs.readFileSync(file, "utf8").matchAll(/["'`]([^"'`\n]*\bon-blue\b[^"'`\n]*)["'`]/g)].map((m) => m[1]),
     );
-    expect(uses.sort()).toEqual(["club on-blue", "page-banner on-blue"]);
+    expect(uses).toEqual([]);
   });
   it("sets only night text on Hart blue", () => {
     const vars = rootVars();
     const offenders = rules()
       .filter(({ selector }) => selector.split(",").some((s) => s.trim().startsWith(".on-blue")))
+      // A rule that sets its own ground (the night button on the band) puts
+      // its text on that ground, not on Hart blue; CONTRAST_PAIRS covers it.
+      .filter(({ body }) => !/background(-color)?\s*:/.test(body))
       .filter(({ body }) =>
         [...body.matchAll(/(?:^|[;\s])color\s*:\s*([^;]+)/g)].some(
           ([, v]) => String(resolve(v.trim(), vars)).toLowerCase() !== TOKENS.night.toLowerCase(),

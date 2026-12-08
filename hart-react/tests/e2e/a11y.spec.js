@@ -1,34 +1,30 @@
 import { expect, test } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
-import { open } from "./helpers";
+import { contrast, open, settled } from "./helpers";
 
 const ROUTES = ["/", "/rates", "/reciprocals", "/all-pages", "/hours", "/news/welcome-jess"];
-const summarise = (results) =>
-  results.map((r) => ({ id: r.id, nodes: r.nodes.map((n) => n.target.join(" ") + " " + (n.any[0]?.message || "")) }));
+const clean = { violations: [], incomplete: [], low: [] };
 
 test.describe("colour contrast (AC-005c)", () => {
   for (const path of ROUTES) {
     for (const width of [375, 1440]) {
       test(`${path} at ${width}px, menus closed`, async ({ page }) => {
         await open(page, path, width);
-        const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
-        expect(summarise(results.violations)).toEqual([]);
-        expect(summarise(results.incomplete)).toEqual([]);
+        expect(await contrast(page)).toEqual(clean);
       });
     }
-    test(`${path} at 1440px, dropdown open (header scope)`, async ({ page }) => {
+    test(`${path} at 1440px, The club's panel open (header scope)`, async ({ page }) => {
       await open(page, path, 1440);
-      await page.click('.nav-trigger:has-text("Plan your visit")');
-      const results = await new AxeBuilder({ page }).include("header").withRules(["color-contrast"]).analyze();
-      expect(summarise(results.violations)).toEqual([]);
-      expect(summarise(results.incomplete)).toEqual([]);
+      await page.locator(".nav__item:has(.nav__menu)").hover();
+      await settled(page);
+      await expect(page.locator(".nav__menu a").first()).toBeVisible();
+      expect(await contrast(page, "header")).toEqual(clean);
     });
-    test(`${path} at 375px, mobile menu open (header scope)`, async ({ page }) => {
+    test(`${path} at 375px, phone menu open (header scope)`, async ({ page }) => {
       await open(page, path, 375);
-      await page.click(".mobile-switch");
-      const results = await new AxeBuilder({ page }).include("header").withRules(["color-contrast"]).analyze();
-      expect(summarise(results.violations)).toEqual([]);
-      expect(summarise(results.incomplete)).toEqual([]);
+      await page.click(".nav__toggle");
+      await settled(page);
+      await expect(page.locator("header.nav")).toHaveClass(/is-open/);
+      expect(await contrast(page, "header")).toEqual(clean);
     });
   }
 });

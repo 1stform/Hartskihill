@@ -1,89 +1,55 @@
+// The shared header and footer (D-060, D-061): the kit's nav-split bar, and the
+// footer's Treeline strip over the club and the site map.
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "./render";
 import { Header, Footer } from "../../src/components/Shell";
-import { directions } from "../../src/site";
+import { directions, mainAction, sections } from "../../src/site";
 
-const trigger = (name) => screen.getByRole("button", { name });
-const expanded = (name) => trigger(name).getAttribute("aria-expanded");
-const groups = {
-  "Plan your visit": ["Tickets & passes", "Hill hours", "Equipment rentals", "Reciprocal hills", "Getting here"],
-  "The hill": ["About the club", "Memorial Park", "Club news", "All pages"],
-};
-const dropdownLinks = (container) =>
-  [...container.querySelectorAll(".dropdown a")].map((a) => a.textContent);
+const logo = /^\/brand\/hart-ski-hill-horizontal-blue-280\.png$/;
 
 describe("brand links (AC-002)", () => {
   it.each([
-    ["Header", Header, "/brand/hart-ski-hill-horizontal-blue.png"],
-    ["Footer", Footer, "/brand/hart-ski-hill-primary-blue.png"],
-  ])("%s shows the kit logo in a link named Hart Ski Hill", (_, Part, src) => {
+    ["Header", Header],
+    ["Footer", Footer],
+  ])("%s shows the club logo in a link named Hart Ski Hill", (_, Part) => {
     const { container } = render(<Part />);
     const link = within(container).getByRole("link", { name: "Hart Ski Hill" });
     expect(link.getAttribute("href")).toBe("/");
     const img = link.querySelector("img");
-    expect(img.getAttribute("src")).toBe(src);
+    expect(img.getAttribute("src")).toMatch(logo);
+    expect(img.getAttribute("srcset")).toContain("hart-ski-hill-horizontal-blue-440.png 440w");
     expect(img.getAttribute("alt")).toBe("");
     expect(link.textContent.trim()).toBe("");
   });
 });
 
-describe("dropdowns (AC-008a, AC-008b)", () => {
-  it.each(Object.entries(groups))("%s opens, closes and lists its links", (name, links) => {
+describe("the bar (D-060)", () => {
+  it("keeps the skip link first, then the logo, the words and the actions", () => {
     const { container } = render(<Header />);
-    expect(expanded(name)).toBe("false");
-    fireEvent.click(trigger(name));
-    expect(expanded(name)).toBe("true");
-    expect(dropdownLinks(container)).toEqual(links);
-    fireEvent.click(trigger(name));
-    expect(expanded(name)).toBe("false");
-    expect(container.querySelector(".dropdown")).toBeNull();
+    const bar = container.querySelector("header.nav.nav--split > .wrap.nav__bar");
+    expect(bar.firstElementChild.matches("a.skip-link[href='#main']")).toBe(true);
+    expect(bar.querySelector(".nav__logo")).toBeTruthy();
+    const words = [...bar.querySelectorAll(".nav__links > .nav__item > .nav__link")].map((a) => a.textContent);
+    expect(words).toEqual(["Hours", "Lessons", "Rentals", "The club"]);
   });
-  it.each(Object.keys(groups))("%s closes on Escape and returns focus", (name) => {
-    const { container } = render(<Header />);
-    fireEvent.click(trigger(name));
-    container.querySelector(".dropdown a").focus();
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(expanded(name)).toBe("false");
-    expect(document.activeElement).toBe(trigger(name));
-  });
-  it.each(Object.keys(groups))("%s closes on an outside pointerdown", (name) => {
+  it("gives the main action one button, the same words as everywhere", () => {
     render(<Header />);
-    fireEvent.click(trigger(name));
-    fireEvent.pointerDown(document.body);
-    expect(expanded(name)).toBe("false");
+    const action = screen.getByRole("link", { name: mainAction.label });
+    expect(action.getAttribute("href")).toBe("/rates");
+    expect(action.className).toContain("btn--primary");
   });
-  it("opening one dropdown closes the other", () => {
-    render(<Header />);
-    fireEvent.click(trigger("Plan your visit"));
-    fireEvent.click(trigger("The hill"));
-    expect(expanded("Plan your visit")).toBe("false");
-    expect(expanded("The hill")).toBe("true");
-  });
-});
-
-describe("mobile menu (AC-008c, AC-014b)", () => {
-  it("toggles the menu and its label", () => {
+  it("lists both sections of the site map in The club's panel", () => {
     const { container } = render(<Header />);
-    const nav = container.querySelector("#main-nav");
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(nav.classList.contains("expanded")).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "Close menu" }));
-    expect(nav.classList.contains("expanded")).toBe(false);
-    expect(screen.getByRole("button", { name: "Open menu" })).toBeTruthy();
+    const cols = [...container.querySelectorAll(".nav__menu .menu-col")];
+    expect(cols.map((c) => c.querySelector(".t-label").textContent)).toEqual(sections.map((g) => g.title));
+    expect(cols.map((c) => [...c.querySelectorAll("a")].map((a) => a.textContent))).toEqual(
+      sections.map((g) => g.links.map(([, label]) => label)),
+    );
   });
-  it("closes on Escape and returns focus to the switch", () => {
+  it("leaves the phone toggle to the kit's script", () => {
     const { container } = render(<Header />);
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    container.querySelector("#main-nav a").focus();
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(container.querySelector("#main-nav").classList.contains("expanded")).toBe(false);
-    expect(document.activeElement).toBe(container.querySelector(".mobile-switch"));
-  });
-  it("closes on an outside pointerdown", () => {
-    const { container } = render(<Header />);
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    fireEvent.pointerDown(document.body);
-    expect(container.querySelector("#main-nav").classList.contains("expanded")).toBe(false);
+    const toggle = container.querySelector("button.nav__toggle");
+    expect(toggle.getAttribute("aria-label")).toBeTruthy();
   });
 });
 
@@ -118,10 +84,47 @@ describe("header actions (AC-008d)", () => {
     expect(location.pathname + location.search).toBe("/all-pages?q=hours");
     expect(screen.queryByRole("search")).toBeNull();
   });
-  it("has a tickets link", () => {
-    render(<Header />);
-    const tickets = screen.getAllByRole("link", { name: "Tickets & passes" });
-    expect(tickets.some((a) => a.getAttribute("href") === "/rates")).toBe(true);
+  it("closes the search from its own Close button, which hands focus back", () => {
+    const { container } = render(<Header />);
+    const button = screen.getByRole("button", { name: "Search" });
+    fireEvent.click(button);
+    expect(screen.getByRole("searchbox", { name: "Search the site" })).toBe(document.activeElement);
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    expect(container.querySelector(".search-panel")).toBeNull();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(button);
+  });
+});
+
+describe("footer (D-061)", () => {
+  it("holds one .wrap, the Treeline as its own ground, and no call to action", () => {
+    const { container } = render(<Footer />);
+    const footer = container.querySelector("footer.site-footer");
+    expect([...footer.children].map((c) => c.className)).toEqual(["wrap"]);
+    expect(container.querySelector(".treeline, .on-blue")).toBeNull();
+    expect(container.querySelector(".btn")).toBeNull();
+  });
+  it("keeps the real address and phone, the street linked to the map", () => {
+    const { container } = render(<Footer />);
+    const visit = container.querySelector("address.footer__visit");
+    const [street, phone] = visit.querySelectorAll("a");
+    expect([street.textContent, street.getAttribute("href")]).toEqual(["3740 Winslow Crescent, Prince George, BC", directions]);
+    expect([phone.textContent, phone.getAttribute("href")]).toEqual(["250-962-8006", "tel:+12509628006"]);
+  });
+  it("lists the site map's two sections, each a named navigation", () => {
+    render(<Footer />);
+    for (const group of sections) {
+      const nav = screen.getByRole("navigation", { name: group.title });
+      expect([...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(
+        group.links.map(([key]) => "/" + key),
+      );
+    }
+  });
+  it("credits the photographs in one line that opens their own page", () => {
+    const { container } = render(<Footer />);
+    const credits = container.querySelectorAll(".credits");
+    expect(credits).toHaveLength(1);
+    expect(credits[0].getAttribute("href")).toBe("/credits.html");
   });
 });
 
@@ -131,22 +134,22 @@ describe("footer links (AC-014c)", () => {
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     for (const href of ["/rates", "/hours", "/rentals", "/all-pages", directions, "tel:+12509628006", "/contact", "https://www.instagram.com/hart_ski_hill_hhwc/", "https://www.facebook.com/HartSkiHill/"])
       expect(hrefs).toContain(href);
-    expect(screen.getByRole("link", { name: /3740 Winslow Crescent/ }).getAttribute("href")).toBe(directions);
   });
 });
 
-describe("no icons (D-053)", () => {
-  it.each([["Header", Header], ["Footer", Footer]])("%s uses words, not icons", (_, Part) => {
-    const { container } = render(<Part />);
-    fireEvent.click(screen.queryByRole("button", { name: "Plan your visit" }) || document.body);
-    expect(container.querySelector("svg")).toBeNull();
-  });
+describe("words, not icons (D-053, D-060)", () => {
   it("names the header buttons in words", () => {
-    const { container } = render(<Header />);
+    render(<Header />);
     expect(screen.getByRole("button", { name: "Search" }).textContent).toBe("Search");
-    const menu = container.querySelector(".mobile-switch");
-    expect(menu.textContent).toBe("Menu");
-    fireEvent.click(menu);
-    expect(menu.textContent).toBe("Close");
+  });
+  it("draws no picture of its own: the only SVG is the kit's menu bars", () => {
+    const { container } = render(
+      <>
+        <Header />
+        <Footer />
+      </>,
+    );
+    const svgs = [...container.querySelectorAll("svg")];
+    expect(svgs.every((svg) => svg.closest("button.nav__toggle"))).toBe(true);
   });
 });
