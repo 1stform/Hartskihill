@@ -128,8 +128,10 @@ describe("today at the hill", () => {
     expect(past).toEqual(["Jan 9", "Jan 16", "Jan 23", "Jan 30", "Feb 6"]);
   });
   it("reads Prince George's clock, whatever the visitor's own", () => {
-    // 05:30 UTC on January 1 is still 9:30 pm on December 31 at the hill.
-    expect(hillNow(new Date("2027-01-01T05:30:00Z"))).toEqual({ year: 2026, month: 12, day: 31, minutes: 21 * 60 + 30 });
+    // 05:30 UTC on January 1 is still 9:30 pm on December 31 at the hill. The
+    // year is before BC moved to UTC-7 all year (March 2026), so old and new
+    // time zone data give the same answer.
+    expect(hillNow(new Date("2026-01-01T05:30:00Z"))).toEqual({ year: 2025, month: 12, day: 31, minutes: 21 * 60 + 30 });
     expect(seasonKey(12, 31)).toBeLessThan(seasonKey(1, 1));
   });
 });
