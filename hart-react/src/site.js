@@ -46,6 +46,7 @@ export const directions =
 // The club's real address and phone, kept exactly as the club gives them.
 export const address = { street: "3740 Winslow Crescent", town: "Prince George, BC" };
 export const phone = { text: "250-962-8006", href: "tel:+12509628006" };
+export const email = "manager@hartskihill.com";
 // The site's one main action, word for word in the header, the hero, the
 // close and the phone bar.
 export const mainAction = { label: "Buy tickets and passes", to: "/rates" };

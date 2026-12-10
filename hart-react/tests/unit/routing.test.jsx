@@ -53,7 +53,7 @@ describe("old addresses redirect to clean paths", () => {
     ["/rates.html", "/rates", "Tickets & passes"],
     ["/hours/", "/hours", "Hill hours"],
     ["/news/welcome-jess/index.html", "/news/welcome-jess", "Welcome Jess"],
-    ["/index.html", "/", "Community ski hill in Prince George"],
+    ["/index.html", "/", "Ride the Hart"],
   ])("%s becomes %s", async (from, to, title) => {
     render(<App />, { route: from });
     await waitFor(() => expect(location.pathname).toBe(to));
@@ -111,11 +111,12 @@ describe("links navigate inside the app", () => {
     expect(screen.getByRole("button", { name: "Sponsors" }).getAttribute("aria-pressed")).toBe("true");
   });
   it("follows a link in The club's panel inside the app", async () => {
-    render(<App />, { route: "/" });
-    const panel = document.querySelector("header .nav__menu");
+    // From an inner page: the home page wears its own header (D-063).
+    render(<App />, { route: "/hours" });
+    const panel = document.querySelector("header.nav .nav__menu");
     fireEvent.click(within(panel).getByRole("link", { name: "Events" }));
     await waitFor(() => expect(location.pathname).toBe("/events"));
-    expect(document.querySelector('header [aria-current="page"]').textContent).toBe("The club");
+    expect(document.querySelector('header.nav [aria-current="page"]').textContent).toBe("The club");
   });
 });
 

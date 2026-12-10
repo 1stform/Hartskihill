@@ -120,7 +120,7 @@ function SearchPanel({ onClose }) {
     </form>
   );
 }
-export function Header() {
+export function Header({ hidden = false }) {
   const [search, setSearch] = useState(false);
   const header = useRef(null);
   const { pathname, search: query } = useLocation();
@@ -151,7 +151,7 @@ export function Header() {
     ([key]) => key === currentKey.split("/")[0],
   );
   return (
-    <header className="nav nav--split" ref={header}>
+    <header className="nav nav--split" ref={header} hidden={hidden}>
       <div className="wrap nav__bar">
         <a className="skip-link" href="#main">
           Skip to content
@@ -278,7 +278,11 @@ export function Footer() {
         </div>
         <div className="site-footer__legal">
           <span>
-            <span>© {new Date().getFullYear()} Hart Highlands Winter Club</span>
+            {/* The year is the build's in the prerendered HTML; the browser's own
+                year replaces it without a hydration warning. */}
+            <span suppressHydrationWarning>
+              © {new Date().getFullYear()} Hart Highlands Winter Club
+            </span>
             <a href="https://www.instagram.com/hart_ski_hill_hhwc/">Instagram</a>
             <a href="https://www.facebook.com/HartSkiHill/">Facebook</a>
             <Link to="/all-pages">All pages</Link>
@@ -303,8 +307,15 @@ function Credits() {
 // <body> as the kit asks (system.js shows it once the hero's button has
 // scrolled away).
 export function ActionBar() {
-  // On the tickets page itself the bar would point to the page on screen.
-  const here = useLocation().pathname === mainAction.to;
+  // On the tickets page itself the bar would point to the page on screen;
+  // the home page carries the action in its own header (D-063).
+  const { pathname } = useLocation();
+  const here = pathname === mainAction.to || keyFromPath(pathname) === "index";
+  // A portal needs the browser's <body>: the prerendered HTML has no bar,
+  // and the browser adds it once the page has hydrated (D-062).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
   return createPortal(
     <nav
       className="actionbar"

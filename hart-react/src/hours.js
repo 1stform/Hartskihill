@@ -53,3 +53,38 @@ export function getRegularHours(nodes = hours) {
   const season = /\b(\d{4}\/\d{2})\b/.exec(intro)?.[1] || null;
   return { from, season, rows: found };
 }
+
+/**
+ * Every row of the schedule, in the page's order, for the home page's hours
+ * table and its "open today" line (D-063):
+ * { season, rows: [{ days, open, close, closed }] }, or null when the page
+ * has no schedule. `days`, `open` and `close` are the page's own words.
+ */
+export function getSchedule(nodes = hours) {
+  const list = Array.isArray(nodes) ? nodes : [];
+  const table = list.flatMap((n) => findAll(n, "table"))[0];
+  if (!table) return null;
+  const rows = findAll(table, "tr").map((row) =>
+    (row.children || [])
+      .filter((cell) => cell.tag === "td" || cell.tag === "th")
+      .map(clean),
+  );
+  const header = rows[0] || [];
+  const open = header.findIndex((c) => /^opening$/i.test(c));
+  const close = header.findIndex((c) => /^closing$/i.test(c));
+  if (open < 0 || close < 0) return null;
+  const found = rows
+    .slice(1)
+    .filter((row) => row[0])
+    .map((row) => {
+      const closed = /^closed$/i.test(row[open] || "");
+      if (!closed && !(TIME.test(row[open]) && TIME.test(row[close]))) return null;
+      return closed
+        ? { days: row[0], closed: true }
+        : { days: row[0], open: row[open], close: row[close], closed: false };
+    })
+    .filter(Boolean);
+  if (!found.length) return null;
+  const season = /\b(\d{4}\/\d{2})\b/.exec(list.map(clean).join(" "))?.[1] || null;
+  return { season, rows: found };
+}

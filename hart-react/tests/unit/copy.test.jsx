@@ -30,9 +30,11 @@ const settle = (container) =>
 
 describe("template copy is kept (AC-014m)", () => {
   it("keeps the home, footer and skip-link copy", () => {
-    const { container } = render(<App />, { route: "/" });
+    const { container, unmount } = render(<App />, { route: "/" });
     expect(shortfalls(container.querySelector(fixture.regions.home), "home")).toEqual([]);
-    expect(shortfalls(container.querySelector("footer"), "footer")).toEqual([]);
+    // The home page wears its own header and footer (D-063).
+    expect(shortfalls(container.querySelector("header.hh-top"), "homeHeader")).toEqual([]);
+    expect(shortfalls(container.querySelector("footer.hh-foot"), "homeFooter")).toEqual([]);
     expect(shortfalls(container, "skip")).toEqual([]);
     for (const alt of fixture.alts.home)
       expect(container.querySelector(`main img[alt="${alt}"]`), alt).not.toBeNull();
@@ -40,10 +42,14 @@ describe("template copy is kept (AC-014m)", () => {
       expect(container.querySelector(`[aria-label="${label}"]`), label).not.toBeNull();
     for (const [selector, value] of Object.entries(fixture.roleDescriptions.home))
       expect(container.querySelector(selector).getAttribute("aria-roledescription")).toBe(value);
+    unmount();
+    // The kit's footer, on an inner page.
+    const inner = render(<App />, { route: "/all-pages" });
+    expect(shortfalls(inner.container.querySelector("footer.site-footer"), "footer")).toEqual([]);
   });
   it("keeps the header copy, The club's panel included", () => {
-    const { container } = render(<App />, { route: "/" });
-    expect(shortfalls(container.querySelector("header"), "header")).toEqual([]);
+    const { container } = render(<App />, { route: "/all-pages" });
+    expect(shortfalls(container.querySelector("header.nav"), "header")).toEqual([]);
   });
   it("keeps the interior template copy", async () => {
     const rates = render(<ContentPage page={pageByKey.rates} />);
@@ -97,12 +103,14 @@ describe("the copy check catches removals (AC-014m negative checks)", () => {
     return shortfalls(main, "home").map(([text]) => text);
   };
   it("flags a removed club heading", () => {
-    expect(removing((m) => m.querySelector("#club h2"))).toContain("Lessons and rentals for all ages");
+    expect(removing((m) => m.querySelector(".hh-club h2"))).toContain("A club, not a resort");
   });
-  it("flags a removed visit line", () => {
-    expect(removing((m) => m.querySelector(".visit__rows li"))).toContain("Cash, cheque, credit or debit");
+  it("flags a removed hours caption", () => {
+    expect(removing((m) => m.querySelector(".hh-hours caption"))).toContain(
+      "The 2025/26 schedule. Hours and dates are subject to change.",
+    );
   });
   it("flags a removed hero link", () => {
-    expect(removing((m) => m.querySelector(".hero .btn"))).toContain("Buy tickets and passes");
+    expect(removing((m) => m.querySelector(".hh-actions .hh-btn"))).toContain("Buy tickets and passes");
   });
 });

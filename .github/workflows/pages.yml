@@ -29,15 +29,20 @@ jobs:
           cache-dependency-path: hart-react/package-lock.json
       - run: npm ci
       - run: npm test
+      # The site's public address, which the build writes into each page's
+      # canonical link, og:url and og:image, and into sitemap.xml.
+      - id: pages
+        uses: actions/configure-pages@v5
       # The site is served at https://<owner>.github.io/<repo>/, so the build
-      # gets that sub-path as its base.
+      # gets that sub-path as its base. The build writes every page as its
+      # own HTML file (/rates is rates.html, served with a 200) and 404.html,
+      # the empty app that draws the not-found page or redirects an old
+      # address (D-062).
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # GitHub Pages answers unknown paths with 404.html. A copy of the app
-      # lets React Router render clean paths such as /rates on a reload.
-      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
-      - uses: actions/configure-pages@v5
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - run: touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hart-react/dist

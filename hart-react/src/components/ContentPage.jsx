@@ -24,6 +24,7 @@ import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
 import { AboutLead } from "./Club";
 import sponsors from "../content/sponsors.json";
+import webpFor from "../media-webp.json";
 
 // Logos drawn in white for dark grounds (flagged in sponsors.json) get a
 // night ground wherever page content shows them.
@@ -34,6 +35,11 @@ const lightLogos = new Set(
 const contentFiles = import.meta.glob("../content/pages/*.json", {
   import: "default",
 });
+// Content already in hand, by page key: the prerender passes each page's
+// content in so the page's HTML is written whole, and the browser passes the
+// same content in before it hydrates that HTML, so its first render matches
+// (D-062). Pages not in it load their content as before.
+export const PreloadedContent = createContext(null);
 // Whole-cell prices and times are set bold, with tabular figures (D-026).
 const FIGURE = /^(\$\d[\d,.]*|\d{1,2}:\d{2}\s?(am|pm))$/i;
 function plainText(node) {
@@ -145,8 +151,8 @@ export function ContentNode({ node, ctx = {} }) {
       return <div className="content-columns">{contents}</div>;
     case "column":
       return <div>{contents}</div>;
-    case "img":
-      return (
+    case "img": {
+      const img = (
         <img
           {...attrs}
           src={asset(attrs.src)}
@@ -155,6 +161,19 @@ export function ContentNode({ node, ctx = {} }) {
           decoding="async"
         />
       );
+      // The archive's file stays the image's address; a browser that reads
+      // WebP fetches the smaller copy (scripts/webp.mjs, D-062). The picture
+      // draws no box of its own, so layouts still see only the image.
+      const webp = webpFor[attrs.src];
+      return webp ? (
+        <picture style={{ display: "contents" }}>
+          <source type="image/webp" srcSet={asset(webp)} />
+          {img}
+        </picture>
+      ) : (
+        img
+      );
+    }
     case "video":
       return (
         <video
@@ -392,10 +411,13 @@ export function loadPage(key) {
   return loader ? loader() : Promise.reject(new Error("No content for " + key));
 }
 export function ContentPage({ page, load = loadPage }) {
-  const [blocks, setBlocks] = useState(null);
+  const preloaded = useContext(PreloadedContent)?.[page.key];
+  const initial = Array.isArray(preloaded) ? preloaded : null;
+  const [blocks, setBlocks] = useState(initial);
   const [failed, setFailed] = useState(false);
   const { hash } = useLocation();
   useEffect(() => {
+    if (initial) return;
     let active = true;
     load(page.key)
       .then((nodes) => {
@@ -411,7 +433,7 @@ export function ContentPage({ page, load = loadPage }) {
     return () => {
       active = false;
     };
-  }, [page.key, load]);
+  }, [page.key, load, initial]);
   // Scroll to an anchor (e.g. /rentals#sizing-guide) once the content is in.
   useEffect(() => {
     if (blocks && hash)

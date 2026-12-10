@@ -1315,11 +1315,18 @@ img {
   width: auto;
   height: 32px;
 }
+/* A phone: the bar stays nearly the desktop's height (68, not the kit's 56)
+   and the logo keeps most of its size, so the header holds its weight. The
+   photograph under it moves down with --nav. */
 @media (max-width: 639px) {
+  :root {
+    --nav: 68px;
+  }
   .nav__logo img {
-    height: 24px;
+    height: 30px;
   }
 }
+
 /* The search opens under the bar, from its right line. */
 .nav__bar {
   position: relative;
@@ -1386,16 +1393,12 @@ img {
   line-height: 1.6;
   color: var(--ink);
 }
-.footer__visit a,
-.visit__address a,
-.visit__phone {
+.footer__visit a {
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-underline-offset: 4px;
 }
-.footer__visit a:hover,
-.visit__address a:hover,
-.visit__phone:hover {
+.footer__visit a:hover {
   text-decoration-color: currentColor;
 }
 .site-footer__col h3 {
@@ -1473,161 +1476,13 @@ img {
      and the phone bar never covers the last line. */
   .site-footer__col a,
   .site-footer__legal a,
-  .footer__visit a,
-  .visit__phone {
+  .footer__visit a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
   .site-footer__legal {
     padding-bottom: calc(var(--s-6) + var(--bar, 0px));
-  }
-}
-
-/* ---- Home: the place compositions (taste-skill sections.md section 4) --- */
-.section-head--split > .head-row__side {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: var(--s-3);
-  max-width: 46ch;
-  color: var(--muted);
-}
-/* on the page's one split line, the last six columns (the visit split uses
-   it too), its top level with the heading's */
-@media (min-width: 1024px) {
-  .section-head--split.head-row {
-    align-items: start;
-    flex-wrap: nowrap;
-    gap: var(--gutter);
-  }
-  .section-head--split.head-row > div:first-child {
-    flex: 1 1 0;
-    max-width: none;
-  }
-  .section-head--split > .head-row__side {
-    flex: none;
-    width: calc((100% - 11 * var(--gutter)) / 12 * 6 + 5 * var(--gutter));
-    max-width: none;
-  }
-}
-.head-row__side .link {
-  color: var(--ink);
-}
-.head-row__side .link-row {
-  gap: var(--s-2) var(--s-6);
-}
-.visit__photo {
-  --pl-r: 1.3333;
-}
-@media (min-width: 1200px) {
-  .visit__photo {
-    --pl-r: 1;
-  }
-}
-/* Between a phone and a wide screen the visit panel and its photograph stack,
-   so the address and the hours keep a readable width (at 1024 the panel's
-   seven columns left the street one word to a line). */
-@media (min-width: 640px) and (max-width: 1199px) {
-  #visit .grid > .span-6 {
-    grid-column: 1 / -1;
-  }
-  #visit .visit__photo {
-    --pl-r: 2.2;
-  }
-}
-/* Day tickets: three groups of ruled rows on span-4. */
-.tickets .t-label {
-  margin-bottom: var(--s-3);
-  color: var(--ink);
-}
-.tickets .rows > li {
-  padding-block: 8px;
-}
-.rows__value {
-  font-variant-numeric: tabular-nums;
-}
-.tickets__note {
-  margin-top: var(--s-7);
-  max-width: 72ch;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.tickets__note strong {
-  font-weight: 500;
-}
-/* The visit panel's hours keep each time on one line. */
-#visit .hours dd {
-  white-space: nowrap;
-}
-/* Where the panel runs the full width (640 to 1199) the address and the hours
-   sit side by side; on the six-column panel beside the photograph they stack,
-   so the street stays on one line. */
-@media (min-width: 640px) and (max-width: 1199px) {
-  #visit .visit__cols {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-}
-@media (min-width: 1200px) {
-  #visit .visit__cols {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-/* The trio: three widths of one subject on one height, so the row starts and
-   ends on the container's lines (486, 384 and 282px wide by 384 at 1440).
-   Below 1024 the first runs the full width over the other two. */
-.trio {
-  align-items: start;
-}
-.trio__item {
-  display: block;
-}
-.trio__item:nth-child(1) {
-  --pl-r: 1.265625;
-}
-.trio__item:nth-child(2) {
-  --pl-r: 1;
-}
-.trio__item:nth-child(3) {
-  --pl-r: 0.734375;
-}
-@media (max-width: 1023px) {
-  /* the widest source (the young skier in red) leads, full width */
-  .trio {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .trio > .trio__item {
-    grid-column: auto;
-    --pl-r: 1;
-  }
-  .trio > .trio__item:nth-child(2) {
-    order: -1;
-    grid-column: 1 / -1;
-    --pl-r: 2.6;
-  }
-  /* each section's content sits in the middle of its screen, so the space
-     between two sections is the same everywhere */
-  #visit > .wrap,
-  #tickets > .wrap,
-  #club > .wrap {
-    justify-content: center;
-  }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .tickets {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .tickets > .span-4 {
-    grid-column: auto;
-  }
-}
-@media (max-width: 639px) {
-  .visit__photo {
-    --pl-r: 2.2;
-  }
-  /* a phone: the price lists run to two screens */
-  #tickets {
-    --hm: 2;
   }
 }
 

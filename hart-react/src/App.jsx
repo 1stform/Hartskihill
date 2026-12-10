@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { archived, keyFromPath, pageByKey, pathFor, summaries } from "./site";
 import { Header, Footer, ActionBar } from "./components/Shell";
 import { startKit } from "./kit";
-import Home from "./components/Home";
+import Home, { HomeFooter, HomeHeader } from "./components/Home";
 import { ContentPage, Directory, NotFound } from "./components/ContentPage";
 
 export function titleFor(key) {
@@ -56,9 +56,14 @@ export default function App() {
   // redirect to the clean path, so existing links and bookmarks still work.
   if (pathname !== pathFor(key) && decodeURI(pathname) !== pathFor(key))
     return <Navigate replace to={{ pathname: pathFor(key), search, hash }} />;
+  // The home page wears its own header and footer (D-063). The kit's header
+  // stays mounted but hidden there: its script wires the phone menu once, when
+  // the app starts, so it has to be in the page whichever page opens first.
+  const home = key === "index";
   return (
     <>
-      <Header />
+      {home && <HomeHeader />}
+      <Header hidden={home} />
       <main id="main" ref={main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -66,7 +71,7 @@ export default function App() {
           <Route path="*" element={<PageRoute />} />
         </Routes>
       </main>
-      <Footer />
+      {home ? <HomeFooter /> : <Footer />}
       <ActionBar />
     </>
   );

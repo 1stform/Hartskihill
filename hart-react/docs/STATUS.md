@@ -752,6 +752,26 @@ The home page, header and footer are rebuilt on the Taste Skill's design kit (SP
 
 Every page is restructured from an audit (SPEC r19): one site map in `src/site.js` read by the header, footer, section links and not-found page; a short page head with breadcrumb, summary and section links on every inner page in place of the title band and rail; a compact footer with the Treeline strip; a news index; an Archive group for dated pages; unlisted empty pages; stacked phone tables; per-page meta descriptions; home hours read from the schedule; one button and one link style; three unused kit stylesheets unlinked. `npx vitest run` (451 unit) and `npx playwright test` (231 browser) pass. The Taste Skill gate ends `OPEN 5` with each open finding explained in D-061. Not committed; not independently audited (D-050).
 
+## Home page replaced by the dusk design (2026-12-09, D-063)
+
+At the user's request the home page's design is replaced: the hill at dusk, with the headline on a five-degree slope, floodlights that come on once, today's hours, the rates and hours tables, the season's events and the club. It lives in `src/components/Home.jsx` and `src/home.css`, with its own header and footer; the inner pages keep the kit design. Prices, hours and events are read from their own pages. The old home page's rules are removed from `src/style.css`, the uncommitted hero fade with them. `npx vitest run` (475 unit) and `npx playwright test` (237 browser) pass. Not committed; not independently reviewed.
+
+## A skier in the hero (2026-12-09, D-064)
+
+At the user's request a small skier makes one run as the home page opens: along the top of the headline's first line, off the last letter and down to the snow line, then out of the picture. It is drawn in CSS shapes (`SKIER` in `src/components/Home.jsx`, `.hh-skier` in `src/home.css`) and moved by GSAP (`src/skier.js`, the new `gsap` dependency, loaded as its own chunk). With reduced motion it stands still on the letters; on the narrowest phones it is left out. `npx vitest run` (476 unit) and `npx playwright test` (238 browser) pass. Not committed; not independently reviewed.
+
+## Headline: Ride the Hart (2026-12-09, D-065)
+
+At the user's request the home page's headline is "Ride the Hart", one line in place of three. The hero keeps its size of type and gains a little sky on wide windows so the first floodlight's glow is not cut. The skier (D-064) now stands on the H of "Hart", rides the word and lands in the first floodlight. `npx vitest run` (476 unit) and `npx playwright test` (238 browser) pass. Not committed; not independently reviewed.
+
+## Status line removed (2026-12-09, D-066)
+
+At the user's request the line above the home page's headline ("Opening day is Sunday, December 20" and its other states) is removed. The "Lifts today" cell and the hours table still give the day's hours; the page no longer says whether the lifts are running at this minute. The sky keeps its height through more padding above the headline. `npx vitest run` (476 unit) and `npx playwright test` (238 browser) pass. Not committed; not independently reviewed.
+
+## The skier starts at the logo (2026-12-09, D-067)
+
+At the user's suggestion the skier's run begins at the top left: onto the peak of the logo's mountain, down to the H of "Hart", along the word and down to the snow, then out. The figure moved into a layer over the header (`.hh-skier` in `HomeHeader`); the headline keeps an empty mark for the script to measure from. "Zigzag" was read as ride, drop, ride, drop, always to the right; D-067 says why. `npx vitest run` (477 unit) and `npx playwright test` (238 browser) pass. Not committed; not independently reviewed.
+
 ## Open findings
 
 None. The project is complete.

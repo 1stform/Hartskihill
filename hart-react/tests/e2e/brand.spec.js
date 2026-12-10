@@ -1,13 +1,22 @@
 import { expect, test } from "@playwright/test";
 import { installHelpers, KIT, open, WIDTHS } from "./helpers";
 
+// Relative luminance of an "rgb(r, g, b)" colour.
+const window_luminance = (color) => {
+  const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map((v) => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
 // The brand under the design kit (D-060): the club's logo and colours, the
 // kit's dealt type (Gabarito and Figtree), photographs in place of drawings,
 // and the Treeline pattern kept to the inner pages' title band.
 test.describe("logos (AC-002b)", () => {
   for (const width of [375, 1440]) {
     test(`kit logo rules at ${width}px`, async ({ page }) => {
-      await open(page, "/", width);
+      await open(page, "/rates", width);
       await installHelpers(page);
       const result = await page.evaluate(() => {
         const { box, overlaps, inside, elementSet, ground } = window.__hart;
@@ -47,8 +56,37 @@ test.describe("logos (AC-002b)", () => {
       }
     });
   }
+  for (const width of [375, 1440]) {
+    test(`the home page wears the kit's reverse logo on dusk blue at ${width}px (D-063)`, async ({ page }) => {
+      await open(page, "/", width);
+      await installHelpers(page);
+      const logos = await page.evaluate(() =>
+        [...document.querySelectorAll("header.hh-top .hh-brand img, footer.hh-foot .hh-brand img")].map((img) => {
+          const r = img.getBoundingClientRect();
+          const cs = getComputedStyle(img);
+          return {
+            src: new URL(img.currentSrc).pathname,
+            width: r.width,
+            // Against the file's own size (its width and height attributes).
+            stretch: Math.abs(r.width / r.height - img.getAttribute("width") / img.getAttribute("height")),
+            ground: window.__hart.ground(img.parentElement),
+            look: [cs.filter, cs.opacity, cs.mixBlendMode],
+          };
+        }),
+      );
+      expect(logos.length).toBeGreaterThanOrEqual(1);
+      for (const logo of logos) {
+        expect(logo.src).toMatch(/^\/brand\/hart-ski-hill-horizontal-reverse-(280|440)\.png$/);
+        expect(logo.width, logo.src).toBeGreaterThanOrEqual(120);
+        expect(logo.stretch, logo.src).toBeLessThan(0.02);
+        // White artwork, so never on a light ground.
+        expect(window_luminance(logo.ground), logo.ground).toBeLessThan(0.1);
+        expect(logo.look, logo.src).toEqual(["none", "1", "normal"]);
+      }
+    });
+  }
   test("the kit PNG artwork loads", async ({ request }) => {
-    for (const name of ["horizontal-blue", "horizontal-blue-280", "horizontal-blue-440", "mark-blue", "primary-blue", "avatar-blue"]) {
+    for (const name of ["horizontal-blue", "horizontal-blue-280", "horizontal-blue-440", "horizontal-reverse-280", "horizontal-reverse-440", "mark-blue", "primary-blue", "avatar-blue"]) {
       const res = await request.get(`/brand/hart-ski-hill-${name}.png`);
       expect(res.status(), name).toBe(200);
       expect(res.headers()["content-type"], name).toContain("image/png");
@@ -97,11 +135,29 @@ test.describe("type (AC-003d–f, D-060)", () => {
       expect(s.spacing, selector).toBeLessThan(0);
       expect(s.spacing, selector).toBeGreaterThanOrEqual(-0.04);
     };
-    await open(page, "/");
-    for (const selector of ["h1", "#tickets-h", "#club-h"]) await check(selector);
     await open(page, "/rates");
     await check("h1");
     await check("article h2");
+  });
+
+  test("the home page is set in Archivo alone, its headlines condensed and leaning (D-063)", async ({ page }) => {
+    await open(page, "/");
+    const faces = await page.$$eval(".hh h1, .hh h2, .hh h3, .hh p, .hh a, .hh td, .hh th", (els) =>
+      [...new Set(els.map((el) => getComputedStyle(el).fontFamily.replace(/["']/g, "").split(",")[0]))],
+    );
+    expect(faces).toEqual(["Archivo"]);
+    for (const selector of ["#hh-title", "#hh-ways"]) {
+      const cs = await page.$eval(selector, (el) => {
+        const c = getComputedStyle(el);
+        return { style: c.fontStyle, stretch: parseFloat(c.fontStretch), weight: Number(c.fontWeight) };
+      });
+      expect(cs.style, selector).toBe("italic");
+      expect(cs.stretch, selector).toBeLessThan(100);
+      expect(cs.weight, selector).toBeGreaterThanOrEqual(700);
+    }
+    const prices = await page.$$eval("#rates .hh-num", (els) => els.map((el) => getComputedStyle(el).fontVariantNumeric));
+    expect(prices.length).toBeGreaterThanOrEqual(20);
+    expect(prices.every((n) => n === "tabular-nums")).toBe(true);
   });
 
   test("nothing is set in capitals (D-053)", async ({ page }) => {
@@ -128,17 +184,6 @@ test.describe("type (AC-003d–f, D-060)", () => {
       );
     const all = (list, weight, numbers) =>
       list.every(([f, w, style, n]) => f.startsWith("Figtree") && w === weight && style === "normal" && (!numbers || n === numbers));
-    await open(page, "/");
-    const p = await styleOf(page, ".hero__lead");
-    expect(p.family.startsWith("Figtree")).toBe(true);
-    expect([p.weight, p.style]).toEqual(["400", "normal"]);
-    const names = await styles("#tickets .rows__name");
-    const prices = await styles("#tickets .rows__value");
-    expect(names.length).toBeGreaterThanOrEqual(10);
-    expect(prices.length).toBe(names.length);
-    expect(all(names, "500")).toBe(true);
-    expect(all(prices, "400", "tabular-nums")).toBe(true);
-
     for (const [path, pattern, min, rows] of [
       ["/rates", /^\$\d[\d,.]*$/, 30, 9],
       ["/hours", /^\d{1,2}:\d{2}\s?(am|pm)$/i, 20, 8],
@@ -163,66 +208,101 @@ test.describe("type (AC-003d–f, D-060)", () => {
     }
   });
 
-  test("the two families load", async ({ page }) => {
+  test("the two families load, and Archivo on the home page", async ({ page }) => {
+    const loaded = () =>
+      page.evaluate(() =>
+        [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")))].sort(),
+      );
+    await open(page, "/rates");
+    expect(await loaded()).toEqual(["Figtree", "Gabarito"]);
     await open(page, "/");
-    const loaded = await page.evaluate(() =>
-      [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")))].sort(),
-    );
-    expect(loaded).toEqual(["Figtree", "Gabarito"]);
+    expect(await loaded()).toContain("Archivo");
   });
 });
 
-test.describe("the hill on the first screen (AC-004b, D-060)", () => {
+test.describe("the hill on the first screen (AC-004b, D-063)", () => {
   const measure = (page) =>
     page.evaluate(() => {
-      const img = document.querySelector(".hero__bg");
-      const r = img.getBoundingClientRect();
-      const header = document.querySelector("header").getBoundingClientRect();
-      const h1 = document.querySelector(".hero h1").getBoundingClientRect();
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const sky = box(".hh-sky");
+      const run = new DOMMatrix(getComputedStyle(document.querySelector(".hh-run")).transform);
+      const props = [...document.querySelectorAll(".hh-ridge .hh-prop")].map((el) => el.getBoundingClientRect());
+      const cs = (s) => getComputedStyle(document.querySelector(s));
       return {
-        fit: getComputedStyle(img).objectFit,
-        src: new URL(img.currentSrc).pathname,
-        left: r.left,
-        right: document.documentElement.clientWidth - r.right,
-        top: r.top - header.bottom,
-        share: r.height / innerHeight,
-        photoAboveHeading: r.bottom <= h1.top,
-        ground: getComputedStyle(document.querySelector(".hero")).backgroundColor,
-        heading: getComputedStyle(document.querySelector(".hero h1")).color,
+        left: sky.left,
+        right: document.documentElement.clientWidth - sky.right,
+        top: sky.top - box("header.hh-top").bottom,
+        tilt: (Math.atan2(run.b, run.a) * 180) / Math.PI,
+        props: props.length,
+        // Every tree and lamp stands in the sky, its foot near the snow line.
+        standing: props.every((r) => r.height > 10 && r.top >= sky.top && r.bottom <= sky.bottom + 12),
+        sky: cs(".hh-sky").backgroundColor,
+        heading: cs("#hh-title").color,
+        snow: cs(".hh-snowfield").backgroundColor,
+        lede: cs(".hh-lede").color,
       };
     });
   for (const width of [375, 768, 1024, 1440]) {
-    test(`the club's photograph runs edge to edge under the bar, the words below it, at ${width}px`, async ({ page }) => {
+    test(`the dusk sky runs edge to edge, the headline on the slope, at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
       const m = await measure(page);
-      expect(m.src).toMatch(/^\/media\/hart-winter(-750\.jpg|\.webp)$/);
       expect(Math.abs(m.left)).toBeLessThanOrEqual(1);
       expect(Math.abs(m.right)).toBeLessThanOrEqual(1);
+      // The sky starts under the page's own dusk-blue header.
       expect(Math.abs(m.top)).toBeLessThanOrEqual(1);
-      expect(m.share).toBeGreaterThan(0.4);
-      expect(m.photoAboveHeading).toBe(true);
-      expect(m.fit).toBe("cover");
-      // Nothing is laid over the photograph: the words stand on the snow ground, in night.
-      expect([m.ground, m.heading]).toEqual([KIT.snow, KIT.night]);
+      // The headline runs down the hill at the slope's five degrees.
+      expect(m.tilt).toBeGreaterThan(4.9);
+      expect(m.tilt).toBeLessThan(5.1);
+      expect(m.props).toBe(7);
+      expect(m.standing).toBe(true);
+      // Snow-white words on dusk blue, ink on snow.
+      expect([m.sky, m.heading]).toEqual(["rgb(15, 25, 70)", "rgb(241, 245, 250)"]);
+      expect([m.snow, m.lede]).toEqual(["rgb(241, 245, 250)", "rgb(17, 28, 68)"]);
     });
   }
   for (const width of [375, 1440]) {
-    test(`the hero's button is clickable at ${width}px`, async ({ page }) => {
+    test(`the hero's buttons are clickable at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
       const ok = await page.evaluate(() =>
-        [...document.querySelectorAll(".hero a")].map((a) => {
+        [...document.querySelectorAll(".hh-actions a")].map((a) => {
           const r = a.getBoundingClientRect();
           const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
           return a === hit || a.contains(hit);
         }),
       );
-      expect(ok).toEqual([true]);
+      expect(ok).toEqual([true, true]);
     });
   }
+  test("the club's own photograph is the page's one image", async ({ page }) => {
+    await open(page, "/");
+    await page.locator(".hh-club img").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector(".hh-club img").complete);
+    const srcs = await page.$$eval("main img", (imgs) => imgs.map((img) => new URL(img.currentSrc).pathname));
+    expect(srcs).toHaveLength(1);
+    expect(srcs[0]).toMatch(/^\/media\/hart-winter(-750\.jpg|\.webp)$/);
+  });
 });
 
 test.describe("no icons or drawn artwork (D-053, D-060)", () => {
-  for (const path of ["/", "/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
+  // The home page draws its trees, lamps and trail markers in CSS and paints
+  // its sky and footer as gradients (D-063); it still ships no SVG, icon font
+  // or mask.
+  for (const width of WIDTHS) {
+    test(`/ at ${width}px: shapes in CSS only`, async ({ page }) => {
+      await open(page, "/", width);
+      const found = await page.evaluate(() => {
+        const all = [...document.querySelectorAll("main *, .hh *")];
+        return {
+          svg: all.filter((el) => el instanceof SVGElement).length,
+          svgImages: [...document.images].map((img) => img.currentSrc).filter((src) => /\.svg(\?|$)/.test(src)),
+          masks: all.filter((el) => getComputedStyle(el).maskImage !== "none").length,
+          pictures: all.filter((el) => /url\(/.test(getComputedStyle(el).backgroundImage)).length,
+        };
+      });
+      expect(found).toEqual({ svg: 0, svgImages: [], masks: 0, pictures: 0 });
+    });
+  }
+  for (const path of ["/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
     for (const width of WIDTHS) {
       test(`${path} at ${width}px`, async ({ page }) => {
         await open(page, path, width);
@@ -251,7 +331,8 @@ test.describe("no icons or drawn artwork (D-053, D-060)", () => {
 });
 
 test.describe("one pattern, used sparingly (D-054, D-060)", () => {
-  for (const path of ["/", "/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
+  // Every inner page. The home page closes on its own footer (D-063).
+  for (const path of ["/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
     for (const width of WIDTHS) {
       test(`${path} at ${width}px`, async ({ page }) => {
         await open(page, path, width);
@@ -279,7 +360,7 @@ test.describe("one pattern, used sparingly (D-054, D-060)", () => {
               };
             });
         });
-        // Every page, the home page too, has the one strip above the footer (D-061).
+        // Every inner page has the one strip above the footer (D-061).
         expect(found).toHaveLength(1);
         const [strip] = found;
         expect(strip).toMatchObject({
@@ -307,7 +388,9 @@ test.describe("one pattern, used sparingly (D-054, D-060)", () => {
 
 test.describe("colour rules (AC-005d, AC-015c)", () => {
   test("no Hart blue or sky text on a light ground; links there are night or deep blue", async ({ page }) => {
-    for (const path of ["/", "/rates", "/all-pages", "/hours", "/news/welcome-jess"]) {
+    // The kit's colours, on the inner pages. The home page has its own dusk
+    // palette (D-063); its contrast is measured in a11y.spec.js.
+    for (const path of ["/rates", "/all-pages", "/hours", "/news/welcome-jess"]) {
       await open(page, path);
       await installHelpers(page);
       const { text, links } = await page.evaluate(() => {
@@ -350,12 +433,20 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
     }
   });
   test("the main action is deep blue with a white label, everywhere", async ({ page }) => {
-    await open(page, "/");
+    await open(page, "/hours", 375);
+    await page.evaluate(() => scrollTo(0, 600));
     const buttons = await page.$$eval("a.btn--primary", (els) =>
       els.filter((el) => el.getBoundingClientRect().width > 0).map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]),
     );
-    // The header's, the hero's and the lessons section's pre-book button (the
-    // footer holds no call to action, D-061).
+    // The phone bar's on an inner page (the footer holds no call to action,
+    // D-061), then the header's on a desktop.
+    expect(buttons.length).toBeGreaterThanOrEqual(1);
+    await open(page, "/hours");
+    buttons.push(
+      ...(await page.$$eval("a.btn--primary", (els) =>
+        els.filter((el) => el.getBoundingClientRect().width > 0).map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]),
+      )),
+    );
     expect(buttons.length).toBeGreaterThanOrEqual(2);
     for (const b of buttons) expect(b).toEqual([KIT.deep, KIT.snow]);
   });
@@ -380,21 +471,23 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
     await open(page, "/");
     await installHelpers(page);
     await page.keyboard.press("Tab");
+    // The home page: flood yellow on dusk blue, ink on snow (D-063).
     for (const selector of [
-      "header .btn--primary",
-      "header .nav__link",
-      "header .search-link",
-      ".hero .btn--primary",
-      "#visit .visit__phone",
-      "#tickets .link",
-      "#club .link",
-      "#club .trio__item",
-      "footer a[href='/hours']",
+      "header.hh-top .hh-nav-pass",
+      "header.hh-top .hh-nav a",
+      ".hh-actions .hh-btn",
+      ".hh-today a",
+      "#hours a",
+      ".hh-music a, #events a",
+      ".hh-club a",
+      "footer.hh-foot a[href='/hours']",
     ])
       await check(selector);
     await open(page, "/rates");
     await installHelpers(page);
     await page.keyboard.press("Tab");
+    for (const selector of ["header .btn--primary", "header .nav__link", "header .search-link", "footer a[href='/hours']"])
+      await check(selector);
     await check(".cta-panel a");
     await check(".page-head .crumb a");
     await check(".section-nav a[href='/hours']");
@@ -403,22 +496,66 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
     await page.keyboard.press("Tab");
     await check(".contact-card a");
   });
+  test("the skier comes down from the logo to the headline and the snow, and leaves (D-064, D-067)", async ({ browser }) => {
+    const moving = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await moving.goto("/");
+    const skier = moving.locator(".hh-skier-fig");
+    await expect(skier).toBeVisible({ timeout: 8000 });
+    // It comes in at the top left, over the header, by the logo's mountain.
+    const start = await skier.boundingBox();
+    const header = await moving.locator("header.hh-top").boundingBox();
+    const logo = await moving.locator("header.hh-top .hh-brand img").boundingBox();
+    expect(start.y + start.height).toBeLessThan(header.y + header.height);
+    expect(start.x).toBeLessThan(logo.x + logo.width * 0.4);
+    // One run, then it is gone: it ended below the headline and off to the
+    // right, and the page never grew a sideways scroll for it.
+    await expect(skier).toBeHidden({ timeout: 8000 });
+    const end = await moving.evaluate(() => {
+      const move = new DOMMatrix(getComputedStyle(document.querySelector(".hh-skier-fig")).transform);
+      const root = document.documentElement;
+      const title = document.querySelector("#hh-title").getBoundingClientRect();
+      return { x: move.m41, y: move.m42, title: title.bottom, wide: root.clientWidth, sideways: root.scrollWidth - root.clientWidth };
+    });
+    expect(end.x).toBeGreaterThan(end.wide);
+    expect(end.y).toBeGreaterThan(end.title);
+    expect(end.sideways).toBe(0);
+    await moving.close();
+    // With reduced motion it stands still on the headline.
+    const still = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    await still.goto("/");
+    const standing = still.locator(".hh-skier-fig");
+    await expect(standing).toBeVisible({ timeout: 8000 });
+    const before = await standing.boundingBox();
+    const title = await still.locator("#hh-title").boundingBox();
+    expect(before.x).toBeGreaterThan(title.x);
+    expect(before.y + before.height).toBeGreaterThan(title.y);
+    expect(before.y + before.height).toBeLessThan(title.y + title.height);
+    await still.waitForTimeout(800);
+    expect(await standing.boundingBox()).toEqual(before);
+    await still.close();
+  });
   test("reduced motion stops the entrance, the transitions and smooth scrolling", async ({ browser }) => {
     const still = await browser.newPage({ reducedMotion: "reduce" });
     await open(still, "/");
-    expect(await still.$eval(".hero", (el) => el.className)).toContain("is-still");
+    // The floodlights are simply on: nothing animates.
     expect(await still.evaluate(() => document.getAnimations().length)).toBe(0);
+    expect(await still.$eval(".hh-pool", (el) => getComputedStyle(el).opacity)).toBe("1");
+    expect(await still.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
+    await open(still, "/rates");
     const durations = await still.$eval(".btn", (el) => getComputedStyle(el).transitionDuration.split(", ").map(parseFloat));
     expect(Math.max(...durations)).toBeLessThan(0.01);
-    expect(await still.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
     await still.close();
     const moving = await browser.newPage();
+    await moving.goto("/");
+    // The floodlights come on once, and that is the stylesheet's only
+    // animation; the skier's run is the script's (D-064, below).
+    const names = await moving.evaluate(() => [...new Set(document.getAnimations().map((a) => a.animationName))]);
+    expect(names).toEqual(["hh-lights-on"]);
     await open(moving, "/");
-    // The hero has entered once (headless browsers see it at rest, as the kit intends).
-    expect(await moving.$eval(".hero", (el) => el.className)).toContain("is-entered");
-    expect(await moving.$eval(".btn", (el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeGreaterThan(0);
+    expect(await moving.$eval(".hh-pool", (el) => getComputedStyle(el).opacity)).toBe("1");
     // Interior pages do not animate in.
     await open(moving, "/rates");
+    expect(await moving.$eval(".btn", (el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeGreaterThan(0);
     expect(await moving.evaluate(() => document.getAnimations().length)).toBe(0);
     await moving.close();
   });

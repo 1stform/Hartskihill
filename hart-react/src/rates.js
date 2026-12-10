@@ -115,3 +115,25 @@ export function getConveyorRates(nodes = rates) {
       half: row[half],
     }));
 }
+
+/**
+ * The whole day-pass table for the home page (D-063): every priced row with
+ * the name the rates page gives it, split at its bracket ("Youth (13 to 18
+ * years)" gives label "Youth", detail "13 to 18 years"), and the season the page
+ * names. { season, rows: [{ name, label, detail, full, half, season, free }] }.
+ */
+export function getRateTable(nodes = rates) {
+  const season =
+    /\b(\d{4}\/\d{2})\b/.exec((Array.isArray(nodes) ? nodes : []).map(clean).join(" "))?.[1] ||
+    null;
+  const rows = dayRows(nodes).map((row) => {
+    const match = /^(.*?)\s*\((.*)\)\s*$/.exec(row.name);
+    return {
+      ...row,
+      label: (match ? match[1] : row.name).trim(),
+      detail: match ? match[2].trim() : null,
+      free: isFree(row.full) && isFree(row.half),
+    };
+  });
+  return { season, rows };
+}

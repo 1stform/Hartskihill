@@ -76,7 +76,7 @@ describe("not-found page", () => {
 describe("home page links", () => {
   it("links the day tickets to the full rates", () => {
     const { container } = render(<App />, { route: "/" });
-    const link = within(container.querySelector("#tickets")).getByRole(
+    const link = within(container.querySelector(".hh-today")).getByRole(
       "link",
       { name: "See all rates" },
     );
@@ -105,7 +105,7 @@ describe("About the club lead", () => {
   });
   it("repeats nothing from the home page (D-053)", async () => {
     const home = render(<App />, { route: "/" });
-    const club_ = home.container.querySelector("#club");
+    const club_ = home.container.querySelector(".hh-club");
     for (const fact of club.facts)
       expect(club_.textContent).not.toContain(fact);
     home.unmount();

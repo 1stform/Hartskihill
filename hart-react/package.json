@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "make:treeline": "node scripts/treeline.mjs"
+    "make:treeline": "node scripts/treeline.mjs",
+    "make:webp": "node scripts/webp.mjs"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.18.7"

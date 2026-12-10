@@ -42,10 +42,13 @@ describe("kit colours (AC-001)", () => {
 });
 
 describe("the dealt pairing (AC-003a–c, D-060)", () => {
-  it("loads Gabarito for display and Figtree for text, and nothing else", () => {
+  it("loads Gabarito for display and Figtree for text, and Archivo for the home page alone", () => {
     const html = read("index.html");
     const families = [...html.matchAll(/family=([A-Za-z+]+)/g)].map((m) => m[1]);
-    expect(families).toEqual(["Gabarito", "Figtree"]);
+    expect(families).toEqual(["Gabarito", "Figtree", "Archivo"]);
+    // Archivo is the home page's face (D-063): only its own sheet names it.
+    const users = sources().filter((f) => f !== "index.html" && /archivo/i.test(read(f)));
+    expect(users).toEqual(["src/home.css"]);
     expect(html).toMatch(/--font-display:\s*"Gabarito"/);
     expect(html).toMatch(/--font-text:\s*"Figtree"/);
     expect(read("src/main.jsx")).not.toMatch(/@fontsource/);
@@ -57,7 +60,7 @@ describe("the dealt pairing (AC-003a–c, D-060)", () => {
   });
   it("mentions no other family (AC-003c)", () => {
     const text = sourceText().toLowerCase();
-    for (const family of ["archivo", "barlow", "dm sans", "saira", "public sans", "montserrat", "open sans"])
+    for (const family of ["barlow", "dm sans", "saira", "public sans", "montserrat", "open sans"])
       expect(text, family).not.toContain(family);
   });
 });
@@ -169,11 +172,18 @@ describe("content and kit integrity (AC-014k, AC-015a, AC-015b)", () => {
     const { files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
     // The kit's files, and the horizontal logo scaled down for the bar
     // (280 and 440 wide: the kit's file is 2400 wide, D-060).
-    const scaled = ["public/brand/hart-ski-hill-horizontal-blue-280.png", "public/brand/hart-ski-hill-horizontal-blue-440.png"];
+    // The reverse logo, scaled the same way from the kit's zip, is the home
+    // page's (D-063): its header and footer are dusk blue.
+    const scaled = [
+      "public/brand/hart-ski-hill-horizontal-blue-280.png",
+      "public/brand/hart-ski-hill-horizontal-blue-440.png",
+      "public/brand/hart-ski-hill-horizontal-reverse-280.png",
+      "public/brand/hart-ski-hill-horizontal-reverse-440.png",
+    ];
     expect(files("public/brand").sort()).toEqual(
       [...Object.keys(manifest).filter((f) => f.startsWith("public/brand/")), ...scaled].sort(),
     );
-    for (const [file, width] of [[scaled[0], 280], [scaled[1], 440]]) {
+    for (const [file, width] of [[scaled[0], 280], [scaled[1], 440], [scaled[2], 280], [scaled[3], 440]]) {
       const png = fs.readFileSync(file);
       expect(png.subarray(1, 4).toString()).toBe("PNG");
       expect(png.readUInt32BE(16)).toBe(width);
