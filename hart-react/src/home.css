@@ -9,17 +9,25 @@
   snow line, the trees on it and the footer's edge all sit on the same line at
   any width.
 */
+:root {
+  --hill-ink: #111c44;
+  --hill-yellow: #ffc83d;
+  --hill-light: #ffda76;
+  --hill-snow: #f1f5fa;
+  --hill-pale: #e0e7f1;
+
+}
 .hh {
   --hh-dusk: #141f52;
   --hh-dusk-top: #0f1946;
-  --hh-horizon: #3350b0;
-  --hh-snow: #f1f5fa;
+  --hh-horizon: #eca39c;
+  --hh-snow: var(--hill-snow);
   --hh-paper: #ffffff;
   --hh-bluebird: #4fa3e3;
-  --hh-flood: #ffc83d;
-  --hh-spruce: #0b2338;
+  --hh-flood: var(--hill-yellow);
+  --hh-spruce: #060f27;
   --hh-pole: #0a1433;
-  --hh-ink: #111c44;
+  --hh-ink: var(--hill-ink);
   --hh-link: #1a58a6;
   --hh-soft: #c9d6f2;
   --hh-muted: #566078;
@@ -34,7 +42,7 @@
   --hh-gutter: clamp(1rem, 4vw, 3rem);
   --hh-max: 77.5rem;
   --hh-pad: max(var(--hh-gutter), calc((100vw - var(--hh-max)) / 2 + var(--hh-gutter)));
-  --hh-section: clamp(4rem, 9vw, 7.5rem);
+  --hh-section: clamp(3rem, 5vw, 4.5rem);
   --hh-focus: var(--hh-ink);
 
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -105,7 +113,7 @@
   display: inline-block;
   padding: 0.85rem 1.35rem 0.8rem;
   border: 2px solid var(--hh-ink);
-  border-radius: 6px;
+  border-radius: 3px;
   font-stretch: 80%;
   font-weight: 700;
   font-size: 1.125rem;
@@ -168,13 +176,17 @@
 .hh-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.2vw, 2rem);
+  gap: clamp(1rem, 1.9vw, 1.75rem);
+  margin-left: auto;
 }
 .hh .hh-nav a {
   color: var(--hh-snow);
   text-decoration: none;
   font-weight: 500;
   font-size: 1rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 .hh .hh-nav a:hover {
   text-decoration: underline;
@@ -182,7 +194,7 @@
 }
 .hh .hh-nav .hh-nav-pass {
   border: 2px solid var(--hh-flood);
-  border-radius: 6px;
+  border-radius: 3px;
   padding: 0.5rem 0.9rem 0.45rem;
   color: var(--hh-flood);
   font-weight: 600;
@@ -192,6 +204,38 @@
   color: var(--hh-ink);
   text-decoration: none;
 }
+.hh-search {
+  min-height: 44px;
+  color: var(--hh-snow);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.hh-search:is(:hover, [aria-expanded="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.hh .search-panel {
+  --hh-focus: var(--hh-link);
+  right: var(--hh-pad);
+  top: 100%;
+  left: auto;
+  z-index: 3;
+  width: min(28rem, 100%);
+  padding: 0.875rem;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  color: var(--hh-ink);
+}
+.hh .search-status {
+  margin: 0.5rem 0 0;
+}
+.hh .search-results a {
+  min-height: 44px;
+  text-decoration: none;
+}
+.hh .search-results a:focus-visible {
+  outline-offset: -3px;
+}
 .hh-menu-btn {
   display: none;
   font: inherit;
@@ -199,7 +243,7 @@
   color: var(--hh-snow);
   background: none;
   border: 2px solid var(--hh-rule-light);
-  border-radius: 6px;
+  border-radius: 3px;
   padding: 0.45rem 0.9rem;
   min-height: 44px;
   cursor: pointer;
@@ -214,9 +258,17 @@
 }
 .hh-sky {
   --hh-focus: var(--hh-flood);
+  position: relative;
   /* the sky runs on behind the snow's sloped edge */
   padding-bottom: var(--hh-drop);
-  background: var(--hh-dusk-top) linear-gradient(180deg, var(--hh-dusk-top) 0%, #1b2c74 55%, var(--hh-horizon) 100%);
+  background: var(--hh-dusk-top) linear-gradient(180deg, var(--hh-dusk-top) 0%, #263f83 24%, #8584be 43%, var(--hh-horizon) 60%);
+}
+.hh-landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 /* The run: the headline rides the same five degree line as the snow */
 .hh-run {
@@ -225,16 +277,17 @@
   transform: rotate(var(--hh-tilt));
   transform-origin: 0 100%;
   /* sky enough over a one-line headline for the first lamp and its glow (D-065, D-066) */
-  padding: clamp(2.5rem, 8.5vw, 8rem) var(--hh-pad) 0.35rem;
+  padding: clamp(2.5rem, 8.75vw, 9rem) var(--hh-pad) 0.35rem;
 }
 .hh .hh-title {
-  font-size: clamp(3.25rem, 9.2vw, 9.5rem);
+  font-size: clamp(3.25rem, 10.8vw, 11rem);
   line-height: 0.86;
   color: var(--hh-snow);
   text-wrap: wrap;
 }
 .hh-title span {
   display: block;
+  width: fit-content;
 }
 
 /* The skier (D-064, D-067): a small figure built from rounded bars. Its layer
@@ -327,8 +380,10 @@
   aspect-ratio: 3 / 5;
   background: var(--hh-spruce);
   clip-path: polygon(
-    50% 0, 73.3% 30%, 63.3% 30%, 86.7% 58%, 73.3% 58%, 100% 90%, 56.7% 90%, 56.7% 100%,
-    43.3% 100%, 43.3% 90%, 0 90%, 26.7% 58%, 13.3% 58%, 36.7% 30%, 26.7% 30%
+    50% 0, 60% 19%, 55% 17%, 68% 32%, 60% 30%, 73% 43%, 62% 41%, 81% 56%,
+    68% 53%, 87% 69%, 72% 66%, 93% 81%, 77% 78%, 100% 94%, 53% 91%,
+    53% 100%, 47% 100%, 47% 91%, 0 93%, 20% 80%, 6% 82%, 27% 64%, 11% 68%,
+    33% 52%, 19% 56%, 37% 41%, 27% 44%, 40% 29%, 34% 31%, 45% 16%, 40% 18%
   );
 }
 .hh-lamp {
@@ -372,12 +427,12 @@
   position: absolute;
   left: 50%;
   top: 8%;
-  width: 720%;
+  width: 600%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   background: radial-gradient(
     circle,
-    rgba(255, 200, 61, 0.5) 0%,
+    rgba(255, 200, 61, 0.42) 0%,
     rgba(255, 200, 61, 0.16) 34%,
     rgba(255, 200, 61, 0) 66%
   );
@@ -421,7 +476,7 @@
   pointer-events: none;
   background: radial-gradient(
     closest-side,
-    rgba(255, 200, 61, 0.5) 0%,
+    rgba(255, 200, 61, 0.42) 0%,
     rgba(255, 200, 61, 0.14) 40%,
     rgba(255, 200, 61, 0) 68%
   );
@@ -445,28 +500,39 @@
   100% { opacity: 1; }
 }
 
-.hh-snowfield .hh-wrap {
-  position: relative;
+.hh-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.hh-shortcuts {
+  display: none;
 }
 .hh .hh-lede {
-  font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
   line-height: 1.5;
-  max-width: 34rem;
+  max-width: 36rem;
 }
 .hh-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  flex: none;
+  padding-top: clamp(1.5rem, 3vw, 3rem);
 }
 .hh-today {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
   border-top: 2px solid var(--hh-ink);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
 .hh-today-cell {
   padding: 1.1rem 1.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .hh-today-cell + .hh-today-cell {
   padding-left: 1.5rem;
@@ -488,8 +554,22 @@
   margin: 0 0 0.5rem;
 }
 .hh .hh-today-note {
-  margin: 0;
-  font-size: 0.9375rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.hh .hh-today-value a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.1em;
+}
+.hh .hh-more {
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* ---------- Ways onto the hill ---------- */
@@ -553,6 +633,11 @@
 .hh .hh-way p {
   font-size: 1rem;
 }
+.hh .hh-way-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .hh .hh-way-links {
   margin-top: auto;
   padding-top: 0.25rem;
@@ -583,7 +668,7 @@
   text-align: left;
   font-size: 0.9375rem;
   padding-bottom: 0.9rem;
-  max-width: 34rem;
+  max-width: 36rem;
 }
 .hh-table th,
 .hh-table td {
@@ -642,7 +727,7 @@
 }
 .hh .hh-table-foot p {
   margin: 0;
-  max-width: 34rem;
+  max-width: 36rem;
   font-size: 0.9375rem;
 }
 .hh .hh-table-more {
@@ -730,7 +815,7 @@
   background: var(--hh-dusk);
   color: var(--hh-snow);
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 6px;
+  border-radius: 3px;
 }
 .hh .hh-music h3 {
   margin: 0 0 0.6rem;
@@ -881,8 +966,45 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 56rem) {
+@media (max-width: 71rem) {
+  .hh-intro {
+    display: block;
+  }
+  .hh-actions {
+    padding-top: 1rem;
+  }
+  .hh .hh-lede {
+    max-width: 42rem;
+  }
+  .hh-top {
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+  }
+  .hh .search-panel {
+    right: 0;
+    padding-block: 0 0.75rem;
+  }
+  .hh-search {
+    margin-left: auto;
+  }
+  .hh-shortcuts {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.8rem;
+  }
+  .hh .hh-shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-stretch: 90%;
+  }
+  .hh-today {
+    margin-top: 0.65rem;
+  }
   .hh-menu-btn {
+    order: 1;
     display: block;
   }
   .hh-nav {
@@ -892,7 +1014,10 @@
     right: 0;
     top: 100%;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    max-height: calc(100dvh - 4.25rem);
+    overflow: auto;
+    z-index: 3;
     gap: 0;
     background: var(--hh-dusk-top);
     padding: 0.5rem var(--hh-gutter) 1.25rem;
@@ -912,10 +1037,28 @@
 }
 @media (max-width: 40rem) {
   .hh-brand img {
-    width: 150px;
+    width: clamp(120px, 38vw, 150px);
+  }
+  .hh-menu-btn {
+    padding-inline: 0.65rem;
+  }
+  .hh-actions {
+    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .hh .hh-actions .hh-btn {
+    display: grid;
+    align-items: center;
+    text-align: center;
+    padding-inline: 0.25rem;
+    font-size: clamp(1rem, 4.6vw, 1.125rem);
   }
   .hh-run {
-    padding-bottom: 4.25rem;
+    padding-bottom: 4.75rem;
+  }
+  .hh .hh-title {
+    font-size: 15.5vw;
   }
   .hh-snowfield {
     padding-top: calc(var(--hh-drop) + 1.25rem);
@@ -924,7 +1067,24 @@
     grid-template-columns: 1fr;
   }
   .hh-today-cell {
-    padding: 1.1rem 0 1.25rem;
+    padding: 1rem 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+  .hh .hh-today-label {
+    margin: 0;
+  }
+  .hh .hh-more {
+    grid-column: 2;
+    grid-row: 1;
+    margin: -0.5rem 0;
+    font-size: 0.9375rem;
+  }
+  .hh .hh-today-value, .hh .hh-today-note {
+    grid-column: 1 / -1;
+    margin: 0.35rem 0 0;
   }
   .hh-today-cell + .hh-today-cell {
     padding-left: 0;
@@ -933,6 +1093,26 @@
   }
   .hh-ways {
     grid-template-columns: 1fr;
+  }
+  .hh .hh-way {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    column-gap: 0.75rem;
+    align-items: center;
+    padding-right: 0;
+    padding-bottom: 0.75rem;
+  }
+  .hh .hh-mark {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0 0 0.7rem;
+  }
+  .hh .hh-mark-park {
+    height: 0.75rem;
+  }
+  .hh .hh-way p {
+    grid-column: 1 / -1;
+    margin-bottom: 0.3rem;
   }
   .hh-way + .hh-way {
     padding-left: 0;
@@ -947,8 +1127,16 @@
     clip-path: polygon(0 0, 100% 11.6%, 100% 100%, 0 88.4%);
   }
   .hh-visit {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    gap: 1.2rem .75rem;
+    font-size: .97rem;
+    overflow-wrap: anywhere;
   }
+  .hh-visit .hh-big { font-size: 1.28rem; }
+  .hh-visit > div { grid-column: 1/-1; }
+  .hh-visit > div:first-child p br { display:none; }
+  .hh-visit > div:first-child p { display:flex; gap:1.5rem; }
+  .hh .hh-foot-base { margin-top:1.1rem; padding-top:.5rem; }
   /* a finger's height for every link in the footer */
   :root .hh.hh-foot .hh-visit a,
   :root .hh.hh-foot .hh-foot-legal a {
@@ -993,4 +1181,60 @@
   .hh .hh-btn:hover {
     transform: none;
   }
+}
+
+/* Carry the same display lettering and snow colours through the visitor pages. */
+.page-head {
+  background: var(--hill-snow);
+  color: var(--hill-ink);
+}
+.page-head h1, .pass-shop h2, .pickup h2, .hill-title {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-stretch: 74%;
+  font-style: italic;
+  letter-spacing: -.022em;
+  color: var(--hill-ink);
+}
+.page-head h1 { color: var(--night); font-size: clamp(2.45rem, 4.65vw, 4.3rem); }
+.page-head h1::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 2em;
+  margin-top: .24em;
+  background: var(--hill-yellow);
+}
+
+.hh .hh-plan-nav { display:flex; flex-wrap: wrap; gap: .25rem 1.45rem; font-weight: 650; }
+.hh-plan-nav a, .hh .hill-calendar > a { display: inline-flex; align-items: center; min-height: 44px; }
+.hh-fold { border-top: 1px solid var(--hh-rule); }
+.hh-fold summary { padding: 1rem 0; cursor: pointer; font-weight: 650; }
+.hh .hh-fold + .hh-table-foot p { display: none; }
+.hh .hh-fold[open] + .hh-table-foot p { display: block; }
+.hh .hh-board h2, .hh .hh-band-head { margin-bottom: 1rem; }
+.hh .hh-board .hh-table-more { margin: 0 0 .5rem; }
+.hh .hh-board .hh-table-foot { margin-top: 0; }
+.hh .hh-board h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+.hh .hh-board { row-gap: 1.5rem; }
+.hh .hh-today-note { overflow-wrap: anywhere; }
+.hh .hh-club, .hh .hh-paper { padding-block: clamp(2rem,4vw,3.75rem); }
+@media (max-width: 640px) {
+  .hh { --hh-section: 2rem; }
+  .hh .hh-way { padding-top: 1rem; }
+  .hh .hh-way-links { padding: 0; margin-bottom: 0; }
+  .hh .hh-way p:not(.hh-way-links) { display: none; }
+  .hh .hh-mark, .hh .hh-way h3 { margin: 0; }
+  .hh .hh-plan-nav { gap: 0 1rem; font-size: .97rem; }
+  .hh .hh-board { gap: 1.25rem; }
+  .hh .hh-band-head { gap: .5rem; }
+}
+
+.hh-thanks summary { cursor: pointer; min-height:44px; padding:.65rem 0; }
+@media(min-width: 380px) and (max-width: 640px){
+  .hh-visit > div {grid-column:auto;}
+  .hh-visit > div:first-child p {gap:.65rem; flex-wrap:wrap;}
+}
+@media(min-width: 380px) and (max-width: 440px) {
+  .hh .hh-visit a[href^="mailto:"] { font-size:.89rem; font-stretch:92%; }
 }

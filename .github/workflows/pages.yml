@@ -40,6 +40,7 @@ jobs:
       # address (D-062).
       - run: npm run build
         env:
+          VITE_HILL_FEED: ${{ vars.VITE_HILL_FEED }}
           BASE_PATH: /${{ github.event.repository.name }}/
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - run: touch dist/.nojekyll

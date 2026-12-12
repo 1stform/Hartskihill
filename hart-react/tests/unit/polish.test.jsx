@@ -69,6 +69,7 @@ describe("not-found page", () => {
       "/pre-book-equipment",
       "/reciprocals",
       "/contact",
+      "/plan",
     ]);
   });
 });

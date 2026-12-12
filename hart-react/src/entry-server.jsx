@@ -16,6 +16,7 @@ export { descriptionFor, titleFor };
 // noindex.
 export const routes = [
   { key: "index", listed: true },
+  { key: "plan", listed: true },
   { key: "all-pages", listed: true },
   ...pages
     .filter((p) => p.key !== "index")

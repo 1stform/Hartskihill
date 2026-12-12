@@ -97,7 +97,7 @@ describe("the copy check catches removals (AC-014m negative checks)", () => {
   const removing = (pick) => {
     const { container } = render(<App />, { route: "/" });
     const main = container.querySelector("main");
-    expect(count(main, "Buy tickets and passes")).toBeGreaterThanOrEqual(1); // hero link present
+    expect(count(main, "Tickets and passes")).toBeGreaterThanOrEqual(1); // hero link present
     expect(shortfalls(main, "home")).toEqual([]);
     pick(main).remove();
     return shortfalls(main, "home").map(([text]) => text);
@@ -111,6 +111,6 @@ describe("the copy check catches removals (AC-014m negative checks)", () => {
     );
   });
   it("flags a removed hero link", () => {
-    expect(removing((m) => m.querySelector(".hh-actions .hh-btn"))).toContain("Buy tickets and passes");
+    expect(removing((m) => m.querySelector(".hh-actions .hh-btn"))).toContain("Tickets and passes");
   });
 });

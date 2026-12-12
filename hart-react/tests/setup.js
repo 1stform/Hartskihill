@@ -8,10 +8,13 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
-Element.prototype.scrollTo ??= function scrollTo() {};
-Element.prototype.scrollIntoView ??= function scrollIntoView() {};
+if (typeof window !== "undefined") {
+  window.scrollTo = function scrollTo() {};
+  Element.prototype.scrollTo ??= function scrollTo() {};
+  Element.prototype.scrollIntoView ??= function scrollIntoView() {};
+}
 
 afterEach(() => {
   cleanup();
-  history.replaceState(null, "", "/");
+  if (typeof history !== "undefined") history.replaceState(null, "", "/");
 });

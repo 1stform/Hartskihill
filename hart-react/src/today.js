@@ -62,7 +62,8 @@ function span(days) {
  * Today at the hill: { state, row, index, opening }.
  * state: "before" (the season has not opened), "open" (lifts run today, see
  * `phase`: "early", "now" or "done"), "closed" (a closed day in the season),
- * "after" (the season is over) or null when the schedule cannot be read.
+ * "after" (the season is over), "unconfirmed" (another season's hours)
+ * or null when the schedule cannot be read.
  * `lastMonth` is the last month with an event on the events page; the
  * schedule itself has no closing date.
  */
@@ -70,6 +71,10 @@ export function todayAt(schedule, now, lastMonth = 3) {
   const rows = (schedule?.rows || []).map((row) => ({ row, span: span(row.days) }));
   const first = rows.find((r) => r.span);
   if (!first || !now) return { state: null };
+  // A past winter’s calendar cannot tell visitors when the lifts run today.
+  const startYear = now.year - (now.month < 7 ? 1 : 0);
+  if (schedule.season && schedule.season !== `${startYear}/${String(startYear + 1).slice(-2)}`)
+    return { state: "unconfirmed" };
   const opening = { month: first.span.month, day: first.span.day, row: first.row };
   opening.weekday = DAY_NAMES[weekday(now.year + (opening.month < 7 && now.month >= 7 ? 1 : 0), opening.month, opening.day)];
   const key = seasonKey(now.month, now.day);

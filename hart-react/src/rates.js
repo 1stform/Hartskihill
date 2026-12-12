@@ -1,4 +1,4 @@
-import rates from "./content/pages/rates.json";
+import rates from "./content/pages/rates.json" with { type: "json" };
 
 // Rows shown in the home page day-ticket strip (D-010), in this order.
 const ALLOWED = ["Adult", "Student", "Youth", "Child", "Family"];
@@ -136,4 +136,25 @@ export function getRateTable(nodes = rates) {
     };
   });
   return { season, rows };
+}
+
+// Apply published prices once, before rendering either the archive table or
+// the calculator. Never mutate the archived nodes or expired promotions.
+export function withPrices(blocks = rates, prices = {}) {
+  if (!Object.keys(prices).length || !blocks?.[1]?.children) return blocks;
+  const table = blocks[1];
+  const children = table.children.map(section => {
+    if (section.tag !== "tbody") return section;
+    return { ...section, children: section.children.map(row => {
+      if (row.tag !== "tr") return row;
+      const label = clean(row.children[0]).split(" (")[0].trim();
+      const price = prices[label];
+      if (!price) return row;
+      return {...row, children: row.children.map((cell,i) => {
+        const value = price[[null,"full","half","season"][i]];
+        return value == null ? cell : {...cell, children: ["$" + value]};
+      })};
+    })};
+  });
+  return [blocks[0], {...table, children}, ...blocks.slice(2)];
 }

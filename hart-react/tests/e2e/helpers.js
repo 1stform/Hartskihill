@@ -96,6 +96,50 @@ export async function installHelpers(page) {
   });
 }
 
+// Axe can't read the pixels behind the tilted heading on the painted sky.
+// Render the same glyphs in magenta to locate their solid interiors, then
+// sample the actual scene under each one with the text made transparent.
+export async function headlineContrast(page) {
+  const title = page.locator("#hh-title > span");
+  const ink = await title.evaluate((el) => getComputedStyle(el).color);
+  const clip = await title.boundingBox();
+  const capture = async (color) => {
+    const style = await page.addStyleTag({
+      content: `#hh-title > span { color: ${color} !important }`,
+    });
+    try {
+      return (await page.screenshot({ clip })).toString("base64");
+    } finally {
+      await style.evaluate((el) => el.remove());
+    }
+  };
+  const mask = await capture("magenta");
+  const scene = await capture("transparent");
+  return page.evaluate(async ({ mask, scene, ink }) => {
+    async function pixels(data) {
+      const image = new Image();
+      image.src = "data:image/png;base64," + data;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      return ctx.getImageData(0, 0, image.width, image.height).data;
+    }
+    const glyphs = await pixels(mask);
+    const sky = await pixels(scene);
+    let min = Infinity;
+    for (let i = 0; i < glyphs.length; i += 4) {
+      if (glyphs[i] !== 255 || glyphs[i + 1] !== 0 || glyphs[i + 2] !== 255) continue;
+      const rgb = `rgb(${sky[i]},${sky[i+1]},${sky[i+2]})`;
+      min = Math.min(min, window.__hart.ratio(ink, rgb));
+    }
+    if (!Number.isFinite(min)) throw new Error("No solid headline pixels found");
+    return min;
+  }, { mask, scene, ink });
+}
+
 // Colour contrast through axe. The kit draws a link's underline as a
 // background gradient (assets/motion/motion.css), so axe cannot tell the
 // ground behind those links and lists them as "incomplete". Each of those is
@@ -114,12 +158,14 @@ export async function contrast(page, include) {
   // reaches behind one corner of the hero's paragraph, which axe reports as a
   // partial overlap.
   const gradient = /background gradient|partially obscured|partially overlaps/;
+  const onSky = (n) => n.target[0] === "#hh-title > span";
   const summarise = (list) =>
     list
       .map((r) => ({
         id: r.id,
         nodes: r.nodes
-          .filter((n) => !gradient.test(n.any[0]?.message || ""))
+          .filter((n) => list !== results.incomplete ||
+            (!onSky(n) && !gradient.test(n.any[0]?.message || "")))
           .map((n) => n.target.join(" ") + " " + (n.any[0]?.message || "")),
       }))
       .filter((r) => r.nodes.length);
@@ -139,5 +185,9 @@ export async function contrast(page, include) {
       return r < (large ? 3 : 4.5) ? [`${selector} ${r.toFixed(2)}`] : [];
     });
   }, measured);
+  if (results.incomplete.some((rule) => rule.nodes.some(onSky))) {
+    const minimum = await headlineContrast(page);
+    if (minimum < 3) low.push(`#hh-title ${minimum.toFixed(2)}`);
+  }
   return { violations: summarise(results.violations), incomplete: summarise(results.incomplete), low };
 }

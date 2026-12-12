@@ -44,8 +44,19 @@ describe("kit colours (AC-001)", () => {
 describe("the dealt pairing (AC-003a–c, D-060)", () => {
   it("loads Gabarito for display and Figtree for text, and Archivo for the home page alone", () => {
     const html = read("index.html");
-    const families = [...html.matchAll(/family=([A-Za-z+]+)/g)].map((m) => m[1]);
-    expect(families).toEqual(["Gabarito", "Figtree", "Archivo"]);
+    expect(html).toContain('href="%BASE_URL%fonts/faces.css"');
+    expect(html).not.toContain("fonts.googleapis.com");
+    const credits = read("public/credits.html");
+    expect(credits).toContain('href="fonts/faces.css"');
+    expect(credits).not.toContain("fonts.googleapis.com");
+    const sheet = read("public/fonts/faces.css");
+    const families = [...sheet.matchAll(/font-family: "([A-Za-z]+)"/g)].map((m) => m[1]);
+    expect(families).toEqual(["Gabarito", "Figtree", "Archivo", "Archivo"]);
+    const files = [...sheet.matchAll(/url\("\.\/(.+?\.woff2)"\)/g)];
+    expect(files).toHaveLength(4);
+    for (const [, file] of files) {
+      expect(fs.readFileSync("public/fonts/" + file).subarray(0, 4).toString()).toBe("wOF2");
+    }
     // Archivo is the home page's face (D-063): only its own sheet names it.
     const users = sources().filter((f) => f !== "index.html" && /archivo/i.test(read(f)));
     expect(users).toEqual(["src/home.css"]);

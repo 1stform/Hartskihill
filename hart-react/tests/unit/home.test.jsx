@@ -15,6 +15,9 @@ import sponsors from "../../src/content/sponsors.json";
 
 const hrefs = (root) => [...root.querySelectorAll("a")].map((a) => a.getAttribute("href"));
 const text = (el) => el.textContent.replace(/\s+/g, " ").trim();
+// Use matching dates for the schedule scenarios. The archived schedule
+// itself is for the previous winter.
+const schedule = { ...getSchedule(), season: "2026/27" };
 // Wednesday, December 9, 2026, at noon: eleven days before opening day.
 const before = { year: 2026, month: 12, day: 9, minutes: 720 };
 // Tuesday, January 12, 2027.
@@ -37,7 +40,7 @@ describe("the page's shape", () => {
       else expect(section.getAttribute("aria-label")).toBeTruthy();
     }
     expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
-      "Pick your way onto the hill",
+      "Plan your visit",
       "Rates for 2026/27",
       "Hours",
       "What’s on at the Hart",
@@ -85,8 +88,16 @@ describe("today at the hill", () => {
     const first = todayAt(getSchedule(), null);
     expect(first.state).toBeNull();
   });
-  it("counts down to opening day before the season", () => {
+  it("never rolls last winter's schedule forward or advertises an old opening day", () => {
     const { container } = render(<Home now={before} />);
+    expect(cells(container)[0]).toEqual(["Lift hours", "250-962-8006"]);
+    expect(container.querySelector(".hh-today a").getAttribute("href")).toBe("tel:+12509628006");
+    expect(container.querySelector(".hh-hours .is-today")).toBeNull();
+    expect(container.querySelector(".hh-today").textContent).not.toContain("Opening Day");
+    expect(todayAt(getSchedule(), weekday(720)).state).toBe("unconfirmed");
+  });
+  it("counts down to opening day before the season", () => {
+    const { container } = render(<Home schedule={schedule} now={before} />);
     expect(cells(container)).toEqual([
       ["Lifts today", "Open from December 20"],
       ["Day ticket", "$39 adult, $28 child"],
@@ -100,27 +111,27 @@ describe("today at the hill", () => {
     expect(text(marked[0].querySelector("th"))).toBe("Dec 20-23Opening day");
   });
   it.each([[weekday(400)], [weekday(720)], [weekday(1300)]])("follows a weekday's hours (%o)", (now) => {
-    const { container } = render(<Home now={now} />);
+    const { container } = render(<Home schedule={schedule} now={now} />);
     expect(cells(container)[0]).toEqual(["Lifts today", "9:00 am to 9:00 pm"]);
     expect(text(container.querySelector(".hh-hours .is-today th"))).toBe("Jan 5 onward (weekdays)Today");
   });
   it("uses the weekend row on a Saturday and the closed row on December 25", () => {
-    const saturday = render(<Home now={{ year: 2027, month: 1, day: 16, minutes: 720 }} />);
+    const saturday = render(<Home schedule={schedule} now={{ year: 2027, month: 1, day: 16, minutes: 720 }} />);
     expect(cells(saturday.container)[0][1]).toMatch(/ to 4:00 pm$/);
     expect(text(saturday.container.querySelector(".hh-hours .is-today th"))).toBe("Jan 5 onward (weekends)Today");
     saturday.unmount();
-    const closed = render(<Home now={{ year: 2026, month: 12, day: 25, minutes: 720 }} />);
+    const closed = render(<Home schedule={schedule} now={{ year: 2026, month: 12, day: 25, minutes: 720 }} />);
     expect(cells(closed.container)[0]).toEqual(["Lifts today", "Closed today"]);
     expect(text(closed.container.querySelector(".hh-hours .is-today"))).toBe("Dec 25TodayClosed");
   });
   it("closes for the season after the last month with an event", () => {
-    const { container } = render(<Home now={{ year: 2027, month: 4, day: 10, minutes: 720 }} />);
+    const { container } = render(<Home schedule={schedule} now={{ year: 2027, month: 4, day: 10, minutes: 720 }} />);
     expect(cells(container)[0]).toEqual(["Lifts today", "Closed for the season"]);
     expect(container.querySelector(".hh-hours .is-today")).toBeNull();
     expect(container.querySelector(".is-past")).toBeNull();
   });
   it("names the next event and dims the ones gone by", () => {
-    const { container } = render(<Home now={{ year: 2027, month: 2, day: 10, minutes: 720 }} />);
+    const { container } = render(<Home schedule={schedule} now={{ year: 2027, month: 2, day: 10, minutes: 720 }} />);
     expect(text(container.querySelector(".hh-today-cell:last-child .hh-today-value"))).toBe(
       "Live Music with G. Michael Peters 6pm to 9pm",
     );
@@ -138,7 +149,7 @@ describe("today at the hill", () => {
 
 describe("four ways onto the hill", () => {
   it("quotes its prices and dates from the rates and events pages", () => {
-    const { container } = render(<Home />);
+    const { container } = render(<Home schedule={schedule} now={before} />);
     const ways = [...container.querySelectorAll(".hh-way")];
     expect(ways.map((w) => w.querySelector("h3").textContent)).toEqual([
       "First time on snow",
@@ -151,12 +162,12 @@ describe("four ways onto the hill", () => {
     expect(ways[1].textContent).toContain("it’s $37.");
     expect(ways[2].textContent).toContain("A season pass is $399 for adults and $959 for a family.");
     expect(ways[2].textContent).toContain("Buddy Week in March");
-    expect(ways[3].textContent).toContain("The Hart Slam Rail Jam runs on March 7.");
+    expect(ways[3].textContent).toContain("Check with the club before heading out on March 7.");
     expect(ways.map((w) => hrefs(w))).toEqual([
-      ["/snow-school", "/rentals"],
-      ["#rates"],
+      ["https://www.hartsnowschool.com/", "/pre-book-equipment"],
       ["/rates"],
-      ["#events"],
+      ["/rates#season-passes"],
+      ["/events"],
     ]);
   });
   it("leaves a price out when the rates cannot be read", () => {
@@ -262,12 +273,13 @@ describe("events", () => {
     const music = container.querySelector(".hh-music");
     expect(music.querySelector("p").textContent).toBe("6pm to 9pm, while the lifts are still running.");
     expect(music.querySelectorAll("li")).toHaveLength(10);
-    expect(hrefs(container.querySelector("#events"))).toEqual(["/events"]);
+    expect(hrefs(container.querySelector("#events"))).toEqual(["tel:+12509628006", "/events", "/events"]);
   });
   it("is left out when the events page has none", () => {
     const { container } = render(<Home events={[]} />);
     expect(container.querySelector("#events")).toBeNull();
-    expect(container.querySelectorAll(".hh-today-cell")).toHaveLength(2);
+    expect(container.querySelectorAll(".hh-today-cell")).toHaveLength(3);
+    expect(container.querySelector(".hh-today-cell:last-child a").getAttribute("href")).toBe(directions);
   });
 });
 
@@ -290,14 +302,14 @@ describe("the club and its photograph", () => {
 });
 
 describe("the home page's own header and footer", () => {
-  it("carries the club's reverse logo, five words and the main action", () => {
+  it("carries the club's reverse logo, visitor links, search and the main action", () => {
     const { container } = render(<HomeHeader />);
     const header = container.querySelector("header.hh.hh-top");
     const brand = header.querySelector("a.hh-brand");
     expect(brand.getAttribute("aria-label")).toBe("Hart Ski Hill");
     expect(brand.querySelector("img").getAttribute("src")).toBe("/brand/hart-ski-hill-horizontal-reverse-280.png");
     expect(header.querySelector(".hh-skip").getAttribute("href")).toBe("#main");
-    expect(hrefs(header.querySelector("nav"))).toEqual(["/hours", "/snow-school", "/rentals", "/events", "/about", "/rates"]);
+    expect(hrefs(header.querySelector("nav"))).toEqual(["/hours", "/snow-school", "/rentals", "/events", "/plan", "/about", "/contact", "/rates"]);
     expect(within(header).getByRole("link", { name: mainAction.label })).toBeTruthy();
   });
   it("opens and closes the phone menu from its button", () => {

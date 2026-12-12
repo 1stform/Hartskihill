@@ -23,7 +23,7 @@ describe("prerendered pages (D-062)", () => {
     const keys = routes.map((r) => r.key);
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys.sort()).toEqual(
-      [...new Set(["index", "all-pages", ...pages.map((p) => p.key)])].sort(),
+      [...new Set(["index", "all-pages", "plan", ...pages.map((p) => p.key)])].sort(),
     );
     for (const r of routes) expect(r.listed).toBe(r.key === "index" || !unlisted.has(r.key));
   });

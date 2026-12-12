@@ -124,14 +124,14 @@ test.describe("type (AC-003d–f, D-060)", () => {
         numbers: cs.fontVariantNumeric,
       };
     });
-  test("headlines are Gabarito, upright, at the display weight, set a little tight", async ({ page }) => {
+  test("page titles share the hill lettering and article headings stay upright", async ({ page }) => {
     const check = async (selector) => {
       const s = await styleOf(page, selector);
       const display = await page.evaluate(() =>
         getComputedStyle(document.documentElement).getPropertyValue("--display-weight").trim(),
       );
-      expect(s.family.startsWith("Gabarito"), selector).toBe(true);
-      expect([s.weight, s.style], selector).toEqual([display, "normal"]);
+      expect(s.family.startsWith(selector === "h1" ? "Archivo" : "Gabarito"), selector).toBe(true);
+      expect([s.weight, s.style], selector).toEqual(selector === "h1" ? ["800","italic"] : [display,"normal"]);
       expect(s.spacing, selector).toBeLessThan(0);
       expect(s.spacing, selector).toBeGreaterThanOrEqual(-0.04);
     };
@@ -208,13 +208,13 @@ test.describe("type (AC-003d–f, D-060)", () => {
     }
   });
 
-  test("the two families load, and Archivo on the home page", async ({ page }) => {
+  test("the display and reading families load on inner pages and Archivo on the home page", async ({ page }) => {
     const loaded = () =>
       page.evaluate(() =>
         [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")))].sort(),
       );
     await open(page, "/rates");
-    expect(await loaded()).toEqual(["Figtree", "Gabarito"]);
+    expect(await loaded()).toEqual(["Archivo", "Figtree", "Gabarito"]);
     await open(page, "/");
     expect(await loaded()).toContain("Archivo");
   });
@@ -432,9 +432,11 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
       expect(colors.every((c) => c === KIT.night), path).toBe(true);
     }
   });
-  test("the main action is deep blue with a white label, everywhere", async ({ page }) => {
+  test("the main action uses the hill yellow on mobile and deep blue on desktop", async ({ page }) => {
     await open(page, "/hours", 375);
+    await page.locator(".past-season summary").click();
     await page.evaluate(() => scrollTo(0, 600));
+    await expect(page.locator(".actionbar .btn")).toBeVisible();
     const buttons = await page.$$eval("a.btn--primary", (els) =>
       els.filter((el) => el.getBoundingClientRect().width > 0).map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]),
     );
@@ -448,7 +450,8 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
       )),
     );
     expect(buttons.length).toBeGreaterThanOrEqual(2);
-    for (const b of buttons) expect(b).toEqual([KIT.deep, KIT.snow]);
+    expect(buttons[0]).toEqual(["rgb(255, 200, 61)", KIT.night]);
+    for (const b of buttons.slice(1)) expect(b).toEqual([KIT.deep, KIT.snow]);
   });
 });
 

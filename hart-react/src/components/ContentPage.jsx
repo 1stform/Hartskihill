@@ -11,15 +11,22 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   archived,
   asset,
+  directions,
+  phone,
+  rentalStore,
   groupOf,
   groups,
-  listed,
+  searchPages,
   pathFor,
   sectionFor,
   sections,
   summaries,
 } from "../site";
 import { customModelFor } from "../pages";
+import TicketEstimate, { EarlyBirdRates } from "./TicketEstimate";
+import { Calendar, Conditions, useHill } from "./Hill";
+import { getRateTable, withPrices } from "../rates";
+import { PassShop, Pickup } from "./Booking";
 import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
 import { AboutLead } from "./Club";
@@ -32,7 +39,7 @@ const lightLogos = new Set(
   sponsors.filter((s) => s.darkBackground).map((s) => s.src),
 );
 
-const contentFiles = import.meta.glob("../content/pages/*.json", {
+const contentFiles = import.meta.glob(["../content/pages/*.json", "!../content/pages/rates.json"], {
   import: "default",
 });
 // Content already in hand, by page key: the prerender passes each page's
@@ -269,6 +276,30 @@ export function ContentNode({ node, ctx = {} }) {
 // the page holds, and the links of the page's section, so the next page is
 // one step away on any screen (D-061). It replaces the Hart blue title band
 // and the "At the hill" rail.
+function VisitLinks({ pageKey }) {
+  switch (pageKey) {
+    case "pre-book-equipment":
+      return <a href={rentalStore}>Reserve equipment online</a>;
+    case "rates":
+      return <><Link to="/rates#trip">Trip calculator</Link><a href="#season-passes">How to buy a season pass</a></>;
+    case "hours":
+    case "events":
+      return <a href={phone.href}>Confirm {pageKey === "hours" ? "hours" : "dates"} at {phone.text}</a>;
+    case "rentals":
+      return <>
+        <Link to="/pre-book-equipment">Reserve equipment</Link>
+        <a href="#sizing-guide">Sizing guide</a>
+      </>;
+    case "contact":
+      return <>
+        <a href={directions}>Get directions</a>
+        <a href={phone.href}>Call {phone.text}</a>
+      </>;
+    default:
+      return null;
+  }
+}
+
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
   const current = pageKey?.split("/")[0];
@@ -307,6 +338,7 @@ export function PageHeader({ title, pageKey, summary, group }) {
         </nav>
         <h1>{title}</h1>
         {summary && <p className="page-head__lead">{summary}</p>}
+        <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>
       </div>
       {section && (
         <nav className="section-nav" aria-label={section.title} ref={row}>
@@ -406,6 +438,7 @@ export function NotFound() {
   );
 }
 export function loadPage(key) {
+  if (key === "rates") return Promise.resolve(withPrices());
   const file = "../content/pages/" + key.replaceAll("/", "--") + ".json";
   const loader = contentFiles[file];
   return loader ? loader() : Promise.reject(new Error("No content for " + key));
@@ -413,7 +446,10 @@ export function loadPage(key) {
 export function ContentPage({ page, load = loadPage }) {
   const preloaded = useContext(PreloadedContent)?.[page.key];
   const initial = Array.isArray(preloaded) ? preloaded : null;
-  const [blocks, setBlocks] = useState(initial);
+  const [source, setBlocks] = useState(initial);
+  const hill = useHill();
+  const blocks = useMemo(() => page.key === "rates" && source
+    ? withPrices(source, hill.data.prices) : source, [page.key, source, hill.data.prices]);
   const [failed, setFailed] = useState(false);
   const { hash } = useLocation();
   useEffect(() => {
@@ -436,11 +472,16 @@ export function ContentPage({ page, load = loadPage }) {
   }, [page.key, load, initial]);
   // Scroll to an anchor (e.g. /rentals#sizing-guide) once the content is in.
   useEffect(() => {
-    if (blocks && hash)
-      document
-        .getElementById(decodeURIComponent(hash.slice(1)))
-        ?.scrollIntoView();
+    if (!blocks || !hash) return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) {
+      if (target.tagName === "DETAILS") target.open = true;
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
+    }
   }, [blocks, hash]);
+  const checkout = page.key === "2627-rates";
+  const booking = page.key === "pre-book-equipment";
   const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
   const labels = useMemo(() => (blocks ? tableLabels(blocks) : null), [blocks]);
   const isIndex = blocks && blocks.filter(isPost).length > 1;
@@ -468,8 +509,23 @@ export function ContentPage({ page, load = loadPage }) {
           </p>
         )}
         {model && page.key === "about" && <AboutLead />}
-        {model ? (
-          <CustomPage pageKey={page.key} model={model} />
+        {model && page.key === "rates" && (
+          <>
+            <TicketEstimate blocks={blocks} />
+            <EarlyBirdRates headers={headerCells(blocks[1])} />
+          </>
+        )}
+        {page.key === "hours" && <Conditions />}
+        {page.key === "events" && <Calendar />}
+        {checkout && blocks && <PassShop blocks={blocks} table={getRateTable(withPrices(undefined, hill.data.prices))} />}
+        {booking && blocks && <Pickup />}
+        {(checkout || booking) && blocks ? null : model ? (
+          ["hours","events"].includes(page.key) ? (
+            <details className="past-season">
+              <summary>{page.key === "hours" ? "Previous schedule · 2025/26" : "Event archive · unconfirmed dates"}</summary>
+              <CustomPage pageKey={page.key} model={model} />
+            </details>
+          ) : <CustomPage pageKey={page.key} model={model} />
         ) : (
           <article className={"page-copy page-" + page.key.split("/")[0]}>
             {page.heading &&
@@ -526,14 +582,7 @@ export function Directory() {
   const group = groups.includes(params.get("group"))
     ? params.get("group")
     : "All pages";
-  const terms = query.trim().toLowerCase().split(/\s+/);
-  const hits = listed.filter(
-    (p) =>
-      (group === "All pages" || group === groupOf(p)) &&
-      terms.every((term) =>
-        (p.title + " " + p.search).toLowerCase().includes(term),
-      ),
-  );
+  const hits = searchPages(query, group);
   function update(q, g) {
     const next = new URLSearchParams();
     if (q) next.set("q", q);
@@ -575,8 +624,7 @@ export function Directory() {
         <div className="directory-results">
           {groups.map((groupName) => {
             const rows = hits
-              .filter((p) => groupOf(p) === groupName)
-              .sort((a, b) => a.title.localeCompare(b.title));
+              .filter((p) => groupOf(p) === groupName);
             return (
               rows.length > 0 && (
                 <section key={groupName}>

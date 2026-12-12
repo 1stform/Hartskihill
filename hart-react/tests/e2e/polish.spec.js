@@ -93,7 +93,7 @@ test.describe("interior pages (D-061)", () => {
         await open(page, path, width);
         const crumb = await box(page, ".page-head .crumb");
         const title = await box(page, ".page-head h1");
-        const article = await box(page, ".interior > :is(.page-copy, .page-custom)");
+        const article = await box(page, ".interior > :is(.page-copy, .page-custom, .pickup, .conditions, .hill-calendar)");
         const first = await box(page, ".section-nav li:first-child a");
         // A narrow screen may have scrolled the row to the page on screen.
         const scrolled = await page.$eval(".section-nav", (nav) => Math.round(nav.scrollLeft));
@@ -188,6 +188,7 @@ test.describe("page details", () => {
   });
   test("the white partner logo on hours sits on night", async ({ page }) => {
     await open(page, "/hours");
+    await page.locator(".past-season summary").click();
     const logo = page.locator(".logo-strip img.light-logo");
     await expect(logo).toBeVisible();
     await expect(logo).toHaveCSS("background-color", KIT.night);

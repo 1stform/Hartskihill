@@ -7,12 +7,29 @@ import {
   directions,
   groupOf,
   keyFromPath,
-  listed,
+  searchPages,
   mainAction,
   pathFor,
   phone,
   sections,
+  rentalStore,
+  school,
 } from "../site";
+
+function BookingAction({ page }) {
+  const external = {
+    "snow-school": [school, "Book a lesson"],
+    "pre-book-equipment": [rentalStore, "Reserve equipment"],
+  }[page];
+  if (external) return <a className="btn btn--primary" href={external[0]}>{external[1]}</a>;
+  const [to, label] = {
+    rentals: ["/pre-book-equipment", "Reserve equipment"],
+    "2627-rates": ["#choose-pass", "Choose a season pass"],
+  }[page] || [mainAction.to, mainAction.label];
+  return to.startsWith("#")
+    ? <a className="btn btn--primary" href={to}>{label}</a>
+    : <Link className="btn btn--primary" to={to}>{label}</Link>;
+}
 
 // The header follows the design kit's nav-split (sections.md, D-060): four
 // words on the left, the club's logo in the middle, Search and the main action
@@ -46,24 +63,10 @@ function Brand({ className, lazy }) {
 // header, with a Close button (D-059). It lists the best matches as you type;
 // Enter (or "See all") opens the full list on All pages.
 const maxHits = 6;
-function SearchPanel({ onClose }) {
+export function SearchPanel({ onClose }) {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
-  const terms = query.trim().toLowerCase().split(/\s+/);
-  const inTitle = (p) => terms.every((t) => p.title.toLowerCase().includes(t));
-  // Same matching as the All pages directory; title matches come first.
-  const hits = query.trim()
-    ? listed
-        .filter((p) =>
-          terms.every((t) =>
-            (p.title + " " + p.search).toLowerCase().includes(t),
-          ),
-        )
-        .sort(
-          (a, b) =>
-            inTitle(b) - inTitle(a) || a.title.localeCompare(b.title),
-        )
-    : [];
+  const hits = query.trim() ? searchPages(query) : [];
   const all = "/all-pages?q=" + encodeURIComponent(query.trim());
   return (
     <form
@@ -73,6 +76,7 @@ function SearchPanel({ onClose }) {
       onSubmit={(event) => {
         event.preventDefault();
         if (!query.trim()) return;
+        event.currentTarget.closest(".nav.is-open")?.querySelector(".nav__toggle")?.click();
         navigate(all);
         onClose();
       }}
@@ -100,8 +104,17 @@ function SearchPanel({ onClose }) {
           ? hits.length
             ? hits.length + (hits.length === 1 ? " page" : " pages")
             : "No pages match. Try another word."
-          : "Type to search the site."}
+          : "Popular pages"}
       </p>
+      {!query.trim() && (
+        <div className="search-results">
+          {sections[0].links.filter(([key]) => ["rates", "hours", "rentals", "contact"].includes(key))
+            .map(([key, text]) => (
+              <Link key={key} to={pathFor(key)} onClick={onClose}>{text}</Link>
+            ))}
+          <Link to="/all-pages" onClick={onClose}>All pages</Link>
+        </div>
+      )}
       {hits.length > 0 && (
         <div className="search-results">
           {hits.slice(0, maxHits).map((p) => (
@@ -199,9 +212,7 @@ export function Header({ hidden = false }) {
           >
             Search
           </button>
-          <Link className="btn btn--primary" to={mainAction.to}>
-            {mainAction.label}
-          </Link>
+          <BookingAction page={currentKey} />
         </div>
         {/* The phone sheet is the kit's (assets/system.js): it owns this
             button, its aria-expanded and its drawing, so React never
@@ -303,29 +314,56 @@ function Credits() {
     </a>
   );
 }
-// The phone bar: the main action at the foot of a phone's screen, a child of
-// <body> as the kit asks (system.js shows it once the hero's button has
-// scrolled away).
+// The kit only measures matching actions on the first page load. Observe
+// each new page, including links that arrive with asynchronous content.
 export function ActionBar() {
-  // On the tickets page itself the bar would point to the page on screen;
-  // the home page carries the action in its own header (D-063).
-  const { pathname } = useLocation();
-  const here = pathname === mainAction.to || keyFromPath(pathname) === "index";
-  // A portal needs the browser's <body>: the prerendered HTML has no bar,
-  // and the browser adds it once the page has hydrated (D-062).
+  const currentKey = keyFromPath(useLocation().pathname);
+  const here = ["rates", "index", "2627-rates", "plan"].includes(currentKey);
+  const ref = useRef(null);
   const [mounted, setMounted] = useState(false);
+  const [show, setShow] = useState(false);
   useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    if (!mounted || here) return;
+    const bar = ref.current;
+    const target = bar.querySelector("a").href;
+    if (typeof IntersectionObserver === "undefined") {
+      setShow(true);
+      return;
+    }
+    const visible = new Set();
+    const update = () => setShow(!visible.size || bar.contains(document.activeElement));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target.isConnected) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      update();
+    }, { rootMargin: "-68px 0px -64px 0px" });
+    const scan = () => {
+      observer.disconnect();
+      visible.clear();
+      const matches = [...document.querySelectorAll("main a[href], footer a[href]")]
+        .filter(a => a.href === target);
+      matches.forEach(a => observer.observe(a));
+      if (!matches.length) update();
+    };
+    scan();
+    const changes = new MutationObserver(scan);
+    changes.observe(document.querySelector("main"), {childList:true, subtree:true});
+    bar.addEventListener("focusout",update);
+    return () => {
+      observer.disconnect();
+      changes.disconnect();
+      bar.removeEventListener("focusout",update);
+    };
+  }, [mounted, currentKey, here]);
   if (!mounted) return null;
   return createPortal(
-    <nav
-      className="actionbar"
-      aria-label="Quick actions"
-      data-current={here ? "" : undefined}
-    >
-      <Link className="btn btn--primary" to={mainAction.to}>
-        {mainAction.label}
-      </Link>
-    </nav>,
+    <div className="actionbar" ref={ref} role="navigation" aria-label="Quick actions"
+      data-current={here ? "" : undefined} data-bar={show ? "shown" : "hidden"} inert={!show || here}>
+      <BookingAction page={currentKey} />
+    </div>,
     document.body,
   );
 }

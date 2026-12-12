@@ -144,6 +144,13 @@ function fidelityProblems(root, nodes) {
   same("token sequence", d.tokens, s.tokens);
   same("hrefs", d.hrefs, s.hrefs);
   same("images", d.imgs, s.imgs);
+  // The rates layout supplies a single jump target outside the archive nodes.
+  if (root.classList.contains("page-custom-rates") && root.querySelector(".section-season-passes")) {
+    if (root.querySelector(".section-season-passes").id !== "season-passes")
+      problems.push("pass terms anchor");
+    const index = d.ids.indexOf("season-passes");
+    if (index >= 0) d.ids.splice(index, 1);
+  }
   same("ids", d.ids, s.ids);
   if (
     d.labels.some(
@@ -187,7 +194,9 @@ describe("which pages are custom (AC-017a)", () => {
       expect(Boolean(article)).toBe(custom);
       if (custom)
         expect(article.classList.contains("page-custom-" + key)).toBe(true);
-      expect(Boolean(container.querySelector(".page-copy"))).toBe(!custom);
+      if (key === "2627-rates") expect(container.querySelector(".pass-shop")).toBeTruthy();
+      else if (key === "pre-book-equipment") expect(container.querySelector(".pickup")).toBeTruthy();
+      else expect(Boolean(container.querySelector(".page-copy"))).toBe(!custom);
     },
   );
 });

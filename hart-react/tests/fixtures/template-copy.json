@@ -18,7 +18,7 @@
       "Club news": 1,
       "Auction": 1,
       "Search": 1,
-      "Buy tickets and passes": 1
+      "Tickets and passes": 1
     },
     "footer": {
       "The not-for-profit Hart Highlands Winter Club has run the hill for 57 years.": 1,
@@ -45,17 +45,17 @@
     },
     "home": {
       "Ride the Hart": 1,
-      "Hart Ski Hill is Prince George’s only ski and snowboard hill inside city limits. 22 acres of trails, a terrain park and a snow school, run by a not-for-profit club for 57 years.": 1,
-      "Buy tickets and passes": 2,
+      "Ski and snowboard on 22 acres inside city limits, just 15 minutes from downtown Prince George.": 1,
+      "Tickets and passes": 2,
       "Book a lesson": 2,
-      "Lifts today": 1,
+      "Hours": 2,
       "Day ticket": 1,
-      "Next at the hill": 1,
+      "Directions": 1,
       "See all hours": 1,
       "See all rates": 2,
       "See all events": 1,
-      "Pick your way onto the hill": 1,
-      "Same markers as the trail signs. Start wherever suits you.": 1,
+      "Plan your visit": 1,
+      "Day tickets are sold at the hill. You can buy a season pass online.": 1,
       "First time on snow": 1,
       "A day or a night out": 1,
       "Here all winter": 1,
@@ -70,15 +70,14 @@
       "Season pass": 1,
       "Conveyor only": 1,
       "Season passes are not refundable or transferable, and an adult signs the waiver at pick-up. We take cash, cheque, credit and debit.": 1,
-      "Hours": 1,
       "The 2025/26 schedule. Hours and dates are subject to change.": 1,
       "Days": 1,
       "Opens": 1,
       "Closes": 1,
       "See the hours page": 1,
       "What’s on at the Hart": 1,
-      "The fundraising committee keeps the calendar full. Here’s the season so far.": 1,
-      "See the events page": 1,
+      "See the calendar": 1,
+      "Events": 1,
       "Live music nights": 1,
       "A club, not a resort": 1,
       "About the club": 1
@@ -90,7 +89,7 @@
       "Home": 1,
       "Plan your visit": 1,
       "Tickets & passes": 2,
-      "Day ticket and season pass prices for 2026/27. Season passes are bought online once you accept the exclusion of liability.": 1,
+      "Day ticket and season pass prices for 2026/27. Buy day tickets at the rental shop or upstairs at the concession. Season passes are available online.": 1,
       "Hill hours": 1,
       "Lessons": 1,
       "Rentals": 1,
@@ -134,7 +133,7 @@
       "Rentals": 1,
       "Events": 1,
       "The club": 1,
-      "Buy tickets and passes": 1
+      "Tickets and passes": 1
     },
     "homeFooter": {
       "We’d love to have you visit": 1,

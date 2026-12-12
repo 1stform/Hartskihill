@@ -1,14 +1,16 @@
 import { useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { archived, keyFromPath, pageByKey, pathFor, summaries } from "./site";
+import Guide from "./components/Guide";
+import { guide, archived, keyFromPath, pageByKey, pathFor, summaries } from "./site";
 import { Header, Footer, ActionBar } from "./components/Shell";
 import { startKit } from "./kit";
+import { HillProvider } from "./components/Hill";
 import Home, { HomeFooter, HomeHeader } from "./components/Home";
 import { ContentPage, Directory, NotFound } from "./components/ContentPage";
 
 export function titleFor(key) {
   if (key === "index") return "Hart Ski Hill: community ski hill in Prince George";
-  const page = pageByKey[key];
+  const page = key === guide.key ? guide : pageByKey[key];
   const name =
     page?.title || (key === "all-pages" ? "All pages" : "Page not found");
   return name + " · Hart Ski Hill";
@@ -61,18 +63,19 @@ export default function App() {
   // the app starts, so it has to be in the page whichever page opens first.
   const home = key === "index";
   return (
-    <>
+    <HillProvider>
       {home && <HomeHeader />}
       <Header hidden={home} />
       <main id="main" ref={main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/plan" element={<Guide />} />
           <Route path="/all-pages" element={<Directory />} />
           <Route path="*" element={<PageRoute />} />
         </Routes>
       </main>
       {home ? <HomeFooter /> : <Footer />}
       <ActionBar />
-    </>
+    </HillProvider>
   );
 }

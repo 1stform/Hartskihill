@@ -172,10 +172,11 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
   });
   test("on the tickets page the phone bar stays away; elsewhere it carries the main action", async ({ page }) => {
     await open(page, "/rates", 375);
-    await expect(page.locator("body > nav.actionbar")).toBeHidden();
+    await expect(page.locator("body > .actionbar")).toBeHidden();
     await open(page, "/hours", 375);
+    await page.locator(".past-season summary").click();
     await page.evaluate(() => scrollTo(0, 600));
-    await expect(page.locator("body > nav.actionbar .btn")).toBeVisible();
+    await expect(page.locator("body > .actionbar .btn")).toBeVisible();
   });
 });
 

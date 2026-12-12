@@ -32,6 +32,7 @@ test.describe("one React app (AC-007b)", () => {
     const expected = new Set([
       ...pages.map((p) => file(p.key)),
       file("all-pages"),
+      file("plan"),
       path.join("dist", "404.html"),
       path.join("dist", "credits.html"),
     ]);
@@ -110,7 +111,7 @@ test.describe("one React app (AC-007b)", () => {
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => (window.__sameDocument = true));
     const steps = [
-      [() => page.locator(".hh-actions").getByRole("link", { name: "Buy tickets and passes" }).click(), "/rates", "Tickets & passes"],
+      [() => page.locator(".hh-actions").getByRole("link", { name: "Tickets and passes" }).click(), "/rates", "Tickets & passes"],
       [() => page.locator("main article a[href='/2627-rates']").first().click(), "/2627-rates", "26/27 Rates"],
       [() => page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Visitor guide" }).click(), "/all-pages", "All pages"],
       [() => page.locator(".directory-links").getByRole("link", { name: "Hill hours" }).click(), "/hours", "Hill hours"],

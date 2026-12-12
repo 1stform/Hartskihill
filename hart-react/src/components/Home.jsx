@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { SearchPanel } from "./Shell";
+import WinterSky from "./WinterSky";
 import {
   address,
   asset,
@@ -9,8 +11,11 @@ import {
   pathFor,
   phone,
   sections,
+  school as snowSchool,
 } from "../site";
-import { getConveyorRates, getRateTable } from "../rates";
+import { Calendar, useHill } from "./Hill";
+import { timeRange, calendarDate } from "../bulletin.mjs";
+import { getConveyorRates, getRateTable, withPrices } from "../rates";
 import { getSchedule } from "../hours";
 import { getEvents } from "../events";
 import { MONTH_NAMES, hillNow, seasonKey, shortMonth, todayAt } from "../today";
@@ -110,23 +115,48 @@ const words = [
   ["snow-school", "Lessons"],
   ["rentals", "Rentals"],
   ["events", "Events"],
+  ["plan", "First visit"],
   ["about", "The club"],
 ];
 
 export function HomeHeader() {
-  const [open, setOpen] = useState(false);
+  const [panel, setPanel] = useState(null);
+  const header = useRef(null);
+  const menuButton = useRef(null);
+  const searchButton = useRef(null);
+  const open = panel === "menu";
+  useEffect(() => {
+    if (!panel) return;
+    const outside = (event) => {
+      if (!header.current?.contains(event.target)) setPanel(null);
+    };
+    const escape = (event) => {
+      if (event.key !== "Escape") return;
+      setPanel(null);
+      (open ? menuButton : searchButton).current?.focus();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [panel, open]);
   return (
-    <header className="hh hh-top">
+    <header className="hh hh-top" ref={header}>
       <a className="hh-skip" href="#main">
         Skip to content
       </a>
       <Brand />
       <button
         type="button"
+        ref={menuButton}
         className="hh-menu-btn"
         aria-expanded={open}
         aria-controls="hh-nav"
-        onClick={() => setOpen(!open)}
+        onClick={() => setPanel(open ? null : "menu")}
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -136,10 +166,27 @@ export function HomeHeader() {
             {word}
           </Link>
         ))}
+        <Link to="/contact">Contact</Link>
         <Link className="hh-nav-pass" to={mainAction.to}>
           {mainAction.label}
         </Link>
       </nav>
+      <button
+        type="button"
+        className="hh-search"
+        ref={searchButton}
+        aria-controls="site-search"
+        aria-expanded={panel === "search"}
+        onClick={() => setPanel(panel === "search" ? null : "search")}
+      >
+        Search
+      </button>
+      {panel === "search" && (
+        <SearchPanel onClose={(refocus) => {
+          setPanel(null);
+          if (refocus === true) searchButton.current?.focus();
+        }} />
+      )}
       <Skier />
     </header>
   );
@@ -166,6 +213,7 @@ function Hero({ cells }) {
   return (
     <section className="hh-hero" aria-labelledby="hh-title">
       <div className="hh-sky">
+        <WinterSky />
         <div className="hh-run">
           <h1 className="hh-display hh-title" id="hh-title">
             <span>
@@ -191,27 +239,36 @@ function Hero({ cells }) {
         <div className="hh-pool" style={{ "--x": LAMPS[0] }} aria-hidden="true" />
         <div className="hh-pool hh-pool-b" style={{ "--x": LAMPS[1] }} aria-hidden="true" />
         <div className="hh-wrap">
-          <p className="hh-lede">
-            Hart Ski Hill is Prince George’s only ski and snowboard hill inside city limits. 22
-            acres of trails, a terrain park and a snow school, run by a not-for-profit club for 57
-            years.
-          </p>
-          <div className="hh-actions">
-            <Link className="hh-btn hh-btn-flood" to={mainAction.to}>
-              {mainAction.label}
-            </Link>
-            <Link className="hh-btn" to="/snow-school">
-              Book a lesson
-            </Link>
+          <div className="hh-intro">
+            <p className="hh-lede">
+              Ski and snowboard on 22 acres inside city limits, just 15 minutes from downtown Prince George.
+            </p>
+            <div className="hh-actions">
+              <Link className="hh-btn hh-btn-flood" to={mainAction.to}>
+                {mainAction.label}
+              </Link>
+              <a className="hh-btn" href={snowSchool}>
+                Book a lesson
+              </a>
+            </div>
           </div>
+          <nav className="hh-shortcuts" aria-label="Plan your visit">
+            <Link to="/hours">Hours</Link>
+            <Link to="/rentals">Rentals</Link>
+            <Link to="/events">Events</Link>
+            <a href={directions}>Directions</a>
+          </nav>
           <div className="hh-today">
             {cells.map((cell) => (
               <div className="hh-today-cell" key={cell.label}>
                 <p className="hh-today-label">{cell.label}</p>
                 <p className="hh-today-value">{cell.value}</p>
-                <p className="hh-today-note">
-                  {cell.note} <Link to={cell.to}>{cell.link}</Link>
-                </p>
+                <p className="hh-today-note">{cell.note}</p>
+                {cell.href ? (
+                  <a className="hh-more" href={cell.href}>{cell.link}</a>
+                ) : (
+                  <Link className="hh-more" to={cell.to}>{cell.link}</Link>
+                )}
               </div>
             ))}
           </div>
@@ -233,9 +290,13 @@ function Ways({ table, conveyor, events }) {
       <div className="hh-wrap">
         <div className="hh-band-head">
           <h2 className="hh-display hh-h2" id="hh-ways">
-            Pick your way onto the hill
+            Plan your visit
           </h2>
-          <p>Same markers as the trail signs. Start wherever suits you.</p>
+          <p>Day tickets are sold at the hill. You can buy a season pass online.</p>
+          <div className="hh-plan-nav">
+            <Link to="/plan">First visit guide</Link><Link to="/plan#map">Hill map</Link>
+            <Link to="/rates#trip">Trip calculator</Link>
+          </div>
         </div>
         <div className="hh-ways">
           <article className="hh-way">
@@ -248,20 +309,20 @@ function Ways({ table, conveyor, events }) {
                   (liftChild ? ` (${liftChild.label}: ${liftChild.full}).` : ".")}
             </p>
             <p className="hh-way-links">
-              <Link to="/snow-school">Book a lesson</Link>
-              <Link to="/rentals">Reserve rentals</Link>
+              <a href={snowSchool}>Book a lesson</a>
+              <Link to="/pre-book-equipment">Reserve rentals</Link>
             </p>
           </article>
           <article className="hh-way">
             <span className="hh-mark hh-mark-blue" aria-hidden="true" />
             <h3 className="hh-display hh-h3">A day or a night out</h3>
             <p>
-              22 acres of trails, with lifts running into the evening on weekdays.
+              Choose a full day, a half day or a night ticket.
               {adult &&
-                ` A full day is ${adult.full} for adults. Come for the half day or the night and it’s ${adult.half}.`}
+                ` A full day is ${adult.full} for adults. For a half day or night, it’s ${adult.half}.`}
             </p>
             <p className="hh-way-links">
-              <a href="#rates">See all rates</a>
+              <Link to="/rates">See all rates</Link>
             </p>
           </article>
           <article className="hh-way">
@@ -271,22 +332,24 @@ function Ways({ table, conveyor, events }) {
               {adult?.season && `A season pass is ${adult.season} for adults`}
               {adult?.season && family?.season && ` and ${family.season} for a family`}
               {adult?.season && "."}
-              {buddy &&
-                ` Pass holders also get Buddy Week in ${MONTH_NAMES[buddy.month - 1]}, when a friend comes along for free once a day.`}
+              {buddy
+                ? ` During Buddy Week in ${MONTH_NAMES[buddy.month - 1]}, pass holders can bring a friend for free once a day.`
+                : " An adult must sign the waiver when picking up a pass."}
             </p>
             <p className="hh-way-links">
-              <Link to={mainAction.to}>Buy a season pass</Link>
+              <Link to="/rates#season-passes">Buy a season pass</Link>
             </p>
           </article>
           <article className="hh-way">
             <span className="hh-mark hh-mark-park" aria-hidden="true" />
             <h3 className="hh-display hh-h3">Into the park</h3>
             <p>
-              One of the best terrain parks in Northern British Columbia.
-              {jam && ` The Hart Slam Rail Jam runs on ${MONTH_NAMES[jam.month - 1]} ${jam.day}.`}
+              The terrain park hosts the Hart Slam Rail Jam.
+              {jam ? ` Check with the club before heading out on ${MONTH_NAMES[jam.month - 1]} ${jam.day}.`
+                : " Check the events calendar for competitions and night sessions."}
             </p>
             <p className="hh-way-links">
-              <a href="#events">See what’s on</a>
+              <Link to="/events">See what’s on</Link>
             </p>
           </article>
         </div>
@@ -307,6 +370,7 @@ const price = (value) =>
   );
 
 function Board({ table, conveyor, schedule, today }) {
+  const hill = useHill();
   const marked = today.state === "before" ? today.index : today.row ? today.index : -1;
   const tag = today.state === "before" ? "Opening day" : "Today";
   return (
@@ -315,6 +379,7 @@ function Board({ table, conveyor, schedule, today }) {
         {table.rows.length > 0 && (
           <div id="rates">
             <h2 className="hh-display hh-h2">Rates{table.season ? ` for ${table.season}` : ""}</h2>
+            <details className="hh-fold"><summary>Compare ticket prices</summary>
             <table className="hh-table">
               <thead>
                 <tr>
@@ -354,6 +419,7 @@ function Board({ table, conveyor, schedule, today }) {
                 ))}
               </tbody>
             </table>
+            </details>
             <div className="hh-table-foot">
               <p>
                 Season passes are not refundable or transferable, and an adult signs the waiver at
@@ -368,6 +434,8 @@ function Board({ table, conveyor, schedule, today }) {
         {schedule && (
           <div id="hours">
             <h2 className="hh-display hh-h2">Hours</h2>
+            <p className="hh-table-more"><Link to="/hours">See the hours page</Link></p>
+            {!hill.data.hours.length && <details className="hh-fold"><summary>Published schedule · {schedule.season}</summary>
             <table className="hh-table hh-hours">
               <caption>
                 {schedule.season ? `The ${schedule.season} schedule. ` : ""}Hours and dates are
@@ -399,9 +467,7 @@ function Board({ table, conveyor, schedule, today }) {
                 ))}
               </tbody>
             </table>
-            <p className="hh-table-more">
-              <Link to="/hours">See the hours page</Link>
-            </p>
+            </details>}
           </div>
         )}
       </div>
@@ -421,8 +487,9 @@ function Events({ events, todayKey }) {
           <h2 className="hh-display hh-h2" id="hh-events">
             What’s on at the Hart
           </h2>
-          <p>The fundraising committee keeps the calendar full. Here’s the season so far.</p>
+          <Calendar compact />
         </div>
+        <details className="hh-fold"><summary>Event archive · unconfirmed dates</summary>
         <div className="hh-events">
           <div>
             <ul className="hh-event-list">
@@ -437,7 +504,7 @@ function Events({ events, todayKey }) {
               ))}
             </ul>
             <p className="hh-table-more">
-              <Link to="/events">See the events page</Link>
+              <Link to="/events">See all events</Link>
             </p>
           </div>
           {music.length > 0 && (
@@ -455,6 +522,7 @@ function Events({ events, todayKey }) {
             </div>
           )}
         </div>
+        </details>
       </div>
     </section>
   );
@@ -542,10 +610,10 @@ export function HomeFooter() {
           ))}
         </div>
         <div className="hh-foot-base">
-          <p>
-            Thank you to the sponsors who keep the lifts turning:{" "}
-            {sponsors.map((s) => s.name).join(", ")}.
-          </p>
+          <details className="hh-thanks">
+            <summary>Our community sponsors</summary>
+            <p>{sponsors.map((s) => s.name).join(", ")}.</p>
+          </details>
           <p className="hh-foot-legal">
             <span suppressHydrationWarning>
               © {new Date().getFullYear()} Hart Highlands Winter Club
@@ -566,6 +634,11 @@ function todayWords(today, schedule) {
   const openingDay = o && `${MONTH_NAMES[o.month - 1]} ${o.day}`;
   const season = schedule?.season ? `the ${schedule.season} schedule` : "the schedule";
   switch (today.state) {
+    case "unconfirmed":
+      return {
+        value: <a href={phone.href}>{phone.text}</a>,
+        note: `Call for current hours. The posted schedule is for ${schedule.season}.`,
+      };
     case "before":
       return {
         value: `Open from ${openingDay}`,
@@ -592,7 +665,7 @@ function todayWords(today, schedule) {
 }
 
 export default function Home({
-  table = getRateTable(),
+  table: initialTable,
   conveyor = getConveyorRates(),
   schedule = getSchedule(),
   events = getEvents(),
@@ -600,21 +673,31 @@ export default function Home({
 }) {
   // The clock is read after mounting, so the first render matches the
   // prerendered HTML (D-062).
+  const hill = useHill();
+  const table = initialTable || getRateTable(withPrices(undefined, hill.data.prices));
   const [now, setNow] = useState(given);
   useEffect(() => {
-    if (!given) setNow(hillNow());
+    if (given) return;
+    const update = () => setNow(hillNow());
+    update();
+    const timer = setInterval(update, 60000);
+    return () => clearInterval(timer);
   }, [given]);
 
   const lastMonth = events.length
     ? events.reduce((last, e) => (seasonKey(e.month) > seasonKey(last) ? e.month : last), events[0].month)
     : 3;
   const today = now ? todayAt(schedule, now, lastMonth) : { state: null };
-  const todayKey = now ? seasonKey(now.month, now.day) : null;
+  const todayKey = now && today.state && today.state !== "unconfirmed"
+    ? seasonKey(now.month, now.day) : null;
   const words = todayWords(today, schedule);
+  const report = hill.report;
+  const live = hill.offline ? null : report?.status || (hill.hours && timeRange(hill.hours));
+  const update = report ? [hill.hours && live === "Open" && timeRange(hill.hours), report.note, report.temperature !== "" && report.temperature + " °C",
+    report.snow !== "" && report.snow + " cm of snow", "Updated " + report.time].filter(Boolean).join(" · ") : "";
 
   const adult = table.rows.find((r) => r.label === "Adult");
   const child = table.rows.find((r) => r.label === "Child");
-  const free = table.rows.filter((r) => r.free).map((r) => r.name);
   const next =
     todayKey !== null && today.state !== "after"
       ? events
@@ -623,29 +706,45 @@ export default function Home({
       : null;
 
   const cells = [
-    { label: "Lifts today", value: words.value, note: words.note, to: "/hours", link: "See all hours" },
+    {
+      label: live ? "Lifts today" : today.state === "unconfirmed" ? "Lift hours" : "Lifts today",
+      value: live || words.value,
+      note: update || (live ? "Scheduled hours in Prince George." : words.note),
+      to: "/hours",
+      link: "See all hours",
+    },
     adult && {
       label: "Day ticket",
       value: `${adult.full} adult` + (child ? `, ${child.full} child` : ""),
-      note: free.length ? `Free all day: ${free.join(" and ")}.` : "Full day, any day of the season.",
+      note: "Buy at the rental shop or upstairs at the concession.",
       to: "/rates",
       link: "See all rates",
     },
-    events.length > 0 && {
+    hill.events.length ? {
       label: "Next at the hill",
-      value: next ? next.name : "Events all season",
-      note: next
-        ? `${when(next)}.` + (next.note ? ` ${next.note}${/[.!?]$/.test(next.note) ? "" : "."}` : "")
-        : "Fundraisers, live music and holiday days.",
+      value: hill.events[0].title,
+      note: calendarDate(hill.events[0].date),
       to: "/events",
       link: "See all events",
+    } : next ? {
+      label: "Next at the hill",
+      value: next.name,
+      note: `${when(next)}.` + (next.note ? ` ${next.note}${/[.!?]$/.test(next.note) ? "" : "."}` : ""),
+      to: "/events",
+      link: "See all events",
+    } : {
+      label: "Getting here",
+      value: address.street,
+      note: address.town,
+      href: directions,
+      link: "Get directions",
     },
   ].filter(Boolean);
 
   return (
     <div className="hh hh-home">
       <Hero cells={cells} />
-      <Ways table={table} conveyor={conveyor} events={events} />
+      <Ways table={table} conveyor={conveyor} events={todayKey === null ? [] : events} />
       <Board table={table} conveyor={conveyor} schedule={schedule} today={today} />
       <Events events={events} todayKey={today.state === "after" ? null : todayKey} />
       <Club />
