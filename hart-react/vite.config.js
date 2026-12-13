@@ -1,3 +1,5 @@
+import { validatePublicConfig } from "./scripts/public-config.js";
+import { catalogPlugin } from "./scripts/catalog-plugin.js";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -9,6 +11,15 @@ import react from "@vitejs/plugin-react";
 // ("/Hartskihill/"); it defaults to the site root.
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
-  plugins: [react()],
+  plugins: [
+    react(),
+    catalogPlugin(),
+    {
+      name: "hart-public-config",
+      configResolved(config) {
+        validatePublicConfig(config.env);
+      },
+    },
+  ],
   build: { manifest: true },
 });

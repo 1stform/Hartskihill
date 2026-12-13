@@ -6,7 +6,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import App, { descriptionFor, titleFor } from "./App";
 import { PreloadedContent } from "./components/ContentPage";
-import { pages, pathFor, unlisted } from "./site";
+import { pages, pathFor, indexable } from "./site";
 
 export { descriptionFor, titleFor };
 
@@ -17,10 +17,11 @@ export { descriptionFor, titleFor };
 export const routes = [
   { key: "index", listed: true },
   { key: "plan", listed: true },
+  { key: "credits", listed: false },
   { key: "all-pages", listed: true },
   ...pages
     .filter((p) => p.key !== "index")
-    .map((p) => ({ key: p.key, listed: !unlisted.has(p.key) })),
+    .map((p) => ({ key: p.key, listed: indexable(p.key) })),
 ].map((route) => ({ ...route, path: pathFor(route.key) }));
 
 // The page's markup, as the browser's first render will draw it. `content`

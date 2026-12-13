@@ -24,7 +24,7 @@ function watchErrors(page) {
 test.describe("one React app (AC-007b)", () => {
   // The app is one React app; the build writes each page as its own HTML
   // file from it (D-062), plus 404.html, the empty app for unknown
-  // addresses. Beside them: the photo credits (a static page the footer
+  // addresses. Beside them: the photo credits (a page the footer
   // links to) and the design kit's own files under dist/assets (D-060).
   test("the build writes one HTML file per page and the not-found shell", () => {
     const own = htmlFiles("dist").filter((f) => !f.startsWith(path.join("dist", "assets") + path.sep));
@@ -115,7 +115,7 @@ test.describe("one React app (AC-007b)", () => {
       [() => page.locator("main article a[href='/2627-rates']").first().click(), "/2627-rates", "26/27 Rates"],
       [() => page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Visitor guide" }).click(), "/all-pages", "All pages"],
       [() => page.locator(".directory-links").getByRole("link", { name: "Hill hours" }).click(), "/hours", "Hill hours"],
-      [() => page.locator("header .nav__logo").click(), "/", "Ride the Hart"],
+      [() => page.locator("header .hh-brand").click(), "/", "Ride the Hart"],
     ];
     for (const [act, pathname, title] of steps) {
       await act();

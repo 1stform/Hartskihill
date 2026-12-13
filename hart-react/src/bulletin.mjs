@@ -38,6 +38,10 @@ export function checkBulletin(data) {
         (!row.closed && (!validTime(row.open) || !validTime(row.close) || row.close <= row.open)))
       return "Check each date range and closing time.";
   }
+  for (const row of data.hours) {
+    if (!row.closed && row.half && (!validTime(row.half) || row.half < row.open || row.half >= row.close))
+      return "Half-day tickets must start during operating hours.";
+  }
   for (const e of data.events) {
     if (!record(e) || !dateValid(e.date) || !text(e.title,100) || !e.title.trim() || !text(e.note,400)
       || !(e.start === "" && e.end === "" || validTime(e.start) && validTime(e.end) && e.start < e.end))
@@ -48,6 +52,11 @@ export function checkBulletin(data) {
         Object.entries(prices).some(([key,n]) => !["full","half","season"].includes(key) || !Number.isInteger(n) || !number(n,0,9999)))
       return "Use whole dollars for ticket and pass prices.";
   }
+  for (const field of ["family", "ageFive", "instructors", "team", "availability"])
+    if (data.extras[field] != null && !text(data.extras[field], 500)) return "Check visitor information.";
+  for (const field of ["ski", "board", "private", "group"])
+    if (data.extras[field] != null && data.extras[field] !== "" && !number(data.extras[field],0,9999))
+      return "Check package prices.";
   for (const cost of [data.extras.rental, data.extras.lesson])
     if (!(cost === "" || number(cost,0,9999))) return "Check rental and lesson prices.";
   return null;

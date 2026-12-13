@@ -18,9 +18,13 @@ test.describe("logos (AC-002b)", () => {
     test(`kit logo rules at ${width}px`, async ({ page }) => {
       await open(page, "/rates", width);
       await installHelpers(page);
+      await page.locator("footer .nav__logo img").evaluate(img => {
+        img.loading = "eager";
+        return img.decode();
+      });
       const result = await page.evaluate(() => {
         const { box, overlaps, inside, elementSet, ground } = window.__hart;
-        return [...document.querySelectorAll("header .nav__logo img, footer .nav__logo img")].map((img) => {
+        return [...document.querySelectorAll("header .hh-brand img, footer .nav__logo img")].map((img) => {
           const r = img.getBoundingClientRect();
           // Clear space: a quarter of the logo's height on every side.
           const grown = box(img, 0.25 * r.height);
@@ -45,13 +49,14 @@ test.describe("logos (AC-002b)", () => {
       expect(result).toHaveLength(2);
       for (const logo of result) {
         // The horizontal logo, scaled from the kit's artwork for the screen.
-        expect(logo.src).toMatch(/^\/brand\/hart-ski-hill-horizontal-blue-(280|440)\.png$/);
+        const reverse = logo === result[0];
+        expect(logo.src).toMatch(new RegExp("^/brand/hart-ski-hill-horizontal-" + (reverse ? "reverse" : "blue") + "-(280|440)\\.png$"));
         expect(logo.width, logo.src).toBeGreaterThanOrEqual(width < 640 ? 120 : 170);
         // The artwork is never stretched, tinted or faded.
         expect(Math.abs(logo.ratio - logo.natural), logo.src).toBeLessThan(0.02);
         expect(logo.intruders, logo.src).toEqual([]);
         expect(logo.insideSection, logo.src).toBe(true);
-        expect(logo.ground, logo.src).toBe(KIT.snow);
+        expect(logo.ground, logo.src).toBe(reverse ? "rgb(15, 25, 70)" : KIT.snow);
         expect(logo.look, logo.src).toEqual(["none", "1", "normal"]);
       }
     });
@@ -106,7 +111,7 @@ test.describe("logos (AC-002b)", () => {
             short: el.getBoundingClientRect().height < innerHeight * 0.6,
           };
         });
-        expect(head, path + width).toEqual({ color: KIT.night, fits: true, short: true });
+        expect(head, path + width).toEqual({ color: "rgb(17, 28, 68)", fits: true, short: true });
       }
     }
   });
@@ -146,7 +151,7 @@ test.describe("type (AC-003d–f, D-060)", () => {
       [...new Set(els.map((el) => getComputedStyle(el).fontFamily.replace(/["']/g, "").split(",")[0]))],
     );
     expect(faces).toEqual(["Archivo"]);
-    for (const selector of ["#hh-title", "#hh-ways"]) {
+    for (const selector of ["#hh-title", "#hh-club"]) {
       const cs = await page.$eval(selector, (el) => {
         const c = getComputedStyle(el);
         return { style: c.fontStyle, stretch: parseFloat(c.fontStretch), weight: Number(c.fontWeight) };
@@ -155,19 +160,20 @@ test.describe("type (AC-003d–f, D-060)", () => {
       expect(cs.stretch, selector).toBeLessThan(100);
       expect(cs.weight, selector).toBeGreaterThanOrEqual(700);
     }
-    const prices = await page.$$eval("#rates .hh-num", (els) => els.map((el) => getComputedStyle(el).fontVariantNumeric));
+    await open(page,"/rates");
+    const prices = await page.$$eval(".price-table .figure", (els) => els.map((el) => getComputedStyle(el).fontVariantNumeric));
     expect(prices.length).toBeGreaterThanOrEqual(20);
     expect(prices.every((n) => n === "tabular-nums")).toBe(true);
   });
 
-  test("nothing is set in capitals (D-053)", async ({ page }) => {
+  test("only short report labels and eyebrows are capitalized (D-053)", async ({ page }) => {
     for (const path of ["/", "/rates", "/hours", "/contact", "/all-pages"]) {
       await open(page, path);
       await installHelpers(page);
       const capitals = await page.evaluate(() =>
         window.__hart
           .elementSet(document.body)
-          .filter((el) => getComputedStyle(el).textTransform !== "none")
+          .filter((el) => !el.matches(".eyebrow, .hh-today span") && getComputedStyle(el).textTransform !== "none")
           .map((el) => el.tagName + "." + el.className),
       );
       expect(capitals, path).toEqual([]);
@@ -231,7 +237,7 @@ test.describe("the hill on the first screen (AC-004b, D-063)", () => {
       return {
         left: sky.left,
         right: document.documentElement.clientWidth - sky.right,
-        top: sky.top - box("header.hh-top").bottom,
+        top: sky.top - box(".hh-today").bottom,
         tilt: (Math.atan2(run.b, run.a) * 180) / Math.PI,
         props: props.length,
         // Every tree and lamp stands in the sky, its foot near the snow line.
@@ -432,7 +438,7 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
       expect(colors.every((c) => c === KIT.night), path).toBe(true);
     }
   });
-  test("the main action uses the hill yellow on mobile and deep blue on desktop", async ({ page }) => {
+  test("the main action uses hill yellow on both mobile and desktop", async ({ page }) => {
     await open(page, "/hours", 375);
     await page.locator(".past-season summary").click();
     await page.evaluate(() => scrollTo(0, 600));
@@ -444,14 +450,9 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
     // D-061), then the header's on a desktop.
     expect(buttons.length).toBeGreaterThanOrEqual(1);
     await open(page, "/hours");
-    buttons.push(
-      ...(await page.$$eval("a.btn--primary", (els) =>
-        els.filter((el) => el.getBoundingClientRect().width > 0).map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]),
-      )),
-    );
-    expect(buttons.length).toBeGreaterThanOrEqual(2);
     expect(buttons[0]).toEqual(["rgb(255, 200, 61)", KIT.night]);
-    for (const b of buttons.slice(1)) expect(b).toEqual([KIT.deep, KIT.snow]);
+    await expect(page.locator(".hh-nav-pass")).toHaveCSS("background-color","rgb(255, 200, 61)");
+    await expect(page.locator(".hh-nav-pass")).toHaveCSS("color","rgb(17, 28, 68)");
   });
 });
 
@@ -480,20 +481,20 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
       "header.hh-top .hh-nav a",
       ".hh-actions .hh-btn",
       ".hh-today a",
-      "#hours a",
+      ".hh-today a[href='/hours']",
       ".hh-music a, #events a",
       ".hh-club a",
-      "footer.hh-foot a[href='/hours']",
+      "footer summary",
     ])
       await check(selector);
     await open(page, "/rates");
     await installHelpers(page);
     await page.keyboard.press("Tab");
-    for (const selector of ["header .btn--primary", "header .nav__link", "header .search-link", "footer a[href='/hours']"])
+    for (const selector of ["header .hh-nav-pass", "header .hh-nav a", "header .hh-search", "footer summary"])
       await check(selector);
     await check(".cta-panel a");
     await check(".page-head .crumb a");
-    await check(".section-nav a[href='/hours']");
+    await check(".pass-compare select");
     await open(page, "/contact");
     await installHelpers(page);
     await page.keyboard.press("Tab");

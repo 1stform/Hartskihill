@@ -1,11 +1,11 @@
 // The shared header and footer (D-060, D-061): the kit's nav-split bar, and the
 // footer's Treeline strip over the club and the site map.
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen, within } from "./render";
+import { fireEvent, render, screen, waitFor, within } from "./render";
 import { Header, Footer } from "../../src/components/Shell";
 import { directions, mainAction, sections } from "../../src/site";
 
-const logo = /^\/brand\/hart-ski-hill-horizontal-blue-280\.png$/;
+
 
 describe("brand links (AC-002)", () => {
   it.each([
@@ -16,8 +16,9 @@ describe("brand links (AC-002)", () => {
     const link = within(container).getByRole("link", { name: "Hart Ski Hill" });
     expect(link.getAttribute("href")).toBe("/");
     const img = link.querySelector("img");
-    expect(img.getAttribute("src")).toMatch(logo);
-    expect(img.getAttribute("srcset")).toContain("hart-ski-hill-horizontal-blue-440.png 440w");
+    const tone = Part === Header ? "reverse" : "blue";
+    expect(img.getAttribute("src")).toBe("/brand/hart-ski-hill-horizontal-"+tone+"-280.png");
+    expect(img.getAttribute("srcset")).toContain("hart-ski-hill-horizontal-"+tone+"-440.png 440w");
     expect(img.getAttribute("alt")).toBe("");
     expect(link.textContent.trim()).toBe("");
   });
@@ -26,30 +27,31 @@ describe("brand links (AC-002)", () => {
 describe("the bar (D-060)", () => {
   it("keeps the skip link first, then the logo, the words and the actions", () => {
     const { container } = render(<Header />);
-    const bar = container.querySelector("header.nav.nav--split > .wrap.nav__bar");
+    const bar = container.querySelector("header.hh-top");
     expect(bar.firstElementChild.matches("a.skip-link[href='#main']")).toBe(true);
-    expect(bar.querySelector(".nav__logo")).toBeTruthy();
-    const words = [...bar.querySelectorAll(".nav__links > .nav__item > .nav__link")].map((a) => a.textContent);
-    expect(words).toEqual(["Hours", "Lessons", "Rentals", "The club"]);
+    expect(bar.querySelector(".hh-brand")).toBeTruthy();
+    const words = [...bar.querySelectorAll(".hh-nav a")].map((a) => a.textContent);
+    expect(words).toEqual(["Hours", "Lessons", "Rentals", "Events", "Plan a visit", "The club", "Contact", mainAction.label]);
   });
   it("gives the main action one button, the same words as everywhere", () => {
     render(<Header />);
     const action = screen.getByRole("link", { name: mainAction.label });
     expect(action.getAttribute("href")).toBe("/rates");
-    expect(action.className).toContain("btn--primary");
+    expect(action.className).toContain("hh-nav-pass");
   });
-  it("lists both sections of the site map in The club's panel", () => {
-    const { container } = render(<Header />);
-    const cols = [...container.querySelectorAll(".nav__menu .menu-col")];
-    expect(cols.map((c) => c.querySelector(".t-label").textContent)).toEqual(sections.map((g) => g.title));
-    expect(cols.map((c) => [...c.querySelectorAll("a")].map((a) => a.textContent))).toEqual(
-      sections.map((g) => g.links.map(([, label]) => label)),
-    );
+  it("links directly to each destination exactly once", () => {
+    const {container} = render(<Header />);
+    expect([...container.querySelectorAll(".hh-nav a")].map(a=>a.getAttribute("href"))).toEqual(
+      ["/hours","/snow-school","/rentals","/events","/plan","/about","/contact","/rates"]);
   });
-  it("leaves the phone toggle to the kit's script", () => {
-    const { container } = render(<Header />);
-    const toggle = container.querySelector("button.nav__toggle");
-    expect(toggle.getAttribute("aria-label")).toBeTruthy();
+  it("opens the phone menu and returns focus on Escape", () => {
+    const {getByRole} = render(<Header />);
+    const toggle=getByRole("button",{name:"Menu"});
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.keyDown(document,{key:"Escape"});
+    expect(document.activeElement).toBe(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
   });
 });
 
@@ -71,14 +73,14 @@ describe("header actions (AC-008d)", () => {
     expect(screen.queryByRole("search")).toBeNull();
     expect(document.activeElement).toBe(button);
   });
-  it("search: Enter opens the full results, an outside click closes", () => {
+  it("search: Enter opens the full results, an outside click closes", async () => {
     render(<Header />, { route: "/rates" });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
     fireEvent.pointerDown(document.body);
     expect(screen.queryByRole("search")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
     fireEvent.change(screen.getByLabelText("Search the site"), { target: { value: "zzzz" } });
-    expect(screen.getByRole("status").textContent).toContain("No pages match");
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("No pages match"));
     fireEvent.change(screen.getByLabelText("Search the site"), { target: { value: "hours" } });
     fireEvent.submit(screen.getByRole("search"));
     expect(location.pathname + location.search).toBe("/all-pages?q=hours");
@@ -124,7 +126,7 @@ describe("footer (D-061)", () => {
     const { container } = render(<Footer />);
     const credits = container.querySelectorAll(".credits");
     expect(credits).toHaveLength(1);
-    expect(credits[0].getAttribute("href")).toBe("/credits.html");
+    expect(credits[0].getAttribute("href")).toBe("/credits");
   });
 });
 

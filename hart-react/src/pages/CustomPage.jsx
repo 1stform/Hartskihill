@@ -23,6 +23,7 @@ function Block({ block }) {
     block.as,
     {
       className: block.className || undefined,
+      ...(block.className === "page-section section-day-passes" ? {id:"price-list", tabIndex:-1} : {}),
       ...(block.className === "page-section section-season-passes"
         ? { id: "season-passes", tabIndex: -1 }
         : {}),

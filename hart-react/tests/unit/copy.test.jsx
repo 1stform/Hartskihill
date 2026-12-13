@@ -32,9 +32,8 @@ describe("template copy is kept (AC-014m)", () => {
   it("keeps the home, footer and skip-link copy", () => {
     const { container, unmount } = render(<App />, { route: "/" });
     expect(shortfalls(container.querySelector(fixture.regions.home), "home")).toEqual([]);
-    // The home page wears its own header and footer (D-063).
-    expect(shortfalls(container.querySelector("header.hh-top"), "homeHeader")).toEqual([]);
-    expect(shortfalls(container.querySelector("footer.hh-foot"), "homeFooter")).toEqual([]);
+    expect(shortfalls(container.querySelector("header.hh-top"), "header")).toEqual([]);
+    expect(shortfalls(container.querySelector("footer.site-footer"), "footer")).toEqual([]);
     expect(shortfalls(container, "skip")).toEqual([]);
     for (const alt of fixture.alts.home)
       expect(container.querySelector(`main img[alt="${alt}"]`), alt).not.toBeNull();
@@ -47,9 +46,9 @@ describe("template copy is kept (AC-014m)", () => {
     const inner = render(<App />, { route: "/all-pages" });
     expect(shortfalls(inner.container.querySelector("footer.site-footer"), "footer")).toEqual([]);
   });
-  it("keeps the header copy, The club's panel included", () => {
+  it("keeps the same header copy on inner pages", () => {
     const { container } = render(<App />, { route: "/all-pages" });
-    expect(shortfalls(container.querySelector("header.nav"), "header")).toEqual([]);
+    expect(shortfalls(container.querySelector("header.hh-top"), "header")).toEqual([]);
   });
   it("keeps the interior template copy", async () => {
     const rates = render(<ContentPage page={pageByKey.rates} />);
@@ -103,12 +102,10 @@ describe("the copy check catches removals (AC-014m negative checks)", () => {
     return shortfalls(main, "home").map(([text]) => text);
   };
   it("flags a removed club heading", () => {
-    expect(removing((m) => m.querySelector(".hh-club h2"))).toContain("A club, not a resort");
+    expect(removing((m) => m.querySelector(".hh-club h2"))).toContain("Your day on the hill");
   });
-  it("flags a removed hours caption", () => {
-    expect(removing((m) => m.querySelector(".hh-hours caption"))).toContain(
-      "The 2025/26 schedule. Hours and dates are subject to change.",
-    );
+  it("flags a missing weather link", () => {
+    expect(removing(m => m.querySelector(".hh-today a[href='/hours#weather']"))).toContain("Weather");
   });
   it("flags a removed hero link", () => {
     expect(removing((m) => m.querySelector(".hh-actions .hh-btn"))).toContain("Tickets and passes");

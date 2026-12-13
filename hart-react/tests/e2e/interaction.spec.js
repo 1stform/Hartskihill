@@ -21,7 +21,7 @@ test.describe("controls answer the pointer (SPEC-021)", () => {
   test("a button steps up on hover and sinks when pressed, and keeps its label colour", async ({ page }) => {
     // On an inner page: the home page has its own buttons (D-063).
     await open(page, "/hours");
-    const button = "header.nav .btn--primary";
+    const button = "header.hh-top .hh-nav-pass";
     const rest = await style(page, button);
     expect(rest.transform).toBe("none");
     await page.hover(button);
@@ -37,16 +37,11 @@ test.describe("controls answer the pointer (SPEC-021)", () => {
   });
   test("a nav word rests bare and draws its line on hover; the page on screen keeps its line", async ({ page }) => {
     await open(page, "/events");
-    const word = '.nav__links .nav__link[href="/snow-school"]';
-    expect((await style(page, word)).background).toBe("rgba(0, 0, 0, 0)");
-    expect((await style(page, word, "::before")).transform).toBe("matrix(0, 0, 0, 1, 0, 0)");
-    await page.hover(word);
-    await page.waitForTimeout(400);
-    expect((await style(page, word, "::before")).transform).toBe(IDENTITY);
-    expect((await style(page, word)).background).toBe("rgba(0, 0, 0, 0)");
-    const current = '.nav__links .nav__link[aria-current="page"]';
-    const line = await page.$eval(current, (el) => parseFloat(getComputedStyle(el, "::after").width));
-    expect(line).toBeGreaterThan(0);
+    const word = page.locator('.hh-nav a[href="/snow-school"]');
+    await expect(word).toHaveCSS("text-decoration-line","none");
+    await word.hover();
+    await expect(word).toHaveCSS("text-decoration-line","underline");
+    await expect(page.locator('.hh-nav [aria-current="page"]')).toHaveCSS("text-decoration-line","underline");
   });
   test("text links draw their line on hover", async ({ page }) => {
     // The kit's text link, on the not-found page. (The photographs that zoomed
@@ -58,18 +53,18 @@ test.describe("controls answer the pointer (SPEC-021)", () => {
     await page.waitForTimeout(400);
     expect((await style(page, link)).size).toBe("100% 1px, 100% 1px");
   });
-  test("The club's panel opens as one surface, and no corner is rounder than 2px", async ({ page }) => {
-    await open(page, "/hours");
-    await page.locator(".nav__item:has(.nav__menu)").hover();
-    await settled(page);
-    await expect(page.locator(".nav__menu a").first()).toBeVisible();
-    expect(await page.$eval(".nav__menu", (el) => getComputedStyle(el).opacity)).toBe("1");
-    const rounded = await page.evaluate(() =>
-      [...document.querySelectorAll("body *")]
-        .filter((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) > 2)
-        .map((el) => el.tagName + "." + el.className),
-    );
-    expect(rounded).toEqual([]);
+  test("the same links are available in the phone menu and desktop bar", async ({page}) => {
+    await open(page,"/hours",1440);
+    const links = page.locator(".hh-nav a:visible");
+    const desktop = await links.allTextContents();
+    expect(desktop).toContain("The club");
+    await page.setViewportSize({width:375,height:800});
+    await expect(links).toHaveCount(0);
+    await page.getByRole("button",{name:"Menu"}).click();
+    await expect(links).toHaveText(desktop);
+    await links.filter({hasText:"The club"}).click();
+    await expect(page).toHaveURL(/about$/);
+    await expect(links).toHaveCount(0);
   });
   test("controls outside running text are at least 44px tall on a phone", async ({ page }) => {
     for (const width of [320, 375, 390]) {
@@ -192,7 +187,7 @@ test.describe("search (D-060)", () => {
     const below = await page.evaluate(
       () =>
         document.querySelector(".search-panel").getBoundingClientRect().top >=
-        document.querySelector(".nav__bar").getBoundingClientRect().bottom - 1,
+        document.querySelector(".hh-top").getBoundingClientRect().bottom - 1,
     );
     expect(below).toBe(true);
     await page.keyboard.type("rentals");
@@ -201,12 +196,10 @@ test.describe("search (D-060)", () => {
     await expect(page.locator(".search-panel")).toHaveCount(0);
     await expect(button).toBeFocused();
   });
-  test("on a phone it is a word in the menu sheet, a full-width 44px control", async ({ page }) => {
+  test("phone search is a 44px control available without the menu", async ({ page }) => {
     for (const width of [320, 375]) {
       await open(page, "/hours", width);
       const button = page.getByRole("button", { name: "Search", exact: true });
-      await expect(button).toBeHidden();
-      await page.click(".nav__toggle");
       await settled(page);
       await expect(button).toBeVisible();
       const box = await button.boundingBox();

@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "./render";
 import { routes, render as renderPage } from "../../src/entry-server";
 import { ContentPage, PreloadedContent } from "../../src/components/ContentPage";
-import { pageByKey, pages, unlisted } from "../../src/site";
+import { pageByKey, pages } from "../../src/site";
 import { pageHtml, sitemap } from "../../scripts/html.mjs";
 
 const content = (key) =>
@@ -23,9 +23,12 @@ describe("prerendered pages (D-062)", () => {
     const keys = routes.map((r) => r.key);
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys.sort()).toEqual(
-      [...new Set(["index", "all-pages", "plan", ...pages.map((p) => p.key)])].sort(),
+      [...new Set(["index", "all-pages", "plan", "credits", ...pages.map((p) => p.key)])].sort(),
     );
-    for (const r of routes) expect(r.listed).toBe(r.key === "index" || !unlisted.has(r.key));
+    const indexed = routes.filter(r => r.listed).map(r => r.key);
+    expect(indexed).toEqual(expect.arrayContaining(["index", "rates", "plan", "events", "hours"]));
+    for (const key of ["2627-rates", "canfor-rates", "events1", "news", "news/welcome-jess", "2425-sponsors", "auction"])
+      expect(indexed).not.toContain(key);
   });
 
   it("renders a page's own content into its HTML", () => {

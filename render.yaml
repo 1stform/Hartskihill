@@ -1,0 +1,24 @@
+# One writer, backed by a persistent disk. Review billable resources before deployment.
+services:
+  - type: web
+    name: hart-hill-updates
+    runtime: node
+    plan: starter
+    rootDir: hart-react
+    buildCommand: node --check scripts/hill-server.mjs
+    startCommand: node scripts/hill-server.mjs
+    healthCheckPath: /hill.json
+    numInstances: 1
+    disk:
+      name: hart-bulletin
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: STAFF_HOST
+        value: "0.0.0.0"
+      - key: STAFF_KEY
+        generateValue: true
+      - key: HILL_DATA_FILE
+        value: /var/data/hill.json

@@ -1,22 +1,21 @@
+import { countAction } from "../metrics";
+import { useSearch } from "./useSearch";
 import {
   createContext,
   createElement,
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   archived,
   asset,
-  directions,
   phone,
   rentalStore,
   groupOf,
   groups,
-  searchPages,
   pathFor,
   sectionFor,
   sections,
@@ -29,7 +28,9 @@ import { getRateTable, withPrices } from "../rates";
 import { PassShop, Pickup } from "./Booking";
 import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
-import { AboutLead } from "./Club";
+import PassComparison from "./PassComparison";
+import { Rentals, Lessons, Help, MapLinks } from "./VisitTools";
+import { AboutLead, ClubStory } from "./Club";
 import sponsors from "../content/sponsors.json";
 import webpFor from "../media-webp.json";
 
@@ -279,20 +280,21 @@ export function ContentNode({ node, ctx = {} }) {
 function VisitLinks({ pageKey }) {
   switch (pageKey) {
     case "pre-book-equipment":
-      return <a href={rentalStore}>Reserve equipment online</a>;
+      return <a href={rentalStore} onClick={()=>countAction("rental-checkout")}>Reserve equipment online</a>;
     case "rates":
-      return <><Link to="/rates#trip">Trip calculator</Link><a href="#season-passes">How to buy a season pass</a></>;
+      return <><a href="#price-list">All prices</a><Link to="/rates#trip">Trip calculator</Link><a href="#season-passes">How to buy a season pass</a></>;
     case "hours":
     case "events":
       return <a href={phone.href}>Confirm {pageKey === "hours" ? "hours" : "dates"} at {phone.text}</a>;
     case "rentals":
       return <>
         <Link to="/pre-book-equipment">Reserve equipment</Link>
-        <a href="#sizing-guide">Sizing guide</a>
+        <Link to="/rentals#sizing-guide">Sizing guide</Link>
       </>;
     case "contact":
       return <>
-        <a href={directions}>Get directions</a>
+        <MapLinks />
+        <Link to="/contact#lost">Lost &amp; found</Link>
         <a href={phone.href}>Call {phone.text}</a>
       </>;
     default:
@@ -302,17 +304,6 @@ function VisitLinks({ pageKey }) {
 
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
-  const current = pageKey?.split("/")[0];
-  // On a narrow screen the row scrolls sideways: bring the current page's
-  // link into view, without moving the page itself.
-  const row = useRef(null);
-  useEffect(() => {
-    const nav = row.current;
-    const link = nav?.querySelector('[aria-current="page"]');
-    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
-    const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-    nav.scrollLeft = Math.max(0, left);
-  }, [current]);
   return (
     <header className="page-head">
       <div className="wrap">
@@ -340,22 +331,6 @@ export function PageHeader({ title, pageKey, summary, group }) {
         {summary && <p className="page-head__lead">{summary}</p>}
         <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>
       </div>
-      {section && (
-        <nav className="section-nav" aria-label={section.title} ref={row}>
-          <ul className="wrap">
-            {section.links.map(([key, text]) => (
-              <li key={key}>
-                <Link
-                  to={pathFor(key)}
-                  aria-current={key === current ? "page" : undefined}
-                >
-                  {text}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
     </header>
   );
 }
@@ -475,7 +450,8 @@ export function ContentPage({ page, load = loadPage }) {
     if (!blocks || !hash) return;
     const target = document.getElementById(decodeURIComponent(hash.slice(1)));
     if (target) {
-      if (target.tagName === "DETAILS") target.open = true;
+      const parent = target.closest("details");
+      if (parent) parent.open = true;
       target.scrollIntoView();
       target.focus({ preventScroll: true });
     }
@@ -483,6 +459,13 @@ export function ContentPage({ page, load = loadPage }) {
   const checkout = page.key === "2627-rates";
   const booking = page.key === "pre-book-equipment";
   const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
+  const reference = {
+    hours: "Previous schedule · 2025/26",
+    events: "Event archive · unconfirmed dates",
+    rentals: "Sizing guide, safety and rental policies",
+    "snow-school": "School forms and video",
+    about: "Payment methods and location",
+  }[page.key];
   const labels = useMemo(() => (blocks ? tableLabels(blocks) : null), [blocks]);
   const isIndex = blocks && blocks.filter(isPost).length > 1;
   return (
@@ -508,9 +491,14 @@ export function ContentPage({ page, load = loadPage }) {
             )}
           </p>
         )}
-        {model && page.key === "about" && <AboutLead />}
+        {page.key.startsWith("news") && <p className="archive-note">News archive · 2017–18. <Link to="/events">See upcoming events</Link>.</p>}
+        {page.group === "Sponsors" && <p className="archive-note">Sponsor archive · Past seasons. <Link to="/about">Partner with the club</Link>.</p>}
+        {model && page.key === "about" && <><AboutLead /><ClubStory /></>}
+        {model && page.key === "rentals" && <Rentals />}
+        {model && page.key === "snow-school" && <Lessons />}
         {model && page.key === "rates" && (
           <>
+            <PassComparison blocks={blocks} />
             <TicketEstimate blocks={blocks} />
             <EarlyBirdRates headers={headerCells(blocks[1])} />
           </>
@@ -520,9 +508,9 @@ export function ContentPage({ page, load = loadPage }) {
         {checkout && blocks && <PassShop blocks={blocks} table={getRateTable(withPrices(undefined, hill.data.prices))} />}
         {booking && blocks && <Pickup />}
         {(checkout || booking) && blocks ? null : model ? (
-          ["hours","events"].includes(page.key) ? (
+          reference ? (
             <details className="past-season">
-              <summary>{page.key === "hours" ? "Previous schedule · 2025/26" : "Event archive · unconfirmed dates"}</summary>
+              <summary>{reference}</summary>
               <CustomPage pageKey={page.key} model={model} />
             </details>
           ) : <CustomPage pageKey={page.key} model={model} />
@@ -569,6 +557,7 @@ export function ContentPage({ page, load = loadPage }) {
             )}
           </article>
         )}
+        {page.key === "contact" && <Help />}
       </div>
     </TableLabels.Provider>
   );
@@ -582,7 +571,12 @@ export function Directory() {
   const group = groups.includes(params.get("group"))
     ? params.get("group")
     : "All pages";
-  const hits = searchPages(query, group);
+  const {hits, limited, pending} = useSearch(query,group);
+  useEffect(() => {
+    if (!query.trim() || hits.length || limited || pending) return;
+    const timer = setTimeout(() => countAction("empty-search"), 1000);
+    return () => clearTimeout(timer);
+  }, [query, group, hits.length, limited, pending]);
   function update(q, g) {
     const next = new URLSearchParams();
     if (q) next.set("q", q);
@@ -617,6 +611,7 @@ export function Directory() {
               </button>
             ))}
           </div>
+          {limited && <p>Archive unavailable. Showing topic matches.</p>}
           <p className="count" role="status">
             {hits.length} {hits.length === 1 ? "page" : "pages"}
           </p>

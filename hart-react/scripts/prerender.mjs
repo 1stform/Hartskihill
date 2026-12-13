@@ -33,7 +33,7 @@ const manifest = JSON.parse(
 const base = template.match(/<script[^>]+src="([^"]*?)assets\/[^"]+\.js"/)?.[1];
 if (!base) throw new Error("Cannot find the app's script in dist/index.html");
 
-const site = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : null;
+const site = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin.replace(/^http:/, "https:") : null;
 const absolute = (servedPath) => (site ? site + servedPath : null);
 const served = (key) => base + (key === "index" ? "" : key);
 

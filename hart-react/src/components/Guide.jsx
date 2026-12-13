@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { asset, directions, address, school } from "../site";
 import { PageHeader } from "./ContentPage";
+import { MapLinks, Questions } from "./VisitTools";
 import HillMap from "./HillMap";
 
 export default function Guide() {
@@ -33,7 +34,9 @@ export default function Guide() {
             <p>Helping a child on the snow? You’ll need a hill pass too. You can watch from the lodge without one.</p>
           </section>
         </div>
+        <MapLinks />
         <HillMap />
+        <Questions />
         <section className="album">
           <h2 className="hill-title">Around the Hart</h2>
           <div>

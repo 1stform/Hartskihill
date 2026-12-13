@@ -32,8 +32,7 @@ describe("kit colours (AC-001)", () => {
   });
   it("sets the theme colour, site icon and a single --ink (AC-001c)", () => {
     const html = read("index.html");
-    // The bar is white (the kit's nav-split, D-060), so the browser's chrome is too.
-    expect(html).toMatch(/<meta name="theme-color" content="#ffffff"/i);
+    expect(html).toMatch(/<meta name="theme-color" content="#0f1946"/i);
     expect(html).toMatch(/<link rel="icon" href="\/brand\/hart-ski-hill-avatar-blue\.png"/);
     const { rest } = splitRoot();
     expect(rest).not.toMatch(/--ink\s*:/);
@@ -42,12 +41,12 @@ describe("kit colours (AC-001)", () => {
 });
 
 describe("the dealt pairing (AC-003a–c, D-060)", () => {
-  it("loads Gabarito for display and Figtree for text, and Archivo for the home page alone", () => {
+  it("loads Gabarito for display and Figtree for text, and Archivo for shared display headings", () => {
     const html = read("index.html");
     expect(html).toContain('href="%BASE_URL%fonts/faces.css"');
     expect(html).not.toContain("fonts.googleapis.com");
-    const credits = read("public/credits.html");
-    expect(credits).toContain('href="fonts/faces.css"');
+    const credits = read("src/components/PhotoCredits.jsx");
+    expect(credits.match(/commons.wikimedia.org/g)).toHaveLength(8);
     expect(credits).not.toContain("fonts.googleapis.com");
     const sheet = read("public/fonts/faces.css");
     const families = [...sheet.matchAll(/font-family: "([A-Za-z]+)"/g)].map((m) => m[1]);
@@ -57,9 +56,9 @@ describe("the dealt pairing (AC-003a–c, D-060)", () => {
     for (const [, file] of files) {
       expect(fs.readFileSync("public/fonts/" + file).subarray(0, 4).toString()).toBe("wOF2");
     }
-    // Archivo is the home page's face (D-063): only its own sheet names it.
+    // The shared display lettering lives in the two mountain stylesheets.
     const users = sources().filter((f) => f !== "index.html" && /archivo/i.test(read(f)));
-    expect(users).toEqual(["src/home.css"]);
+    expect(users).toEqual(["src/home.css", "src/mountain.css"]);
     expect(html).toMatch(/--font-display:\s*"Gabarito"/);
     expect(html).toMatch(/--font-text:\s*"Figtree"/);
     expect(read("src/main.jsx")).not.toMatch(/@fontsource/);
@@ -81,12 +80,7 @@ describe("no icons or drawn artwork (D-053)", () => {
     expect(fs.readdirSync("public/brand").filter((f) => !f.endsWith(".png"))).toEqual([]);
   });
   it("draws no SVG and loads no icon library in the source", () => {
-    // The one exception: the kit's two menu bars in the phone toggle, which
-    // the kit's script owns (D-060).
-    const svgs = sources().filter((f) => read(f).includes("<svg"));
-    expect(svgs).toEqual(["src/components/Shell.jsx"]);
-    expect(read("src/components/Shell.jsx").match(/<svg/g)).toHaveLength(1);
-    expect(read("src/components/Shell.jsx")).toMatch(/className="nav__toggle"[\s\S]{0,200}<svg/);
+    expect(sources().filter(f => read(f).includes("<svg"))).toEqual([]);
     const text = sourceText().toLowerCase();
     for (const sign of [".svg", "lucide", "mask:", "mask-size", "pattern-"])
       expect(text, sign).not.toContain(sign);

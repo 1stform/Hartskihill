@@ -203,20 +203,11 @@ describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () =
     expect(video.hasAttribute("controls")).toBe(true);
   });
   it.each(["rates", "about", "news/welcome-jess"])(
-    "%s links every page of its section, marking its own",
+    "%s identifies the section without a second menu",
     async (key) => {
-      const { container } = await renderPage(key);
-      const section = sectionFor(key);
-      const nav = screen.getByRole("navigation", { name: section.title });
-      const links = [...nav.querySelectorAll("a")];
-      expect(links.map((a) => a.getAttribute("href"))).toEqual(
-        section.links.map(([k]) => "/" + k),
-      );
-      const current = links.filter((a) => a.getAttribute("aria-current"));
-      expect(current.map((a) => a.getAttribute("href"))).toEqual([
-        "/" + key.split("/")[0],
-      ]);
-      expect(container.querySelector(".page-aside")).toBeNull();
+      const {container} = await renderPage(key);
+      expect(container.querySelector(".crumb").textContent).toContain(sectionFor(key).title);
+      expect(container.querySelector(".section-nav, .page-aside")).toBeNull();
     },
   );
   it("says what the page holds under its title", async () => {
@@ -243,7 +234,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     );
     expect(titles).toHaveLength(n);
     for (const title of titles) {
-      const page = pages.find((p) => p.title === title);
+      const page = JSON.parse(fs.readFileSync("src/content/catalog.json")).find((p) => p.title === title);
       expect((page.title + " " + page.search).toLowerCase()).toContain(
         "rental",
       );
@@ -313,7 +304,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
       (a) => a.textContent,
     );
     expect(archive.sort()).toEqual(
-      ["COVID-19 Safety Plan", "Canfor Rates", "Northwood Rates"].sort(),
+      ["Auction", "Events calendar", "COVID-19 Safety Plan", "Canfor Rates", "Northwood Rates"].sort(),
     );
   });
   it("reads q and group from the URL", () => {

@@ -207,7 +207,7 @@ img {
    on what the page holds, and the links of the page's section (D-061). */
 .page-head {
   background: var(--frost);
-  padding-top: var(--nav);
+  padding-top: 0;
   border-bottom: var(--hair);
 }
 .page-head > .wrap {
@@ -256,68 +256,6 @@ img {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.section-nav {
-  border-top: var(--hair);
-  background: var(--snow);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.section-nav::-webkit-scrollbar {
-  display: none;
-}
-.section-nav ul {
-  display: flex;
-  gap: var(--s-6);
-  margin-block: 0;
-  padding: 0;
-  list-style: none;
-}
-/* the row's end keeps the page's edge when scrolled to it */
-.section-nav ul::after {
-  content: "";
-  flex: none;
-  width: 1px;
-  margin-left: calc(var(--gut) - var(--s-6) - 1px);
-}
-.section-nav a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  white-space: nowrap;
-  font-size: 15px;
-  color: var(--ink);
-  text-decoration: none;
-}
-/* The page on screen keeps a line under its word, in the weight of a
-   heading; another page's line draws in on hover. */
-.section-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--m-out) var(--ease);
-}
-.section-nav a:hover::after {
-  transform: scaleX(1);
-  transition-duration: var(--m-in);
-}
-.section-nav a[aria-current="page"] {
-  font-weight: 700;
-  color: var(--deep);
-}
-.section-nav a[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-.section-nav a:focus-visible {
-  outline-offset: -2px;
-}
-
 /* Interior content */
 .interior {
   padding-block: clamp(24px, 3vw, 40px) clamp(56px, 8vw, 104px);
@@ -1510,26 +1448,6 @@ img {
   }
 }
 
-/* The search opens under the bar, from its right line. */
-.nav__bar {
-  position: relative;
-}
-.nav .search-panel {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 2;
-  width: min(440px, 100%);
-  padding: var(--s-4);
-  background: var(--bg);
-  border: 1px solid var(--line);
-}
-@keyframes search-expand {
-  from {
-    opacity: 0;
-    clip-path: inset(0 0 0 55%);
-  }
-}
 @media(max-width: 639px) {
   :root:has(> body > .actionbar) { --bar: calc(64px + env(safe-area-inset-bottom)); }
   :root:has(> body > .actionbar) .nav:not(.is-open) .nav__actions { display:none; }
@@ -1680,7 +1598,7 @@ img {
 }
 
 /* Booking flows */
-:root main .interior a:not(.btn), :root .guide a:not(.btn) {
+:root main .interior a:not(.btn, .tool-button), :root .guide a:not(.btn) {
   color: var(--deep);
   text-decoration: underline;
   text-underline-offset: .18em;
@@ -1742,37 +1660,12 @@ img {
 .guide p { max-width: 64ch; line-height: 1.6; margin-top: .7rem; }
 .guide h2:not(:first-child) { margin-top: 1.65rem; }
 .guide > section { margin-top: clamp(2rem,5vw,4.25rem); padding-top: 1.6rem; border-top: var(--rule); scroll-margin-top: calc(var(--nav) + 1rem); }
-.map-layout { display: grid; grid-template-columns: 1.85fr 1fr; gap: 2rem; align-items: start; margin-top: 1.4rem; }
-.hill-map { position: relative; background: var(--frost); }
-.hill-map canvas { display:block; width:100%; height:auto; }
-.hill-map button {
-  position: absolute; transform: translate(-50%,-50%); min-width: 44px; min-height: 44px;
-  display: grid; place-items: center; color: transparent;
-}
-.hill-map button span {
-  position:absolute; display:grid; place-items:center;
-  width: clamp(28px, 3vw, 38px); aspect-ratio:1; background:var(--hill-ink); border:2px solid white;
-  clip-path: circle(50%); color:white; font-size:1rem; font-weight:700;
-}
-.hill-map button[aria-pressed="true"] span { background: var(--hill-yellow); border-color:var(--hill-ink); color: var(--night); }
-.hill-map button:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px var(--hill-ink); }
-.map-legend button { display:block; width:100%; text-align:left; border-bottom:var(--hair); min-height:44px; padding: .6rem; }
-.map-legend button b { display:inline-block; width:1.5rem; }
-.map-legend button[aria-pressed="true"] { font-weight:700; background: var(--hill-yellow); color: var(--night); }
-.place-info { margin-top: 1.25rem; }
-.place-info h3 { font-size: 1.45rem; }
-.place-info strong { color: var(--deep); }
-.place-info a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
 .album > div { display:grid; gap:1.6rem; margin-top:1.4rem; grid-template-columns: 1fr 1fr 1.75fr; max-width:48rem; }
 .album img { width:100%; height:13rem; object-fit: cover; display:block; }
 .album figcaption { font-weight:600; margin-top:.5rem; }
 @media(max-width: 850px) {
-  .arrival,.map-layout { grid-template-columns:1fr; gap:1rem; }
+  .arrival { grid-template-columns:1fr; gap:1rem; }
   .arrival img { height: min(54vw,20rem); object-position:50% 65%; }
-  .map-legend { display:flex; flex-wrap:wrap; gap:.3rem; }
-  .map-legend button { flex:1 1 8rem; font-size:.94rem; padding:.45rem; }
-  .map-legend button b {width:1rem;}
-  .place-info { width:100%; margin-top:.5rem; }
 }
 @media(max-width: 640px) {
   .album > div {grid-template-columns: 1fr 1fr; gap:1rem;}

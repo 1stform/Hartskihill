@@ -42,8 +42,9 @@ function addRow(kind, row = {}) {
     field(group,"days","Applies to",["Daily","Weekdays","Weekends"],row.days || "Daily");
     const closed = field(group,"closed","Closed","checkbox",row.closed);
     const open = field(group,"open","Open","time",row.open,{required:true});
+    const half = field(group,"half","Half-day start","time",row.half);
     const close = field(group,"close","Close","time",row.close,{required:true});
-    const toggle = () => open.disabled = close.disabled = closed.checked;
+    const toggle = () => open.disabled = half.disabled = close.disabled = closed.checked;
     closed.onchange = toggle;
     first.onchange = () => { if (!group.elements.to.value) group.elements.to.value = first.value; };
     toggle();
@@ -88,6 +89,15 @@ function render(table) {
   }
   for (const [id,label] of [["rental","Rental per booking"],["lesson","Lesson per booking"]])
     field(byId("extras"),id,label,"number",data.extras[id],{min:0,max:9999,step:0.01});
+  for (const [id,label] of [["ski","Ski package"],["board","Snowboard package"],["private","Private lesson"],["group","Group lesson"]])
+    field(byId("extras"),id,label+" ($ per booking)","number",data.extras[id],{min:0,max:9999,step:0.01});
+  for (const [id,label] of [
+    ["family","Who qualifies for one family ticket?"],
+    ["ageFive","Ticket policy for five-year-olds"],
+    ["instructors","Snow school instructor introductions"],
+    ["team","Meet the club team"],
+    ["availability","Lesson dates and booking availability"],
+  ]) field(byId("extras"),id,label,"textarea",data.extras[id],{maxLength:500});
   data.hours.forEach(row => addRow("hours",row));
   data.events.forEach(row => addRow("events",row));
 }
@@ -103,6 +113,13 @@ byId("login").onsubmit = async event => {
     const result = await request();
     data = result.data;
     render(result.table);
+    if (result.metrics) {
+      const stats = element("section",editor);
+      element("h2",stats,"Visitor activity");
+      element("p",stats,"Anonymous totals since " + new Date(result.metrics.since).toLocaleString("en-CA",{timeZone:"America/Vancouver"}) + " in Prince George. Sign in again for fresh counts.");
+      for (const [name,n] of Object.entries(result.metrics.counts))
+        element("div",stats,name.replaceAll("-"," ") + " · " + n);
+    }
     byId("login").hidden = true;
     byId("logout").hidden = false;
     editor.hidden = false;

@@ -6,6 +6,7 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBulletin } from "../src/bulletin.mjs";
+import { actions } from "../src/metrics.js";
 import { getRateTable } from "../src/rates.js";
 
 const root = fileURLToPath(new URL("../",import.meta.url));
@@ -19,8 +20,10 @@ const assets = new Map([
   ["/title.woff2", ["public/fonts/archivo-latin-standard-italic.woff2","font/woff2"]],
 ]);
 
-export function hillServer({ key, file = publicFile, clock = () => new Date() }) {
+export function hillServer({ key, file = publicFile, clock = () => new Date(), visitorOrigin = "" }) {
   if (!key || key.length < 24) throw new Error("Use a random staff key of at least 24 characters.");
+  const counts = Object.fromEntries(actions.map(action => [action,0]));
+  const since = clock().toISOString();
   const secret = Buffer.from("Bearer " + key);
   if (!existsSync(file)) writeFileSync(file,readFileSync(publicFile),{flag:"wx"});
   return createServer(async (req,res) => {
@@ -46,11 +49,20 @@ export function hillServer({ key, file = publicFile, clock = () => new Date() })
         res.setHeader("Access-Control-Allow-Origin","*");
         return send(200,JSON.parse(readFileSync(file,"utf8")));
       }
+      if (visitorOrigin && req.method === "POST" && path.startsWith("/count/")) {
+        if (req.headers.origin !== visitorOrigin) return send(403,{error:"Unknown site."});
+        const action = path.slice(7);
+        if (!actions.includes(action)) return send(400,{error:"Unknown counter."});
+        res.setHeader("Access-Control-Allow-Origin",visitorOrigin);
+        if (req.headers.dnt !== "1" && req.headers["sec-gpc"] !== "1") counts[action]++;
+        res.writeHead(204);
+        return res.end();
+      }
       if (path !== "/api/bulletin") return send(404,{error:"Page not found."});
       const auth = Buffer.from(req.headers.authorization || "");
       if (auth.length !== secret.length || !timingSafeEqual(auth,secret)) return send(401,{error:"Check your staff key."});
       if (req.method === "GET") {
-        return send(200,{data:JSON.parse(readFileSync(file,"utf8")), table:getRateTable()});
+        return send(200,{data:JSON.parse(readFileSync(file,"utf8")), table:getRateTable(), metrics:visitorOrigin ? {since,counts} : undefined});
       }
       if (req.method !== "PUT") return send(405,{error:"Use GET or PUT."});
       if (req.headers["content-type"] !== "application/json") return send(415,{error:"Expected JSON."});
@@ -84,10 +96,11 @@ export function hillServer({ key, file = publicFile, clock = () => new Date() })
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const host = process.env.STAFF_HOST || "127.0.0.1";
-  const port = Number(process.env.STAFF_PORT || 4174);
+  const port = Number(process.env.STAFF_PORT || process.env.PORT || 4174);
   const key = process.env.STAFF_KEY || randomBytes(32).toString("base64url");
   if (host !== "127.0.0.1" && !process.env.STAFF_KEY) throw new Error("Set STAFF_KEY before exposing the dashboard.");
-  hillServer({ key, file:process.env.HILL_DATA_FILE }).listen(port,host,() => {
+  if (host !== "127.0.0.1" && !process.env.HILL_DATA_FILE) throw new Error("Configure persistent HILL_DATA_FILE before remote use.");
+  hillServer({ key, file:process.env.HILL_DATA_FILE, visitorOrigin:process.env.VISITOR_ORIGIN }).listen(port,host,() => {
     console.log(`Staff dashboard at http://${host}:${port}/staff`);
     if (!process.env.STAFF_KEY) console.log("Local staff key for this session:",key);
   });

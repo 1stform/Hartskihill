@@ -1,3 +1,4 @@
+import { countAction } from "../metrics";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getRateTable } from "../rates";
@@ -45,13 +46,15 @@ export function PassShop({ blocks, table = getRateTable() }) {
             <div><strong>{row.label}</strong>{row.detail && <small>{row.detail}</small>}</div>
             <strong>{row.season}</strong>
             {ready
-              ? <a className="btn btn--primary" href={links[row.label.toLowerCase()]}
+              ? <a className="btn btn--primary" onClick={()=>countAction("pass-checkout")} href={links[row.label.toLowerCase()]}
                   aria-label={`Buy ${row.label} season pass for ${row.season}`}>Buy pass</a>
               : <button type="button" className="btn btn--primary" disabled>Buy pass</button>}
           </li>
         ))}
       </ul>
       <p>For infant and senior passes or questions about family eligibility, call <a href={phone.href}>{phone.text}</a>.</p>
+      {import.meta.env.VITE_WAIVER_URL?.startsWith("https://") &&
+        <p><a href={import.meta.env.VITE_WAIVER_URL}>Open the club’s digital waiver</a>. Check signature requirements with staff at pickup.</p>}
       <details><summary>Pass pickup and policies</summary>
         <p>Passes are non-refundable and non-transferable. The club will request photos and family details. An adult must sign the waiver at pickup. Reprints cost $5.</p>
       </details>

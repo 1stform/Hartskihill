@@ -46,7 +46,7 @@ test("compare day tickets, switch duration and jump to the pass terms", async ({
   await page.getByRole("button", { name: "Add one Adult ticket" }).click();
   await page.getByRole("button", { name: "Add one Child ticket" }).click();
   await expect(page.locator("output")).toHaveText("Estimated total $67");
-  await page.getByLabel("Half day or night").check();
+  await page.getByRole("radio",{name:"Half day or night"}).check();
   await expect(page.locator("output")).toHaveText("Estimated total $63");
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(page.locator("output")).toHaveText("Estimated total $0");

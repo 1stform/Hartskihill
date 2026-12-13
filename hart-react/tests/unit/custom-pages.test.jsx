@@ -144,7 +144,13 @@ function fidelityProblems(root, nodes) {
   same("token sequence", d.tokens, s.tokens);
   same("hrefs", d.hrefs, s.hrefs);
   same("images", d.imgs, s.imgs);
-  // The rates layout supplies a single jump target outside the archive nodes.
+  // The rates layout supplies two jump targets outside the archive nodes.
+  if (root.classList.contains("page-custom-rates")) {
+    if (root.querySelector(".section-day-passes")?.id !== "price-list")
+      problems.push("price list anchor");
+    const index = d.ids.indexOf("price-list");
+    if (index >= 0) d.ids.splice(index,1);
+  }
   if (root.classList.contains("page-custom-rates") && root.querySelector(".section-season-passes")) {
     if (root.querySelector(".section-season-passes").id !== "season-passes")
       problems.push("pass terms anchor");

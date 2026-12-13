@@ -29,6 +29,9 @@ export function pageHtml(template, page) {
   if (!/<title>[^<]*<\/title>/.test(html)) throw new Error("index.html has no <title>");
   html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`);
   if (page.description) {
+    // Restore the site description on in-app navigation away from this page.
+    const original = template.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1];
+    if (original) html = html.replace("<head>", () => `<head data-description="${original}">`);
     html = setMeta(html, "name", "description", page.description);
     html = setMeta(html, "property", "og:description", page.description);
   }

@@ -2,8 +2,13 @@
 <html lang="en-CA" data-type="place" data-radius="soft" data-buttons="block" data-motion>
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (location.protocol === "http:" && ["proto.amrad.ca", "amirrad98.github.io"].includes(location.hostname)) {
+        location.replace("https:" + location.href.slice(location.protocol.length))
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0f1946" />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="place" />
     <meta name="page-kind" content="place" />
@@ -68,11 +73,6 @@
         --display-tracking: -0.03em;
       }
     </style>
-    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-    <link rel="modulepreload" href="%BASE_URL%assets/moments/moments.js" />
-    <link rel="modulepreload" href="%BASE_URL%assets/moments/lib.js" />
-    <link rel="modulepreload" href="%BASE_URL%assets/moments/picture-develops/moment.js" />
     <title>Hart Ski Hill: community ski hill in Prince George</title>
   </head>
   <body>

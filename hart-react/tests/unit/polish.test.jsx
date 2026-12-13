@@ -19,17 +19,16 @@ describe("current page in the navigation", () => {
     [...container.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent);
   it("marks a word in the bar with aria-current", () => {
     const { container } = render(<Header />, { route: "/hours" });
-    // The bar's word and the panel's link to the same page.
-    expect(current(container)).toEqual(["Hours", "Hill hours"]);
+    expect(current(container)).toEqual(["Hours"]);
   });
-  it("marks The club on the pages of its own list, and the link inside it", () => {
+  it("marks the direct link to Events", () => {
     const { container } = render(<Header />, { route: "/events" });
-    expect(current(container)).toEqual(["The club", "Events"]);
+    expect(current(container)).toEqual(["Events"]);
   });
   it("leaves The club unmarked on a visit page", () => {
     const { container } = render(<Header />, { route: "/rates" });
-    expect(current(container)).toEqual(["Tickets & passes"]);
-    expect(container.querySelector('.nav__links > .nav__item > [aria-current="page"]')).toBeNull();
+    expect(current(container)).toEqual(["Tickets and passes"]);
+    expect(container.querySelector('.hh-nav a[href="/about"][aria-current="page"]')).toBeNull();
   });
   it("marks nothing on the home page", () => {
     const { container } = render(<Header />, { route: "/" });
@@ -79,7 +78,7 @@ describe("home page links", () => {
     const { container } = render(<App />, { route: "/" });
     const link = within(container.querySelector(".hh-today")).getByRole(
       "link",
-      { name: "See all rates" },
+      { name: /Day ticket/ },
     );
     expect(link.getAttribute("href")).toBe("/rates");
   });

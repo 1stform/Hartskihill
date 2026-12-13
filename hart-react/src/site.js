@@ -1,4 +1,4 @@
-import pages from "./content/catalog.json";
+import pages from "virtual:hart-routes";
 
 export { pages };
 // Pages live at clean paths ("/rates", "/news/welcome-jess"). React Router
@@ -65,9 +65,7 @@ export const pageByKey = Object.fromEntries(
   pages.map((page) => [page.key, page]),
 );
 
-// The site's map, in one place (D-061). The header's panel, the footer, the
-// section links under an inner page's title and the not-found page all read
-// it, so a page is added or renamed here once.
+// The footer, breadcrumb, header search suggestions and not-found page share these groups.
 export const sections = [
   {
     id: "visit",
@@ -90,8 +88,8 @@ export const sections = [
       ["about", "About the club"],
       ["events", "Events"],
       ["memorial-park", "Memorial Park"],
-      ["news", "Club news"],
-      ["auction", "Auction"],
+      ["news", "News archive"],
+      ["auction", "Auction archive"],
     ],
   },
 ];
@@ -104,6 +102,7 @@ export function sectionFor(key) {
 // One line under an inner page's title, saying what the page holds. Each is
 // drawn from the page's own content; it is also the page's meta description.
 export const summaries = {
+  credits: "Photographers and licences for the Hart Ski Hill website.",
   plan: "Plan your first ski day at the Hart. Explore the hill, find equipment pickup and learn what to bring.",
   rates:
     "Day ticket and season pass prices for 2026/27. Buy day tickets at the rental shop or upstairs at the concession. Season passes are available online.",
@@ -112,21 +111,21 @@ export const summaries = {
   "snow-school":
     "Ski and snowboard lessons are booked with the Hart Snow School. School District 57 programs have their own form.",
   rentals:
-    "Ski and snowboard rentals, the sizing guide and what to enter when you book online. Renters under 18 need a parent or guardian to sign.",
+    "Reserve skis or a snowboard at least 24 hours ahead. Cancellations and refunds require 48 hours’ notice. Riders under 18 need a parent or guardian to sign.",
   "pre-book-equipment":
-    "Pre-book and prepay rental equipment online 24 hours ahead for a faster pickup.",
+    "Book and pay online at least 24 hours ahead. Cancellations and refunds require 48 hours’ notice. Lift tickets are separate.",
   reciprocals:
     "Hills in British Columbia, Alberta, Yukon, Saskatchewan and Manitoba with a reciprocal arrangement. Contact each hill for details.",
   contact:
-    "The club’s mailing and street addresses, phone and email, and its board of directors.",
+    "The club’s mailing and street addresses, phone and email, and the 2023/24 board archive.",
   about:
-    "The not-for-profit club that has run the hill for 57 years.",
+    "A not-for-profit winter club in the Hart Highlands of Prince George, BC.",
   events:
     "Club events, courses and live music. Save confirmed dates to your calendar.",
   "memorial-park":
     "The Thea May Palmer Memorial Park on Crown Drive, and the people who built it.",
   news: "Club news from 2017 and 2018.",
-  auction: "Items coming up for auction on the club’s auction site.",
+  auction: "Past auction information. Check with the club for current fundraisers.",
 };
 
 // Pages kept for the record. They leave the visitor guide for the Archive
@@ -136,6 +135,8 @@ const oldRates = {
   link: ["rates", "Tickets & passes"],
 };
 export const archived = {
+  events1: {note:"Past event calendar and fundraiser. For confirmed dates, see", link:["events", "Events"]},
+  auction: {note:"Archived announcement. No auction dates are confirmed here."},
   "covid-19-safety-plan": {
     note: "This plan was last updated on November 29, 2021. It is kept for the record.",
   },
@@ -152,6 +153,12 @@ export const unlisted = new Set([
   "news/category/all",
 ]);
 export const groupOf = (page) => (archived[page.key] ? "Archive" : page.group);
+// Preserve historical URLs and internal search while keeping them out of web search.
+export function indexable(key) {
+  if (["index", "plan", "all-pages"].includes(key)) return true;
+  const page = pageByKey[key];
+  return !!page && !unlisted.has(key) && ["Visitor guide", "The hill"].includes(groupOf(page));
+}
 // The pages search and All pages list.
 export const guide = { key:"plan", group:"Visitor guide", title:"Your first visit",
   search:"trail map lifts parking beginner what to wear hill map directions equipment clothing guide" };
@@ -159,17 +166,18 @@ export const listed = [...pages.filter((p) => !unlisted.has(p.key)), guide];
 
 // Visitor vocabulary that isn't necessarily in the archived page titles.
 const searchWords = {
-  plan: "trail hill map first timer terrain park guide beginner",
-  hours: "opening closing times schedule lifts open today holidays weather snow conditions temperature depth closed",
+  plan: "faq questions trail aerial hill map first timer terrain park guide beginner magic carpet moguls lift lines",
+  about: "volunteer team partnerships history fundraising",
+  hours: "alerts webcam forecast opening closing times schedule lifts open today holidays weather snow conditions temperature depth closed",
   rates: "rates prices cost day lift tickets passes season family adult kids child night skiing calculator trip cost",
-  contact: "directions address location parking map getting here phone number email",
+  contact: "lost and found missing items directions address location parking map getting here phone number email",
   "snow-school": "lessons classes learn beginners ski snowboard kids children private prices cost",
   rentals: "rent equipment sizing guide boots skis snowboard prices cost gear",
   "pre-book-equipment": "book reserve rental shop online",
   events: "calendar activities live music",
 };
 
-export function searchPages(query, group = "All pages") {
+export function searchPages(query, group = "All pages", fullText = {}) {
   const words = (text) => text.toLowerCase().match(/[a-z0-9]+/g) || [];
   const input = words(query);
   const useful = input.filter((w) => !/^(a|an|the|of|for|is|are|do|i|how|much|where|can|my|to|does)$/.test(w));
@@ -183,7 +191,7 @@ export function searchPages(query, group = "All pages") {
     const title = page.title;
     const direct = matches(title);
     const keywords = title + " " + (searchWords[page.key] || "");
-    const rank = direct ? 3 : matches(keywords) ? 2 : matches(keywords + " " + page.search) ? 1 : 0;
+    const rank = direct ? 3 : matches(keywords) ? 2 : matches(keywords + " " + (fullText[page.key] || page.search || "")) ? 1 : 0;
     if (!rank || !terms.length) return rank;
     const current = ["Visitor guide", "The hill"].includes(groupOf(page));
     return rank + (current ? 4 : 0) + (title.toLowerCase() === query.trim().toLowerCase() ? 10 : 0);

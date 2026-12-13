@@ -4,6 +4,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import "./style.css";
 // The home page's own sheet (D-063); every rule in it sits under .hh.
 import "./home.css";
+import "./mountain.css";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { PreloadedContent, loadPage } from "./components/ContentPage";
