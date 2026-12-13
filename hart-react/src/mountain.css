@@ -1,6 +1,6 @@
 /* Shared navigation and hill report */
 :root {
-  --nav: 77px;
+  --nav: 81px;
 }
 .hh-top {
   position: sticky;
@@ -8,12 +8,9 @@
   z-index: 15;
   padding-block: 1rem;
 }
-.hh .hh-nav a[aria-current="page"] {
+.hh .hh-nav a[aria-current="page"]:not(.hh-nav-pass) {
   text-decoration: underline 3px var(--hart-blue);
   text-underline-offset: 7px;
-}
-.hh .hh-nav .hh-nav-pass[aria-current] {
-  text-decoration-color: currentColor;
 }
 .hh .search-close {
   display: inline-flex;
@@ -74,24 +71,31 @@
   border-top: var(--hair);
   overflow-wrap: anywhere;
 }
+.home-section {
+  position: relative;
+  padding-block: var(--hh-section);
+}
+.home-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--hh-gutter) auto;
+  border-top: var(--hair);
+}
 .home-links,
 .home-events {
   display: grid;
   position: relative;
   grid-template-columns: 1fr 1fr;
   gap: clamp(1rem, 5vw, 5rem);
-  padding-block: var(--hh-section);
 }
-:is(.home-links, .home-events)::before {
-  content: "";
-  position: absolute;
-  inset: 0 var(--hh-gutter) auto;
-  border-top: var(--hair);
+.home-links p {
+  max-width: 50ch;
+  margin: 1rem 0 0;
 }
 .home-links nav {
   display: grid;
 }
-.hh .home-links a {
+.hh .home-links nav a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -100,7 +104,7 @@
   color: var(--night);
   font-weight: 650;
 }
-.hh .home-links a + a {
+.hh .home-links nav a + a {
   border-top: var(--hair);
 }
 .hh .home-links a:hover {
@@ -122,11 +126,16 @@
 .hill-calendar a[href^="tel:"] {
   white-space: nowrap;
 }
-.faq summary {
-  font-weight: 700;
-  cursor: pointer;
-  padding-block: 0.8rem;
+.faq h3, .pass-policies h3 {
+  font: 700 1.2rem/1.3 var(--font-text);
+  margin: 0;
 }
+.club-visit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0 2rem;
+}
+.club-visit p:first-child { margin-top: 0; }
 .site-footer .site-footer__legal {
   padding-top: 0.5rem;
 }
@@ -303,18 +312,11 @@
   grid-column: 1/-1;
 }
 .ticket-estimate {
-  max-width: none;
   margin: 2rem 0 3rem;
+  padding-top: 1.65rem;
+  border-block: var(--hair);
 }
-.ticket-estimate summary {
-  padding: 1.3rem;
-  background: var(--hart-blue);
-  color: var(--night);
-  font:
-    italic 800 clamp(1.45rem, 2.6vw, 2.2rem) / 1.15 Archivo,
-    sans-serif;
-  font-stretch: 74%;
-}
+.ticket-estimate > h2 { margin-bottom: 1rem; }
 .trip-layout {
   padding-block: 1.25rem;
   align-items: start;
@@ -340,10 +342,6 @@
   margin-top: 1.25rem;
   padding-top: 1.25rem;
 }
-.ticket-row button,
-.ticket-total button {
-  font-weight: 650;
-}
 .ticket-controls .booking-cost input {
   width: 7rem;
 }
@@ -364,38 +362,12 @@
 .family-check input {
   flex: none;
 }
-:root main .interior .tool-button,
-.choices button {
-  min-height: 48px;
-  border-radius: 2px;
-  padding: 0.7rem 1.1rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin: 0.5rem 0;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--night);
-  border: 1px solid var(--deep);
-  background: var(--hart-blue);
-}
-:root main .interior .tool-button:hover {
-  background: var(--sky);
-}
+.interior .tool-button { margin: 0.5rem 0; }
 .choices {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0.75rem 0 1rem;
-}
-.choices button {
-  background: white;
-  margin: 0;
-}
-.choices button[aria-pressed="true"] {
-  color: white;
-  background: var(--deep);
 }
 .lesson-advice h3 {
   font-size: 1.75rem;
@@ -470,8 +442,9 @@
   font-size: 1.25rem;
   padding: 0;
 }
-.faq details {
-  border-bottom: var(--hair);
+.faq > div {
+  padding-block: 1.15rem 0.65rem;
+  border-top: var(--hair);
 }
 .alert-controls {
   margin-block: 1rem;
@@ -482,7 +455,7 @@
 }
 @media (max-width: 71rem) {
   :root {
-    --nav: 69px;
+    --nav: 73px;
   }
   .hh-top {
     padding-block: 0.75rem;
@@ -599,28 +572,12 @@
   .itinerary .fields {
     grid-template-columns: minmax(0, 1fr);
   }
-  .choices button {
-    padding: 0.5rem 0.65rem;
-  }
   .ticket-row {
     font-size: 0.95rem;
   }
 }
 .hh-today strong {
   font-variant-numeric: tabular-nums;
-}
-.hh .hh-nav-pass {
-  transition:
-    transform 0.15s ease,
-    background-color 0.15s ease;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hh .hh-nav-pass:hover {
-    transform: translateY(-1px);
-  }
-  .hh .hh-nav-pass:active {
-    transform: translateY(1px) scale(0.985);
-  }
 }
 @media (max-width: 760px) {
   .gear-controls {
@@ -665,20 +622,6 @@
 }
 .map-views {
   gap: 0.25rem;
-}
-.map-views button {
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--night);
-  font-weight: 650;
-}
-.map-views button[aria-pressed="true"] {
-  background: var(--deep);
-  color: white;
-}
-.map-views button[aria-pressed="false"]:hover,
-.map-locations button[aria-pressed="false"]:hover {
-  background: var(--frost);
 }
 #map > p {
   max-width: none;
@@ -783,26 +726,11 @@
   min-height: 44px;
   font-weight: 650;
 }
-.map-locations button {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  text-align: left;
-  border-bottom: var(--hair);
-  min-height: 44px;
-  padding: 0.6rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
+.map-locations { display: grid; gap: 0.4rem; }
 .map-locations button b {
   width: 2rem;
   flex: none;
   font-variant-numeric: tabular-nums;
-}
-.map-locations button[aria-pressed="true"] {
-  font-weight: 700;
-  background: var(--hart-blue);
-  color: var(--night);
 }
 .place-info {
   margin-top: 1.25rem;
@@ -846,10 +774,6 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
-  .map-views button {
-    font-size: 0.92rem;
-    padding: 0.4rem 0.2rem;
-  }
   .map-legend {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -861,10 +785,6 @@
   .map-locations {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .map-locations button {
-    padding: 0.4rem 0.25rem;
-    font-size: 0.92rem;
   }
   .map-locations button b {
     width: 1.25rem;

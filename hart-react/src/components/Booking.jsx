@@ -55,9 +55,10 @@ export function PassShop({ blocks, table = getRateTable() }) {
       <p>For infant and senior passes or questions about family eligibility, call <a href={phone.href}>{phone.text}</a>.</p>
       {import.meta.env.VITE_WAIVER_URL?.startsWith("https://") &&
         <p><a href={import.meta.env.VITE_WAIVER_URL}>Open the club’s digital waiver</a>. Check signature requirements with staff at pickup.</p>}
-      <details><summary>Pass pickup and policies</summary>
+      <section className="pass-policies">
+        <h3>Pass pickup and policies</h3>
         <p>Passes are non-refundable and non-transferable. The club will request photos and family details. An adult must sign the waiver at pickup. Reprints cost $5.</p>
-      </details>
+      </section>
     </section>
   );
 }

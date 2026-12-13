@@ -44,7 +44,11 @@ export function routeFor(href) {
 export const directions =
   "https://www.openstreetmap.org/search?query=3740%20Winslow%20Crescent%2C%20Prince%20George";
 // The club's real address and phone, kept exactly as the club gives them.
-export const address = { street: "3740 Winslow Crescent", town: "Prince George, BC" };
+export const address = {
+  street: "3740 Winslow Crescent",
+  town: "Prince George, BC",
+  mailing: "PO Box 10058, Prince George, BC V2K 5Y1",
+};
 export const phone = { text: "250-962-8006", href: "tel:+12509628006" };
 export const email = "manager@hartskihill.com";
 // The site's one main action, word for word in the header, the hero, the

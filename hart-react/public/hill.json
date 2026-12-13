@@ -2,8 +2,37 @@
   "updated": "",
   "reported": "",
   "report": { "status": "", "snow": "", "temperature": "", "lifts": "", "note": "" },
-  "hours": [],
-  "events": [],
+  "hours": [
+    {"from": "2026-12-12", "to": "2026-12-13", "days": "Daily", "open": "10:00", "half": "13:00", "close": "16:00", "closed": false},
+    {"from": "2026-12-19", "to": "2026-12-23", "days": "Daily", "open": "10:00", "half": "13:00", "close": "16:00", "closed": false},
+    {"from": "2026-12-24", "to": "2026-12-24", "days": "Daily", "open": "10:00", "half": "12:00", "close": "14:00", "closed": false},
+    {"from": "2026-12-25", "to": "2026-12-25", "days": "Daily", "open": "", "half": "", "close": "", "closed": true},
+    {"from": "2026-12-26", "to": "2026-12-30", "days": "Daily", "open": "10:00", "half": "13:00", "close": "16:00", "closed": false},
+    {"from": "2026-12-31", "to": "2026-12-31", "days": "Daily", "open": "10:00", "half": "12:00", "close": "14:00", "closed": false},
+    {"from": "2027-01-01", "to": "2027-01-03", "days": "Daily", "open": "10:00", "half": "13:00", "close": "16:00", "closed": false}
+  ],
+  "events": [
+    {"date": "2026-12-12", "title": "Opening day", "start": "", "end": "", "note": ""},
+    {"date": "2026-12-21", "title": "PSIC Level 1 course begins", "start": "", "end": "", "note": "Runs December 21–23."},
+    {"date": "2026-12-23", "title": "Ski or snowboard with Santa", "start": "", "end": "", "note": ""},
+    {"date": "2026-12-29", "title": "CASI Level 1 course begins", "start": "", "end": "", "note": "Runs December 29–31."},
+    {"date": "2027-01-01", "title": "CSIA Level 1 course begins", "start": "", "end": "", "note": "Runs January 1–3."},
+    {"date": "2027-01-08", "title": "Après-ski DJ and Glow Night", "start": "", "end": "", "note": ""},
+    {"date": "2027-01-15", "title": "Live music with Theresa Jordan", "start": "18:00", "end": "21:00", "note": ""},
+    {"date": "2027-01-22", "title": "Live music with Dean Chandler", "start": "18:00", "end": "21:00", "note": ""},
+    {"date": "2027-01-29", "title": "Live music with Dan & Angie", "start": "18:00", "end": "21:00", "note": ""},
+    {"date": "2027-02-06", "title": "CSIA Level 1 course begins", "start": "", "end": "", "note": "Runs February 6–8."},
+    {"date": "2027-02-12", "title": "Live music with Vivian Martin", "start": "18:00", "end": "21:00", "note": ""},
+    {"date": "2027-02-15", "title": "Family Day pancake breakfast", "start": "09:00", "end": "11:00", "note": "Lift tickets are half price for Family Day. Season pass holders save 20% on food and 10% on retail purchases."},
+    {"date": "2027-02-19", "title": "Live music with Dean Chandler", "start": "18:00", "end": "21:00", "note": ""},
+    {"date": "2027-02-26", "title": "Live music with Chris Goodwin", "start": "18:00", "end": "21:00", "note": ""},
+    {"date": "2027-03-05", "title": "Live music with G. Michael Peters", "start": "18:00", "end": "21:00", "note": ""},
+    {"date": "2027-03-12", "title": "Live music with Mike Vigano", "start": "18:00", "end": "21:00", "note": ""}
+  ],
   "prices": {},
-  "extras": { "rental": "", "lesson": "" }
+  "extras": {
+    "rental": "",
+    "lesson": "",
+    "scheduleNote": "From January 4 in the 2026/27 season, weekday hours are 9 am to 9 pm, with half days from 3 pm. On weekends the hill runs from 10 am to 4 pm, with half days from 1 pm."
+  }
 }

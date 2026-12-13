@@ -69,6 +69,10 @@ function Brand({ className, lazy }) {
 // Search shares its index with the full directory. Enter opens all results.
 const maxHits = 6;
 export function SearchPanel({ onClose }) {
+  const field = useRef(null);
+  useEffect(() => {
+    field.current?.focus({ preventScroll: true });
+  }, []);
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
   const { hits: matches, limited, pending } = useSearch(query);
@@ -89,7 +93,7 @@ export function SearchPanel({ onClose }) {
       <div className="search-box">
         <input
           type="search"
-          autoFocus
+          ref={field}
           aria-label="Search the site"
           placeholder="Search tickets, rentals, news…"
           value={query}
@@ -171,7 +175,7 @@ export function Header() {
     const escape = (event) => {
       if (event.key !== "Escape") return;
       setPanel(null);
-      (open ? menuButton : searchButton).current?.focus();
+      (open ? menuButton : searchButton).current?.focus({ preventScroll: true });
     };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
@@ -230,7 +234,7 @@ export function Header() {
         <SearchPanel
           onClose={(refocus) => {
             setPanel(null);
-            if (refocus === true) searchButton.current?.focus();
+            if (refocus === true) searchButton.current?.focus({ preventScroll: true });
           }}
         />
       )}

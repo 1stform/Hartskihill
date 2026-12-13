@@ -97,6 +97,7 @@ function render(table) {
     ["instructors","Snow school instructor introductions"],
     ["team","Meet the club team"],
     ["availability","Lesson dates and booking availability"],
+    ["scheduleNote","Regular hours and seasonal exceptions"],
   ]) field(byId("extras"),id,label,"textarea",data.extras[id],{maxLength:500});
   data.hours.forEach(row => addRow("hours",row));
   data.events.forEach(row => addRow("events",row));

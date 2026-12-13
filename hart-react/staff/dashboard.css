@@ -1,5 +1,7 @@
 @font-face{font-family:Figtree;src:url(/text.woff2);font-weight:300 900}
 @font-face{font-family:Archivo;src:url(/title.woff2);font-weight:100 900;font-style:italic;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(/control.woff2);font-weight:100 900;font-stretch:62% 125%}
+:root {--night:#0a2a3f;--hart-blue:#00aeef;--deep:#00719c;--sky:#a0cdef;--snow:white;--line:#d3e0e8;--frost:#eaf5fc;--m-in:150ms;--m-out:120ms;--m-press:90ms;--ease:cubic-bezier(.2,.8,.2,1)}
 * {box-sizing:border-box}
 body {margin:0;font:1rem/1.5 Figtree,sans-serif;color:#0a2a3f;background:white}
 header {background:#eaf5fc;color:#0a2a3f}
@@ -7,7 +9,7 @@ header div,main {max-width:860px;margin:auto;padding:0 1.25rem}
 header div {display:flex;align-items:center;gap:1.3rem;min-height:76px}
 header img {width:164px}
 header span {color:#0a2a3f;font-weight:600}
-header button {color:#0a2a3f;background:transparent;border-color:#00719c;margin-left:auto}
+header button {margin-left:auto}
 h1,h2 {font:italic 800 3.3rem/1.05 Archivo,sans-serif;font-stretch:74%;margin:0}
 h2 {font-size:2rem}
 h1 {margin-top:2.25rem}
@@ -23,9 +25,6 @@ textarea {resize:vertical;min-height:5rem}
 input[type=checkbox] {width:19px;margin:0}
 input:disabled {background:#eaf5fc}
 input::placeholder {color:#566b78}
-button {cursor:pointer;font-weight:650;color:#00719c;border-color:currentColor}
-button:hover {text-decoration:underline}
-button.primary {background:#00aeef;color:#0a2a3f;border:2px solid #0a2a3f}
 :focus-visible {outline:3px solid #00719c;outline-offset:2px}
 .fields,fieldset {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .wide {grid-column:1/-1}

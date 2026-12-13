@@ -52,7 +52,7 @@ export function checkBulletin(data) {
         Object.entries(prices).some(([key,n]) => !["full","half","season"].includes(key) || !Number.isInteger(n) || !number(n,0,9999)))
       return "Use whole dollars for ticket and pass prices.";
   }
-  for (const field of ["family", "ageFive", "instructors", "team", "availability"])
+  for (const field of ["family", "ageFive", "instructors", "team", "availability", "scheduleNote"])
     if (data.extras[field] != null && !text(data.extras[field], 500)) return "Check visitor information.";
   for (const field of ["ski", "board", "private", "group"])
     if (data.extras[field] != null && data.extras[field] !== "" && !number(data.extras[field],0,9999))

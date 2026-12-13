@@ -168,7 +168,7 @@ test("package prices follow staff quotes and the chosen package survives a reloa
 test("a first opening alert works from unconfirmed and a failed feed clears the report", async ({
   page,
 }) => {
-  let feed = JSON.parse(readFileSync("public/hill.json", "utf8"));
+  let feed = { ...JSON.parse(readFileSync("public/hill.json", "utf8")), hours: [], events: [] };
   const refresh = () =>
     page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   await page.route("**/hill.json", (r) =>

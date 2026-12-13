@@ -20,7 +20,9 @@ test.describe("custom inner pages in the browser (AC-017f)", () => {
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       for (const width of [320, 375, 768, 1440]) {
         await open(page, `/${key}`, width);
-        await expect(page.locator(".page-custom")).toHaveCount(1);
+        await expect(page.locator(".interior.is-custom")).toHaveCount(1);
+        const visitor = { hours: ".conditions", about: ".club-visit", events: ".hill-calendar", "snow-school": ".lesson-match" };
+        await expect(page.locator(visitor[key] || ".page-custom")).toBeVisible();
         const [scroll, inner] = await page.evaluate(() => [
           document.documentElement.scrollWidth,
           innerWidth,

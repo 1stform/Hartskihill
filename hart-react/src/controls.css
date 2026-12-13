@@ -1,0 +1,79 @@
+/* All text buttons and links styled as actions, including the staff editor.
+   Gallery photos and map pins are direct visual controls with their own shapes. */
+:root :is(button, .btn, .hh-nav-pass, .hh-btn, .tool-button):not([hidden], .family-photos button, .hill-map button) {
+  --button-fill: var(--snow);
+  --button-edge: var(--deep);
+  --button-hover: var(--frost);
+
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  height: auto;
+  max-width: 100%;
+  padding: 0.65rem var(--button-pad, 1.15rem);
+  border: 1px solid var(--button-edge);
+  border-radius: 3px;
+  background: var(--button-fill);
+  color: var(--night);
+  font: 700 1.0625rem/1.15 "Archivo", sans-serif;
+  font-stretch: 88%;
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:is(.btn--primary, .hh-nav-pass, .hh-btn-primary, a.tool-button, .primary, [aria-pressed="true"]):not(:disabled) {
+    --button-fill: var(--hart-blue);
+    --button-edge: var(--hart-blue);
+    --button-hover: var(--sky);
+  }
+  &:disabled {
+    --button-fill: var(--line);
+    --button-edge: var(--line);
+    cursor: default;
+  }
+  &:focus-visible {
+    outline: 3px solid var(--night);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { background: var(--button-hover); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Moving a focused sticky menu trigger can scroll the document in Chrome. */
+    transition: background-color var(--m-in) var(--ease);
+    &:not(.hh-top button) {
+      transition: background-color var(--m-in) var(--ease), transform var(--m-out) var(--ease);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:disabled) { transform: translateY(-1px); }
+      }
+      &:active:not(:disabled) {
+        transition-duration: var(--m-press);
+        transform: translateY(1px) scale(0.985);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+  }
+}
+a:is(.btn, .hh-btn, .hh-nav-pass, .tool-button),
+.map-locations button { display: inline-flex; }
+.hh-top, .ticket-total, .viewer-nav, .map-views, .map-locations, .filters, .pass-shop {
+  --button-pad: 0.85rem;
+}
+.ticket-row { --button-pad: 0; }
+:root .map-locations button:not([hidden]), :root .directory-tools .filters button:not([hidden]) {
+  justify-content: start;
+  text-align: left;
+}
+@media (max-width: 71rem) {
+  .hh-actions, .choices { --button-pad: 0.65rem; }
+}
+@media (max-width: 40rem) {
+  .hh-actions, .map-views, .map-locations { --button-pad: 0.25rem; }
+  .hh-top, .viewer-nav, .ticket-total, .pass-shop { --button-pad: 0.6rem; }
+}

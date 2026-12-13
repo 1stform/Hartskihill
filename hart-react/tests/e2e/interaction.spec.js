@@ -171,7 +171,6 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
     await open(page, "/rates", 375);
     await expect(page.locator("body > .actionbar")).toBeHidden();
     await open(page, "/hours", 375);
-    await page.locator(".past-season summary").click();
     await page.evaluate(() => scrollTo(0, 600));
     await expect(page.locator("body > .actionbar .btn")).toBeVisible();
   });

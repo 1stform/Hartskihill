@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, waitFor } from "./render";
 import fs from "node:fs";
 import path from "node:path";
-import { ContentPage } from "../../src/components/ContentPage";
+import { ArchivePage } from "../../src/components/ContentPage";
 import { MODELS, faithful, node } from "../../src/pages/models";
 import { CUSTOM_KEYS } from "../../src/pages";
 import { pages, pageByKey, routeFor } from "../../src/site";
@@ -171,14 +171,14 @@ function fidelityProblems(root, nodes) {
 }
 
 async function renderPage(key, load) {
-  const view = render(<ContentPage page={pageByKey[key]} load={load} />);
+  const view = render(<ArchivePage page={pageByKey[key]} load={load} />);
   await waitFor(() =>
     expect(view.container.querySelector('[role="status"]')).toBeNull(),
   );
   return view;
 }
 
-describe("which pages are custom (AC-017a)", () => {
+describe("which archived pages are custom (AC-017a)", () => {
   it("has exactly the eight chosen pages", () => {
     expect(CUSTOM_KEYS.sort()).toEqual([
       "about",
@@ -461,7 +461,7 @@ describe("models and fallback (AC-017d)", () => {
     async (input) => {
       const errors = vi.spyOn(console, "error");
       const view = render(
-        <ContentPage
+        <ArchivePage
           page={pageByKey.rates}
           load={() => Promise.resolve(input)}
         />,

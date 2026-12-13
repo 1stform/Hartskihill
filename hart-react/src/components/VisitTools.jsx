@@ -231,12 +231,16 @@ export function Lessons() {
           Check dates &amp; book a lesson
         </a>
         <p>
-          School District 57?{" "}
-          <a href="https://www.hartskihill.com/snow-school.html">
-            Open the school booking form
-          </a>
-          .
+          <a href="https://www.youtube.com/watch?v=B1eAx0AT_Fo">Watch the Hart Snow School video</a>
+          {" · "}
+          <a href={school}>www.hartsnowschool.com</a>
         </p>
+      </section>
+      <section className="editorial">
+        <h2 className="hill-title">School District 57 programs</h2>
+        <a className="tool-button" href="https://www.hartskihill.com/snow-school.html">
+          Open the school booking form
+        </a>
       </section>
     </div>
   );
@@ -291,40 +295,40 @@ export function Questions() {
   return (
     <section className="editorial faq" id="faq">
       <h2 className="hill-title">First visit questions</h2>
-      <details>
-        <summary>Can I buy a day ticket online?</summary>
+      <div>
+        <h3>Can I buy a day ticket online?</h3>
         <p>
           Buy day tickets in person at the rental shop or upstairs concession.{" "}
           <Link to="/rates">Compare tickets and passes</Link>.
         </p>
-      </details>
-      <details>
-        <summary>Do I need a ticket to help a child?</summary>
+      </div>
+      <div>
+        <h3>Do I need a ticket to help a child?</h3>
         <p>
           Yes, even when walking beside the magic carpet. Spectators can watch from the lodge
           without a ticket.
         </p>
-      </details>
-      <details>
-        <summary>When can I cancel a rental?</summary>
+      </div>
+      <div>
+        <h3>When can I cancel a rental?</h3>
         <p>
           Give at least 48 hours’ notice for prepaid equipment.{" "}
           <Link to="/rentals#reserve">See reservation details</Link>.
         </p>
-      </details>
-      <details>
-        <summary>What if the hill closes?</summary>
+      </div>
+      <div>
+        <h3>What if the hill closes?</h3>
         <p>
           Check <Link to="/hours">lift updates</Link> and contact your lesson or rental provider
           about the booking.
         </p>
-      </details>
-      <details>
-        <summary>Where do I report a lost item?</summary>
+      </div>
+      <div>
+        <h3>Where do I report a lost item?</h3>
         <p>
           <Link to="/contact#lost">Prepare a lost item report</Link> for the club.
         </p>
-      </details>
+      </div>
     </section>
   );
 }

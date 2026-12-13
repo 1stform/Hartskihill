@@ -5,7 +5,11 @@ export default function PhotoCredits() {
     <>
       <PageHeader title="Photograph credits" />
       <article className="wrap interior page-copy">
-        <p>The club provided the photographs of Hart Ski Hill and its community.</p>
+        <p>
+          The club provided the lift line photograph. The five family photographs come from the{" "}
+          <a href="https://www.hartskihill.com/">Hart Highlands Winter Club homepage</a>.
+          The gallery frames each picture separately from the club’s original montage.
+        </p>
         <h2>Wikimedia Commons credits</h2>
         <ul>
           <li>

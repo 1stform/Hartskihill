@@ -419,13 +419,53 @@ export function NotFound() {
     </>
   );
 }
+// These pages use the club and bulletin components in place of the historical
+// site copies. Keep the original models available to the archive renderer.
+const visitorPages = {
+  hours: Conditions,
+  events: Calendar,
+  about: () => <><AboutLead /><ClubStory /></>,
+  "snow-school": Lessons,
+};
+
+function usePageAnchor(ready) {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!ready || !hash) return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    target?.scrollIntoView();
+    target?.focus({ preventScroll: true });
+  }, [ready, hash]);
+}
+
+function VisitorPage({ page, View }) {
+  usePageAnchor(true);
+  return (
+    <>
+      <PageHeader title={page.title} pageKey={page.key} summary={summaries[page.key]} group={groupOf(page)} />
+      <div className="wrap interior is-custom">
+        <View />
+      </div>
+    </>
+  );
+}
+
+export function needsArchive(key) {
+  return key !== "index" && !visitorPages[key];
+}
+
 export function loadPage(key) {
   if (key === "rates") return Promise.resolve(withPrices());
   const file = "../content/pages/" + key.replaceAll("/", "--") + ".json";
   const loader = contentFiles[file];
   return loader ? loader() : Promise.reject(new Error("No content for " + key));
 }
-export function ContentPage({ page, load = loadPage }) {
+export function ContentPage({ page, load }) {
+  const View = visitorPages[page.key];
+  return View ? <VisitorPage page={page} View={View} /> : <ArchivePage page={page} load={load} />;
+}
+
+export function ArchivePage({ page, load = loadPage }) {
   const preloaded = useContext(PreloadedContent)?.[page.key];
   const initial = Array.isArray(preloaded) ? preloaded : null;
   const [source, setBlocks] = useState(initial);
@@ -433,7 +473,7 @@ export function ContentPage({ page, load = loadPage }) {
   const blocks = useMemo(() => page.key === "rates" && source
     ? withPrices(source, hill.data.prices) : source, [page.key, source, hill.data.prices]);
   const [failed, setFailed] = useState(false);
-  const { hash } = useLocation();
+  usePageAnchor(blocks);
   useEffect(() => {
     if (initial) return;
     let active = true;
@@ -452,27 +492,9 @@ export function ContentPage({ page, load = loadPage }) {
       active = false;
     };
   }, [page.key, load, initial]);
-  // Scroll to an anchor (e.g. /rentals#sizing-guide) once the content is in.
-  useEffect(() => {
-    if (!blocks || !hash) return;
-    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (target) {
-      const parent = target.closest("details");
-      if (parent) parent.open = true;
-      target.scrollIntoView();
-      target.focus({ preventScroll: true });
-    }
-  }, [blocks, hash]);
   const checkout = page.key === "2627-rates";
   const booking = page.key === "pre-book-equipment";
   const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
-  const reference = {
-    hours: "Previous schedule · 2025/26",
-    events: "Event archive · unconfirmed dates",
-    rentals: "Sizing guide, safety and rental policies",
-    "snow-school": "School forms and video",
-    about: "Payment methods and location",
-  }[page.key];
   const labels = useMemo(() => (blocks ? tableLabels(blocks) : null), [blocks]);
   const isIndex = blocks && blocks.filter(isPost).length > 1;
   return (
@@ -500,9 +522,7 @@ export function ContentPage({ page, load = loadPage }) {
         )}
         {page.key.startsWith("news") && <p className="archive-note">News archive · 2017–18. <Link to="/events">See upcoming events</Link>.</p>}
         {page.group === "Sponsors" && <p className="archive-note">Sponsor archive · Past seasons. <Link to="/about">Partner with the club</Link>.</p>}
-        {model && page.key === "about" && <><AboutLead /><ClubStory /></>}
         {model && page.key === "rentals" && <Rentals />}
-        {model && page.key === "snow-school" && <Lessons />}
         {model && page.key === "rates" && (
           <>
             <PassComparison blocks={blocks} />
@@ -510,17 +530,10 @@ export function ContentPage({ page, load = loadPage }) {
             <EarlyBirdRates headers={headerCells(blocks[1])} />
           </>
         )}
-        {page.key === "hours" && <Conditions />}
-        {page.key === "events" && <Calendar />}
         {checkout && blocks && <PassShop blocks={blocks} table={getRateTable(withPrices(undefined, hill.data.prices))} />}
         {booking && blocks && <Pickup />}
         {(checkout || booking) && blocks ? null : model ? (
-          reference ? (
-            <details className="past-season">
-              <summary>{reference}</summary>
-              <CustomPage pageKey={page.key} model={model} />
-            </details>
-          ) : <CustomPage pageKey={page.key} model={model} />
+          <CustomPage pageKey={page.key} model={model} />
         ) : (
           <article className={"page-copy page-" + page.key.split("/")[0]}>
             {page.heading &&

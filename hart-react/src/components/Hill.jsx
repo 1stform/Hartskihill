@@ -271,7 +271,7 @@ export function Conditions() {
           <Outlook />
         </Suspense>
       )}
-      {schedule.length > 0 && (
+      {(schedule.length > 0 || data.extras.scheduleNote) && (
         <>
           <h2 className="hill-title">Lift schedule</h2>
           {schedule.map((row, i) => (
@@ -286,6 +286,7 @@ export function Conditions() {
               </strong>
             </div>
           ))}
+          {data.extras.scheduleNote && <p className="schedule-note">{data.extras.scheduleNote}</p>}
         </>
       )}
     </section>

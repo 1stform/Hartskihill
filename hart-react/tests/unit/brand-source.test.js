@@ -58,7 +58,7 @@ describe("the dealt pairing (AC-003a–c, D-060)", () => {
     }
     // The shared display lettering also labels the footer navigation.
     const users = sources().filter((f) => f !== "index.html" && /archivo/i.test(read(f)));
-    expect(users).toEqual(["src/home.css", "src/mountain.css", "src/style.css"]);
+    expect(users).toEqual(["src/controls.css", "src/home.css", "src/mountain.css", "src/style.css"]);
     expect(html).toMatch(/--font-display:\s*"Gabarito"/);
     expect(html).toMatch(/--font-text:\s*"Figtree"/);
     expect(read("src/main.jsx")).not.toMatch(/@fontsource/);
@@ -106,7 +106,10 @@ describe("one system of controls (D-058, D-059)", () => {
     const vars = rootVars();
     expect([vars["m-in"], vars["m-out"], vars["m-press"], vars["m-panel"]]).toEqual(["150ms", "120ms", "90ms", "200ms"]);
     const { rest } = splitRoot();
-    const timed = [...rest.matchAll(/transition(?:-duration)?\s*:\s*([^;]+);/g)].map((m) => m[1]);
+    const combined = rest + read("src/controls.css");
+    expect(combined).toContain("background-color var(--m-in) var(--ease)");
+    expect(combined).toContain("transform var(--m-out) var(--ease)");
+    const timed = [...combined.matchAll(/transition(?:-duration)?\s*:\s*([^;]+);/g)].map((m) => m[1]);
     expect(timed.length).toBeGreaterThan(5);
     // A literal time is allowed only as the reduced-motion zero.
     expect(timed.filter((v) => /\d(ms|s)\b/.test(v) && !/^0s/.test(v.trim()))).toEqual([]);

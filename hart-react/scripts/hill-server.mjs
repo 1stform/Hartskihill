@@ -15,6 +15,8 @@ const assets = new Map([
   ["/staff", ["staff/index.html","text/html"]],
   ["/staff.js", ["staff/dashboard.js","text/javascript"]],
   ["/staff.css", ["staff/dashboard.css","text/css"]],
+  ["/controls.css", ["src/controls.css","text/css"]],
+  ["/control.woff2", ["public/fonts/archivo-latin-standard-normal.woff2","font/woff2"]],
   ["/logo.png", ["public/brand/hart-ski-hill-horizontal-blue-440.png","image/png"]],
   ["/text.woff2", ["public/fonts/figtree-latin-wght-normal.woff2","font/woff2"]],
   ["/title.woff2", ["public/fonts/archivo-latin-standard-italic.woff2","font/woff2"]],

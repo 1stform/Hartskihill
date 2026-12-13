@@ -151,7 +151,7 @@ test.describe("interior pages (D-061)", () => {
   for (const width of [1180, 1280, 1440, 1920]) {
     test(`the web and email addresses stay on one line at ${width}px`, async ({ page }) => {
       await open(page, "/snow-school", width);
-      const address = page.locator(".cta-panel .paragraph a").first();
+      const address = page.locator(".visit-tools a[href='https://www.hartsnowschool.com/']:not(.tool-button)").first();
       const size = await address.evaluate((a) => parseFloat(getComputedStyle(a).fontSize));
       expect((await address.boundingBox()).height).toBeLessThan(size * 1.5);
       await open(page, "/contact", width);
@@ -161,20 +161,21 @@ test.describe("interior pages (D-061)", () => {
 });
 
 test.describe("page details", () => {
-  test("events shows the months two to a row at 1440px", async ({ page }) => {
+  test("the calendar and hill hours omit superseded dates", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-13T19:00:00Z"));
     await open(page, "/events");
-    const tops = await page.locator(".month-card").evaluateAll((cards) => cards.map((c) => Math.round(c.getBoundingClientRect().top)));
-    expect(tops).toHaveLength(4);
-    expect(tops[0]).toBe(tops[1]);
-    expect(tops[2]).toBe(tops[3]);
-    expect(tops[2]).toBeGreaterThan(tops[0]);
-  });
-  test("the white partner logo on hours sits on night", async ({ page }) => {
+    await expect(page.locator(".calendar-day").first()).toContainText("PSIC Level 1");
+    await expect(page.locator(".month-grid")).toHaveCount(0);
     await open(page, "/hours");
-    await page.locator(".past-season summary").click();
-    const logo = page.locator(".logo-strip img.light-logo");
+    await expect(page.locator(".report-line")).toContainText("10 am to 4 pm");
+    await expect(page.locator(".conditions")).toContainText("Closed");
+    await expect(page.locator("main")).not.toContainText("2025/26");
+  });
+  test("light partner artwork has a solid background", async ({ page }) => {
+    await open(page, "/");
+    const logo = page.locator(".partners img.reverse-art");
     await expect(logo).toBeVisible();
-    await expect(logo).toHaveCSS("background-color", KIT.night);
+    await expect(logo).toHaveCSS("background-color", KIT.deep);
   });
   test("contact shows the details beside the board at 1440px, stacked at 375px", async ({ page }) => {
     const tops = () =>
@@ -193,12 +194,10 @@ test.describe("page details", () => {
     await open(page, "/snow-school");
     await expect(page.locator(".snow-school-art")).toHaveCount(0);
     await expect(page.locator(".lesson-match")).toBeVisible();
-    await page.locator(".past-season summary").click();
-    await expect(page.locator(".cta-panel").first()).toBeVisible();
+    await expect(page.getByRole("link", {name: "Open the school booking form"})).toBeVisible();
     await open(page, "/snow-school", 375);
-    await page.locator(".past-season summary").click();
     // The web address fits the panel on a phone without breaking mid-word.
-    const address = await page.locator(".cta-panel .paragraph a").boundingBox();
+    const address = await page.locator(".visit-tools a[href='https://www.hartsnowschool.com/']:not(.tool-button)").boundingBox();
     expect(address.height).toBeLessThan(40);
   });
   test("about opens with the club's name and facts, not the home page's words", async ({ page }) => {

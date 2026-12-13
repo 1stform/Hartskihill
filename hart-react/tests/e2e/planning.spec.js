@@ -37,7 +37,7 @@ test("the planner map supports keyboard and touch, and the calculator never gues
   await page.keyboard.press("Enter");
   await expect(page.locator(".place-info strong")).toHaveText("Beginner");
   await page.getByRole("link",{name:"Trip calculator"}).click();
-  await expect(page.locator("#trip")).toHaveAttribute("open","");
+  await expect(page.locator("#trip-title")).toBeInViewport();
   await page.getByLabel("Add one Adult ticket").click();
   await page.getByLabel("Add one rental").click();
   await expect(page.locator("output")).toHaveText("Subtotal $39");
@@ -65,13 +65,13 @@ test("staff edits reach a visitor, including event download and one-day closure"
     await page.getByLabel("Temperature").fill("-6");
     await page.getByLabel("Notice for visitors").fill("Test closure");
     await page.locator("#add-hours").click();
-    await page.getByLabel("Start date").fill(localDate());
-    await page.getByLabel("End date").fill(localDate());
-    await page.getByLabel("Closed",{exact:true}).check();
+    await page.getByLabel("Start date").last().fill(localDate());
+    await page.getByLabel("End date").last().fill(localDate());
+    await page.getByLabel("Closed",{exact:true}).last().check();
     await page.locator("#prices [data-label='Adult'] input").first().fill("42");
     await page.locator("#add-event").click();
-    await page.getByLabel("Event name").fill("Example night");
-    await page.getByLabel("Event date").fill(localDate());
+    await page.getByLabel("Event name").last().fill("Example night");
+    await page.getByLabel("Event date").last().fill(localDate());
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(375);
     await page.locator("#save").click();
     await expect(page.locator("#message")).toContainText("saved");
@@ -86,7 +86,7 @@ test("staff edits reach a visitor, including event download and one-day closure"
     await expect(page.locator(".report-line")).toHaveText("Closed");
     await page.goto("/events");
     const pending = page.waitForEvent("download");
-    await page.getByText("Add to calendar").click();
+    await page.locator(".calendar-day").filter({hasText:"Example night"}).getByText("Add to calendar").click();
     const file = await (await pending).path();
     expect(readFileSync(file,"utf8")).toContain("SUMMARY:Example night");
     await page.goto("/rates#trip");

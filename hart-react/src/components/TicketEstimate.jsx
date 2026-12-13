@@ -1,14 +1,14 @@
 import { countAction } from "../metrics";
 import { familyComparison } from "../planning";
 import { scheduleFor, timeRange, clockTime, calendarDate } from "../bulletin.mjs";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useHill } from "./Hill";
 import { rentalStore, school } from "../site";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getRateTable, getConveyorRates } from "../rates";
 import { hillNow, MONTH_NAMES } from "../today";
 
-// Only collapse a fifth column that explicitly names an expired rate.
+// Only omit a fifth column that explicitly names an expired rate.
 // Unrecognised dates and different tables keep the full published prices.
 export function EarlyBirdRates({ headers }) {
   const [today, setToday] = useState(null);
@@ -22,10 +22,9 @@ export function EarlyBirdRates({ headers }) {
   const end = Date.UTC(Number(match[3]), month - 1, Number(match[2]));
   if (!month || end >= Date.UTC(today.year, today.month - 1, today.day)) return null;
   return (
-    <label className="expired-prices">
-      <input type="checkbox" />
-      Show early bird prices (ended {match[1]} {match[2]}, {match[3]})
-    </label>
+    <p className="expired-prices">
+      Early bird pricing ended {match[1]} {match[2]}, {match[3]}.
+    </p>
   );
 }
 
@@ -217,7 +216,7 @@ function Itinerary({ trip, update }) {
 }
 
 export default function TicketEstimate({ blocks }) {
-  const { hash } = useLocation();
+  const used = useRef(false);
   const { data, offline } = useHill();
   const [trip, update, saved] = useTrip();
   const { period, counts, quotes, packages } = trip;
@@ -253,16 +252,19 @@ export default function TicketEstimate({ blocks }) {
     subtotal,
   );
   return (
-    <details
-      onToggle={(e) => {
-        if (e.currentTarget.open) countAction("calculator");
-      }}
+    <section
       id="trip"
       className="ticket-estimate"
       tabIndex={-1}
-      open={hash === "#trip" || undefined}
+      aria-labelledby="trip-title"
+      onFocus={(event) => {
+        if (!used.current && event.target !== event.currentTarget) {
+          countAction("calculator");
+          used.current = true;
+        }
+      }}
     >
-      <summary>Calculate your trip cost</summary>
+      <h2 id="trip-title" className="hill-title">Calculate your trip cost</h2>
       <div className="trip-layout">
         <div className="ticket-controls">
           <fieldset>
@@ -407,6 +409,6 @@ export default function TicketEstimate({ blocks }) {
           <Itinerary trip={trip} update={update} />
         </div>
       </div>
-    </details>
+    </section>
   );
 }

@@ -321,13 +321,7 @@ img {
 }
 /* Archived buttons keep their own words, some on two lines. */
 :is(.page-copy, .page-custom) .btn {
-  height: auto;
-  min-height: var(--btn-h);
   margin: 12px 0;
-  padding-block: 10px;
-  white-space: normal;
-  text-align: center;
-  line-height: 1.3;
 }
 :where(.page-copy, .page-custom) :where(ul, ol) {
   padding-left: 1.4em;
@@ -690,28 +684,16 @@ img {
   display: none;
 }
 .expired-prices {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-  min-height: 44px;
   margin: -1rem 0 1rem;
+  color: var(--slate);
   font-size: 0.95rem;
-  cursor: pointer;
 }
-.expired-prices input {
-  accent-color: var(--deep);
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin: 0;
-}
-/* The label only exists when the fifth column is an expired offer. */
-.expired-prices:has(input:not(:checked)) + article .price-table:first-of-type .table-stack tr > :nth-child(5) {
+.expired-prices + article .price-table:first-of-type .table-stack tr > :nth-child(5) {
   display: none;
 }
 @media (max-width: 639px) {
   /* Four columns fit on a phone, so visitors can compare the whole group. */
-  .expired-prices:has(input:not(:checked)) + article .price-table:first-of-type {
+  .expired-prices + article .price-table:first-of-type {
     margin-top: 0;
     .table-stack {
       display: table;
@@ -751,23 +733,6 @@ img {
       content: none;
     }
   }
-}
-.ticket-estimate {
-  max-width: 980px;
-  margin-bottom: 1.5rem;
-  border-block: var(--hair);
-}
-.ticket-estimate summary {
-  padding: 0.875rem 1rem;
-  cursor: pointer;
-  font-size: 1.125rem;
-  font-weight: 650;
-  color: var(--night);
-  background: var(--frost);
-}
-.ticket-estimate summary:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .ticket-controls {
   max-width: 38rem;
@@ -813,20 +778,6 @@ img {
 .ticket-row span {
   text-align: center;
 }
-.ticket-row button {
-  height: 44px;
-  font-size: 1.5rem;
-  border: 1px solid var(--deep);
-  color: var(--deep);
-}
-.ticket-row button:disabled {
-  color: var(--muted);
-  border-color: var(--line);
-  cursor: default;
-}
-.ticket-row button:enabled:hover {
-  background: var(--frost);
-}
 .ticket-total {
   display: flex;
   justify-content: space-between;
@@ -837,11 +788,6 @@ img {
 .ticket-total output {
   font-size: 1.25rem;
   font-weight: 700;
-}
-.ticket-total button {
-  min-height: 44px;
-  color: var(--deep);
-  text-decoration: underline;
 }
 .ticket-controls p {
   font-size: 0.95rem;
@@ -1222,29 +1168,6 @@ img {
   gap: 8px;
   margin: 18px 0;
 }
-.filters button {
-  min-height: 44px;
-  padding: 7px 16px;
-  border: 1px solid var(--control-edge);
-  font-weight: 500;
-  font-size: 0.92rem;
-  transition:
-    background-color var(--m-out) var(--ease),
-    transform var(--m-out) var(--ease);
-}
-.filters button:hover {
-  background: var(--frost);
-  transition-duration: var(--m-in);
-}
-.filters button:active {
-  transform: translateY(1px) scale(0.985);
-  transition-duration: var(--m-press);
-}
-.filters button[aria-pressed="true"] {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: var(--snow);
-}
 .count {
   font-size: 0.9rem;
   color: var(--slate);
@@ -1378,16 +1301,8 @@ img {
   }
   .directory-tools .filters {
     flex-direction: column;
-    gap: 0;
+    gap: 0.4rem;
     margin: 24px 0 14px;
-    border-top: var(--rule);
-  }
-  .directory-tools .filters button {
-    min-height: 48px;
-    padding: 10px 12px;
-    border: 0;
-    border-bottom: var(--hair);
-    text-align: left;
   }
   .directory-results > section:first-child {
     margin-top: 0;
@@ -1598,23 +1513,15 @@ img {
 .pass-shop, .pickup { max-width: 44rem; scroll-margin-top: calc(var(--nav) + 1rem); }
 .pass-shop h2, .pickup h2, .hill-title { font-size: clamp(1.75rem,3vw,2.35rem); line-height: 1.1; }
 .pass-shop p, .pickup p { margin: .7rem 0 1rem; line-height: 1.55; }
-.pass-shop details, .pass-notice { padding: 1rem; background: var(--frost); }
-.pass-shop summary { cursor: pointer; font-weight: 650; }
+.pass-notice { padding: 1rem; background: var(--frost); }
+.pass-policies { margin-top: 1.5rem; padding-top: 1.25rem; border-top: var(--hair); }
 .pass-shop label { display: flex; align-items: center; gap: .7rem; margin-top: .7rem; }
 .pass-notice input { width: 1.3rem; height: 1.3rem; }
 .pass-shop ul { list-style: none; margin: 1.35rem 0; padding: 0; border-top: var(--rule); }
 .pass-shop li { display: grid; grid-template-columns: 1fr auto auto; gap: clamp(.6rem,3vw,1.75rem); align-items: center; border-bottom: var(--hair); padding-block: .75rem; }
 .pass-shop strong { font-size: clamp(1.06rem,2vw,1.35rem); }
 .pass-shop small { display: block; font-size: .9rem; color: var(--slate); }
-.pass-shop .btn { min-height: 44px; padding: .65rem .95rem; }
-.pass-shop button:disabled { background: var(--line); color: var(--night); cursor: default; }
 .pickup h2:not(:first-child) { margin-top: 2rem; }
-:root a.btn--primary {
-  color: var(--night); background-color: var(--hart-blue); font-weight: 700; border: 1px solid var(--hart-blue);
-}
-html:root a.btn--primary:hover { background-color: var(--sky); }
-:root a.btn--primary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-
 .ticket-estimate { scroll-margin-top: calc(var(--nav) + 1rem); }
 .ticket-controls h3 { margin: 1.4rem 0 .35rem; font-size: 1.4rem; }
 .ticket-controls p { margin-bottom: .8rem; }
@@ -1623,13 +1530,15 @@ html:root a.btn--primary:hover { background-color: var(--sky); }
   width: 8rem; height: 44px; background: white; border: 1px solid var(--slate); padding: .5rem;
 }
 .ticket-controls .ticket-total { background: var(--frost); padding-inline: .6rem; gap: .4rem; }
-.conditions, .past-season, .interior .hill-calendar { max-width: 55rem; }
+.conditions, .interior .hill-calendar { max-width: 55rem; }
 .conditions p, .conditions > a { margin: .55rem 0; line-height: 1.5; }
 .conditions .report-line { font-size: 1.25rem; font-weight: 700; }
 .report-date { color: var(--slate); }
 .measurements { display: flex; gap: 1rem 2.5rem; flex-wrap: wrap; margin: 1.25rem 0; }
 .measurements dd { font-size: 1.5rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
 .conditions h2:not(:first-child) { margin: 2rem 0 1rem; }
+.conditions .opening-row { font-variant-numeric: tabular-nums; }
+.conditions .schedule-note { padding-top: 1rem; max-width: 65ch; border-top: var(--hair); }
 .opening-row, .calendar-day {
   display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
   gap: .5rem 1.25rem; padding: 1rem 0; border-top: var(--hair);
@@ -1639,8 +1548,6 @@ html:root a.btn--primary:hover { background-color: var(--sky); }
 .calendar-day strong { font-size: 1.2rem; }
 .hill-calendar select, .hill-calendar label { font: inherit; padding: .5rem; }
 .hill-calendar h2 { margin-bottom: 1.1rem; }
-.past-season { margin-top: 2rem; border-top: var(--rule); }
-.past-season summary { font-size: 1.1rem; font-weight: 650; padding-block: 1rem; cursor: pointer; }
 
 /* First visit */
 .guide { padding-bottom: 4rem; }

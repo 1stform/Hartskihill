@@ -1,0 +1,96 @@
+{
+  "partners": [
+    {
+      "name": "Prince George Community Foundation",
+      "src": "/media/img-ed855942d097fca8ca55baa1bc10c734.png",
+      "darkBackground": true
+    },
+    {
+      "name": "City of Prince George",
+      "src": "/media/cpg-signature-c-rgb300p.jpg"
+    }
+  ],
+  "tiers": [
+    {
+      "name": "Double Black",
+      "marker": "double-diamond",
+      "logos": [
+        {
+          "name": "RE/MAX Core Realty",
+          "src": "/media/remax-corerealty-stacked-balloon.png"
+        },
+        {
+          "name": "Lakewood Electric",
+          "src": "/media/lakewood-electric-500x160_orig.png"
+        },
+        {
+          "name": "Jepson Petroleum",
+          "src": "/media/jp24-rgb-h-p-associate-4_orig.png"
+        },
+        {
+          "name": "Precision Machinery",
+          "src": "/media/white-base-2025.png",
+          "darkBackground": true
+        }
+      ]
+    },
+    {
+      "name": "Black Diamond",
+      "marker": "diamond",
+      "logos": [
+        {
+          "name": "Home Hardware",
+          "src": "/media/hart.png"
+        },
+        {
+          "name": "Hart Drugs",
+          "src": "/media/ida.jpg"
+        },
+        {
+          "name": "Wood Wheaton",
+          "src": "/media/wood-wheaton-og.jpeg"
+        },
+        {
+          "name": "W.G. Davis & Sons",
+          "src": "/media/wg-davis-old-school-skull-logo-1.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blue Square",
+      "marker": "square",
+      "logos": [
+        {
+          "name": "Save-On-Foods",
+          "src": "/media/community/save-on-foods.png"
+        },
+        {
+          "name": "Everguard",
+          "src": "/media/community/everguard.jpg"
+        },
+        {
+          "name": "Scouten Engineering",
+          "src": "/media/community/scouten-engineering.jpg"
+        },
+        {
+          "name": "Erickson Roofing",
+          "src": "/media/community/erickson-roofing.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Green Circle",
+      "marker": "circle",
+      "logos": [
+        {
+          "name": "Canadian Western Bank",
+          "src": "/media/cwb-logo-new.jpg"
+        },
+        {
+          "name": "Wolftek Industries",
+          "src": "/media/community/wolftek.png"
+        }
+      ]
+    }
+  ]
+}

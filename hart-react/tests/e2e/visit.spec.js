@@ -52,11 +52,8 @@ test("compare day tickets, switch duration and jump to the pass terms", async ({
   const table = page.locator(".price-table table").first();
   const offer = table.locator("thead th").last();
   await expect(offer).toBeHidden();
-  await page.getByLabel(/Show early bird/).check();
-  await expect(offer).toHaveText(/Early Bird/);
-  await expect(table.locator("tbody tr").first().locator("td").last()).toBeVisible();
-  await page.getByLabel(/Show early bird/).uncheck();
-  await page.locator(".ticket-estimate summary").click();
+  await expect(page.locator(".expired-prices")).toContainText("August 31, 2026");
+  await expect(page.locator(".ticket-estimate #trip-title")).toBeVisible();
   await page.getByRole("button", { name: "Add one Adult ticket" }).click();
   await page.getByRole("button", { name: "Add one Child ticket" }).click();
   await expect(page.locator("output")).toHaveText("Estimated total $67");

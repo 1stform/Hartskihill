@@ -182,7 +182,6 @@ test.describe("type (AC-003d–f, D-060)", () => {
       list.every(([f, w, style, n]) => f.startsWith("Figtree") && w === weight && style === "normal" && (!numbers || n === numbers));
     for (const [path, pattern, min, rows] of [
       ["/rates", /^\$\d[\d,.]*$/, 30, 9],
-      ["/hours", /^\d{1,2}:\d{2}\s?(am|pm)$/i, 20, 8],
     ]) {
       await open(page, path);
       const cells = await page.$$eval("main table td, main table th", (els) =>
@@ -202,6 +201,11 @@ test.describe("type (AC-003d–f, D-060)", () => {
       expect(all(await styles("main tbody .figure"), "500", "tabular-nums"), path).toBe(true);
       expect(all(await styles("main tbody .name-cell"), "500"), path).toBe(true);
     }
+    await page.clock.setFixedTime(new Date("2026-12-13T19:00:00Z"));
+    await open(page, "/hours");
+    const hours = await styles(".conditions .opening-row strong");
+    expect(hours.length).toBeGreaterThanOrEqual(7);
+    expect(hours.every(([face,,,numbers]) => face.startsWith("Figtree") && numbers === "tabular-nums")).toBe(true);
   });
 
   test("the display and reading families load on inner pages and Archivo on the home page", async ({ page }) => {
@@ -218,7 +222,7 @@ test.describe("type (AC-003d–f, D-060)", () => {
 
 test.describe("the hill on the first screen (AC-004b, D-063)", () => {
   for (const width of [320, 375, 640, 768, 1024, 1440]) {
-    test(`the hill photo fills the width and the sloped headline stays readable at ${width}px`, async ({ page }) => {
+    test(`the hill photo leaves room for the sloped headline at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
       await installHelpers(page);
       const photo = page.locator(".hh-cover-photo");
@@ -229,8 +233,14 @@ test.describe("the hill on the first screen (AC-004b, D-063)", () => {
         const m = new DOMMatrix(getComputedStyle(el).transform);
         return Math.atan2(m.b, m.a) * 180 / Math.PI;
       });
-      expect(box.x).toBeCloseTo(0);
-      expect(box.width).toBeCloseTo(width);
+      expect(Math.abs(box.x + box.width - width)).toBeLessThan(1);
+      if (width <= 760) {
+        expect(box.x).toBeCloseTo(0);
+      } else {
+        const words = await title.locator("span").boundingBox();
+        expect(box.width).toBeGreaterThan(width / 2);
+        expect(words.x + words.width).toBeLessThan(box.x);
+      }
       expect(box.y).toBeCloseTo(await page.locator(".hh-today").evaluate((el) => el.getBoundingClientRect().bottom));
       await expect(photo).toHaveCSS("object-fit", "cover");
       expect(tilt).toBeCloseTo(5, 1);
@@ -251,10 +261,10 @@ test.describe("the hill on the first screen (AC-004b, D-063)", () => {
       expect(ok).toEqual([true, true]);
     });
   }
-  test("the club's own photograph is the page's one image", async ({ page }) => {
+  test("the original hill photograph remains the only hero image", async ({ page }) => {
     await open(page, "/");
     await page.locator(".hh-cover-photo").evaluate((img) => img.decode());
-    const srcs = await page.$$eval("main img", (imgs) => imgs.map((img) => new URL(img.currentSrc).pathname));
+    const srcs = await page.$$eval(".hh-hero img", (imgs) => imgs.map((img) => new URL(img.currentSrc).pathname));
     expect(srcs).toHaveLength(1);
     expect(srcs[0]).toMatch(/^\/media\/hart-winter(-750\.jpg|\.webp)$/);
   });
@@ -312,14 +322,14 @@ test.describe("one pattern, used sparingly (D-054, D-060)", () => {
       await installHelpers(page);
       await page.evaluate(() => document.fonts.ready);
       const surfaces = await page.evaluate(() =>
-        [".hh-snowfield", ".hh-club", ".home-events", ".site-footer"].map(
+        [".hh-snowfield", ".family", ".hh-club", ".home-events", ".supporters", ".site-footer"].map(
           selector => window.__hart.ground(document.querySelector(selector)),
         ),
       );
-      expect(surfaces).toEqual(Array(4).fill(KIT.snow));
-      const photo = await page.locator(".hh-cover").boundingBox();
+      expect(surfaces).toEqual(Array(6).fill(KIT.snow));
+      const photo = await page.locator(".hh-cover-photo").boundingBox();
       expect(photo.height).toBeLessThanOrEqual(Math.min(576, height * 0.54) + 1);
-      await expect(page.locator(".home-links a").first()).toBeInViewport();
+      await expect(page.locator(".hh-actions .hh-btn-primary")).toBeInViewport();
     }
   });
   for (const path of ["/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
@@ -414,7 +424,6 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
   });
   test("the main action uses Hart blue on both mobile and desktop", async ({ page }) => {
     await open(page, "/hours", 375);
-    await page.locator(".past-season summary").click();
     await page.evaluate(() => scrollTo(0, 600));
     await expect(page.locator(".actionbar .btn")).toBeVisible();
     const buttons = await page.$$eval("a.btn--primary", (els) =>

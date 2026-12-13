@@ -1,14 +1,76 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";
 
-// The supporters strip (SPEC-016) has left the home page: the kit's place plan
-// gives every section one idea, and the home page closes on tickets, lessons
-// and the season passes (D-060). The sponsors keep their own pages, reached
-// from All pages, and nothing on the home page moves on its own.
-test.describe("supporters (SPEC-016, D-060)", () => {
-  test("the home page has no logo strip and nothing that loops", async ({ page }) => {
+test("visitor pages show their content directly and share one button style", async ({ page }) => {
+  for (const route of ["/", "/plan", "/rates", "/2627-rates", "/about", "/all-pages", "/rentals", "/snow-school", "/contact", "/hours", "/events", "/credits"]) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("details, summary, main [aria-expanded]"), route).toHaveCount(0);
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const failures = await page.locator("button, .btn, .hh-btn, .hh-nav-pass, .tool-button").evaluateAll(nodes =>
+        nodes.filter(el => !el.closest(".family-photos, .hill-map") && el.getClientRects().length)
+          .filter(el => {
+            const s = getComputedStyle(el);
+            return !s.fontFamily.startsWith("Archivo") || s.fontWeight !== "700" || s.fontSize !== "17px" ||
+              s.borderRadius !== "3px" || el.offsetHeight < 48 || el.scrollWidth > el.clientWidth + 1;
+          }).map(el => el.outerHTML.slice(0, 150))
+      );
+      expect(failures, route + " at " + width).toEqual([]);
+    }
+  }
+});
+
+test.describe("the Hart community", () => {
+  for (const width of [390, 1440]) {
+    test("opens each family photo and returns focus at " + width, async ({ page }) => {
+      await open(page, "/", width);
+      const buttons = page.locator(".family-photos button");
+      const dialog = page.getByRole("dialog", { name: "Hart family photos" });
+      for (let i = 0; i < 5; i++) {
+        const button = buttons.nth(i);
+        await button.click();
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator("img")).toHaveAttribute("alt", await button.locator("img").getAttribute("alt"));
+        await page.keyboard.press("ArrowLeft");
+        await expect(dialog).toContainText(((i + 4) % 5 + 1) + " / 5");
+        await dialog.getByRole("button", { name: "Next" }).click();
+        await expect(dialog).toContainText((i + 1) + " / 5");
+        if (i === 0) await page.keyboard.press("Escape");
+        else await dialog.getByRole("button", { name: "Close" }).click();
+        await expect(dialog).toHaveCount(0);
+        await expect(button).toBeFocused();
+      }
+    });
+  }
+  test("shows both map links and links to volunteering", async ({ page }) => {
+    await open(page, "/", 390);
+    const maps = page.locator(".visit-address");
+    await expect(maps.getByRole("link", { name: "Google Maps" })).toBeVisible();
+    await expect(maps.getByRole("link", { name: "Apple Maps" })).toBeVisible();
+    await page.locator(".family a[href='/about#volunteer']").click();
+    await expect(page.locator("#volunteer")).toBeInViewport();
+  });
+  test("credits partners and sponsors by tier with no auto-scrolling", async ({ page }) => {
     await open(page, "/", 1440);
-    await expect(page.locator(".supporter-rail, #supporters")).toHaveCount(0);
+    await expect(page.locator(".partners img")).toHaveCount(2);
+    expect(await page.locator(".sponsor-row").evaluateAll(rows =>
+      rows.map(row => row.querySelectorAll("img[alt]").length)
+    )).toEqual([4, 4, 4, 2]);
+    const markers = page.locator(".sponsor-row .trail-marker[aria-hidden='true']");
+    await expect(markers).toHaveCount(4);
+    const shapes = await markers.evaluateAll(nodes => nodes.map(node => {
+      const symbol = getComputedStyle(node, "::before");
+      return [node.parentNode.textContent.trim(), symbol.backgroundColor,
+        symbol.transform !== "none", getComputedStyle(node, "::after").content !== "none",
+        symbol.borderRadius === "50%"];
+    }));
+    expect(shapes).toEqual([
+      ["Double Black sponsors", "rgb(0, 0, 0)", true, true, false],
+      ["Black Diamond sponsors", "rgb(0, 0, 0)", true, false, false],
+      ["Blue Square sponsors", "rgb(0, 117, 190)", false, false, false],
+      ["Green Circle sponsors", "rgb(20, 131, 69)", false, false, true],
+    ]);
     const loops = await page.evaluate(() =>
       document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity).length,
     );

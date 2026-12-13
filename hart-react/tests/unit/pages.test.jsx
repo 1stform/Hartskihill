@@ -61,7 +61,11 @@ describe("every archived page (AC-007a, AC-011b, AC-011c, AC-004d)", () => {
     const source = sourceOf(key);
     const posts = source.filter((n) => n?.tag === "article" && n.kind === "post");
     const drawn = posts.length > 1 ? source.filter((n) => !posts.includes(n)) : source;
-    if (key === "2627-rates") {
+    expect(container.querySelector("details, summary, main [aria-expanded]")).toBeNull();
+    if (key === "hours") {
+      expect(container.querySelector(".conditions")).toBeTruthy();
+      expect(container.querySelector(".schedule-table, .logo-strip")).toBeNull();
+    } else if (key === "2627-rates") {
       expect(rendered).toHaveLength(0);
       expect(container.querySelectorAll(".pass-shop li")).toHaveLength(5);
     } else if (key === "pre-book-equipment") {

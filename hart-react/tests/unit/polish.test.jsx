@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { render, waitFor, within } from "./render";
 import App from "../../src/App";
 import { Header, Footer } from "../../src/components/Shell";
-import { ContentPage } from "../../src/components/ContentPage";
+import { ArchivePage, ContentPage } from "../../src/components/ContentPage";
 import { club } from "../../src/components/Club";
 import { pageByKey } from "../../src/site";
 import sponsors from "../../src/content/sponsors.json";
@@ -98,10 +98,12 @@ describe("About the club lead", () => {
         "href",
       ),
     ).toBe("/contact");
-    // The archived content keeps its own article, untouched by the lead.
-    expect(container.querySelector(".page-custom").contains(lead)).toBe(false);
-    expect(lead.compareDocumentPosition(container.querySelector(".page-custom")))
-      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    const payment = container.querySelector(".club-visit");
+    expect(payment.textContent).toContain("cash, cheque, credit or debit");
+    expect(payment.querySelectorAll(".map-links a")).toHaveLength(2);
+    expect(lead.compareDocumentPosition(payment)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(container.querySelector("details, summary")).toBeNull();
+    expect(container.textContent).not.toContain("About Us");
   });
   it("repeats nothing from the home page (D-053)", async () => {
     const home = render(<App />, { route: "/" });
@@ -127,7 +129,7 @@ describe("white logos in page content", () => {
   it("puts the logos flagged in sponsors.json on a night ground", async () => {
     const light = sponsors.filter((s) => s.darkBackground).map((s) => s.src);
     expect(light.length).toBeGreaterThan(0);
-    const { container } = render(<ContentPage page={pageByKey.hours} />);
+    const { container } = render(<ArchivePage page={pageByKey.hours} />);
     await loaded(container);
     const imgs = [...container.querySelectorAll(".logo-strip img")];
     expect(imgs.some((img) => light.includes(img.getAttribute("src")))).toBe(
