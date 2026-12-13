@@ -71,7 +71,9 @@ export default function App() {
       return;
     }
     if (!hash) window.scrollTo(0, 0);
-    main.current?.focus({ preventScroll: true });
+    if (!hash || !main.current?.contains(document.activeElement)) {
+      main.current?.focus({ preventScroll: true });
+    }
   }, [pathname]);
   // Old addresses ("/rates.html", "/news/x/index.html", trailing slashes)
   // redirect to the clean path, so existing links and bookmarks still work.

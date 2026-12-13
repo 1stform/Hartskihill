@@ -85,11 +85,25 @@ describe("icons are reserved for controls", () => {
     expect(icon).toContain('aria-hidden="true"');
     expect(icon).toContain('focusable="false"');
     const text = sourceText().toLowerCase();
-    for (const sign of [".svg", "lucide", "pattern-"])
+    expect(sources().filter(f => read(f).includes(".svg"))).toEqual(["src/supporters.json"]);
+    for (const sign of ["lucide", "pattern-"])
       expect(text, sign).not.toContain(sign);
     const pkg = JSON.parse(read("package.json"));
     const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
     expect(deps.filter((d) => /icon|lucide|heroicons|feather/.test(d))).toEqual([]);
+  });
+  it("ships a self-contained vector for each current partner and sponsor", () => {
+    const { partners, tiers } = JSON.parse(read("src/supporters.json"));
+    const all = [...partners, ...tiers.flatMap(tier => tier.logos)];
+    expect(new Set(all.map(mark => mark.src)).size).toBe(16);
+    for (const { name, src } of all) {
+      expect(src).toMatch(/^\/media\/supporters\/[a-z0-9-]+\.svg$/);
+      const svg = read("public" + src);
+      expect(svg).toContain("<title>" + name.replaceAll("&", "&amp;") + "</title>");
+      expect(svg).toMatch(/<svg [^>]*viewBox=/);
+      expect(svg).toContain("<path");
+      expect(svg).not.toMatch(/<(?:image|script|text|foreignObject)\b|data:|href="(?!#)|url\((?!#)/i);
+    }
   });
   it("keeps the page surfaces and footer free of gradients", () => {
     const { rest } = splitRoot();

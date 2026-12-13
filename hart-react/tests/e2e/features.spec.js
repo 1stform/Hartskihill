@@ -74,6 +74,29 @@ test.describe("the Hart community", () => {
     await page.locator(".family a[href='/about#volunteer']").click();
     await expect(page.locator("#volunteer")).toBeInViewport();
   });
+  test("current sponsors are reachable from the club and all 16 logos load on phones without background panels", async ({ page }) => {
+    await open(page, "/about", 375);
+    await page.getByRole("link", { name: "Current sponsors", exact: true }).click();
+    await expect(page.locator("#supporters-title")).toBeInViewport();
+    await expect(page.locator("#supporters")).toBeFocused();
+    const result = await page.locator("#supporters img").evaluateAll(async images => {
+      await Promise.all(images.map(img => {
+        img.loading = "eager";
+        return img.decode();
+      }));
+      return images.filter(img => img.alt && img.naturalWidth > 0 &&
+        new URL(img.currentSrc).pathname.endsWith(".svg") &&
+        [img, img.parentElement].every(el => {
+          const style = getComputedStyle(el);
+          return style.backgroundColor === "rgba(0, 0, 0, 0)" && style.backgroundImage === "none";
+        })).map(img => img.alt);
+    });
+    expect(new Set(result).size).toBe(16);
+    const top = await page.locator(".partners").boundingBox();
+    const bar = await page.locator(".hh-top").boundingBox();
+    expect(top.y).toBeGreaterThanOrEqual(bar.height);
+  });
+
   test("credits partners and sponsors by tier with no auto-scrolling", async ({ page }) => {
     await open(page, "/", 1440);
     await expect(page.locator(".partners img")).toHaveCount(2);

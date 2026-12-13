@@ -125,6 +125,7 @@ export function ClubStory() {
           <a href={"mailto:" + email + "?subject=Community%20partnership"}>
             Discuss a partnership
           </a>{" "}
+          · <Link to="/#supporters">Current sponsors</Link>{" "}
           · <Link to="/all-pages?group=Sponsors">Sponsor archive</Link>
         </section>
       </div>

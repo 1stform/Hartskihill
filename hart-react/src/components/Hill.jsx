@@ -119,6 +119,7 @@ export function HillProvider({ children }) {
     : upcoming(data.events, day).filter((e) => e.date !== day || !e.end || e.end > time);
   const value = {
     data: offline ? empty : data,
+    ready: data !== empty || offline,
     day,
     offline,
     report,

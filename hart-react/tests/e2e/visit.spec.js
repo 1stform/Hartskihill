@@ -68,6 +68,20 @@ test("compare day tickets, switch duration and jump to the pass terms", async ({
 });
 
 
+test("pass policies, rental pickup and school booking instructions are visible", async ({ page }) => {
+  await open(page, "/2627-rates", 375);
+  const policy = page.locator(".pass-policies");
+  await expect(policy).toContainText("discounts end on the posted dates");
+  await expect(policy).toContainText("photo of each rider");
+  await expect(policy).toContainText("Reprints cost $5");
+  await page.goto("/pre-book-equipment");
+  await expect(page.locator(".pickup")).toContainText("Day tickets aren’t available online");
+  await expect(page.locator(".pickup")).toContainText("certified technician");
+  await page.goto("/snow-school");
+  await expect(page.getByRole("link", {name: "Open the school booking form"}))
+    .toHaveAttribute("href", "https://www.hartskihill.com/snow-school.html#form-582531768784212687");
+});
+
 test("booking shortcuts keep sizing instructions and the pass waiver accessible", async ({ page }) => {
   await open(page, "/", 375);
   await page.getByRole("link", { name: "Buy a season pass", exact: true }).click();

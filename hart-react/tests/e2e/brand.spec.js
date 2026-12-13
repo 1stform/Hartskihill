@@ -278,7 +278,9 @@ test.describe("control icons and photographic artwork", () => {
         const all = [...document.querySelectorAll("main *, .hh *")];
         return {
           svg: all.filter((el) => el instanceof SVGElement && !el.closest(":is(button, a) > svg.control-icon[aria-hidden='true'][focusable='false']")).length,
-          svgImages: [...document.images].map((img) => img.currentSrc).filter((src) => /\.svg(\?|$)/.test(src)),
+          svgImages: [...document.images].filter(img =>
+            /\.svg(\?|$)/.test(img.currentSrc || img.src) && !img.closest(".club-logos")
+          ).map(img => img.src),
           masks: all.filter((el) => getComputedStyle(el).maskImage !== "none").length,
           pictures: all.filter((el) => /url\(/.test(getComputedStyle(el).backgroundImage)).length,
         };

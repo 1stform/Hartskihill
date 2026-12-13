@@ -58,7 +58,9 @@ export function PassShop({ blocks, table = getRateTable() }) {
         <p><a href={import.meta.env.VITE_WAIVER_URL}>Open the club’s digital waiver</a>. Check signature requirements with staff at pickup.</p>}
       <section className="pass-policies">
         <h3>Pass pickup and policies</h3>
-        <p>Passes are non-refundable and non-transferable. The club will request photos and family details. An adult must sign the waiver at pickup. Reprints cost $5.</p>
+        <p>Check each rider’s details before paying. Prices rise as the season approaches, and discounts end on the posted dates. Passes are non-refundable and non-transferable.</p>
+        <p>Send a photo of each rider so the club can make their pass. For family passes, the club will contact you for the other riders’ details.</p>
+        <p>An adult must sign the waiver at pickup. Reprints cost $5 per pass.</p>
       </section>
     </section>
   );
@@ -68,11 +70,11 @@ export function Pickup() {
   return (
     <article className="pickup">
       <h2>Before you book</h2>
-      <p>Have each rider’s height, weight, age and ability ready. Use the <Link to="/rentals#sizing-guide">sizing guide</Link> to choose equipment. Staff can switch sizes at pickup.</p>
+      <p>Have each rider’s name, age, height, weight and ability level ready. Use the <Link to="/rentals#sizing-guide">sizing guide</Link> to choose equipment. A certified technician can swap sizes when you try on your gear.</p>
       <p>Prepaid rentals require at least 48 hours’ notice for refunds or cancellations. Email <a href="mailto:hartskirental@gmail.com">hartskirental@gmail.com</a>.</p>
       <h2>At the hill</h2>
       <p>Look for the Pre-Booking Pickup/Lessons line beside the magic carpet. You can also collect equipment at the outside windows.</p>
-      <p>Buy <Link to="/rates">lift tickets</Link> at the rental shop or upstairs at the concession. They’re separate from rentals.</p>
+      <p>Buy <Link to="/rates">day tickets</Link> in person at the rental shop or the upstairs concession. Day tickets aren’t available online.</p>
       <div className="equipment-pics">
         <figure><img src={asset("/media/adultskibundle-1_1.jpg")} loading="lazy" alt="Skis, boots, poles and a helmet" /><figcaption>Ski equipment</figcaption></figure>
         <figure><img src={asset("/media/adultboardbundle_1.png")} loading="lazy" alt="Snowboard equipment" /><figcaption>Snowboard equipment</figcaption></figure>

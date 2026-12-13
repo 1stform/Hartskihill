@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { address, asset, directions, mainAction, school as snowSchool } from "../site";
 import { Calendar, StatusStrip, useHill } from "./Hill";
 import { MapLinks } from "./VisitTools";
+import { usePageAnchor } from "./usePageAnchor";
 import { Community, Supporters } from "./Community";
 import { getRateTable, withPrices } from "../rates";
 
@@ -87,7 +88,9 @@ function Visit() {
 }
 
 export default function Home() {
-  const { data } = useHill();
+  const { data, ready } = useHill();
+  // The calendar above the sponsor section changes height on the first refresh.
+  usePageAnchor(ready);
   const adult = getRateTable(withPrices(undefined, data.prices)).rows.find(
     (row) => row.label === "Adult",
   );

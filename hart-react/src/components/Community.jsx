@@ -112,10 +112,9 @@ export function Community() {
 function Logos({ entries }) {
   return (
     <ul className="club-logos">
-      {entries.map(({ name, src, darkBackground }) => (
+      {entries.map(({ name, src }) => (
         <li key={name}>
-          <img src={asset(src)} alt={name} loading="lazy" decoding="async"
-            className={darkBackground ? "reverse-art" : undefined} />
+          <img src={asset(src)} alt={name} loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>
@@ -124,7 +123,7 @@ function Logos({ entries }) {
 
 export function Supporters() {
   return (
-    <section className="hh-wrap supporters home-section" aria-labelledby="supporters-title">
+    <section className="hh-wrap supporters home-section" id="supporters" tabIndex={-1} aria-labelledby="supporters-title">
       <div className="partners">
         <div>
           <p className="eyebrow">Community partners &amp; sponsors</p>

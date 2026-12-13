@@ -19,6 +19,12 @@ describe("Visitor searches", () => {
   });
 });
 describe("Hill reports", () => {
+  it("shows the Christmas closure in the 2026/27 calendar and lift schedule", () => {
+    const { hours, events } = initial();
+    const day = "2026-12-25";
+    expect(scheduleFor(hours, day).closed).toBe(true);
+    expect(upcoming(events, day)[0]).toMatchObject({ date: day, title: "Closed for Christmas" });
+  });
   it("expires at local midnight even when the visitor is elsewhere", () => {
     const data = {...initial(), reported:"2026-07-12T06:50:00Z"};
     expect(todayReport(data,new Date("2026-07-12T06:59:59Z"))).toBeTruthy();

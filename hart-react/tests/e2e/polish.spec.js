@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { KIT, open, WIDTHS } from "./helpers";
+import { open, WIDTHS } from "./helpers";
 
 // Site-wide polish pass (D-052).
 const CUSTOM = ["/rates", "/hours", "/rentals", "/snow-school", "/events", "/contact", "/about", "/memorial-park"];
@@ -171,11 +171,30 @@ test.describe("page details", () => {
     await expect(page.locator(".conditions")).toContainText("Closed");
     await expect(page.locator("main")).not.toContainText("2025/26");
   });
-  test("light partner artwork has a solid background", async ({ page }) => {
-    await open(page, "/");
-    const logo = page.locator(".partners img.reverse-art");
-    await expect(logo).toBeVisible();
-    await expect(logo).toHaveCSS("background-color", KIT.deep);
+  test("the sponsor link settles below the header with transparent artwork", async ({ page }) => {
+    await open(page, "/#supporters");
+    const header = await page.locator(".hh-top").boundingBox();
+    const partners = await page.locator(".partners").boundingBox();
+    expect(partners.y - header.height).toBeGreaterThanOrEqual(0);
+    expect(partners.y - header.height).toBeLessThan(80);
+    const opaque = await page.locator("#supporters img").evaluateAll(async images => {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const failures = [];
+      for (const image of images) {
+        image.loading = "eager";
+        await image.decode();
+        const w = canvas.width = image.naturalWidth;
+        const h = canvas.height = image.naturalHeight;
+        ctx.drawImage(image, 0, 0, w, h);
+        const pixels = ctx.getImageData(0, 0, w, h).data;
+        if ([0, w - 1, w * (h - 1), w * h - 1].some(i => pixels[i * 4 + 3] > 0)) {
+          failures.push(image.alt);
+        }
+      }
+      return failures;
+    });
+    expect(opaque).toEqual([]);
   });
   test("contact shows the details beside the board at 1440px, stacked at 375px", async ({ page }) => {
     const tops = () =>

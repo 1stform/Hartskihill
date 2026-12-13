@@ -518,18 +518,21 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   min-width: 0;
   min-height: 4rem;
 }
+/* Give each vector an allocated area before the lazy image loads. */
 .club-logos img {
   display: block;
-  width: auto;
-  max-width: min(100%, 11rem);
-  max-height: 4.25rem;
+  width: 100%;
+  height: 5rem;
+  max-width: 11rem;
   object-fit: contain;
 }
-.partners .club-logos { grid-template-columns: 2fr 1fr; }
-.club-logos .reverse-art { max-width: 100%; padding: 0.8rem; background: var(--deep); }
-.sponsor-row .reverse-art { background: var(--night); max-width: min(100%, 11rem); padding: 0.6rem; }
-.partners .club-logos img { max-height: 5.75rem; }
+.partners .club-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.partners .club-logos img { height: 6.75rem; }
 .sponsor-links { border-top: var(--hair); padding-top: 0.75rem; }
+@media (min-width: 761px) and (max-width: 960px) {
+  .sponsor-row { grid-template-columns: 1fr; gap: 0.75rem; }
+  .sponsor-row .club-logos { column-gap: 1.25rem; }
+}
 @media (max-width: 760px) {
   .family-intro, .partners, .sponsor-row { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .family-photos { margin-block: 1.25rem 0.75rem; }
@@ -538,9 +541,8 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   .family-links a { font-size: clamp(0.88rem, 3.9vw, 1.05rem); }
   .visit-address { margin-top: 1.5rem; gap: 1rem; }
   .club-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
-  .club-logos img { max-height: 3.5rem; }
-  .partners .club-logos { gap: 1rem; }
-  .partners .club-logos img { max-height: 4.5rem; }
+  .club-logos img { max-height: 4.5rem; }
+  .partners .club-logos img { max-height: 5.875rem; }
   .sponsor-row { padding: 1rem 0; gap: 0.75rem; }
   .sponsor-links { justify-content: space-between; gap: 0.5rem; }
 }

@@ -1,5 +1,6 @@
 import Icon from "./Icon";
 import { countAction } from "../metrics";
+import { usePageAnchor } from "./usePageAnchor";
 import { useSearch } from "./useSearch";
 import {
   createContext,
@@ -443,16 +444,6 @@ const visitorPages = {
   "snow-school": Lessons,
 };
 
-function usePageAnchor(ready) {
-  const { hash } = useLocation();
-  useEffect(() => {
-    if (!ready || !hash) return;
-    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    target?.scrollIntoView();
-    target?.focus({ preventScroll: true });
-  }, [ready, hash]);
-}
-
 function VisitorPage({ page, View }) {
   usePageAnchor(true);
   return (
@@ -536,7 +527,7 @@ export function ArchivePage({ page, load = loadPage }) {
           </p>
         )}
         {page.key.startsWith("news") && <p className="archive-note">News archive · 2017–18. <Link to="/events">See upcoming events</Link>.</p>}
-        {page.group === "Sponsors" && <p className="archive-note">Sponsor archive · Past seasons. <Link to="/about">Partner with the club</Link>.</p>}
+        {page.group === "Sponsors" && <p className="archive-note">Past season · <Link to="/#supporters">Current sponsors</Link> · <Link to="/about#sponsor">Partner with the club</Link></p>}
         {model && page.key === "rentals" && <Rentals />}
         {model && page.key === "rates" && (
           <>
@@ -652,6 +643,9 @@ export function Directory() {
           </p>
         </div>
         <div className="directory-results">
+          {group === "Sponsors" && !query && (
+            <p><Link to="/#supporters">See the current sponsors and community partners</Link></p>
+          )}
           {groups.map((groupName) => {
             const rows = hits
               .filter((p) => groupOf(p) === groupName);

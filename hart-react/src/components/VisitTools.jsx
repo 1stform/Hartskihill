@@ -114,7 +114,7 @@ export function Rentals() {
         <h2 className="hill-title">Reserve in three steps</h2>
         <ol className="steps">
           <li>
-            <strong>Measure each rider.</strong> Have their age, weight, height and ability
+            <strong>Measure each rider.</strong> Have their name, age, weight, height and ability
             ready. A parent or guardian signs for riders under 18.
           </li>
           <li>
@@ -239,7 +239,8 @@ export function Lessons() {
       </section>
       <section className="editorial">
         <h2 className="hill-title">School District 57 programs</h2>
-        <a className="tool-button" href="https://www.hartskihill.com/snow-school.html">
+        <p>For a school booking, enter your name, email and a message about your group on the club’s form.</p>
+        <a className="tool-button" href="https://www.hartskihill.com/snow-school.html#form-582531768784212687">
           <Icon name="external" />Open the school booking form
         </a>
       </section>

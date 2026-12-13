@@ -2,12 +2,11 @@
   "partners": [
     {
       "name": "Prince George Community Foundation",
-      "src": "/media/img-ed855942d097fca8ca55baa1bc10c734.png",
-      "darkBackground": true
+      "src": "/media/supporters/prince-george-community-foundation.svg"
     },
     {
       "name": "City of Prince George",
-      "src": "/media/cpg-signature-c-rgb300p.jpg"
+      "src": "/media/supporters/city-of-prince-george.svg"
     }
   ],
   "tiers": [
@@ -17,20 +16,19 @@
       "logos": [
         {
           "name": "RE/MAX Core Realty",
-          "src": "/media/remax-corerealty-stacked-balloon.png"
+          "src": "/media/supporters/remax-core-realty.svg"
         },
         {
           "name": "Lakewood Electric",
-          "src": "/media/lakewood-electric-500x160_orig.png"
+          "src": "/media/supporters/lakewood-electric.svg"
         },
         {
           "name": "Jepson Petroleum",
-          "src": "/media/jp24-rgb-h-p-associate-4_orig.png"
+          "src": "/media/supporters/jepson-petroleum.svg"
         },
         {
           "name": "Precision Machinery",
-          "src": "/media/white-base-2025.png",
-          "darkBackground": true
+          "src": "/media/supporters/precision-machinery.svg"
         }
       ]
     },
@@ -39,20 +37,20 @@
       "marker": "diamond",
       "logos": [
         {
-          "name": "Home Hardware",
-          "src": "/media/hart.png"
+          "name": "Hart Home Hardware",
+          "src": "/media/supporters/hart-home-hardware.svg"
         },
         {
-          "name": "Hart Drugs",
-          "src": "/media/ida.jpg"
+          "name": "I.D.A. Hart Drugs",
+          "src": "/media/supporters/ida-hart-drugs.svg"
         },
         {
-          "name": "Wood Wheaton",
-          "src": "/media/wood-wheaton-og.jpeg"
+          "name": "Wood Wheaton Supercentre",
+          "src": "/media/supporters/wood-wheaton-supercentre.svg"
         },
         {
-          "name": "W.G. Davis & Sons",
-          "src": "/media/wg-davis-old-school-skull-logo-1.jpg"
+          "name": "W.G. Davis & Sons Trucking",
+          "src": "/media/supporters/wg-davis-and-sons.svg"
         }
       ]
     },
@@ -62,19 +60,19 @@
       "logos": [
         {
           "name": "Save-On-Foods",
-          "src": "/media/community/save-on-foods.png"
+          "src": "/media/supporters/save-on-foods.svg"
         },
         {
-          "name": "Everguard",
-          "src": "/media/community/everguard.jpg"
+          "name": "Everguard Fire Equipment",
+          "src": "/media/supporters/everguard.svg"
         },
         {
           "name": "Scouten Engineering",
-          "src": "/media/community/scouten-engineering.jpg"
+          "src": "/media/supporters/scouten-engineering.svg"
         },
         {
           "name": "Erickson Roofing",
-          "src": "/media/community/erickson-roofing.jpg"
+          "src": "/media/supporters/erickson-roofing.svg"
         }
       ]
     },
@@ -84,11 +82,11 @@
       "logos": [
         {
           "name": "Canadian Western Bank",
-          "src": "/media/cwb-logo-new.jpg"
+          "src": "/media/supporters/canadian-western-bank.svg"
         },
         {
           "name": "Wolftek Industries",
-          "src": "/media/community/wolftek.png"
+          "src": "/media/supporters/wolftek-industries.svg"
         }
       ]
     }
