@@ -40,6 +40,9 @@ jobs:
       # address (D-062).
       - run: npm run build
         env:
+          VITE_WAIVER_URL: ${{ vars.VITE_WAIVER_URL }}
+          VITE_WEBCAM_URL: ${{ vars.VITE_WEBCAM_URL }}
+          VITE_HILL_COUNTS: ${{ vars.VITE_HILL_COUNTS }}
           VITE_HILL_FEED: ${{ vars.VITE_HILL_FEED }}
           BASE_PATH: /${{ github.event.repository.name }}/
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -53,7 +56,23 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.https.outputs.url || steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - uses: actions/checkout@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          persist-credentials: false
+          sparse-checkout: hart-react/scripts
+      - name: Verify the certificate, enable HTTPS and check the redirect
+        if: github.ref == 'refs/heads/main'
+        id: https
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node hart-react/scripts/pages-https.mjs
+        continue-on-error: true
+      - name: Report a pending HTTPS change
+        if: steps.https.outcome == 'failure'
+        run: echo "::warning::Review Settings > Pages > Enforce HTTPS and verify the HTTP redirect. The site has deployed but the HTTPS check did not pass."
