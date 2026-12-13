@@ -1,4 +1,4 @@
-import Icon from "./Icon";
+import { Button } from "./Button";
 import { lazy, Suspense, useRef, createContext, useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { asset, directions, phone } from "../site";
@@ -11,13 +11,14 @@ import {
   scheduleFor,
   timeRange,
   upcoming,
-  calendarFile,
 } from "../bulletin.mjs";
 
 const Outlook = lazy(() => import("./Outlook"));
 const camera = import.meta.env.VITE_WEBCAM_URL;
 const empty = { hours: [], events: [], prices: {}, extras: {} };
-const HillContext = createContext({ data: empty, day: "", events: [] });
+const HillContext = createContext({
+  data: empty, day: "", events: [], ready: true, offline: false,
+});
 export const useHill = () => useContext(HillContext);
 
 export function HillProvider({ children }) {
@@ -136,7 +137,7 @@ export function HillProvider({ children }) {
       {alert && alert === status && (
         <div role="alert" className="hill-alert">
           Hart Ski Hill · {alert} <Link to="/hours">View report</Link>
-          <button onClick={() => setAlert("")}><Icon name="close" />Dismiss</button>
+          <Button icon="close" onClick={() => setAlert("")}>Dismiss</Button>
         </div>
       )}
       {children}
@@ -246,15 +247,14 @@ export function Conditions() {
         </p>
       )}
       <div className="alert-controls">
-        <button
-          type="button"
+        <Button
+          icon="bell"
           className="tool-button"
           aria-pressed={!!watching}
           onClick={toggleAlerts}
         >
-          <Icon name="bell" />
           {watching ? "Stop lift alerts" : "Watch for lift changes"}
-        </button>
+        </Button>
         <p>
           Keep this tab open for changes to the posted lift status. Background updates can be
           delayed. Allow browser notifications for desktop alerts.
@@ -293,71 +293,5 @@ export function Conditions() {
         </>
       )}
     </section>
-  );
-}
-
-export function Calendar({ compact = false }) {
-  const { events, offline } = useHill();
-  const [month, setMonth] = useState("");
-  const months = Array.from(new Set(events.map((e) => e.date.slice(0, 7))));
-  const selected = months.includes(month) ? month : "";
-  const shown = compact
-    ? events.slice(0, 3)
-    : events.filter((e) => e.date.startsWith(selected));
-  return (
-    <div className="hill-calendar">
-      {!compact && <h2 className="hill-title">Upcoming events</h2>}
-      {offline && (
-        <p>Couldn’t refresh events. Call <a href={phone.href}>{phone.text}</a> to confirm.</p>
-      )}
-      {!offline && !events.length && (
-        <p>
-          No upcoming dates confirmed. Call <a href={phone.href}>{phone.text}</a> before making
-          plans.
-        </p>
-      )}
-      {!compact && months.length > 1 && (
-        <label>
-          Month{" "}
-          <select value={selected} onChange={(e) => setMonth(e.target.value)}>
-            <option value="">All months</option>
-            {months.map((m) => (
-              <option value={m} key={m}>
-                {new Date(m + "-01T12:00Z").toLocaleDateString("en-CA", {
-                  month: "long",
-                  year: "numeric",
-                  timeZone: "UTC",
-                })}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {shown.map((event, i) => (
-        <div key={i} className="calendar-day">
-          <time dateTime={event.date}>{calendarDate(event.date)}</time>
-          <div>
-            <strong>{event.title}</strong>
-            {event.start && (
-              <p>
-                {clockTime(event.start)} to {clockTime(event.end)} · Prince George
-              </p>
-            )}
-            {event.note && <p>{event.note}</p>}
-          </div>
-          {!compact && (
-            <a
-              download={"hart-" + event.date + ".ics"}
-              href={
-                "data:text/calendar;charset=utf-8," + encodeURIComponent(calendarFile(event))
-              }
-            >
-              Add to calendar
-            </a>
-          )}
-        </div>
-      ))}
-      {compact && <Link to="/events">See the calendar</Link>}
-    </div>
   );
 }

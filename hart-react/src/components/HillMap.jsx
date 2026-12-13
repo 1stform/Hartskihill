@@ -1,3 +1,4 @@
+import { Button, ChoiceGroup } from "./Button";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { landmarkAt, mapPins, places, views } from "../hillMap";
@@ -51,18 +52,14 @@ export default function HillMap() {
         <h2 id="map-title" className="hill-title">
           Explore the hill
         </h2>
-        <div className="map-views" hidden={failed} role="group" aria-label="Map view">
-          {Object.entries(views).map(([id, { label }]) => (
-            <button
-              type="button"
-              key={id}
-              aria-pressed={view === id}
-              onClick={() => changeView(id)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <ChoiceGroup
+          className="map-views"
+          label="Map view"
+          hidden={failed}
+          options={Object.entries(views).map(([value, { label }]) => ({ value, label }))}
+          value={view}
+          onChange={changeView}
+        />
       </div>
       <p>
         <a href="https://skimap.org/skiareas/view/2204">
@@ -96,8 +93,7 @@ export default function HillMap() {
               </div>
             )}
             {mapPins(view).map(({ index, left, top }) => (
-              <button
-                type="button"
+              <Button
                 key={index}
                 aria-label={`${index + 1} ${places[index].name}`}
                 aria-pressed={selected === index}
@@ -108,7 +104,7 @@ export default function HillMap() {
               >
                 <span>{index + 1}{" "}</span>
                 <b className={"pin-name pin-" + places[index].edge}>{places[index].name}</b>
-              </button>
+              </Button>
             ))}
           </div>
           {failed && (
@@ -123,15 +119,14 @@ export default function HillMap() {
         <div className="map-legend">
           <div className="map-locations" role="group" aria-label="Select a landmark">
             {places.map(({ name }, i) => (
-              <button
-                type="button"
+              <Button
                 key={name}
                 aria-pressed={selected === i}
                 aria-controls="map-details"
                 onClick={() => choose(i)}
               >
                 <b>{i + 1}</b> {name}
-              </button>
+              </Button>
             ))}
           </div>
           <div id="map-details" aria-live="polite" aria-atomic="true" className="place-info">

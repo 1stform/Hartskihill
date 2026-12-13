@@ -1,4 +1,4 @@
-import Icon from "./Icon";
+import { Button } from "./Button";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { asset, donate } from "../site";
@@ -38,9 +38,8 @@ function FamilyGallery() {
     <>
       <div className="family-photos" role="group" aria-label="Hart family photos">
         {photos.map(([name], i) => (
-          <button
+          <Button
             key={name}
-            type="button"
             aria-haspopup="dialog"
             aria-label={"View photo " + (i + 1) + " of " + photos.length + ", " + name}
             onClick={() => {
@@ -49,7 +48,7 @@ function FamilyGallery() {
             }}
           >
             <ClubPhoto index={i} />
-          </button>
+          </Button>
         ))}
       </div>
       <dialog
@@ -65,17 +64,15 @@ function FamilyGallery() {
         }}
       >
         <div>
-          <button className="viewer-close" type="button" aria-label="Close" onClick={() => viewer.current.close()}>
-            <Icon name="close" />
-          </button>
+          <Button icon="close" className="viewer-close" aria-label="Close" onClick={() => viewer.current.close()} />
           <figure aria-live="polite" aria-atomic="true">
             <ClubPhoto index={current} />
             <figcaption>{photos[current][0]}</figcaption>
           </figure>
           <div className="viewer-nav">
-            <button type="button" aria-label="Previous" onClick={() => step(-1)}><Icon name="previous" /></button>
+            <Button icon="previous" aria-label="Previous" onClick={() => step(-1)} />
             <span>{current + 1} / {photos.length}</span>
-            <button type="button" aria-label="Next" onClick={() => step(1)}><Icon name="next" /></button>
+            <Button icon="next" aria-label="Next" onClick={() => step(1)} />
           </div>
         </div>
       </dialog>

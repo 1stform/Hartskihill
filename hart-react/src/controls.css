@@ -1,6 +1,7 @@
 /* Transparent borders keep the full 44px hit area around a smaller visible
    surface. Use the same geometry in the visitor site and staff editor. */
 :root {
+  --control-font: "Archivo", sans-serif;
   --control-type: 0.9375rem;
   --control-corner: 6px;
   --control-inset: 3px;
@@ -39,7 +40,7 @@
   border-radius: calc(var(--control-corner) + var(--inset-x)) / calc(var(--control-corner) + var(--inset-y));
   background: var(--button-fill) padding-box;
   color: var(--night);
-  font: 700 var(--control-type)/1.2 "Archivo", sans-serif;
+  font: 700 var(--control-type)/1.2 var(--control-font);
   font-stretch: 94%;
   letter-spacing: 0;
   white-space: normal;

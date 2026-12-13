@@ -86,7 +86,7 @@ test("staff edits reach a visitor, including event download and one-day closure"
     await expect(page.locator(".report-line")).toHaveText("Closed");
     await page.goto("/events");
     const pending = page.waitForEvent("download");
-    await page.locator(".calendar-day").filter({hasText:"Example night"}).getByText("Add to calendar").click();
+    await page.getByRole("link", { name: /Add to calendar.*Example night/ }).click();
     const file = await (await pending).path();
     expect(readFileSync(file,"utf8")).toContain("SUMMARY:Example night");
     await page.goto("/rates#trip");

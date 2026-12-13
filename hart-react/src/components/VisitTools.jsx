@@ -1,5 +1,5 @@
-import Icon from "./Icon";
-import { countAction } from "../metrics";
+import { Button, ChoiceGroup } from "./Button";
+import BookingAction from "./BookingAction";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { asset, email, phone, rentalStore, school } from "../site";
@@ -35,18 +35,12 @@ export function Rentals() {
           <h2 className="hill-title" id="gear-title">
             Find your fit
           </h2>
-          <div className="choices" role="group" aria-label="Equipment">
-            {Object.entries(equipment).map(([key, [label]]) => (
-              <button
-                type="button"
-                key={key}
-                aria-pressed={type === key}
-                onClick={() => select(key)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <ChoiceGroup
+            label="Equipment"
+            options={Object.entries(equipment).map(([value, [label]]) => ({ value, label }))}
+            value={type}
+            onChange={select}
+          />
           <p aria-live="polite">
             {name} ·{" "}
             <Price value={extras[type]}>
@@ -130,9 +124,7 @@ export function Rentals() {
           <strong>Cancellations and refunds require at least 48 hours’ notice.</strong> Email{" "}
           <a href="mailto:hartskirental@gmail.com">hartskirental@gmail.com</a>.
         </p>
-        <Link className="tool-button" to="/pre-book-equipment">
-          <Icon name="goggles" />Continue to reservations
-        </Link>
+        <BookingAction className="tool-button" page="rentals">Continue to reservations</BookingAction>
       </section>
     </div>
   );
@@ -169,18 +161,12 @@ export function Lessons() {
         <div>
           <p className="eyebrow">Skiing &amp; snowboarding</p>
           <h2 className="hill-title">Find a lesson</h2>
-          <div role="group" aria-label="Ability" className="choices">
-            {Object.keys(levels).map((k) => (
-              <button
-                type="button"
-                key={k}
-                aria-pressed={k === level}
-                onClick={() => choose(k)}
-              >
-                {k}
-              </button>
-            ))}
-          </div>
+          <ChoiceGroup
+            label="Ability"
+            options={Object.keys(levels).map(value => ({ value, label: value }))}
+            value={level}
+            onChange={choose}
+          />
           <label>
             Rider age
             <select value={age} onChange={(e) => change(e.target.value)}>
@@ -228,9 +214,9 @@ export function Lessons() {
           {extras.availability ||
             "The school confirms lesson formats, times and openings directly."}
         </p>
-        <a className="tool-button" onClick={() => countAction("school-booking")} href={school}>
-          <Icon name="lesson" />Check dates &amp; book a lesson
-        </a>
+        <BookingAction className="tool-button" page="snow-school">
+          Check dates &amp; book a lesson
+        </BookingAction>
         <p>
           <a href="https://www.youtube.com/watch?v=B1eAx0AT_Fo">Watch the Hart Snow School video</a>
           {" · "}
@@ -240,9 +226,9 @@ export function Lessons() {
       <section className="editorial">
         <h2 className="hill-title">School District 57 programs</h2>
         <p>For a school booking, enter your name, email and a message about your group on the club’s form.</p>
-        <a className="tool-button" href="https://www.hartskihill.com/snow-school.html#form-582531768784212687">
-          <Icon name="external" />Open the school booking form
-        </a>
+        <Button className="tool-button" icon="external" href="https://www.hartskihill.com/snow-school.html#form-582531768784212687">
+          Open the school booking form
+        </Button>
       </section>
     </div>
   );
@@ -280,12 +266,13 @@ export function Help() {
           <input maxLength={160} value={where} onChange={(e) => setWhere(e.target.value)} />
         </label>
       </div>
-      <a
+      <Button
+        icon="mail"
         className="tool-button"
         href={"mailto:" + email + "?subject=Lost%20item&body=" + encodeURIComponent(body)}
       >
-        <Icon name="mail" />Open email draft
-      </a>
+        Open email draft
+      </Button>
       <p>
         Send the draft in your email app or call <a href={phone.href}>{phone.text}</a>.
       </p>

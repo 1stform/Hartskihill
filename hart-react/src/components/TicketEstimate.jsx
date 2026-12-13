@@ -1,4 +1,4 @@
-import Icon from "./Icon";
+import { Button } from "./Button";
 import { countAction } from "../metrics";
 import { familyComparison } from "../planning";
 import { scheduleFor, timeRange, clockTime, calendarDate } from "../bulletin.mjs";
@@ -33,26 +33,22 @@ function Quantity({ label, count, change, children }) {
   return (
     <div className="ticket-row">
       <div>{children}</div>
-      <button
-        type="button"
+      <Button
+        icon="remove"
         aria-label={`Remove one ${label}`}
         disabled={!count}
         onClick={() => change(count - 1)}
-      >
-        <Icon name="remove" />
-      </button>
+      />
       <span>
         <span className="visually-hidden">{label} quantity </span>
         {count}
       </span>
-      <button
-        type="button"
+      <Button
+        icon="add"
         aria-label={`Add one ${label}`}
         disabled={count >= 99}
         onClick={() => change(count + 1)}
-      >
-        <Icon name="add" />
-      </button>
+      />
     </div>
   );
 }
@@ -308,16 +304,16 @@ export default function TicketEstimate({ blocks }) {
               </label>
               {eligible &&
                 (family.saving > 0 ? (
-                  <button
-                    type="button"
+                  <Button
+                    icon="ticket"
                     className="tool-button"
                     onClick={() => {
                       update({ counts: family.replacement });
                       confirm(false);
                     }}
                   >
-                    <Icon name="ticket" />Switch to a family ticket and save ${family.saving}
-                  </button>
+                    Switch to a family ticket and save ${family.saving}
+                  </Button>
                 ) : (
                   <p>
                     Individual tickets cost{" "}
@@ -385,15 +381,15 @@ export default function TicketEstimate({ blocks }) {
               {incomplete ? "Subtotal " : "Estimated total "}
               {money(total)}
             </output>
-            <button
-              type="button"
+            <Button
+              icon="reset"
               onClick={() => {
                 update(fresh);
                 confirm(false);
               }}
             >
-              <Icon name="reset" />Reset
-            </button>
+              Reset
+            </Button>
           </div>
           {incomplete && (
             <p role="alert">

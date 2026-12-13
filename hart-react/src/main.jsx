@@ -6,6 +6,7 @@ import "./style.css";
 import "./home.css";
 import "./mountain.css";
 import "./controls.css";
+import "./calendar.css";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { PreloadedContent, loadPage, needsArchive } from "./components/ContentPage";

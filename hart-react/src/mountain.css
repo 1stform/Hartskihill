@@ -81,8 +81,7 @@
   inset: 0 var(--hh-gutter) auto;
   border-top: var(--hair);
 }
-.home-links,
-.home-events {
+.home-links {
   display: grid;
   position: relative;
   grid-template-columns: 1fr 1fr;
@@ -110,18 +109,6 @@
 .hh .home-links a:hover {
   color: var(--deep);
   text-decoration: underline;
-}
-.home-events .hill-calendar {
-  align-self: center;
-}
-.home-events .hill-calendar > a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 650;
-}
-.home-events .calendar-day p {
-  margin: 0;
 }
 .hill-calendar a[href^="tel:"] {
   white-space: nowrap;
@@ -491,7 +478,6 @@
     font-size: 0.89rem;
   }
   .home-links,
-  .home-events,
   .pass-compare,
   .gear-layout,
   .club-story,

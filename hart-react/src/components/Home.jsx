@@ -1,8 +1,9 @@
 import Icon from "./Icon";
-import { countAction } from "../metrics";
+import BookingAction from "./BookingAction";
 import { Link } from "react-router-dom";
-import { address, asset, directions, mainAction, school as snowSchool } from "../site";
-import { Calendar, StatusStrip, useHill } from "./Hill";
+import { address, asset, directions } from "../site";
+import { StatusStrip, useHill } from "./Hill";
+import { HomeEvents } from "./Calendar";
 import { MapLinks } from "./VisitTools";
 import { usePageAnchor } from "./usePageAnchor";
 import { Community, Supporters } from "./Community";
@@ -33,12 +34,8 @@ function Hero() {
             Ski and snowboard on over 22 acres in Prince George, just 15 minutes from downtown.
           </p>
           <div className="hh-actions">
-            <Link className="hh-btn hh-btn-primary" to={mainAction.to}>
-              <Icon name="ticket" />{mainAction.label}
-            </Link>
-            <a className="hh-btn" href={snowSchool} onClick={() => countAction("school-booking")}>
-              <Icon name="lesson" />Book a lesson
-            </a>
+            <BookingAction className="hh-btn hh-btn-primary" />
+            <BookingAction className="hh-btn" page="snow-school" primary={false} />
           </div>
         </div>
         <nav className="hh-shortcuts" aria-label="Plan your visit">
@@ -100,10 +97,7 @@ export default function Home() {
       <Hero />
       <Community />
       <Visit />
-      <section className="hh-wrap home-events home-section" id="events" aria-labelledby="hh-events">
-        <h2 className="hh-display hh-h2" id="hh-events">What’s on at the Hart</h2>
-        <Calendar compact />
-      </section>
+      <HomeEvents />
       <Supporters />
     </div>
   );

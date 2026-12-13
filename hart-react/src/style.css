@@ -1526,7 +1526,7 @@ img {
   width: 8rem; height: 44px; background: white; border: 1px solid var(--slate); padding: .5rem;
 }
 .ticket-controls .ticket-total { background: var(--frost); padding-inline: .6rem; gap: .4rem; }
-.conditions, .interior .hill-calendar { max-width: 55rem; }
+.conditions { max-width: 55rem; }
 .conditions p, .conditions > a { margin: .55rem 0; line-height: 1.5; }
 .conditions .report-line { font-size: 1.25rem; font-weight: 700; }
 .report-date { color: var(--slate); }
@@ -1535,15 +1535,10 @@ img {
 .conditions h2:not(:first-child) { margin: 2rem 0 1rem; }
 .conditions .opening-row { font-variant-numeric: tabular-nums; }
 .conditions .schedule-note { padding-top: 1rem; max-width: 65ch; border-top: var(--hair); }
-.opening-row, .calendar-day {
+.opening-row {
   display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
   gap: .5rem 1.25rem; padding: 1rem 0; border-top: var(--hair);
 }
-.calendar-day > div { flex: 1 1 14rem; overflow-wrap: anywhere; }
-.calendar-day time { font-variant-numeric: tabular-nums; font-weight: 600; }
-.calendar-day strong { font-size: 1.2rem; }
-.hill-calendar select, .hill-calendar label { font: inherit; padding: .5rem; }
-.hill-calendar h2 { margin-bottom: 1.1rem; }
 
 /* First visit */
 .guide { padding-bottom: 4rem; }

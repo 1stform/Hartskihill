@@ -1,5 +1,5 @@
-import Icon from "./Icon";
-import { countAction } from "../metrics";
+import { Button } from "./Button";
+import BookingAction from "./BookingAction";
 import { useSearch } from "./useSearch";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -11,47 +11,10 @@ import {
   groupOf,
   keyFromPath,
   email,
-  mainAction,
   pathFor,
   phone,
   sections,
-  rentalStore,
-  school,
 } from "../site";
-
-function BookingAction({ page }) {
-  const symbol = page === "snow-school" ? "lesson"
-    : ["rentals", "pre-book-equipment"].includes(page) ? "goggles" : "ticket";
-  const external = {
-    "snow-school": [school, "Book a lesson"],
-    "pre-book-equipment": [rentalStore, "Reserve equipment"],
-  }[page];
-  if (external)
-    return (
-      <a
-        className="btn btn--primary"
-        href={external[0]}
-        onClick={() =>
-          countAction(page === "snow-school" ? "school-booking" : "rental-checkout")
-        }
-      >
-        <Icon name={symbol} />{external[1]}
-      </a>
-    );
-  const [to, label] = {
-    rentals: ["/pre-book-equipment", "Reserve equipment"],
-    "2627-rates": ["#choose-pass", "Choose a season pass"],
-  }[page] || [mainAction.to, mainAction.label];
-  return to.startsWith("#") ? (
-    <a className="btn btn--primary" href={to}>
-      <Icon name={symbol} />{label}
-    </a>
-  ) : (
-    <Link className="btn btn--primary" to={to}>
-      <Icon name={symbol} />{label}
-    </Link>
-  );
-}
 
 function Brand({ className, lazy }) {
   const logo = "/brand/hart-ski-hill-horizontal-blue";
@@ -102,14 +65,12 @@ export function SearchPanel({ onClose }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button
-          type="button"
+        <Button
+          icon="close"
           className="search-close"
           aria-label="Close search"
           onClick={() => onClose(true)}
-        >
-          <Icon name="close" />
-        </button>
+        />
       </div>
       {limited && <p>Archive unavailable. Showing topic matches.</p>}
       <p className="search-status" role="status">
@@ -195,17 +156,16 @@ export function Header() {
         Skip to content
       </a>
       <Brand className="hh-brand" />
-      <button
-        type="button"
+      <Button
+        icon={open ? "close" : "menu"}
         ref={menuButton}
         className="hh-menu-btn"
         aria-expanded={open}
         aria-controls="hh-nav"
         onClick={() => setPanel(open ? null : "menu")}
       >
-        <Icon name={open ? "close" : "menu"} />
         <span className="visually-hidden">{open ? "Close" : "Menu"}</span>
-      </button>
+      </Button>
       <nav
         className={"hh-nav" + (open ? " is-open" : "")}
         id="hh-nav"
@@ -220,21 +180,18 @@ export function Header() {
           </NavLink>
         ))}
         <NavLink to="/contact">Contact</NavLink>
-        <NavLink className="hh-nav-pass" to={mainAction.to}>
-          <Icon name="ticket" />{mainAction.label}
-        </NavLink>
+        <BookingAction as={NavLink} className="hh-nav-pass" />
       </nav>
-      <button
-        type="button"
+      <Button
+        icon="search"
         className="hh-search"
         ref={searchButton}
         aria-controls="site-search"
         aria-expanded={panel === "search"}
         onClick={() => setPanel(panel === "search" ? null : "search")}
       >
-        <Icon name="search" />
         <span className="visually-hidden">Search</span>
-      </button>
+      </Button>
       {panel === "search" && (
         <SearchPanel
           onClose={(refocus) => {

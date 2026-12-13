@@ -1,4 +1,4 @@
-import Icon from "./Icon";
+import { Button, ChoiceGroup } from "./Button";
 import { countAction } from "../metrics";
 import { usePageAnchor } from "./usePageAnchor";
 import { useSearch } from "./useSearch";
@@ -28,7 +28,8 @@ import {
 } from "../site";
 import { customModelFor } from "../pages";
 import TicketEstimate, { EarlyBirdRates } from "./TicketEstimate";
-import { Calendar, Conditions, useHill } from "./Hill";
+import { Conditions, useHill } from "./Hill";
+import { Calendar } from "./Calendar";
 import { getRateTable, withPrices } from "../rates";
 import { PassShop, Pickup } from "./Booking";
 import CustomPage from "../pages/CustomPage";
@@ -240,19 +241,11 @@ export function ContentNode({ node, ctx = {} }) {
       // renders as its text inside the outer link (D-035).
       if (ctx.inLink) return <>{contents}</>;
       // Links to the site's own pages navigate inside the app (SiteLink).
-      return (
-        <SiteLink
-          {...attrs}
-          className={kind === "button" ? "btn btn--primary" : undefined}
-        >
-          {kind === "button" ? (
-            <>
-              <Icon name={actionIcon(attrs.href)} />
-              <span>{contents}</span>
-            </>
-          ) : contents}
-        </SiteLink>
-      );
+      return kind === "button" ? (
+        <Button as={SiteLink} primary icon={actionIcon(attrs.href)} {...attrs}>
+          <span>{contents}</span>
+        </Button>
+      ) : <SiteLink {...attrs}>{contents}</SiteLink>;
     case "td":
     case "th": {
       const classes = [
@@ -416,9 +409,7 @@ export function NotFound() {
           have a typo.
         </p>
         <div className="not-found-actions">
-          <Link className="btn btn--primary" to="/">
-            <Icon name="previous" />Back to the home page
-          </Link>
+          <Button primary icon="previous" to="/">Back to the home page</Button>
           <Link className="link" to="/all-pages">
             Browse all pages
           </Link>
@@ -445,7 +436,8 @@ const visitorPages = {
 };
 
 function VisitorPage({ page, View }) {
-  usePageAnchor(true);
+  const { ready } = useHill();
+  usePageAnchor(page.key !== "events" || ready);
   return (
     <>
       <PageHeader title={page.title} pageKey={page.key} summary={summaries[page.key]} group={groupOf(page)} />
@@ -626,17 +618,13 @@ export function Directory() {
               onChange={(e) => update(e.target.value, group)}
             />
           </div>
-          <div className="filters" aria-label="Page categories">
-            {["All pages", ...groups].map((g) => (
-              <button
-                key={g}
-                aria-pressed={g === group}
-                onClick={() => update(query, g)}
-              >
-                {g}
-              </button>
-            ))}
-          </div>
+          <ChoiceGroup
+            className="filters"
+            label="Page categories"
+            options={["All pages", ...groups].map(value => ({ value, label: value }))}
+            value={group}
+            onChange={value => update(query, value)}
+          />
           {limited && <p>Archive unavailable. Showing topic matches.</p>}
           <p className="count" role="status">
             {hits.length} {hits.length === 1 ? "page" : "pages"}
@@ -665,12 +653,9 @@ export function Directory() {
             );
           })}
           {!hits.length && (
-            <button
-              className="btn btn--primary"
-              onClick={() => update("", "All pages")}
-            >
-              <Icon name="reset" />Clear filters
-            </button>
+            <Button primary icon="reset" onClick={() => update("", "All pages")}>
+              Clear filters
+            </Button>
           )}
         </div>
       </div>
