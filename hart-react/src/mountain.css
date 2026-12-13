@@ -1,12 +1,12 @@
 /* Shared navigation and hill report */
 :root {
-  --nav: 81px;
+  --nav: 69px;
 }
 .hh-top {
   position: sticky;
   top: 0;
   z-index: 15;
-  padding-block: 1rem;
+  padding-block: 0.75rem;
 }
 .hh .hh-nav a[aria-current="page"]:not(.hh-nav-pass) {
   text-decoration: underline 3px var(--hart-blue);
@@ -455,10 +455,10 @@
 }
 @media (max-width: 71rem) {
   :root {
-    --nav: 73px;
+    --nav: 61px;
   }
   .hh-top {
-    padding-block: 0.75rem;
+    padding-block: 0.5rem;
   }
   .hh-today > div {
     gap: 0 1rem;
@@ -531,6 +531,10 @@
   .site-footer .site-footer__legal {
     font-size: 0.85rem;
     padding-bottom: 0.5rem;
+  }
+  .actionbar {
+    height: calc(54px + env(safe-area-inset-bottom));
+    padding-block: 0 env(safe-area-inset-bottom);
   }
   :root:has(.actionbar[data-bar="shown"]:not([data-current])) .site-footer {
     padding-bottom: var(--bar);

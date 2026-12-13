@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useState } from "react";
 import { calendarDate } from "../bulletin.mjs";
 
@@ -37,6 +38,7 @@ export default function Outlook() {
   return (
     <div className="forecast">
       <button type="button" className="tool-button" onClick={load} disabled={loading}>
+        <Icon name={days ? "reset" : "forecast"} />
         {loading ? "Loading forecast…" : days ? "Refresh forecast" : "Show 3-day forecast"}
       </button>
       <p>

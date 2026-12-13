@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { countAction } from "../metrics";
 import { useSearch } from "./useSearch";
 import { useState, useRef, useEffect } from "react";
@@ -19,6 +20,8 @@ import {
 } from "../site";
 
 function BookingAction({ page }) {
+  const symbol = page === "snow-school" ? "lesson"
+    : ["rentals", "pre-book-equipment"].includes(page) ? "goggles" : "ticket";
   const external = {
     "snow-school": [school, "Book a lesson"],
     "pre-book-equipment": [rentalStore, "Reserve equipment"],
@@ -32,7 +35,7 @@ function BookingAction({ page }) {
           countAction(page === "snow-school" ? "school-booking" : "rental-checkout")
         }
       >
-        {external[1]}
+        <Icon name={symbol} />{external[1]}
       </a>
     );
   const [to, label] = {
@@ -41,11 +44,11 @@ function BookingAction({ page }) {
   }[page] || [mainAction.to, mainAction.label];
   return to.startsWith("#") ? (
     <a className="btn btn--primary" href={to}>
-      {label}
+      <Icon name={symbol} />{label}
     </a>
   ) : (
     <Link className="btn btn--primary" to={to}>
-      {label}
+      <Icon name={symbol} />{label}
     </Link>
   );
 }
@@ -105,7 +108,7 @@ export function SearchPanel({ onClose }) {
           aria-label="Close search"
           onClick={() => onClose(true)}
         >
-          Close
+          <Icon name="close" />
         </button>
       </div>
       {limited && <p>Archive unavailable. Showing topic matches.</p>}
@@ -200,7 +203,8 @@ export function Header() {
         aria-controls="hh-nav"
         onClick={() => setPanel(open ? null : "menu")}
       >
-        {open ? "Close" : "Menu"}
+        <Icon name={open ? "close" : "menu"} />
+        <span className="visually-hidden">{open ? "Close" : "Menu"}</span>
       </button>
       <nav
         className={"hh-nav" + (open ? " is-open" : "")}
@@ -217,7 +221,7 @@ export function Header() {
         ))}
         <NavLink to="/contact">Contact</NavLink>
         <NavLink className="hh-nav-pass" to={mainAction.to}>
-          {mainAction.label}
+          <Icon name="ticket" />{mainAction.label}
         </NavLink>
       </nav>
       <button
@@ -228,7 +232,8 @@ export function Header() {
         aria-expanded={panel === "search"}
         onClick={() => setPanel(panel === "search" ? null : "search")}
       >
-        Search
+        <Icon name="search" />
+        <span className="visually-hidden">Search</span>
       </button>
       {panel === "search" && (
         <SearchPanel
@@ -319,7 +324,7 @@ export function ActionBar() {
         }
         update();
       },
-      { rootMargin: "-68px 0px -64px 0px" },
+      { rootMargin: "-61px 0px -54px 0px" },
     );
     const scan = () => {
       observer.disconnect();

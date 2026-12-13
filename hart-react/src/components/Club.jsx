@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { Link } from "react-router-dom";
 import { useHill } from "./Hill";
 import { MapLinks } from "./VisitTools";
@@ -22,7 +23,7 @@ export function AboutLead() {
       </ul>
       <div className="link-row">
         <Link className="btn btn--primary" to="/contact">
-          Contact the club
+          <Icon name="mail" />Contact the club
         </Link>
         <a className="link" href={donate}>
           Donate to the hill

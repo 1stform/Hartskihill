@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { asset, donate } from "../site";
@@ -64,17 +65,17 @@ function FamilyGallery() {
         }}
       >
         <div>
-          <button className="viewer-close" type="button" onClick={() => viewer.current.close()}>
-            Close
+          <button className="viewer-close" type="button" aria-label="Close" onClick={() => viewer.current.close()}>
+            <Icon name="close" />
           </button>
           <figure aria-live="polite" aria-atomic="true">
             <ClubPhoto index={current} />
             <figcaption>{photos[current][0]}</figcaption>
           </figure>
           <div className="viewer-nav">
-            <button type="button" onClick={() => step(-1)}>Previous</button>
+            <button type="button" aria-label="Previous" onClick={() => step(-1)}><Icon name="previous" /></button>
             <span>{current + 1} / {photos.length}</span>
-            <button type="button" onClick={() => step(1)}>Next</button>
+            <button type="button" aria-label="Next" onClick={() => step(1)}><Icon name="next" /></button>
           </div>
         </div>
       </dialog>

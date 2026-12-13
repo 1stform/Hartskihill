@@ -73,8 +73,8 @@ describe("every archived page (AC-007a, AC-011b, AC-011c, AC-004d)", () => {
     } else {
       expect(rendered.map((img) => img.getAttribute("alt"))).toEqual(jsonAlts(drawn));
     }
-    // No icons or drawn artwork: the page head is type on the page ground.
-    expect(container.querySelector("svg")).toBeNull();
+    // Only controls can include a symbol.
+    expect(container.querySelector("svg:not(:is(a, button) > .control-icon[aria-hidden='true'])")).toBeNull();
     expect(container.querySelector(".page-head")).not.toBeNull();
     expect(container.querySelector(".on-blue")).toBeNull();
   });
@@ -336,7 +336,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     const { container } = render(<Directory />);
     const head = container.querySelector(".page-head");
     expect(head.querySelector("h1").textContent).toBe("All pages");
-    expect(container.querySelector("svg")).toBeNull();
+    expect(container.querySelector("svg:not(:is(a, button) > .control-icon[aria-hidden='true'])")).toBeNull();
   });
 });
 
@@ -371,7 +371,6 @@ describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
         .getAttribute("href"),
     ).toBe("/all-pages");
     expect(container.querySelector(".page-head")).not.toBeNull();
-    // The only SVG is the kit's menu bars in the header's phone toggle.
-    expect(container.querySelector("main svg")).toBeNull();
+    expect(container.querySelector("main svg:not(:is(a, button) > .control-icon[aria-hidden='true'])")).toBeNull();
   });
 });

@@ -141,12 +141,12 @@ describe("footer links (AC-014c)", () => {
   });
 });
 
-describe("words, not icons (D-053, D-060)", () => {
+describe("named header controls", () => {
   it("names the header buttons in words", () => {
     render(<Header />);
     expect(screen.getByRole("button", { name: "Search" }).textContent).toBe("Search");
   });
-  it("draws no picture of its own: the only SVG is the kit's menu bars", () => {
+  it("keeps the menu, search and ticket symbols out of the accessibility tree", () => {
     const { container } = render(
       <>
         <Header />
@@ -154,6 +154,10 @@ describe("words, not icons (D-053, D-060)", () => {
       </>,
     );
     const svgs = [...container.querySelectorAll("svg")];
-    expect(svgs.every((svg) => svg.closest("button.nav__toggle"))).toBe(true);
+    expect(svgs).toHaveLength(3);
+    for (const svg of svgs) {
+      expect(svg.matches(":is(button, a) > .control-icon[aria-hidden='true'][focusable='false']")).toBe(true);
+      expect(svg.querySelector("path").getAttribute("d")).toBeTruthy();
+    }
   });
 });

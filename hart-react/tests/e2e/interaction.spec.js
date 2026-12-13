@@ -1,7 +1,6 @@
 // SPEC-021 under the design kit (D-060): the kit's motion layer answers the
 // pointer, the first screen is whole at every size, and the footer closes on
-// the season passes and the way to the hill. Search is a word in the bar on a
-// desktop and in the menu sheet on a phone (D-059 superseded).
+// the season passes and the way to the hill. Search opens from the header.
 import { expect, test } from "@playwright/test";
 import { open, settled } from "./helpers";
 
@@ -177,7 +176,7 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
 });
 
 test.describe("search (D-060)", () => {
-  test("on a desktop it is the word in the bar, and the field is a popover under the bar", async ({ page }) => {
+  test("desktop search has an accessible name and opens a popover below the bar", async ({ page }) => {
     await open(page, "/hours", 1440);
     const button = page.getByRole("button", { name: "Search", exact: true });
     await expect(button).toBeVisible();

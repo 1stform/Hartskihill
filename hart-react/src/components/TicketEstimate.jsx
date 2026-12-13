@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { countAction } from "../metrics";
 import { familyComparison } from "../planning";
 import { scheduleFor, timeRange, clockTime, calendarDate } from "../bulletin.mjs";
@@ -38,7 +39,7 @@ function Quantity({ label, count, change, children }) {
         disabled={!count}
         onClick={() => change(count - 1)}
       >
-        −
+        <Icon name="remove" />
       </button>
       <span>
         <span className="visually-hidden">{label} quantity </span>
@@ -50,7 +51,7 @@ function Quantity({ label, count, change, children }) {
         disabled={count >= 99}
         onClick={() => change(count + 1)}
       >
-        +
+        <Icon name="add" />
       </button>
     </div>
   );
@@ -315,7 +316,7 @@ export default function TicketEstimate({ blocks }) {
                       confirm(false);
                     }}
                   >
-                    Switch to a family ticket and save ${family.saving}
+                    <Icon name="ticket" />Switch to a family ticket and save ${family.saving}
                   </button>
                 ) : (
                   <p>
@@ -391,7 +392,7 @@ export default function TicketEstimate({ blocks }) {
                 confirm(false);
               }}
             >
-              Reset
+              <Icon name="reset" />Reset
             </button>
           </div>
           {incomplete && (

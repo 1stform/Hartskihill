@@ -764,7 +764,7 @@ img {
   display: grid;
   grid-template-columns: 1fr 44px minmax(40px, auto) 44px;
   align-items: center;
-  padding-block: 8px;
+  padding-block: 0.25rem;
   border-top: var(--hair);
 }
 .ticket-row strong {
@@ -1257,10 +1257,6 @@ img {
   }
 }
 @media (max-width: 560px) {
-  :root {
-    --mast-h: 68px;
-  }
-
   .search-panel {
     left: -16px;
     right: -16px;
@@ -1343,7 +1339,7 @@ img {
 }
 
 @media(max-width: 639px) {
-  :root:has(> body > .actionbar) { --bar: calc(64px + env(safe-area-inset-bottom)); }
+  :root:has(> body > .actionbar) { --bar: calc(54px + env(safe-area-inset-bottom)); }
 }
 /* These pages already supply their own main action. */
 .actionbar[data-current] {

@@ -1,45 +1,96 @@
-/* All text buttons and links styled as actions, including the staff editor.
-   Gallery photos and map pins are direct visual controls with their own shapes. */
+/* Transparent borders keep the full 44px hit area around a smaller visible
+   surface. Use the same geometry in the visitor site and staff editor. */
+:root {
+  --control-type: 0.9375rem;
+  --control-corner: 6px;
+  --control-inset: 3px;
+}
+@media (max-width: 760px) {
+  :root {
+    --control-type: 0.875rem;
+    --control-inset: 4px;
+  }
+}
+.control-icon {
+  width: 1.18em;
+  height: 1.18em;
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
 :root :is(button, .btn, .hh-nav-pass, .hh-btn, .tool-button):not([hidden], .family-photos button, .hill-map button) {
   --button-fill: var(--snow);
   --button-edge: var(--deep);
   --button-hover: var(--frost);
+  --inset-x: 0px;
+  --inset-y: var(--control-inset);
 
+  position: relative;
+  gap: 0.4rem;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-height: 48px;
+  min-height: 44px;
   height: auto;
   max-width: 100%;
-  padding: 0.65rem var(--button-pad, 1.15rem);
-  border: 1px solid var(--button-edge);
-  border-radius: 3px;
-  background: var(--button-fill);
+  padding: 0.4rem var(--button-pad, 1rem);
+  border: solid transparent;
+  border-width: var(--inset-y) var(--inset-x);
+  border-radius: calc(var(--control-corner) + var(--inset-x)) / calc(var(--control-corner) + var(--inset-y));
+  background: var(--button-fill) padding-box;
   color: var(--night);
-  font: 700 1.0625rem/1.15 "Archivo", sans-serif;
-  font-stretch: 88%;
+  font: 700 var(--control-type)/1.2 "Archivo", sans-serif;
+  font-stretch: 94%;
   letter-spacing: 0;
   white-space: normal;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--button-edge);
+    border-radius: var(--control-corner);
+    pointer-events: none;
+  }
   &:is(.btn--primary, .hh-nav-pass, .hh-btn-primary, a.tool-button, .primary, [aria-pressed="true"]):not(:disabled) {
     --button-fill: var(--hart-blue);
-    --button-edge: var(--hart-blue);
+    --button-edge: transparent;
     --button-hover: var(--sky);
   }
   &:disabled {
-    --button-fill: var(--line);
-    --button-edge: var(--line);
+    --button-fill: var(--frost);
+    --button-edge: transparent;
+    color: var(--slate);
     cursor: default;
+  }
+  &:is(.hh-search, .hh-menu-btn, .search-close, .viewer-close, .viewer-nav button, .ticket-row button) {
+    --inset-x: 6px;
+    --inset-y: 6px;
+    width: 44px;
+    padding: 0;
+    flex: none;
+  }
+  &:is(.hh-search, .hh-menu-btn, .search-close, .viewer-close) {
+    --button-fill: transparent;
+    --button-edge: transparent;
+  }
+  &:is(.hh-search, .hh-menu-btn)[aria-expanded="true"] {
+    --button-fill: var(--frost);
+    color: var(--deep);
+  }
+  &:is(.ticket-row button, .viewer-nav button):enabled {
+    --button-edge: var(--line);
+    color: var(--deep);
   }
   &:focus-visible {
     outline: 3px solid var(--night);
     outline-offset: 3px;
   }
   @media (hover: hover) and (pointer: fine) {
-    &:hover:not(:disabled) { background: var(--button-hover); }
+    &:hover:not(:disabled) { background-color: var(--button-hover); }
   }
   @media (prefers-reduced-motion: no-preference) {
     /* Moving a focused sticky menu trigger can scroll the document in Chrome. */
@@ -61,7 +112,10 @@
   }
 }
 a:is(.btn, .hh-btn, .hh-nav-pass, .tool-button),
-.map-locations button { display: inline-flex; }
+button:not([hidden], .hh-menu-btn, .family-photos button, .hill-map button) { display: inline-flex; }
+:is(.hh-top, .photo-viewer) button .control-icon { width: 22px; height: 22px; }
+.hh-top .hh-menu-btn .control-icon { width: 24px; height: 24px; }
+.ticket-row .control-icon { width: 18px; height: 18px; stroke-width: 2.3; }
 .hh-top, .ticket-total, .viewer-nav, .map-views, .map-locations, .filters, .pass-shop {
   --button-pad: 0.85rem;
 }
@@ -71,9 +125,16 @@ a:is(.btn, .hh-btn, .hh-nav-pass, .tool-button),
   text-align: left;
 }
 @media (max-width: 71rem) {
-  .hh-actions, .choices { --button-pad: 0.65rem; }
+  .choices { --button-pad: 0.65rem; }
+  .hh-actions { --button-pad: 0.25rem; }
 }
 @media (max-width: 40rem) {
-  .hh-actions, .map-views, .map-locations { --button-pad: 0.25rem; }
-  .hh-top, .viewer-nav, .ticket-total, .pass-shop { --button-pad: 0.6rem; }
+  .map-views, .map-locations { --button-pad: 0.25rem; }
+  .hh-top, .viewer-nav, .ticket-total, .pass-shop, .filters { --button-pad: 0.65rem; }
+}
+@media (max-width: 360px), (min-width: 761px) and (max-width: 850px) {
+  :root .hh-actions .hh-btn:not([hidden]) {
+    gap: 0.25rem;
+    font-stretch: 88%;
+  }
 }

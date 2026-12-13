@@ -270,14 +270,14 @@ test.describe("the hill on the first screen (AC-004b, D-063)", () => {
   });
 });
 
-test.describe("no icons or drawn artwork (D-053, D-060)", () => {
+test.describe("control icons and photographic artwork", () => {
   for (const width of WIDTHS) {
-    test(`/ at ${width}px: a real photo with no icons or masks`, async ({ page }) => {
+    test(`/ at ${width}px: a real photo with icons only in controls`, async ({ page }) => {
       await open(page, "/", width);
       const found = await page.evaluate(() => {
         const all = [...document.querySelectorAll("main *, .hh *")];
         return {
-          svg: all.filter((el) => el instanceof SVGElement).length,
+          svg: all.filter((el) => el instanceof SVGElement && !el.closest(":is(button, a) > svg.control-icon[aria-hidden='true'][focusable='false']")).length,
           svgImages: [...document.images].map((img) => img.currentSrc).filter((src) => /\.svg(\?|$)/.test(src)),
           masks: all.filter((el) => getComputedStyle(el).maskImage !== "none").length,
           pictures: all.filter((el) => /url\(/.test(getComputedStyle(el).backgroundImage)).length,
@@ -296,9 +296,9 @@ test.describe("no icons or drawn artwork (D-053, D-060)", () => {
           // The kit draws a link's underline as a one-colour gradient (motion.css).
           const underline = /^linear-gradient\(rgb\([\d, ]+\), rgb\([\d, ]+\)\)/;
           return {
-            // The only SVG are the kit's menu bars and its accordion chevrons, inside their buttons.
+            // Symbols are only allowed in links and buttons.
             svg: all
-              .filter((el) => el instanceof SVGElement && !el.closest("button.nav__toggle, button.nav__expand"))
+              .filter((el) => el instanceof SVGElement && !el.closest(":is(button, a) > svg.control-icon[aria-hidden='true'][focusable='false']"))
               .map(name),
             svgImages: [...document.images].map((img) => img.currentSrc).filter((src) => /\.svg(\?|$)/.test(src)),
             backgrounds: all

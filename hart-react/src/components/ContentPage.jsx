@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { countAction } from "../metrics";
 import { useSearch } from "./useSearch";
 import {
@@ -12,6 +13,8 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   archived,
   asset,
+  donate,
+  routeFor,
   phone,
   rentalStore,
   school,
@@ -90,6 +93,13 @@ function headerCells(table) {
   const row = kidsOf(head).find((c) => c?.tag === "tr");
   const cells = kidsOf(row).filter(isCell).map(cellText);
   return cells.length >= 4 ? cells : null;
+}
+
+function actionIcon(href) {
+  if (href === donate) return "heart";
+  if (/\.pdf(?:$|[?#])/i.test(href)) return "file";
+  if (href?.startsWith("mailto:")) return "mail";
+  return routeFor(href) ? "next" : "external";
 }
 
 // Renders one archived content node. `ctx.decorate(node)` may return an extra
@@ -234,7 +244,12 @@ export function ContentNode({ node, ctx = {} }) {
           {...attrs}
           className={kind === "button" ? "btn btn--primary" : undefined}
         >
-          {contents}
+          {kind === "button" ? (
+            <>
+              <Icon name={actionIcon(attrs.href)} />
+              <span>{contents}</span>
+            </>
+          ) : contents}
         </SiteLink>
       );
     case "td":
@@ -401,7 +416,7 @@ export function NotFound() {
         </p>
         <div className="not-found-actions">
           <Link className="btn btn--primary" to="/">
-            Back to the home page
+            <Icon name="previous" />Back to the home page
           </Link>
           <Link className="link" to="/all-pages">
             Browse all pages
@@ -660,7 +675,7 @@ export function Directory() {
               className="btn btn--primary"
               onClick={() => update("", "All pages")}
             >
-              Clear filters
+              <Icon name="reset" />Clear filters
             </button>
           )}
         </div>

@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { countAction } from "../metrics";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -47,8 +48,8 @@ export function PassShop({ blocks, table = getRateTable() }) {
             <strong>{row.season}</strong>
             {ready
               ? <a className="btn btn--primary" onClick={()=>countAction("pass-checkout")} href={links[row.label.toLowerCase()]}
-                  aria-label={`Buy ${row.label} season pass for ${row.season}`}>Buy pass</a>
-              : <button type="button" className="btn btn--primary" disabled>Buy pass</button>}
+                  aria-label={`Buy ${row.label} season pass for ${row.season}`}><Icon name="ticket" />Buy pass</a>
+              : <button type="button" className="btn btn--primary" disabled><Icon name="ticket" />Buy pass</button>}
           </li>
         ))}
       </ul>

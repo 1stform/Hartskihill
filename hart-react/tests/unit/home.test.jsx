@@ -51,7 +51,8 @@ describe("hero", () => {
     expect(hero.querySelector(".location")).toBeNull();
     expect(hero.querySelector(".hh-status")).toBeNull();
     expect(hero.querySelector(".hh-cover img + h1")).not.toBeNull();
-    expect(hero.querySelector("canvas, svg")).toBeNull();
+    expect(hero.querySelector("canvas, svg:not(.control-icon[aria-hidden='true'])")).toBeNull();
+    expect(hero.querySelectorAll(".hh-actions a > .control-icon")).toHaveLength(2);
   });
 });
 

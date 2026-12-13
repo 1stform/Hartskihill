@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { lazy, Suspense, useRef, createContext, useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { asset, directions, phone } from "../site";
@@ -134,7 +135,7 @@ export function HillProvider({ children }) {
       {alert && alert === status && (
         <div role="alert" className="hill-alert">
           Hart Ski Hill · {alert} <Link to="/hours">View report</Link>
-          <button onClick={() => setAlert("")}>Dismiss</button>
+          <button onClick={() => setAlert("")}><Icon name="close" />Dismiss</button>
         </div>
       )}
       {children}
@@ -250,6 +251,7 @@ export function Conditions() {
           aria-pressed={!!watching}
           onClick={toggleAlerts}
         >
+          <Icon name="bell" />
           {watching ? "Stop lift alerts" : "Watch for lift changes"}
         </button>
         <p>

@@ -75,12 +75,15 @@ describe("the dealt pairing (AC-003a–c, D-060)", () => {
   });
 });
 
-describe("no icons or drawn artwork (D-053)", () => {
+describe("icons are reserved for controls", () => {
   it("ships no SVG file in public/brand", () => {
     expect(fs.readdirSync("public/brand").filter((f) => !f.endsWith(".png"))).toEqual([]);
   });
-  it("draws no SVG and loads no icon library in the source", () => {
-    expect(sources().filter(f => read(f).includes("<svg"))).toEqual([]);
+  it("only draws the shared control icons and loads no icon library", () => {
+    expect(sources().filter(f => read(f).includes("<svg"))).toEqual(["src/components/Icon.jsx"]);
+    const icon = read("src/components/Icon.jsx");
+    expect(icon).toContain('aria-hidden="true"');
+    expect(icon).toContain('focusable="false"');
     const text = sourceText().toLowerCase();
     for (const sign of [".svg", "lucide", "pattern-"])
       expect(text, sign).not.toContain(sign);

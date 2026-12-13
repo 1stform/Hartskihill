@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { countAction } from "../metrics";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -130,7 +131,7 @@ export function Rentals() {
           <a href="mailto:hartskirental@gmail.com">hartskirental@gmail.com</a>.
         </p>
         <Link className="tool-button" to="/pre-book-equipment">
-          Continue to reservations
+          <Icon name="goggles" />Continue to reservations
         </Link>
       </section>
     </div>
@@ -228,7 +229,7 @@ export function Lessons() {
             "The school confirms lesson formats, times and openings directly."}
         </p>
         <a className="tool-button" onClick={() => countAction("school-booking")} href={school}>
-          Check dates &amp; book a lesson
+          <Icon name="lesson" />Check dates &amp; book a lesson
         </a>
         <p>
           <a href="https://www.youtube.com/watch?v=B1eAx0AT_Fo">Watch the Hart Snow School video</a>
@@ -239,7 +240,7 @@ export function Lessons() {
       <section className="editorial">
         <h2 className="hill-title">School District 57 programs</h2>
         <a className="tool-button" href="https://www.hartskihill.com/snow-school.html">
-          Open the school booking form
+          <Icon name="external" />Open the school booking form
         </a>
       </section>
     </div>
@@ -282,7 +283,7 @@ export function Help() {
         className="tool-button"
         href={"mailto:" + email + "?subject=Lost%20item&body=" + encodeURIComponent(body)}
       >
-        Open email draft
+        <Icon name="mail" />Open email draft
       </a>
       <p>
         Send the draft in your email app or call <a href={phone.href}>{phone.text}</a>.

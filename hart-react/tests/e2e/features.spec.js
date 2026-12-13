@@ -12,13 +12,36 @@ test("visitor pages show their content directly and share one button style", asy
         nodes.filter(el => !el.closest(".family-photos, .hill-map") && el.getClientRects().length)
           .filter(el => {
             const s = getComputedStyle(el);
-            return !s.fontFamily.startsWith("Archivo") || s.fontWeight !== "700" || s.fontSize !== "17px" ||
-              s.borderRadius !== "3px" || el.offsetHeight < 48 || el.scrollWidth > el.clientWidth + 1;
+            if (el.matches("a") && !el.querySelector(".control-icon path[d]")) return true;
+            return !s.fontFamily.startsWith("Archivo") || s.fontWeight !== "700" || s.fontSize !== (innerWidth <= 760 ? "14px" : "15px") ||
+              getComputedStyle(el, "::before").borderRadius !== "6px" ||
+              el.offsetHeight < 44 || el.offsetWidth < 44 || el.scrollWidth > el.clientWidth + 1;
           }).map(el => el.outerHTML.slice(0, 150))
       );
       expect(failures, route + " at " + width).toEqual([]);
     }
   }
+});
+
+test("compact mobile icons retain their names and full touch targets", async ({ page }) => {
+  await open(page, "/", 320);
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  const search = page.getByRole("button", { name: "Search", exact: true });
+  for (const button of [menu, search]) {
+    await expect(button).toHaveCSS("width", "44px");
+    await expect(button).toHaveCSS("height", "44px");
+    await expect(button.locator(".control-icon")).toBeVisible();
+  }
+  const sizes = await page.locator(".hh-actions a").evaluateAll(links => links.map(el => {
+    const { borderTopWidth, borderBottomWidth } = getComputedStyle(el);
+    return [el.offsetHeight, el.offsetHeight - parseFloat(borderTopWidth) - parseFloat(borderBottomWidth)];
+  }));
+  expect(sizes).toEqual([[44, 36], [44, 36]]);
+  await menu.click();
+  const close = page.getByRole("button", { name: "Close", exact: true });
+  await expect(close.locator(".icon-close")).toBeVisible();
+  await close.click();
+  await expect(menu.locator(".icon-menu")).toBeVisible();
 });
 
 test.describe("the Hart community", () => {

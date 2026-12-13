@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { countAction } from "../metrics";
 import { Link } from "react-router-dom";
 import { address, asset, directions, mainAction, school as snowSchool } from "../site";
@@ -32,18 +33,18 @@ function Hero() {
           </p>
           <div className="hh-actions">
             <Link className="hh-btn hh-btn-primary" to={mainAction.to}>
-              {mainAction.label}
+              <Icon name="ticket" />{mainAction.label}
             </Link>
             <a className="hh-btn" href={snowSchool} onClick={() => countAction("school-booking")}>
-              Book a lesson
+              <Icon name="lesson" />Book a lesson
             </a>
           </div>
         </div>
         <nav className="hh-shortcuts" aria-label="Plan your visit">
-          <Link to="/hours">Hours</Link>
-          <Link to="/rentals">Rentals</Link>
-          <Link to="/events">Events</Link>
-          <a href={directions}>Directions</a>
+          <Link to="/hours"><Icon name="clock" />Hours</Link>
+          <Link to="/rentals"><Icon name="goggles" />Rentals</Link>
+          <Link to="/events"><Icon name="calendar" />Events</Link>
+          <a href={directions}><Icon name="pin" />Directions</a>
         </nav>
       </div>
     </section>
