@@ -32,7 +32,6 @@ describe("kit colours (AC-001)", () => {
   });
   it("sets the theme colour, site icon and a single --ink (AC-001c)", () => {
     const html = read("index.html");
-    // The bar is white (the kit's nav-split, D-060), so the browser's chrome is too.
     expect(html).toMatch(/<meta name="theme-color" content="#ffffff"/i);
     expect(html).toMatch(/<link rel="icon" href="\/brand\/hart-ski-hill-avatar-blue\.png"/);
     const { rest } = splitRoot();
@@ -42,10 +41,24 @@ describe("kit colours (AC-001)", () => {
 });
 
 describe("the dealt pairing (AC-003a–c, D-060)", () => {
-  it("loads Gabarito for display and Figtree for text, and nothing else", () => {
+  it("loads Gabarito for display and Figtree for text, and Archivo for shared display headings", () => {
     const html = read("index.html");
-    const families = [...html.matchAll(/family=([A-Za-z+]+)/g)].map((m) => m[1]);
-    expect(families).toEqual(["Gabarito", "Figtree"]);
+    expect(html).toContain('href="%BASE_URL%fonts/faces.css"');
+    expect(html).not.toContain("fonts.googleapis.com");
+    const credits = read("src/components/PhotoCredits.jsx");
+    expect(credits.match(/commons.wikimedia.org/g)).toHaveLength(8);
+    expect(credits).not.toContain("fonts.googleapis.com");
+    const sheet = read("public/fonts/faces.css");
+    const families = [...sheet.matchAll(/font-family: "([A-Za-z]+)"/g)].map((m) => m[1]);
+    expect(families).toEqual(["Gabarito", "Figtree", "Archivo", "Archivo"]);
+    const files = [...sheet.matchAll(/url\("\.\/(.+?\.woff2)"\)/g)];
+    expect(files).toHaveLength(4);
+    for (const [, file] of files) {
+      expect(fs.readFileSync("public/fonts/" + file).subarray(0, 4).toString()).toBe("wOF2");
+    }
+    // The shared display lettering also labels the footer navigation.
+    const users = sources().filter((f) => f !== "index.html" && /archivo/i.test(read(f)));
+    expect(users).toEqual(["src/home.css", "src/mountain.css", "src/style.css"]);
     expect(html).toMatch(/--font-display:\s*"Gabarito"/);
     expect(html).toMatch(/--font-text:\s*"Figtree"/);
     expect(read("src/main.jsx")).not.toMatch(/@fontsource/);
@@ -57,7 +70,7 @@ describe("the dealt pairing (AC-003a–c, D-060)", () => {
   });
   it("mentions no other family (AC-003c)", () => {
     const text = sourceText().toLowerCase();
-    for (const family of ["archivo", "barlow", "dm sans", "saira", "public sans", "montserrat", "open sans"])
+    for (const family of ["barlow", "dm sans", "saira", "public sans", "montserrat", "open sans"])
       expect(text, family).not.toContain(family);
   });
 });
@@ -67,23 +80,18 @@ describe("no icons or drawn artwork (D-053)", () => {
     expect(fs.readdirSync("public/brand").filter((f) => !f.endsWith(".png"))).toEqual([]);
   });
   it("draws no SVG and loads no icon library in the source", () => {
-    // The one exception: the kit's two menu bars in the phone toggle, which
-    // the kit's script owns (D-060).
-    const svgs = sources().filter((f) => read(f).includes("<svg"));
-    expect(svgs).toEqual(["src/components/Shell.jsx"]);
-    expect(read("src/components/Shell.jsx").match(/<svg/g)).toHaveLength(1);
-    expect(read("src/components/Shell.jsx")).toMatch(/className="nav__toggle"[\s\S]{0,200}<svg/);
+    expect(sources().filter(f => read(f).includes("<svg"))).toEqual([]);
     const text = sourceText().toLowerCase();
-    for (const sign of [".svg", "lucide", "mask:", "mask-size", "pattern-"])
+    for (const sign of [".svg", "lucide", "pattern-"])
       expect(text, sign).not.toContain(sign);
     const pkg = JSON.parse(read("package.json"));
     const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
     expect(deps.filter((d) => /icon|lucide|heroicons|feather/.test(d))).toEqual([]);
   });
-  it("uses no template chrome: capital labels, typed arrows or gradients", () => {
+  it("keeps the page surfaces and footer free of gradients", () => {
     const { rest } = splitRoot();
     expect(rest).not.toMatch(/text-transform\s*:\s*uppercase/);
-    expect(rest).not.toMatch(/gradient\(/);
+    expect(rest).not.toContain("gradient(");
     // The kit's .link draws its own arrow; the source never types one.
     expect(sourceText()).not.toMatch(/[→↗›»]|&rarr;|&rsaquo;/);
   });
@@ -138,10 +146,13 @@ describe("one pattern, used once (D-054)", () => {
     expect(png.subarray(1, 4).toString()).toBe("PNG");
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1222, 370]);
   });
-  it("is the stylesheet's only image, used in one rule, with no gradient", () => {
+  it("uses the kit’s Treeline as one centred sky-blue divider", () => {
     const text = stripComments(css());
     expect(text.match(/url\(([^)]*)\)/g)).toEqual(['url("/pattern/hart-treeline-snow.png")']);
-    expect(text).not.toMatch(/gradient\(/);
+    expect(text).toContain("center bottom / contain no-repeat");
+    const masks = rules().filter(({ body }) => /mask(?:-image)?:/.test(body));
+    expect(masks.map((r) => r.selector)).toEqual([".site-footer::before"]);
+    expect(masks[0].body).toContain("background: var(--sky)");
     const users = rules().filter(({ body }) => body.includes("url("));
     expect(users.map((r) => r.selector)).toEqual([".site-footer::before"]);
     expect(sourceText().match(/hart-treeline-snow/g)).toHaveLength(1);
@@ -169,11 +180,17 @@ describe("content and kit integrity (AC-014k, AC-015a, AC-015b)", () => {
     const { files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
     // The kit's files, and the horizontal logo scaled down for the bar
     // (280 and 440 wide: the kit's file is 2400 wide, D-060).
-    const scaled = ["public/brand/hart-ski-hill-horizontal-blue-280.png", "public/brand/hart-ski-hill-horizontal-blue-440.png"];
+    // Keep the scaled versions of both official logo colours available.
+    const scaled = [
+      "public/brand/hart-ski-hill-horizontal-blue-280.png",
+      "public/brand/hart-ski-hill-horizontal-blue-440.png",
+      "public/brand/hart-ski-hill-horizontal-reverse-280.png",
+      "public/brand/hart-ski-hill-horizontal-reverse-440.png",
+    ];
     expect(files("public/brand").sort()).toEqual(
       [...Object.keys(manifest).filter((f) => f.startsWith("public/brand/")), ...scaled].sort(),
     );
-    for (const [file, width] of [[scaled[0], 280], [scaled[1], 440]]) {
+    for (const [file, width] of [[scaled[0], 280], [scaled[1], 440], [scaled[2], 280], [scaled[3], 440]]) {
       const png = fs.readFileSync(file);
       expect(png.subarray(1, 4).toString()).toBe("PNG");
       expect(png.readUInt32BE(16)).toBe(width);

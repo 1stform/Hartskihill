@@ -1,4 +1,4 @@
-import rates from "./content/pages/rates.json";
+import rates from "./content/pages/rates.json" with { type: "json" };
 
 // Rows shown in the home page day-ticket strip (D-010), in this order.
 const ALLOWED = ["Adult", "Student", "Youth", "Child", "Family"];
@@ -114,4 +114,47 @@ export function getConveyorRates(nodes = rates) {
       full: row[full],
       half: row[half],
     }));
+}
+
+/**
+ * The whole day-pass table for the home page (D-063): every priced row with
+ * the name the rates page gives it, split at its bracket ("Youth (13 to 18
+ * years)" gives label "Youth", detail "13 to 18 years"), and the season the page
+ * names. { season, rows: [{ name, label, detail, full, half, season, free }] }.
+ */
+export function getRateTable(nodes = rates) {
+  const season =
+    /\b(\d{4}\/\d{2})\b/.exec((Array.isArray(nodes) ? nodes : []).map(clean).join(" "))?.[1] ||
+    null;
+  const rows = dayRows(nodes).map((row) => {
+    const match = /^(.*?)\s*\((.*)\)\s*$/.exec(row.name);
+    return {
+      ...row,
+      label: (match ? match[1] : row.name).trim(),
+      detail: match ? match[2].trim() : null,
+      free: isFree(row.full) && isFree(row.half),
+    };
+  });
+  return { season, rows };
+}
+
+// Apply published prices once, before rendering either the archive table or
+// the calculator. Never mutate the archived nodes or expired promotions.
+export function withPrices(blocks = rates, prices = {}) {
+  if (!Object.keys(prices).length || !blocks?.[1]?.children) return blocks;
+  const table = blocks[1];
+  const children = table.children.map(section => {
+    if (section.tag !== "tbody") return section;
+    return { ...section, children: section.children.map(row => {
+      if (row.tag !== "tr") return row;
+      const label = clean(row.children[0]).split(" (")[0].trim();
+      const price = prices[label];
+      if (!price) return row;
+      return {...row, children: row.children.map((cell,i) => {
+        const value = price[[null,"full","half","season"][i]];
+        return value == null ? cell : {...cell, children: ["$" + value]};
+      })};
+    })};
+  });
+  return [blocks[0], {...table, children}, ...blocks.slice(2)];
 }

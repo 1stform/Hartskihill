@@ -1,0 +1,452 @@
+/* Shared navigation, home page, and display type for visitor pages. */
+:root {
+  --hh-gutter: clamp(1rem, 4vw, 3rem);
+  --hh-max: 77.5rem;
+}
+.hh {
+  --hh-pad: max(var(--hh-gutter), calc((100vw - var(--hh-max)) / 2 + var(--hh-gutter)));
+  --hh-section: clamp(2rem, 3.1vw, 3.25rem);
+  --hh-focus: var(--night);
+
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--night);
+}
+.hh-home {
+  background: var(--snow);
+  overflow-x: clip;
+}
+.hh p {
+  margin: 0 0 1em;
+}
+.hh a {
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+.hh a:hover {
+  text-decoration-thickness: 0.16em;
+}
+/* The kit's motion layer redraws links in running text with its own thin line
+   (assets/motion/motion.css). The home page keeps one underline for every link. */
+:root:not([data-motion="off"]) .hh p a:not([class]) {
+  text-decoration: underline;
+  background-image: none;
+  transition: none;
+}
+.hh :focus-visible {
+  outline: 3px solid var(--hh-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.hh h2,
+.hh h3 {
+  font-family: inherit;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  text-wrap: balance;
+}
+.hh-wrap {
+  max-width: var(--hh-max);
+  margin-inline: auto;
+  padding-inline: var(--hh-gutter);
+}
+
+/* Display type: one family at two widths */
+.hh .hh-display {
+  font-family: inherit;
+  font-stretch: 66%;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+.hh .hh-h2 {
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+}
+.hh .hh-h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: 1;
+}
+
+.hh .hh-btn {
+  display: inline-block;
+  padding: 0.85rem 1.35rem 0.8rem;
+  min-height: 48px;
+  border: 1px solid var(--deep);
+  border-radius: 3px;
+  font-stretch: 80%;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.1;
+  color: var(--night);
+  text-decoration: none;
+  transition:
+    transform 0.12s ease,
+    background-color 0.12s ease;
+}
+.hh .hh-btn:hover {
+  transform: translateY(-2px);
+  background: var(--snow);
+}
+.hh .hh-btn:active {
+  transform: translateY(0);
+}
+.hh .hh-btn-primary,
+.hh .hh-nav .hh-nav-pass {
+  background: var(--hart-blue);
+  color: var(--night);
+  border: 1px solid var(--hart-blue);
+}
+.hh .hh-btn-primary:hover,
+.hh .hh-nav .hh-nav-pass:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+  text-decoration: none;
+}
+
+/* ---------- Header ---------- */
+.hh-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem var(--hh-pad);
+  background: var(--snow);
+  color: var(--night);
+  border-bottom: 1px solid var(--line);
+}
+.hh .hh-skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  background: var(--hart-blue);
+  color: var(--night);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+}
+.hh .hh-skip:focus {
+  top: 1rem;
+}
+.hh-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+}
+.hh-brand img {
+  display: block;
+  width: 198px;
+  height: auto;
+}
+.hh-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.9vw, 1.75rem);
+  margin-left: auto;
+}
+.hh .hh-nav a {
+  color: var(--night);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.hh .hh-nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+}
+.hh .hh-nav .hh-nav-pass {
+  border-radius: 3px;
+  padding: 0.5rem 0.9rem 0.45rem;
+  font-weight: 650;
+}
+.hh-search {
+  min-height: 44px;
+  color: var(--night);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.hh-search:is(:hover, [aria-expanded="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.hh .search-panel {
+  --hh-focus: var(--deep);
+  right: var(--hh-pad);
+  top: 100%;
+  left: auto;
+  z-index: 3;
+  width: min(28rem, 100%);
+  padding: 0.875rem;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  color: var(--night);
+}
+.hh .search-status {
+  margin: 0.5rem 0 0;
+}
+.hh .search-results a {
+  min-height: 44px;
+  text-decoration: none;
+}
+.hh .search-results a:focus-visible {
+  outline-offset: -3px;
+}
+.hh-menu-btn {
+  display: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--night);
+  background: none;
+  border: 1px solid var(--slate);
+  border-radius: 3px;
+  padding: 0.45rem 0.9rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* The original portrait has the tree line above the lift queue. Keep the
+   queue clear of the title as the crop changes from wide to portrait. */
+.hh-cover {
+  position: relative;
+  isolation: isolate;
+  --hh-drop: min(8.75vw, 10rem);
+  --hh-tilt: atan2(var(--hh-drop), 100vw);
+  --hh-fade: clamp(1.25rem, 2.5vw, 3rem);
+  --hh-shade: radial-gradient(
+    ellipse 78% 86% at 32% 24%,
+    color-mix(in srgb, var(--night) 66%, transparent) 4%,
+    color-mix(in srgb, var(--night) 60%, transparent) 50%,
+    transparent 89%
+  );
+  min-height: clamp(18rem, min(33.5vw, 54svh), 36rem);
+  padding: clamp(1.5rem, min(3vw, 4.5svh), 3.5rem) var(--hh-pad);
+  background: var(--night);
+}
+.hh-cover-photo,
+.hh-cover::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.hh-cover-photo {
+  object-fit: cover;
+  object-position: 50% 86%;
+}
+.hh-cover::after {
+  content: "";
+  /* Keep the snow line parallel to the headline, even on a phone. */
+  background:
+    linear-gradient(
+      calc(180deg + var(--hh-tilt)),
+      transparent calc(100% - var(--hh-drop) - var(--hh-fade)),
+      var(--snow) calc(100% - var(--hh-drop) - 2px)
+    ),
+    var(--hh-shade);
+}
+.hh .hh-title {
+  transform: rotate(var(--hh-tilt));
+  transform-origin: left bottom;
+  font-size: min(9.3vw, 9rem);
+  line-height: 0.95;
+  color: var(--snow);
+}
+.hh-title span {
+  display: block;
+  width: fit-content;
+}
+.hh-title::after {
+  content: "";
+  display: block;
+  width: 0.84em;
+  height: max(4px, 0.053em);
+  margin-top: 0.16em;
+  background: var(--hart-blue);
+}
+.hh-snowfield {
+  padding-block: 0.5rem clamp(1.25rem, 2.25vw, 2rem);
+}
+.hh-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.hh-shortcuts {
+  display: none;
+}
+.hh .hh-lede {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 36rem;
+}
+.hh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex: none;
+}
+@media (max-width: 71rem) {
+  .hh-intro {
+    display: block;
+  }
+  .hh-actions {
+    padding-top: 1rem;
+  }
+  .hh .hh-lede {
+    max-width: 42rem;
+  }
+  .hh-top {
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+  }
+  .hh .search-panel {
+    right: 0;
+    padding-block: 0 0.75rem;
+  }
+  .hh-search {
+    margin-left: auto;
+  }
+  .hh-shortcuts {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.8rem;
+  }
+  .hh .hh-shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-stretch: 90%;
+  }
+  .hh-menu-btn {
+    order: 1;
+    display: block;
+  }
+  .hh-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100dvh - 4.25rem);
+    overflow: auto;
+    z-index: 3;
+    gap: 0;
+    background: var(--snow);
+    padding: 0.5rem var(--hh-gutter) 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .hh-nav.is-open {
+    display: flex;
+  }
+  .hh .hh-nav a {
+    padding: 0.7rem 0;
+    font-size: 1.125rem;
+  }
+  .hh .hh-nav .hh-nav-pass {
+    margin-top: 0.6rem;
+    padding: 0.6rem 1rem;
+  }
+}
+@media (max-width: 40rem) {
+  .hh-brand img {
+    width: clamp(120px, 38vw, 150px);
+  }
+  .hh-menu-btn {
+    padding-inline: 0.65rem;
+  }
+  .hh-actions {
+    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .hh .hh-actions .hh-btn {
+    display: grid;
+    align-items: center;
+    text-align: center;
+    padding-inline: 0.25rem;
+    font-size: clamp(1rem, 4.6vw, 1.125rem);
+  }
+  .hh-cover {
+    min-height: clamp(10rem, min(89vw, 44svh), 25rem);
+    --hh-shade: linear-gradient(176deg, color-mix(in srgb, var(--night) 65%, transparent) 5%, color-mix(in srgb, var(--night) 62%, transparent) 40%, transparent 74%);
+    padding-block: clamp(1.5rem, min(8vw, 4svh), 3.5rem);
+  }
+  .hh-cover-photo {
+    object-position: 50% 76%;
+  }
+  .hh .hh-title {
+    font-size: min(16.5vw, 11svh);
+  }
+  .hh-snowfield {
+    padding-bottom: 1rem;
+  }
+}
+/* A tall portrait crop exposes the bright sky above the trees. */
+@media (max-width: 40rem) and (max-aspect-ratio: 2/3) and (height > 36rem) {
+  .hh-cover {
+    --hh-shade: linear-gradient(180deg, color-mix(in srgb, var(--frost) 65%, transparent) 0%, color-mix(in srgb, var(--frost) 67%, transparent) 38%, transparent 60%);
+    background: var(--frost);
+  }
+  .hh .hh-title {
+    color: var(--night);
+  }
+}
+@media (max-width: 40rem) and (max-height: 36rem) {
+  .hh-cover {
+    min-height: max(10rem, 40svh);
+  }
+  .hh-cover-photo {
+    object-position: 50% 87%;
+  }
+  .hh-actions {
+    padding-top: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh .hh-btn {
+    transition: none;
+  }
+  .hh .hh-btn:hover {
+    transform: none;
+  }
+}
+
+/* Carry the same display lettering and snow colours through the visitor pages. */
+.page-head {
+  background: var(--frost);
+  color: var(--night);
+}
+.page-head h1, .pass-shop h2, .pickup h2, .hill-title {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-stretch: 74%;
+  font-style: italic;
+  letter-spacing: -.022em;
+  color: var(--night);
+}
+.page-head h1 { color: var(--night); font-size: clamp(2.45rem, 4.65vw, 4.3rem); }
+.page-head h1::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 2em;
+  margin-top: .24em;
+  background: var(--hart-blue);
+}

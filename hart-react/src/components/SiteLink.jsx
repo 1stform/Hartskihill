@@ -6,7 +6,7 @@ import { asset, routeFor } from "../site";
 export default function SiteLink({ href, children, ...rest }) {
   const to = routeFor(href);
   return to ? (
-    <Link to={to} {...rest}>
+    <Link to={to} state={to === "/2627-rates" ? { reviewed: true } : undefined} {...rest}>
       {children}
     </Link>
   ) : (

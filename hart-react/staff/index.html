@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Hill updates · Hart Ski Hill</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/staff.css">
+  <script type="module" src="/staff.js"></script>
+</head>
+<body>
+  <header><div><img src="/logo.png" alt="Hart Ski Hill"><span>Staff</span><button hidden id="logout">Sign out</button></div></header>
+  <main>
+    <form id="login">
+      <h1>Staff sign in</h1>
+      <label>Staff key<input required type="password" autocomplete="current-password" id="key"></label>
+      <button class="primary">Sign in</button>
+      <p id="error" role="alert"></p>
+    </form>
+    <form id="editor" hidden>
+      <h1>Hill updates</h1>
+      <p id="revision"></p>
+      <nav aria-label="Edit sections">
+        <a href="#today">Conditions</a><a href="#schedule">Hours</a><a href="#pricing">Prices</a><a href="#events">Events</a>
+      </nav>
+      <section id="today">
+        <h2>Today’s report</h2>
+        <p>Reports expire at midnight in Prince George. Only publish observations from today.</p>
+        <div class="fields" id="report"></div>
+        <label class="check"><input type="checkbox" id="confirm">Confirm these conditions again for today</label>
+      </section>
+      <section id="schedule">
+        <h2>Lift hours</h2>
+        <p>Shorter ranges take priority. To close for one day, enter the same start and end date. The last matching entry wins a tie.</p>
+        <div id="hours-list"></div>
+        <button type="button" id="add-hours">Add hours or closure</button>
+      </section>
+      <section id="pricing">
+        <h2>Tickets and passes</h2>
+        <p>Enter full prices in Canadian dollars. Blank fields use the listed prices shown in grey. Update Square separately before changing a pass price.</p>
+        <div id="prices"></div>
+        <h3>Booking estimates and visitor information</h3>
+        <p>Only publish confirmed details and names approved for public display. Clear out-of-date offers here. Leave prices blank for visitors to enter their own quotes.</p>
+        <div id="extras" class="fields"></div>
+      </section>
+      <section id="events">
+        <h2>Events</h2>
+        <p>Use Prince George time. Leave both times blank for an all-day event.</p>
+        <div id="events-list"></div>
+        <button type="button" id="add-event">Add event</button>
+      </section>
+      <footer><span id="message" role="status"></span><button class="primary" id="save">Publish updates</button></footer>
+    </form>
+  </main>
+</body>
+</html>

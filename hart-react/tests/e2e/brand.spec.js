@@ -1,17 +1,18 @@
 import { expect, test } from "@playwright/test";
-import { installHelpers, KIT, open, WIDTHS } from "./helpers";
+import { headlineContrast, installHelpers, KIT, open, WIDTHS } from "./helpers";
 
-// The brand under the design kit (D-060): the club's logo and colours, the
-// kit's dealt type (Gabarito and Figtree), photographs in place of drawings,
-// and the Treeline pattern kept to the inner pages' title band.
 test.describe("logos (AC-002b)", () => {
   for (const width of [375, 1440]) {
     test(`kit logo rules at ${width}px`, async ({ page }) => {
-      await open(page, "/", width);
+      await open(page, "/rates", width);
       await installHelpers(page);
+      await page.locator("footer .nav__logo img").evaluate(img => {
+        img.loading = "eager";
+        return img.decode();
+      });
       const result = await page.evaluate(() => {
         const { box, overlaps, inside, elementSet, ground } = window.__hart;
-        return [...document.querySelectorAll("header .nav__logo img, footer .nav__logo img")].map((img) => {
+        return [...document.querySelectorAll("header .hh-brand img, footer .nav__logo img")].map((img) => {
           const r = img.getBoundingClientRect();
           // Clear space: a quarter of the logo's height on every side.
           const grown = box(img, 0.25 * r.height);
@@ -47,8 +48,40 @@ test.describe("logos (AC-002b)", () => {
       }
     });
   }
+  for (const width of [375, 1440]) {
+    test(`the home page uses the blue Hart logo on white at ${width}px (D-063)`, async ({ page }) => {
+      await open(page, "/", width);
+      await installHelpers(page);
+      await page.locator("footer .nav__logo img").evaluate(img => {
+        img.loading = "eager";
+        return img.decode();
+      });
+      const logos = await page.evaluate(() =>
+        [...document.querySelectorAll("header.hh-top .hh-brand img, footer .nav__logo img")].map((img) => {
+          const r = img.getBoundingClientRect();
+          const cs = getComputedStyle(img);
+          return {
+            src: new URL(img.currentSrc).pathname,
+            width: r.width,
+            // Against the file's own size (its width and height attributes).
+            stretch: Math.abs(r.width / r.height - img.getAttribute("width") / img.getAttribute("height")),
+            ground: window.__hart.ground(img.parentElement),
+            look: [cs.filter, cs.opacity, cs.mixBlendMode],
+          };
+        }),
+      );
+      expect(logos).toHaveLength(2);
+      for (const logo of logos) {
+        expect(logo.src).toMatch(/^\/brand\/hart-ski-hill-horizontal-blue-(280|440)\.png$/);
+        expect(logo.width, logo.src).toBeGreaterThanOrEqual(120);
+        expect(logo.stretch, logo.src).toBeLessThan(0.02);
+        expect(logo.ground, logo.src).toBe(KIT.snow);
+        expect(logo.look, logo.src).toEqual(["none", "1", "normal"]);
+      }
+    });
+  }
   test("the kit PNG artwork loads", async ({ request }) => {
-    for (const name of ["horizontal-blue", "horizontal-blue-280", "horizontal-blue-440", "mark-blue", "primary-blue", "avatar-blue"]) {
+    for (const name of ["horizontal-blue", "horizontal-blue-280", "horizontal-blue-440", "horizontal-reverse-280", "horizontal-reverse-440", "mark-blue", "primary-blue", "avatar-blue"]) {
       const res = await request.get(`/brand/hart-ski-hill-${name}.png`);
       expect(res.status(), name).toBe(200);
       expect(res.headers()["content-type"], name).toContain("image/png");
@@ -86,32 +119,51 @@ test.describe("type (AC-003d–f, D-060)", () => {
         numbers: cs.fontVariantNumeric,
       };
     });
-  test("headlines are Gabarito, upright, at the display weight, set a little tight", async ({ page }) => {
+  test("page titles share the hill lettering and article headings stay upright", async ({ page }) => {
     const check = async (selector) => {
       const s = await styleOf(page, selector);
       const display = await page.evaluate(() =>
         getComputedStyle(document.documentElement).getPropertyValue("--display-weight").trim(),
       );
-      expect(s.family.startsWith("Gabarito"), selector).toBe(true);
-      expect([s.weight, s.style], selector).toEqual([display, "normal"]);
+      expect(s.family.startsWith(selector === "h1" ? "Archivo" : "Gabarito"), selector).toBe(true);
+      expect([s.weight, s.style], selector).toEqual(selector === "h1" ? ["800","italic"] : [display,"normal"]);
       expect(s.spacing, selector).toBeLessThan(0);
       expect(s.spacing, selector).toBeGreaterThanOrEqual(-0.04);
     };
-    await open(page, "/");
-    for (const selector of ["h1", "#tickets-h", "#club-h"]) await check(selector);
     await open(page, "/rates");
     await check("h1");
     await check("article h2");
   });
 
-  test("nothing is set in capitals (D-053)", async ({ page }) => {
+  test("the home page is set in Archivo alone, its headlines condensed and leaning (D-063)", async ({ page }) => {
+    await open(page, "/");
+    const faces = await page.$$eval(".hh h1, .hh h2, .hh h3, .hh p, .hh a, .hh td, .hh th", (els) =>
+      [...new Set(els.map((el) => getComputedStyle(el).fontFamily.replace(/["']/g, "").split(",")[0]))],
+    );
+    expect(faces).toEqual(["Archivo"]);
+    for (const selector of ["#hh-title", "#hh-club"]) {
+      const cs = await page.$eval(selector, (el) => {
+        const c = getComputedStyle(el);
+        return { style: c.fontStyle, stretch: parseFloat(c.fontStretch), weight: Number(c.fontWeight) };
+      });
+      expect(cs.style, selector).toBe("italic");
+      expect(cs.stretch, selector).toBeLessThan(100);
+      expect(cs.weight, selector).toBeGreaterThanOrEqual(700);
+    }
+    await open(page,"/rates");
+    const prices = await page.$$eval(".price-table .figure", (els) => els.map((el) => getComputedStyle(el).fontVariantNumeric));
+    expect(prices.length).toBeGreaterThanOrEqual(20);
+    expect(prices.every((n) => n === "tabular-nums")).toBe(true);
+  });
+
+  test("only short report labels and eyebrows are capitalized (D-053)", async ({ page }) => {
     for (const path of ["/", "/rates", "/hours", "/contact", "/all-pages"]) {
       await open(page, path);
       await installHelpers(page);
       const capitals = await page.evaluate(() =>
         window.__hart
           .elementSet(document.body)
-          .filter((el) => getComputedStyle(el).textTransform !== "none")
+          .filter((el) => !el.matches(".eyebrow, .hh-today span") && getComputedStyle(el).textTransform !== "none")
           .map((el) => el.tagName + "." + el.className),
       );
       expect(capitals, path).toEqual([]);
@@ -128,17 +180,6 @@ test.describe("type (AC-003d–f, D-060)", () => {
       );
     const all = (list, weight, numbers) =>
       list.every(([f, w, style, n]) => f.startsWith("Figtree") && w === weight && style === "normal" && (!numbers || n === numbers));
-    await open(page, "/");
-    const p = await styleOf(page, ".hero__lead");
-    expect(p.family.startsWith("Figtree")).toBe(true);
-    expect([p.weight, p.style]).toEqual(["400", "normal"]);
-    const names = await styles("#tickets .rows__name");
-    const prices = await styles("#tickets .rows__value");
-    expect(names.length).toBeGreaterThanOrEqual(10);
-    expect(prices.length).toBe(names.length);
-    expect(all(names, "500")).toBe(true);
-    expect(all(prices, "400", "tabular-nums")).toBe(true);
-
     for (const [path, pattern, min, rows] of [
       ["/rates", /^\$\d[\d,.]*$/, 30, 9],
       ["/hours", /^\d{1,2}:\d{2}\s?(am|pm)$/i, 20, 8],
@@ -163,66 +204,79 @@ test.describe("type (AC-003d–f, D-060)", () => {
     }
   });
 
-  test("the two families load", async ({ page }) => {
+  test("the display and reading families load on inner pages and Archivo on the home page", async ({ page }) => {
+    const loaded = () =>
+      page.evaluate(() =>
+        [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")))].sort(),
+      );
+    await open(page, "/rates");
+    expect(await loaded()).toEqual(["Archivo", "Figtree", "Gabarito"]);
     await open(page, "/");
-    const loaded = await page.evaluate(() =>
-      [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")))].sort(),
-    );
-    expect(loaded).toEqual(["Figtree", "Gabarito"]);
+    expect(await loaded()).toContain("Archivo");
   });
 });
 
-test.describe("the hill on the first screen (AC-004b, D-060)", () => {
-  const measure = (page) =>
-    page.evaluate(() => {
-      const img = document.querySelector(".hero__bg");
-      const r = img.getBoundingClientRect();
-      const header = document.querySelector("header").getBoundingClientRect();
-      const h1 = document.querySelector(".hero h1").getBoundingClientRect();
-      return {
-        fit: getComputedStyle(img).objectFit,
-        src: new URL(img.currentSrc).pathname,
-        left: r.left,
-        right: document.documentElement.clientWidth - r.right,
-        top: r.top - header.bottom,
-        share: r.height / innerHeight,
-        photoAboveHeading: r.bottom <= h1.top,
-        ground: getComputedStyle(document.querySelector(".hero")).backgroundColor,
-        heading: getComputedStyle(document.querySelector(".hero h1")).color,
-      };
-    });
-  for (const width of [375, 768, 1024, 1440]) {
-    test(`the club's photograph runs edge to edge under the bar, the words below it, at ${width}px`, async ({ page }) => {
+test.describe("the hill on the first screen (AC-004b, D-063)", () => {
+  for (const width of [320, 375, 640, 768, 1024, 1440]) {
+    test(`the hill photo fills the width and the sloped headline stays readable at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
-      const m = await measure(page);
-      expect(m.src).toMatch(/^\/media\/hart-winter(-750\.jpg|\.webp)$/);
-      expect(Math.abs(m.left)).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.right)).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.top)).toBeLessThanOrEqual(1);
-      expect(m.share).toBeGreaterThan(0.4);
-      expect(m.photoAboveHeading).toBe(true);
-      expect(m.fit).toBe("cover");
-      // Nothing is laid over the photograph: the words stand on the snow ground, in night.
-      expect([m.ground, m.heading]).toEqual([KIT.snow, KIT.night]);
+      await installHelpers(page);
+      const photo = page.locator(".hh-cover-photo");
+      await photo.evaluate((img) => img.decode());
+      const box = await photo.boundingBox();
+      const title = page.locator("#hh-title");
+      const tilt = await title.evaluate((el) => {
+        const m = new DOMMatrix(getComputedStyle(el).transform);
+        return Math.atan2(m.b, m.a) * 180 / Math.PI;
+      });
+      expect(box.x).toBeCloseTo(0);
+      expect(box.width).toBeCloseTo(width);
+      expect(box.y).toBeCloseTo(await page.locator(".hh-today").evaluate((el) => el.getBoundingClientRect().bottom));
+      await expect(photo).toHaveCSS("object-fit", "cover");
+      expect(tilt).toBeCloseTo(5, 1);
+      expect(await headlineContrast(page)).toBeGreaterThanOrEqual(3);
+      await expect(page.locator(".hh-lede")).toHaveCSS("color", KIT.night);
     });
   }
   for (const width of [375, 1440]) {
-    test(`the hero's button is clickable at ${width}px`, async ({ page }) => {
+    test(`the hero's buttons are clickable at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
       const ok = await page.evaluate(() =>
-        [...document.querySelectorAll(".hero a")].map((a) => {
+        [...document.querySelectorAll(".hh-actions a")].map((a) => {
           const r = a.getBoundingClientRect();
           const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
           return a === hit || a.contains(hit);
         }),
       );
-      expect(ok).toEqual([true]);
+      expect(ok).toEqual([true, true]);
     });
   }
+  test("the club's own photograph is the page's one image", async ({ page }) => {
+    await open(page, "/");
+    await page.locator(".hh-cover-photo").evaluate((img) => img.decode());
+    const srcs = await page.$$eval("main img", (imgs) => imgs.map((img) => new URL(img.currentSrc).pathname));
+    expect(srcs).toHaveLength(1);
+    expect(srcs[0]).toMatch(/^\/media\/hart-winter(-750\.jpg|\.webp)$/);
+  });
 });
 
 test.describe("no icons or drawn artwork (D-053, D-060)", () => {
-  for (const path of ["/", "/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
+  for (const width of WIDTHS) {
+    test(`/ at ${width}px: a real photo with no icons or masks`, async ({ page }) => {
+      await open(page, "/", width);
+      const found = await page.evaluate(() => {
+        const all = [...document.querySelectorAll("main *, .hh *")];
+        return {
+          svg: all.filter((el) => el instanceof SVGElement).length,
+          svgImages: [...document.images].map((img) => img.currentSrc).filter((src) => /\.svg(\?|$)/.test(src)),
+          masks: all.filter((el) => getComputedStyle(el).maskImage !== "none").length,
+          pictures: all.filter((el) => /url\(/.test(getComputedStyle(el).backgroundImage)).length,
+        };
+      });
+      expect(found).toEqual({ svg: 0, svgImages: [], masks: 0, pictures: 0 });
+    });
+  }
+  for (const path of ["/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
     for (const width of WIDTHS) {
       test(`${path} at ${width}px`, async ({ page }) => {
         await open(page, path, width);
@@ -251,50 +305,61 @@ test.describe("no icons or drawn artwork (D-053, D-060)", () => {
 });
 
 test.describe("one pattern, used sparingly (D-054, D-060)", () => {
-  for (const path of ["/", "/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
+  test("the home sections share a continuous white ground below a compact photo", async ({ page }) => {
+    for (const [width, height] of [[390, 844], [1484, 1120], [2100, 1240]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await installHelpers(page);
+      await page.evaluate(() => document.fonts.ready);
+      const surfaces = await page.evaluate(() =>
+        [".hh-snowfield", ".hh-club", ".home-events", ".site-footer"].map(
+          selector => window.__hart.ground(document.querySelector(selector)),
+        ),
+      );
+      expect(surfaces).toEqual(Array(4).fill(KIT.snow));
+      const photo = await page.locator(".hh-cover").boundingBox();
+      expect(photo.height).toBeLessThanOrEqual(Math.min(576, height * 0.54) + 1);
+      await expect(page.locator(".home-links a").first()).toBeInViewport();
+    }
+  });
+  for (const path of ["/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
     for (const width of WIDTHS) {
-      test(`${path} at ${width}px`, async ({ page }) => {
+      test(path + " centred footer divider at " + width + "px", async ({ page }) => {
         await open(page, path, width);
-        const found = await page.evaluate(() => {
-          const painted = (el, pseudo) => getComputedStyle(el, pseudo).backgroundImage !== "none";
-          return [...document.querySelectorAll("body *")]
-            .filter((el) => painted(el, "::before") || painted(el, "::after"))
-            .map((el) => {
-              const band = el.getBoundingClientRect();
-              const strip = getComputedStyle(el, "::before");
-              const height = parseFloat(strip.height);
-              // The strip is drawn above the footer's content, which starts under it.
-              const content = Math.min(...[...el.children].map((c) => c.getBoundingClientRect().top));
-              return {
-                band: el.className,
-                after: painted(el, "::after"),
-                image: /\/pattern\/hart-treeline-snow\.png"\)$/.test(strip.backgroundImage),
-                repeat: strip.backgroundRepeat,
-                position: strip.backgroundPosition,
-                ground: strip.backgroundColor,
+        const dividers = await page.evaluate(() => {
+          const items = [];
+          for (const el of document.querySelectorAll("body *")) {
+            for (const pseudo of ["::before", "::after"]) {
+              const style = getComputedStyle(el, pseudo);
+              if (style.maskImage === "none" && style.backgroundImage === "none") continue;
+              const height = parseFloat(style.height);
+              items.push({
+                element: el.className + pseudo,
+                image: style.maskImage,
+                background: style.backgroundImage,
+                color: style.backgroundColor,
+                position: style.maskPosition,
+                repeat: style.maskRepeat,
                 height,
-                trees: parseFloat(strip.backgroundSize.split(" ")[1]),
-                clearOfContent: content >= band.top + height - 0.5,
-                fullWidth: Math.abs(band.width - document.documentElement.clientWidth) <= 1,
-              };
-            });
+                width: parseFloat(style.width),
+                clear: el.firstElementChild?.getBoundingClientRect().top >= el.getBoundingClientRect().top + height - 0.5,
+              });
+            }
+          }
+          return items;
         });
-        // Every page, the home page too, has the one strip above the footer (D-061).
-        expect(found).toHaveLength(1);
-        const [strip] = found;
-        expect(strip).toMatchObject({
-          band: "site-footer",
-          after: false,
-          ground: KIT.hartBlue,
-          image: true,
-          repeat: "repeat-x",
-          position: "0% 100%",
-          clearOfContent: true,
-          fullWidth: true,
+        expect(dividers).toHaveLength(1);
+        expect(dividers[0]).toMatchObject({
+          element: "site-footer::before",
+          image: expect.stringContaining("/pattern/hart-treeline-snow.png"),
+          background: "none",
+          color: KIT.sky,
+          position: "50% 100%",
+          repeat: "no-repeat",
+          clear: true,
         });
-        expect(strip.trees).toBeGreaterThanOrEqual(40);
-        expect(strip.trees).toBeLessThanOrEqual(72);
-        expect(strip.height).toBeGreaterThan(strip.trees);
+        expect(dividers[0].height).toBeGreaterThanOrEqual(28);
+        expect(dividers[0].width).toBeLessThanOrEqual(120);
       });
     }
   }
@@ -334,9 +399,7 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
     }
   });
   test("text on Hart blue is night", async ({ page }) => {
-    // The Treeline strip holds no text; the agree button on the rates page is
-    // Hart blue with a night label.
-    for (const path of ["/rates"]) {
+    for (const path of ["/", "/rates", "/about", "/contact", "/snow-school"]) {
       await open(page, path);
       await installHelpers(page);
       const colors = await page.evaluate(() => {
@@ -349,15 +412,21 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
       expect(colors.every((c) => c === KIT.night), path).toBe(true);
     }
   });
-  test("the main action is deep blue with a white label, everywhere", async ({ page }) => {
-    await open(page, "/");
+  test("the main action uses Hart blue on both mobile and desktop", async ({ page }) => {
+    await open(page, "/hours", 375);
+    await page.locator(".past-season summary").click();
+    await page.evaluate(() => scrollTo(0, 600));
+    await expect(page.locator(".actionbar .btn")).toBeVisible();
     const buttons = await page.$$eval("a.btn--primary", (els) =>
       els.filter((el) => el.getBoundingClientRect().width > 0).map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]),
     );
-    // The header's, the hero's and the lessons section's pre-book button (the
-    // footer holds no call to action, D-061).
-    expect(buttons.length).toBeGreaterThanOrEqual(2);
-    for (const b of buttons) expect(b).toEqual([KIT.deep, KIT.snow]);
+    // The phone bar's on an inner page (the footer holds no call to action,
+    // D-061), then the header's on a desktop.
+    expect(buttons.length).toBeGreaterThanOrEqual(1);
+    await open(page, "/hours");
+    expect(buttons[0]).toEqual([KIT.hartBlue, KIT.night]);
+    await expect(page.locator(".hh-nav-pass")).toHaveCSS("background-color",KIT.hartBlue);
+    await expect(page.locator(".hh-nav-pass")).toHaveCSS("color",KIT.night);
   });
 });
 
@@ -381,44 +450,53 @@ test.describe("focus and motion (AC-011d, AC-011e)", () => {
     await installHelpers(page);
     await page.keyboard.press("Tab");
     for (const selector of [
-      "header .btn--primary",
-      "header .nav__link",
-      "header .search-link",
-      ".hero .btn--primary",
-      "#visit .visit__phone",
-      "#tickets .link",
-      "#club .link",
-      "#club .trio__item",
-      "footer a[href='/hours']",
+      "header.hh-top .hh-nav-pass",
+      "header.hh-top .hh-nav a",
+      ".hh-actions .hh-btn",
+      ".hh-today a",
+      ".hh-today a[href='/hours']",
+      ".hh-music a, #events a",
+      ".hh-club a",
+      "footer nav a",
     ])
       await check(selector);
     await open(page, "/rates");
     await installHelpers(page);
     await page.keyboard.press("Tab");
+    for (const selector of ["header .hh-nav-pass", "header .hh-nav a", "header .hh-search", "footer nav a"])
+      await check(selector);
     await check(".cta-panel a");
     await check(".page-head .crumb a");
-    await check(".section-nav a[href='/hours']");
+    await check(".pass-compare select");
     await open(page, "/contact");
     await installHelpers(page);
     await page.keyboard.press("Tab");
     await check(".contact-card a");
   });
+  test("the hero is a static photo with or without scripting", async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1, name: "Ride the Hart" })).toBeVisible();
+    await expect(page.locator(".hh-hero img")).toBeInViewport();
+    await expect(page.locator(".hh-actions a")).toHaveCount(2);
+    await page.close();
+  });
   test("reduced motion stops the entrance, the transitions and smooth scrolling", async ({ browser }) => {
     const still = await browser.newPage({ reducedMotion: "reduce" });
     await open(still, "/");
-    expect(await still.$eval(".hero", (el) => el.className)).toContain("is-still");
     expect(await still.evaluate(() => document.getAnimations().length)).toBe(0);
+    await expect(still.locator(".hh-hero img")).toBeVisible();
+    expect(await still.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
+    await open(still, "/rates");
     const durations = await still.$eval(".btn", (el) => getComputedStyle(el).transitionDuration.split(", ").map(parseFloat));
     expect(Math.max(...durations)).toBeLessThan(0.01);
-    expect(await still.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
     await still.close();
     const moving = await browser.newPage();
-    await open(moving, "/");
-    // The hero has entered once (headless browsers see it at rest, as the kit intends).
-    expect(await moving.$eval(".hero", (el) => el.className)).toContain("is-entered");
-    expect(await moving.$eval(".btn", (el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeGreaterThan(0);
+    await moving.goto("/");
+    expect(await moving.evaluate(() => document.getAnimations().length)).toBe(0);
     // Interior pages do not animate in.
     await open(moving, "/rates");
+    expect(await moving.$eval(".btn", (el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeGreaterThan(0);
     expect(await moving.evaluate(() => document.getAnimations().length)).toBe(0);
     await moving.close();
   });

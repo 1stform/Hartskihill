@@ -53,7 +53,7 @@ describe("old addresses redirect to clean paths", () => {
     ["/rates.html", "/rates", "Tickets & passes"],
     ["/hours/", "/hours", "Hill hours"],
     ["/news/welcome-jess/index.html", "/news/welcome-jess", "Welcome Jess"],
-    ["/index.html", "/", "Community ski hill in Prince George"],
+    ["/index.html", "/", "Ride the Hart"],
   ])("%s becomes %s", async (from, to, title) => {
     render(<App />, { route: from });
     await waitFor(() => expect(location.pathname).toBe(to));
@@ -77,7 +77,7 @@ describe("links navigate inside the app", () => {
   it("opens a header link without leaving the app", async () => {
     render(<App />, { route: "/" });
     const main = document.getElementById("main");
-    fireEvent.click(screen.getAllByRole("link", { name: "Hill hours" })[0]);
+    fireEvent.click(screen.getAllByRole("link", { name: "Hours" })[0]);
     await waitFor(() => expect(h1()).toBe("Hill hours"));
     expect(location.pathname).toBe("/hours");
     expect(document.title).toBe("Hill hours · Hart Ski Hill");
@@ -110,12 +110,12 @@ describe("links navigate inside the app", () => {
     expect(location.search).toBe("?group=Sponsors");
     expect(screen.getByRole("button", { name: "Sponsors" }).getAttribute("aria-pressed")).toBe("true");
   });
-  it("follows a link in The club's panel inside the app", async () => {
-    render(<App />, { route: "/" });
-    const panel = document.querySelector("header .nav__menu");
+  it("follows a link in the shared header inside the app", async () => {
+    render(<App />, { route: "/hours" });
+    const panel = document.querySelector("header.hh-top .hh-nav");
     fireEvent.click(within(panel).getByRole("link", { name: "Events" }));
     await waitFor(() => expect(location.pathname).toBe("/events"));
-    expect(document.querySelector('header [aria-current="page"]').textContent).toBe("The club");
+    expect(document.querySelector('header.hh-top [aria-current="page"]').textContent).toBe("Events");
   });
 });
 

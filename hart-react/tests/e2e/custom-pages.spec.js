@@ -43,12 +43,10 @@ test.describe("custom inner pages in the browser (AC-017f)", () => {
           .map((a) => ({
             color: getComputedStyle(a).color,
             ground: ground(a),
-            onNight: !!a.closest(".on-night"),
           }));
       });
       for (const l of links) {
-        if (l.onNight) expect([KIT.snow, KIT.sky]).toContain(l.color);
-        else if ([KIT.snow, KIT.frost].includes(l.ground))
+        if ([KIT.snow, KIT.frost].includes(l.ground))
           expect(l.color).toBe(KIT.deep);
       }
       const h2 = await page.$$eval(".page-custom h2:not(.cta-panel h2)", (els) =>
@@ -61,7 +59,7 @@ test.describe("custom inner pages in the browser (AC-017f)", () => {
         getComputedStyle(document.documentElement).getPropertyValue("--display-weight").trim(),
       );
       // Pages without an h2 in their content (hours, contact) have none to check.
-      // A sentence set as a heading inside a night panel is text, not a headline.
+      // A sentence set as a heading inside a booking panel is text, not a headline.
       for (const [family, weight] of h2) {
         expect(family.startsWith("Gabarito")).toBe(true);
         expect(weight).toBe(display);

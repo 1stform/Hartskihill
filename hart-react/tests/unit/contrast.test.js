@@ -87,20 +87,13 @@ describe("kit colour rules (AC-015c, static part)", () => {
       );
     expect(offenders.map((r) => r.selector)).toEqual([]);
   });
-  it("puts .on-night on exactly the CTA panels (the footer is the kit's closing screen, D-060)", () => {
-    // Every string literal in src that mentions on-night, however it is written.
-    // The three CTA-panel literals are in src/pages/models.js (rates, snow
-    // school, contact); the AC-017e DOM check covers the panels at runtime.
-    const uses = sourceFiles().flatMap((file) =>
-      [...fs.readFileSync(file, "utf8").matchAll(/["'`]([^"'`\n]*\bon-night\b[^"'`\n]*)["'`]/g)].map((m) => m[1]),
-    );
-    expect(uses.sort()).toEqual([
-      "cta-panel on-night",
-      "cta-panel on-night",
-      "cta-panel on-night",
-    ]);
+  it("uses a frost panel and Hart blue accent for booking actions", () => {
+    const panel = rules().find(({ selector }) => selector === ".cta-panel");
+    expect(panel.body).toContain("background: var(--frost)");
+    expect(panel.body).toContain("border-top: 5px solid var(--hart-blue)");
+    expect(panel.body).toContain("color: var(--night)");
   });
-  it("puts no element on a Hart blue band: the footer's Treeline strip is its ground (D-061)", () => {
+  it("keeps the footer links clear of coloured bands", () => {
     const uses = sourceFiles().flatMap((file) =>
       [...fs.readFileSync(file, "utf8").matchAll(/["'`]([^"'`\n]*\bon-blue\b[^"'`\n]*)["'`]/g)].map((m) => m[1]),
     );

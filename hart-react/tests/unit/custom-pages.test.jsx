@@ -144,6 +144,19 @@ function fidelityProblems(root, nodes) {
   same("token sequence", d.tokens, s.tokens);
   same("hrefs", d.hrefs, s.hrefs);
   same("images", d.imgs, s.imgs);
+  // The rates layout supplies two jump targets outside the archive nodes.
+  if (root.classList.contains("page-custom-rates")) {
+    if (root.querySelector(".section-day-passes")?.id !== "price-list")
+      problems.push("price list anchor");
+    const index = d.ids.indexOf("price-list");
+    if (index >= 0) d.ids.splice(index,1);
+  }
+  if (root.classList.contains("page-custom-rates") && root.querySelector(".section-season-passes")) {
+    if (root.querySelector(".section-season-passes").id !== "season-passes")
+      problems.push("pass terms anchor");
+    const index = d.ids.indexOf("season-passes");
+    if (index >= 0) d.ids.splice(index, 1);
+  }
   same("ids", d.ids, s.ids);
   if (
     d.labels.some(
@@ -187,7 +200,9 @@ describe("which pages are custom (AC-017a)", () => {
       expect(Boolean(article)).toBe(custom);
       if (custom)
         expect(article.classList.contains("page-custom-" + key)).toBe(true);
-      expect(Boolean(container.querySelector(".page-copy"))).toBe(!custom);
+      if (key === "2627-rates") expect(container.querySelector(".pass-shop")).toBeTruthy();
+      else if (key === "pre-book-equipment") expect(container.querySelector(".pickup")).toBeTruthy();
+      else expect(Boolean(container.querySelector(".page-copy"))).toBe(!custom);
     },
   );
 });
@@ -509,10 +524,9 @@ describe("layout markers and counts (AC-017e)", () => {
     const root = container.querySelector(".page-custom");
     for (const [selector, n] of Object.entries(expected[key]))
       expect(count(root, selector), selector).toBe(n);
+    expect(root.querySelector(".on-night")).toBeNull();
     for (const panel of root.querySelectorAll(".cta-panel"))
-      expect(panel.classList.contains("on-night")).toBe(true);
-    for (const el of root.querySelectorAll(".on-night"))
-      expect(el.classList.contains("cta-panel")).toBe(true);
+      expect(panel.querySelector("a[href]")).not.toBeNull();
   });
   it("lists 7 board members, 2 committee names and 15 + 15 contributors", async () => {
     const contact = await renderPage("contact");

@@ -9,16 +9,16 @@ test.describe("sticky header", () => {
     test(`stays at the top while the page scrolls at ${width}px`, async ({ page }) => {
       await open(page, "/rates", width);
       await page.evaluate(() => window.scrollTo(0, 1200));
-      const box = await page.locator("header.nav").boundingBox();
+      const box = await page.locator("header.hh-top").boundingBox();
       expect(box.y).toBe(0);
-      await expect(page.locator("header.nav .nav__logo")).toBeInViewport();
+      await expect(page.locator("header.hh-top .hh-brand")).toBeInViewport();
     });
   }
   test("an anchor lands below the header, not under it", async ({ page }) => {
     await open(page, "/rentals#sizing-guide");
     await expect(page.locator("#sizing-guide")).toBeInViewport();
     const [header, heading] = await page.evaluate(() => [
-      document.querySelector("header.nav").getBoundingClientRect().bottom,
+      document.querySelector("header.hh-top").getBoundingClientRect().bottom,
       document.getElementById("sizing-guide").getBoundingClientRect().top,
     ]);
     expect(heading).toBeGreaterThanOrEqual(header);
@@ -28,14 +28,14 @@ test.describe("sticky header", () => {
       await open(page, "/rates", width);
       await page.evaluate(() => window.scrollTo(0, 900));
       const y = () => page.evaluate(() => Math.round(scrollY));
-      if (width < 1000) await page.click(".nav__toggle");
-      else await page.locator(".nav__item:has(.nav__menu)").hover();
+      if (width < 1000) await page.click(".hh-menu-btn");
+      else await page.locator(".hh-nav a[href='/about']").hover();
       expect(await y()).toBe(900);
       await page.keyboard.press("Escape");
       expect(await y()).toBe(900);
       // On a phone Search lives in the menu sheet (the kit's nav).
-      if (width < 1000) await page.click(".nav__toggle");
-      await page.click(".search-link");
+      if (width < 1000) await page.click(".hh-menu-btn");
+      await page.click(".hh-search");
       await expect(page.locator("#site-search input")).toBeFocused();
       await page.keyboard.type("rent");
       expect(await y()).toBe(900);
@@ -49,20 +49,16 @@ test.describe("sticky header", () => {
     // Focus a link that is now above the visible area; the browser scrolls it in.
     await page.locator(".directory-links a").first().focus();
     const [header, link] = await page.evaluate(() => [
-      document.querySelector("header.nav").getBoundingClientRect().bottom,
+      document.querySelector("header.hh-top").getBoundingClientRect().bottom,
       document.activeElement.getBoundingClientRect().top,
     ]);
     expect(link).toBeGreaterThanOrEqual(header);
   });
-  // The kit marks the page on screen with a line under its word (D-060):
-  // "The club" for a page of its panel, and the page's own link in the panel.
-  test("the current page is marked in the bar and in the panel", async ({ page }) => {
+  test("the current destination is marked once in the shared header", async ({ page }) => {
     await open(page, "/events");
-    const word = page.locator('.nav__links > .nav__item > .nav__link[aria-current="page"]');
-    await expect(word).toHaveText("The club");
-    const line = await word.evaluate((el) => getComputedStyle(el, "::after").width);
-    expect(parseFloat(line)).toBeGreaterThan(0);
-    await expect(page.locator('.nav__menu a[aria-current="page"]')).toHaveText("Events");
+    const word = page.locator('.hh-nav [aria-current="page"]');
+    await expect(word).toHaveText("Events");
+    await expect(word).toHaveCSS("text-decoration-line","underline");
   });
 });
 
@@ -88,37 +84,24 @@ test.describe("interior pages (D-061)", () => {
       return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom) };
     }, s);
   for (const width of [375, 768, 1180, 1440, 1920]) {
-    test(`the title, the section links and the page share the left line at ${width}px`, async ({ page }) => {
+    test(`the title, breadcrumb and content share the left line at ${width}px`, async ({ page }) => {
       for (const path of [...CUSTOM, "/pre-book-equipment", "/news/welcome-jess"]) {
         await open(page, path, width);
         const crumb = await box(page, ".page-head .crumb");
         const title = await box(page, ".page-head h1");
-        const article = await box(page, ".interior > :is(.page-copy, .page-custom)");
-        const first = await box(page, ".section-nav li:first-child a");
-        // A narrow screen may have scrolled the row to the page on screen.
-        const scrolled = await page.$eval(".section-nav", (nav) => Math.round(nav.scrollLeft));
-        expect([crumb.left, first.left + scrolled, article.left], path).toEqual([title.left, title.left, title.left]);
+        const article = await box(page, ".interior > :first-child");
+        expect([crumb.left, article.left],path).toEqual([title.left,title.left]);
         expect(crumb.bottom, path).toBeLessThanOrEqual(title.top);
         expect(await page.locator(".page-aside").count(), path).toBe(0);
-        // The page's section links: one row, the page on screen marked.
-        const tops = await page.locator(".section-nav a").evaluateAll((l) => l.map((a) => Math.round(a.getBoundingClientRect().top)));
-        expect(new Set(tops).size, path).toBe(1);
-        await expect(page.locator('.section-nav a[aria-current="page"]'), path).toHaveCount(1);
+        await expect(page.locator(".section-nav")).toHaveCount(0);
       }
     });
   }
-  test("on a phone the section row scrolls sideways to the page on screen, never the page", async ({ page }) => {
-    await open(page, "/contact", 375);
-    const m = await page.evaluate(() => {
-      const nav = document.querySelector(".section-nav");
-      const current = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
-      return {
-        scrolls: nav.scrollWidth > nav.clientWidth,
-        inView: current.left >= 0 && current.right <= innerWidth,
-        page: document.documentElement.scrollWidth <= innerWidth,
-      };
-    });
-    expect(m).toEqual({ scrolls: true, inView: true, page: true });
+  test("phone navigation exposes the current link without a second row", async ({page}) => {
+    await open(page,"/contact",375);
+    await page.getByRole("button",{name:"Menu"}).click();
+    await expect(page.locator('.hh-nav [aria-current="page"]')).toBeInViewport();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(375);
   });
   test("a page head is short: the content starts on the first screen", async ({ page }) => {
     for (const width of [375, 1440]) {
@@ -188,6 +171,7 @@ test.describe("page details", () => {
   });
   test("the white partner logo on hours sits on night", async ({ page }) => {
     await open(page, "/hours");
+    await page.locator(".past-season summary").click();
     const logo = page.locator(".logo-strip img.light-logo");
     await expect(logo).toBeVisible();
     await expect(logo).toHaveCSS("background-color", KIT.night);
@@ -208,8 +192,11 @@ test.describe("page details", () => {
   test("the snow school panel has no drawn artwork and fits a phone", async ({ page }) => {
     await open(page, "/snow-school");
     await expect(page.locator(".snow-school-art")).toHaveCount(0);
+    await expect(page.locator(".lesson-match")).toBeVisible();
+    await page.locator(".past-season summary").click();
     await expect(page.locator(".cta-panel").first()).toBeVisible();
     await open(page, "/snow-school", 375);
+    await page.locator(".past-season summary").click();
     // The web address fits the panel on a phone without breaking mid-word.
     const address = await page.locator(".cta-panel .paragraph a").boundingBox();
     expect(address.height).toBeLessThan(40);

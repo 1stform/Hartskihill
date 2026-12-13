@@ -1,29 +1,39 @@
+import { countAction } from "../metrics";
+import { useSearch } from "./useSearch";
 import {
   createContext,
   createElement,
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   archived,
   asset,
+  phone,
+  rentalStore,
+  school,
   groupOf,
   groups,
-  listed,
   pathFor,
   sectionFor,
   sections,
   summaries,
 } from "../site";
 import { customModelFor } from "../pages";
+import TicketEstimate, { EarlyBirdRates } from "./TicketEstimate";
+import { Calendar, Conditions, useHill } from "./Hill";
+import { getRateTable, withPrices } from "../rates";
+import { PassShop, Pickup } from "./Booking";
 import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
-import { AboutLead } from "./Club";
+import PassComparison from "./PassComparison";
+import { Rentals, Lessons, Help, MapLinks } from "./VisitTools";
+import { AboutLead, ClubStory } from "./Club";
 import sponsors from "../content/sponsors.json";
+import webpFor from "../media-webp.json";
 
 // Logos drawn in white for dark grounds (flagged in sponsors.json) get a
 // night ground wherever page content shows them.
@@ -31,9 +41,14 @@ const lightLogos = new Set(
   sponsors.filter((s) => s.darkBackground).map((s) => s.src),
 );
 
-const contentFiles = import.meta.glob("../content/pages/*.json", {
+const contentFiles = import.meta.glob(["../content/pages/*.json", "!../content/pages/rates.json"], {
   import: "default",
 });
+// Content already in hand, by page key: the prerender passes each page's
+// content in so the page's HTML is written whole, and the browser passes the
+// same content in before it hydrates that HTML, so its first render matches
+// (D-062). Pages not in it load their content as before.
+export const PreloadedContent = createContext(null);
 // Whole-cell prices and times are set bold, with tabular figures (D-026).
 const FIGURE = /^(\$\d[\d,.]*|\d{1,2}:\d{2}\s?(am|pm))$/i;
 function plainText(node) {
@@ -145,8 +160,8 @@ export function ContentNode({ node, ctx = {} }) {
       return <div className="content-columns">{contents}</div>;
     case "column":
       return <div>{contents}</div>;
-    case "img":
-      return (
+    case "img": {
+      const img = (
         <img
           {...attrs}
           src={asset(attrs.src)}
@@ -155,6 +170,19 @@ export function ContentNode({ node, ctx = {} }) {
           decoding="async"
         />
       );
+      // The archive's file stays the image's address; a browser that reads
+      // WebP fetches the smaller copy (scripts/webp.mjs, D-062). The picture
+      // draws no box of its own, so layouts still see only the image.
+      const webp = webpFor[attrs.src];
+      return webp ? (
+        <picture style={{ display: "contents" }}>
+          <source type="image/webp" srcSet={asset(webp)} />
+          {img}
+        </picture>
+      ) : (
+        img
+      );
+    }
     case "video":
       return (
         <video
@@ -250,19 +278,39 @@ export function ContentNode({ node, ctx = {} }) {
 // the page holds, and the links of the page's section, so the next page is
 // one step away on any screen (D-061). It replaces the Hart blue title band
 // and the "At the hill" rail.
+function VisitLinks({ pageKey }) {
+  switch (pageKey) {
+    case "pre-book-equipment":
+      return <a href={rentalStore} onClick={()=>countAction("rental-checkout")}>Reserve equipment online</a>;
+    case "rates":
+      return <><a href="#price-list">All prices</a><Link to="/rates#trip">Trip calculator</Link><a href="#season-passes">How to buy a season pass</a></>;
+    case "snow-school":
+      return <a href={school} onClick={() => countAction("school-booking")}>Book a lesson</a>;
+    case "hours":
+      return (
+        <>
+          <a href="#report-title">Lift report</a>
+          <a href="#weather">Weather forecast</a>
+        </>
+      );
+    case "rentals":
+      return <>
+        <Link to="/pre-book-equipment">Reserve equipment</Link>
+        <Link to="/rentals#sizing-guide">Sizing guide</Link>
+      </>;
+    case "contact":
+      return <>
+        <MapLinks />
+        <Link to="/contact#lost">Lost &amp; found</Link>
+        <a href={phone.href}>Call {phone.text}</a>
+      </>;
+    default:
+      return null;
+  }
+}
+
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
-  const current = pageKey?.split("/")[0];
-  // On a narrow screen the row scrolls sideways: bring the current page's
-  // link into view, without moving the page itself.
-  const row = useRef(null);
-  useEffect(() => {
-    const nav = row.current;
-    const link = nav?.querySelector('[aria-current="page"]');
-    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
-    const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-    nav.scrollLeft = Math.max(0, left);
-  }, [current]);
   return (
     <header className="page-head">
       <div className="wrap">
@@ -288,23 +336,8 @@ export function PageHeader({ title, pageKey, summary, group }) {
         </nav>
         <h1>{title}</h1>
         {summary && <p className="page-head__lead">{summary}</p>}
+        <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>
       </div>
-      {section && (
-        <nav className="section-nav" aria-label={section.title} ref={row}>
-          <ul className="wrap">
-            {section.links.map(([key, text]) => (
-              <li key={key}>
-                <Link
-                  to={pathFor(key)}
-                  aria-current={key === current ? "page" : undefined}
-                >
-                  {text}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
     </header>
   );
 }
@@ -387,15 +420,22 @@ export function NotFound() {
   );
 }
 export function loadPage(key) {
+  if (key === "rates") return Promise.resolve(withPrices());
   const file = "../content/pages/" + key.replaceAll("/", "--") + ".json";
   const loader = contentFiles[file];
   return loader ? loader() : Promise.reject(new Error("No content for " + key));
 }
 export function ContentPage({ page, load = loadPage }) {
-  const [blocks, setBlocks] = useState(null);
+  const preloaded = useContext(PreloadedContent)?.[page.key];
+  const initial = Array.isArray(preloaded) ? preloaded : null;
+  const [source, setBlocks] = useState(initial);
+  const hill = useHill();
+  const blocks = useMemo(() => page.key === "rates" && source
+    ? withPrices(source, hill.data.prices) : source, [page.key, source, hill.data.prices]);
   const [failed, setFailed] = useState(false);
   const { hash } = useLocation();
   useEffect(() => {
+    if (initial) return;
     let active = true;
     load(page.key)
       .then((nodes) => {
@@ -411,15 +451,28 @@ export function ContentPage({ page, load = loadPage }) {
     return () => {
       active = false;
     };
-  }, [page.key, load]);
+  }, [page.key, load, initial]);
   // Scroll to an anchor (e.g. /rentals#sizing-guide) once the content is in.
   useEffect(() => {
-    if (blocks && hash)
-      document
-        .getElementById(decodeURIComponent(hash.slice(1)))
-        ?.scrollIntoView();
+    if (!blocks || !hash) return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) {
+      const parent = target.closest("details");
+      if (parent) parent.open = true;
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
+    }
   }, [blocks, hash]);
+  const checkout = page.key === "2627-rates";
+  const booking = page.key === "pre-book-equipment";
   const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
+  const reference = {
+    hours: "Previous schedule · 2025/26",
+    events: "Event archive · unconfirmed dates",
+    rentals: "Sizing guide, safety and rental policies",
+    "snow-school": "School forms and video",
+    about: "Payment methods and location",
+  }[page.key];
   const labels = useMemo(() => (blocks ? tableLabels(blocks) : null), [blocks]);
   const isIndex = blocks && blocks.filter(isPost).length > 1;
   return (
@@ -445,9 +498,29 @@ export function ContentPage({ page, load = loadPage }) {
             )}
           </p>
         )}
-        {model && page.key === "about" && <AboutLead />}
-        {model ? (
-          <CustomPage pageKey={page.key} model={model} />
+        {page.key.startsWith("news") && <p className="archive-note">News archive · 2017–18. <Link to="/events">See upcoming events</Link>.</p>}
+        {page.group === "Sponsors" && <p className="archive-note">Sponsor archive · Past seasons. <Link to="/about">Partner with the club</Link>.</p>}
+        {model && page.key === "about" && <><AboutLead /><ClubStory /></>}
+        {model && page.key === "rentals" && <Rentals />}
+        {model && page.key === "snow-school" && <Lessons />}
+        {model && page.key === "rates" && (
+          <>
+            <PassComparison blocks={blocks} />
+            <TicketEstimate blocks={blocks} />
+            <EarlyBirdRates headers={headerCells(blocks[1])} />
+          </>
+        )}
+        {page.key === "hours" && <Conditions />}
+        {page.key === "events" && <Calendar />}
+        {checkout && blocks && <PassShop blocks={blocks} table={getRateTable(withPrices(undefined, hill.data.prices))} />}
+        {booking && blocks && <Pickup />}
+        {(checkout || booking) && blocks ? null : model ? (
+          reference ? (
+            <details className="past-season">
+              <summary>{reference}</summary>
+              <CustomPage pageKey={page.key} model={model} />
+            </details>
+          ) : <CustomPage pageKey={page.key} model={model} />
         ) : (
           <article className={"page-copy page-" + page.key.split("/")[0]}>
             {page.heading &&
@@ -491,6 +564,7 @@ export function ContentPage({ page, load = loadPage }) {
             )}
           </article>
         )}
+        {page.key === "contact" && <Help />}
       </div>
     </TableLabels.Provider>
   );
@@ -504,14 +578,12 @@ export function Directory() {
   const group = groups.includes(params.get("group"))
     ? params.get("group")
     : "All pages";
-  const terms = query.trim().toLowerCase().split(/\s+/);
-  const hits = listed.filter(
-    (p) =>
-      (group === "All pages" || group === groupOf(p)) &&
-      terms.every((term) =>
-        (p.title + " " + p.search).toLowerCase().includes(term),
-      ),
-  );
+  const {hits, limited, pending} = useSearch(query,group);
+  useEffect(() => {
+    if (!query.trim() || hits.length || limited || pending) return;
+    const timer = setTimeout(() => countAction("empty-search"), 1000);
+    return () => clearTimeout(timer);
+  }, [query, group, hits.length, limited, pending]);
   function update(q, g) {
     const next = new URLSearchParams();
     if (q) next.set("q", q);
@@ -546,6 +618,7 @@ export function Directory() {
               </button>
             ))}
           </div>
+          {limited && <p>Archive unavailable. Showing topic matches.</p>}
           <p className="count" role="status">
             {hits.length} {hits.length === 1 ? "page" : "pages"}
           </p>
@@ -553,8 +626,7 @@ export function Directory() {
         <div className="directory-results">
           {groups.map((groupName) => {
             const rows = hits
-              .filter((p) => groupOf(p) === groupName)
-              .sort((a, b) => a.title.localeCompare(b.title));
+              .filter((p) => groupOf(p) === groupName);
             return (
               rows.length > 0 && (
                 <section key={groupName}>

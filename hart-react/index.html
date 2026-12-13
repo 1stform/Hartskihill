@@ -2,6 +2,11 @@
 <html lang="en-CA" data-type="place" data-radius="soft" data-buttons="block" data-motion>
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (location.protocol === "http:" && ["proto.amrad.ca", "amirrad98.github.io"].includes(location.hostname)) {
+        location.replace("https:" + location.href.slice(location.protocol.length))
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="site-kind" content="other" />
@@ -47,13 +52,12 @@
         ]
       }
     </script>
-    <!-- <link rel="canonical" href="https://www.hartskihill.com/"> once the domain this build serves is confirmed -->
+    <!-- Each page's canonical link and og:url are written by the build when it knows the
+         site's address (SITE_URL; scripts/prerender.mjs, D-062). -->
     <!-- The taste-skill kit (public/assets, plain files, never edited): fonts dealt by
          start.mjs (Gabarito / Figtree), then system.css and its partners in the
          starter's order, then the client's colours as start.mjs brand printed them. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..600&family=Figtree:wght@400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="%BASE_URL%fonts/faces.css" />
     <link rel="stylesheet" href="%BASE_URL%assets/system.css" />
     <link rel="stylesheet" href="%BASE_URL%assets/motion/motion.css" />
     <link rel="stylesheet" href="%BASE_URL%assets/layout/layout.css" />
@@ -65,15 +69,10 @@
         --p-inv-accent: #ffffff; --p-inv-accent-ink: #0a2a3f; --p-inv-action: #ffffff; --p-inv-action-ink: #0a2a3f;
         --font-display: "Gabarito", system-ui, sans-serif;
         --font-text: "Figtree", system-ui, sans-serif;
-        --display-weight: 400;
+        --display-weight: 550;
         --display-tracking: -0.03em;
       }
     </style>
-    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-    <link rel="modulepreload" href="%BASE_URL%assets/moments/moments.js" />
-    <link rel="modulepreload" href="%BASE_URL%assets/moments/lib.js" />
-    <link rel="modulepreload" href="%BASE_URL%assets/moments/picture-develops/moment.js" />
     <title>Hart Ski Hill: community ski hill in Prince George</title>
   </head>
   <body>

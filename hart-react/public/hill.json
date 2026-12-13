@@ -1,0 +1,9 @@
+{
+  "updated": "",
+  "reported": "",
+  "report": { "status": "", "snow": "", "temperature": "", "lifts": "", "note": "" },
+  "hours": [],
+  "events": [],
+  "prices": {},
+  "extras": { "rental": "", "lesson": "" }
+}

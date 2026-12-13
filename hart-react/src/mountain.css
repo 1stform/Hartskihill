@@ -1,0 +1,914 @@
+/* Shared navigation and hill report */
+:root {
+  --nav: 77px;
+}
+.hh-top {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  padding-block: 1rem;
+}
+.hh .hh-nav a[aria-current="page"] {
+  text-decoration: underline 3px var(--hart-blue);
+  text-underline-offset: 7px;
+}
+.hh .hh-nav .hh-nav-pass[aria-current] {
+  text-decoration-color: currentColor;
+}
+.hh .search-close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.hh .search-box input {
+  min-width: 0;
+}
+.hh .search-results a {
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.hh-today {
+  background: var(--frost);
+  color: var(--night);
+  font-size: 0.94rem;
+}
+.hh-today > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+}
+.hh .hh-today a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.85rem 0;
+  min-height: 44px;
+  color: var(--night);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.hh .hh-today a:hover,
+.hh .hh-today a:last-child {
+  text-decoration: underline;
+}
+.hh .hh-today a:focus-visible {
+  outline-color: var(--night);
+  outline-offset: -2px;
+}
+.hh-today span,
+.eyebrow {
+  font:
+    700 0.76rem/1.3 Archivo,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.hh-today span {
+  color: var(--deep);
+}
+.hh .hh-today > p {
+  margin: auto;
+  padding-block: 0.5rem;
+  border-top: var(--hair);
+  overflow-wrap: anywhere;
+}
+.home-links,
+.home-events {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 5vw, 5rem);
+  padding-block: var(--hh-section);
+}
+:is(.home-links, .home-events)::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--hh-gutter) auto;
+  border-top: var(--hair);
+}
+.home-links nav {
+  display: grid;
+}
+.hh .home-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.65rem;
+  text-decoration: none;
+  color: var(--night);
+  font-weight: 650;
+}
+.hh .home-links a + a {
+  border-top: var(--hair);
+}
+.hh .home-links a:hover {
+  color: var(--deep);
+  text-decoration: underline;
+}
+.home-events .hill-calendar {
+  align-self: center;
+}
+.home-events .hill-calendar > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+.home-events .calendar-day p {
+  margin: 0;
+}
+.hill-calendar a[href^="tel:"] {
+  white-space: nowrap;
+}
+.faq summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding-block: 0.8rem;
+}
+.site-footer .site-footer__legal {
+  padding-top: 0.5rem;
+}
+.page-head > .wrap {
+  padding-block: clamp(1.25rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem);
+}
+.page-head h1 {
+  color: var(--night);
+  font-size: clamp(2.8rem, 5.6vw, 5.5rem);
+  max-width: 28ch;
+}
+.page-head__lead {
+  margin-block: 0.9rem 0.25rem;
+}
+.page-head .visit-links {
+  gap: 0 1.45rem;
+}
+.page-head .visit-links:empty {
+  display: none;
+}
+.hill-alert {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--hart-blue);
+  color: var(--night);
+  z-index: 50;
+  padding: 0.75rem;
+  text-align: center;
+}
+.hill-alert button,
+.hill-alert a {
+  min-height: 44px;
+  margin-left: 0.7rem;
+  text-decoration: underline;
+}
+.map-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+.map-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Visitor tools */
+.visit-tools,
+.pass-compare,
+.trip-layout,
+.rate-rules,
+.faq {
+  color: var(--night);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.visit-tools .hill-title,
+.pass-compare .hill-title,
+.faq .hill-title {
+  font-size: clamp(2rem, 3.65vw, 3.8rem);
+  line-height: 1.02;
+  margin-bottom: 1.3rem;
+}
+.visit-tools p,
+.trip-summary p,
+.faq p,
+.rate-rules p,
+.pass-compare p {
+  margin: 0.6rem 0;
+  max-width: 65ch;
+}
+.visit-tools .eyebrow,
+.pass-compare .eyebrow {
+  margin: 0 0 0.85rem;
+}
+.editorial {
+  margin-block: clamp(2rem, 4vw, 4.5rem);
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+  border-top: 2px solid var(--night);
+}
+.pass-compare,
+.lesson-match,
+.lesson-types,
+.gear-layout,
+.club-story,
+.trip-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5vw, 6rem);
+}
+.pass-compare,
+.gear-layout,
+.club-story,
+.lesson-match {
+  align-items: center;
+}
+:is(.visit-tools, .pass-compare, .itinerary) label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+:is(.visit-tools, .pass-compare, .itinerary) :is(input:not([type="range"]), select) {
+  font: inherit;
+  font-weight: 500;
+  color: var(--night);
+  background: white;
+  border: 1px solid var(--slate);
+  border-radius: 2px;
+  min-height: 48px;
+  min-width: 0;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+}
+.fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1.25rem 0;
+}
+.pass-compare .visits {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.visits strong {
+  font-size: 1.6rem;
+}
+.visits input {
+  grid-column: 1/-1;
+  margin: 0;
+  height: 44px;
+  width: 100%;
+  accent-color: var(--deep);
+}
+.comparison-result,
+.lesson-advice {
+  background: var(--frost);
+  padding: clamp(1.4rem, 3vw, 3.25rem);
+  color: var(--night);
+  border-top: 5px solid var(--hart-blue);
+}
+.comparison-result > strong {
+  font:
+    italic 800 clamp(4rem, 7vw, 7rem) / 1 Archivo,
+    sans-serif;
+  font-stretch: 70%;
+  color: var(--deep);
+}
+.comparison-result p:last-child {
+  border-top: var(--hair);
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  font-weight: 650;
+}
+.rate-rules,
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-block: 2rem;
+  border-top: var(--hair);
+  padding-top: 1rem;
+}
+.rate-rules strong,
+.steps strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 1.1rem;
+}
+.rate-rules [role="alert"] {
+  grid-column: 1/-1;
+}
+.ticket-estimate {
+  max-width: none;
+  margin: 2rem 0 3rem;
+}
+.ticket-estimate summary {
+  padding: 1.3rem;
+  background: var(--hart-blue);
+  color: var(--night);
+  font:
+    italic 800 clamp(1.45rem, 2.6vw, 2.2rem) / 1.15 Archivo,
+    sans-serif;
+  font-stretch: 74%;
+}
+.trip-layout {
+  padding-block: 1.25rem;
+  align-items: start;
+}
+.trip-summary {
+  padding-block: 1rem;
+}
+.trip-summary p,
+.rate-rules {
+  font-size: 1rem;
+}
+.trip-summary ol,
+.steps {
+  padding-left: 1.25rem;
+}
+.trip-summary li,
+.steps li {
+  padding-left: 0.3rem;
+  margin-bottom: 0.65rem;
+}
+.itinerary {
+  border-top: var(--hair);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+}
+.ticket-row button,
+.ticket-total button {
+  font-weight: 650;
+}
+.ticket-controls .booking-cost input {
+  width: 7rem;
+}
+.booking-cost select {
+  max-width: 62%;
+  min-height: 44px;
+  background: white;
+  color: var(--night);
+  border: 1px solid var(--slate);
+  padding: 0.4rem;
+}
+.family-check,
+.fit-result {
+  background: var(--frost);
+  padding: 0.8rem 1rem;
+  margin-block: 1rem;
+}
+.family-check input {
+  flex: none;
+}
+:root main .interior .tool-button,
+.choices button {
+  min-height: 48px;
+  border-radius: 2px;
+  padding: 0.7rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0.5rem 0;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--night);
+  border: 1px solid var(--deep);
+  background: var(--hart-blue);
+}
+:root main .interior .tool-button:hover {
+  background: var(--sky);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+}
+.choices button {
+  background: white;
+  margin: 0;
+}
+.choices button[aria-pressed="true"] {
+  color: white;
+  background: var(--deep);
+}
+.lesson-advice h3 {
+  font-size: 1.75rem;
+  color: var(--deep);
+}
+.gear-layout img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 27rem;
+  margin: auto;
+}
+.visit-tools figcaption {
+  font-size: 0.93rem;
+  color: var(--slate);
+  margin-top: 0.75rem;
+}
+.gear-layout figcaption {
+  text-align: center;
+}
+.fit-result strong {
+  font-size: 1.4rem;
+}
+.steps {
+  gap: 3rem;
+  border: none;
+  padding-top: 0;
+}
+.steps li::marker {
+  font-weight: bold;
+}
+.club-story img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: clamp(20rem, 35vw, 30rem);
+  object-position: 50% 80%;
+}
+.history {
+  padding: 0;
+  list-style: none;
+}
+.history li {
+  border-top: var(--hair);
+  padding-block: 1rem;
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.35fr) 1fr;
+}
+.club-crew {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1.5rem;
+}
+.club-crew img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.about-lead {
+  margin-bottom: 2rem;
+}
+.about-facts {
+  display: flex;
+  gap: 0.5rem 2rem;
+  flex-wrap: wrap;
+  border: 0;
+  margin: 1rem 0;
+}
+.about-facts li {
+  border: 0;
+  font-size: 1.25rem;
+  padding: 0;
+}
+.faq details {
+  border-bottom: var(--hair);
+}
+.alert-controls {
+  margin-block: 1rem;
+}
+:root :is(.visit-tools, .pass-compare, .ticket-estimate, .conditions, .faq) :focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+@media (max-width: 71rem) {
+  :root {
+    --nav: 69px;
+  }
+  .hh-top {
+    padding-block: 0.75rem;
+  }
+  .hh-today > div {
+    gap: 0 1rem;
+  }
+  .hh .hh-today a {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-block: 0.65rem;
+  }
+  .hh .hh-today a:last-child {
+    align-self: center;
+  }
+}
+@media (max-width: 760px) {
+  .hh-today > div {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 0 0.65rem;
+  }
+  .hh .hh-today a:nth-child(n + 4) {
+    display: none;
+  }
+  .hh-today span {
+    font-size: 0.69rem;
+  }
+  .hh-today strong {
+    font-size: clamp(0.78rem, 3.5vw, 0.95rem);
+  }
+  .hh-today p {
+    font-size: 0.89rem;
+  }
+  .home-links,
+  .home-events,
+  .pass-compare,
+  .gear-layout,
+  .club-story,
+  .lesson-match,
+  .lesson-types,
+  .trip-layout,
+  .rate-rules,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .gear-layout img {
+    max-width: 15rem;
+  }
+  .gear-layout figure {
+    order: 1;
+  }
+  .rate-rules,
+  .steps {
+    gap: 0.4rem;
+    margin: 1rem 0;
+  }
+  .rate-rules strong {
+    display: inline;
+    font-size: 1rem;
+  }
+  .club-crew {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .club-crew > div {
+    grid-column: 1/-1;
+  }
+  .site-footer .site-footer__legal > span {
+    gap: 0 1rem;
+  }
+  .site-footer .site-footer__legal {
+    font-size: 0.85rem;
+    padding-bottom: 0.5rem;
+  }
+  :root:has(.actionbar[data-bar="shown"]:not([data-current])) .site-footer {
+    padding-bottom: var(--bar);
+  }
+  .trip-layout {
+    padding-top: 0;
+    row-gap: 0.25rem;
+  }
+  .trip-summary {
+    display: contents;
+  }
+  .ticket-total {
+    grid-row: 1;
+    background: var(--frost);
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-top: 0;
+    border-bottom: var(--hair);
+  }
+  .ticket-total output {
+    font-size: clamp(1rem, 4.6vw, 1.25rem);
+  }
+}
+@media (max-width: 760px) and (min-height: 520px) {
+  .ticket-total {
+    position: sticky;
+    top: var(--nav);
+    z-index: 2;
+  }
+  .trip-layout :is(button, select, input, a) {
+    scroll-margin-block: calc(var(--nav) + 5rem) 1rem;
+  }
+}
+@media (max-width: 460px) {
+  .fields {
+    gap: 0.5rem;
+  }
+  .pass-compare .fields,
+  .itinerary .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .choices button {
+    padding: 0.5rem 0.65rem;
+  }
+  .ticket-row {
+    font-size: 0.95rem;
+  }
+}
+.hh-today strong {
+  font-variant-numeric: tabular-nums;
+}
+.hh .hh-nav-pass {
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hh .hh-nav-pass:hover {
+    transform: translateY(-1px);
+  }
+  .hh .hh-nav-pass:active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+@media (max-width: 760px) {
+  .gear-controls {
+    display: contents;
+  }
+  .gear-layout {
+    gap: 0.5rem;
+  }
+  .gear-layout figure {
+    grid-row: 4;
+    margin: 0.25rem 0;
+  }
+  .gear-layout img {
+    max-width: 12rem;
+  }
+  .gear-layout .choices,
+  .gear-layout .hill-title {
+    margin: 0;
+  }
+  .page-head .visit-links {
+    column-gap: 0.9rem;
+    font-size: 0.96rem;
+  }
+}
+
+/* First-visit aerial map */
+.map-views[hidden],
+.hill-map[hidden] {
+  display: none;
+}
+.map-header,
+.map-views,
+.map-symbols,
+.map-symbols span {
+  display: flex;
+  align-items: center;
+}
+.map-header {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+.map-views {
+  gap: 0.25rem;
+}
+.map-views button {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--night);
+  font-weight: 650;
+}
+.map-views button[aria-pressed="true"] {
+  background: var(--deep);
+  color: white;
+}
+.map-views button[aria-pressed="false"]:hover,
+.map-locations button[aria-pressed="false"]:hover {
+  background: var(--frost);
+}
+#map > p {
+  max-width: none;
+}
+.map-layout {
+  display: grid;
+  grid-template-columns: 2.25fr 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.hill-map {
+  position: relative;
+  background: var(--frost);
+  color: var(--night);
+  container-type: inline-size;
+}
+.hill-map canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map-stamp {
+  pointer-events: none;
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  display: grid;
+  gap: 0.4cqw;
+  line-height: 1;
+}
+.map-stamp strong {
+  font:
+    italic 800 4.4cqw/1 Archivo,
+    sans-serif;
+  font-stretch: 75%;
+}
+.map-stamp span {
+  font-size: clamp(0.6rem, 1.55cqw, 0.95rem);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.hill-map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.hill-map button span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 4.6cqw, 38px);
+  aspect-ratio: 1;
+  background: var(--deep);
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  font-size: clamp(0.86rem, 2.2cqw, 1.1rem);
+  font-weight: 750;
+}
+.hill-map button:hover span {
+  background: var(--night);
+}
+.hill-map button[aria-pressed="true"] span {
+  background: var(--hart-blue);
+  border-color: var(--night);
+  color: var(--night);
+}
+.hill-map button:focus-visible {
+  outline: 3px solid white;
+  box-shadow: 0 0 0 6px var(--night);
+}
+.map-symbols {
+  gap: 0.45rem 1.25rem;
+  flex-wrap: wrap;
+  min-height: 48px;
+  border-bottom: var(--hair);
+  font-size: 0.92rem;
+}
+.map-symbols span {
+  gap: 0.45rem;
+}
+.map-symbols span::before {
+  content: "";
+  display: block;
+  width: 1.55rem;
+  height: 4px;
+  background: #c43b26;
+}
+.map-symbols span:nth-child(2)::before {
+  background: var(--hart-blue);
+  border: 2px solid var(--night);
+  height: 8px;
+}
+.map-symbols a {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+.map-locations button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border-bottom: var(--hair);
+  min-height: 44px;
+  padding: 0.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.map-locations button b {
+  width: 2rem;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.map-locations button[aria-pressed="true"] {
+  font-weight: 700;
+  background: var(--hart-blue);
+  color: var(--night);
+}
+.place-info {
+  margin-top: 1.25rem;
+}
+.place-info h3 {
+  color: var(--night);
+  font-size: 1.55rem;
+  margin-top: 0.25rem;
+}
+.place-info strong {
+  color: var(--deep);
+  font-size: 0.95rem;
+}
+.place-info a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+@media (max-width: 980px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .map-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .place-info {
+    margin-top: 0;
+  }
+}
+@media (max-width: 640px) {
+  .map-header {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .map-views {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .map-views button {
+    font-size: 0.92rem;
+    padding: 0.4rem 0.2rem;
+  }
+  .map-legend {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  #map > p {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .map-locations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .map-locations button {
+    padding: 0.4rem 0.25rem;
+    font-size: 0.92rem;
+  }
+  .map-locations button b {
+    width: 1.25rem;
+  }
+  .map-symbols {
+    gap: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+  }
+  .map-symbols span {
+    gap: 0.3rem;
+  }
+  .map-symbols span::before {
+    width: 1rem;
+  }
+}
+
+.pin-name {
+  display: none;
+}
+@container (min-width: 640px) {
+  .pin-name {
+    position: absolute;
+    display: block;
+    color: var(--night);
+    line-height: 1.25;
+    font-size: clamp(0.83rem, 1.78cqw, 1rem);
+    white-space: nowrap;
+    padding: 0.12rem 0.35rem;
+    background: white;
+  }
+  .hill-map button[aria-pressed="true"] .pin-name {
+    background: var(--hart-blue);
+  }
+  .pin-left {
+    right: 100%;
+  }
+  .pin-right {
+    left: 100%;
+  }
+  .pin-above {
+    bottom: 100%;
+    right: 0;
+  }
+  .pin-below {
+    top: 100%;
+  }
+}

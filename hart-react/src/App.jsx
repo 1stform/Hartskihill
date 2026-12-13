@@ -1,14 +1,18 @@
 import { useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { archived, keyFromPath, pageByKey, pathFor, summaries } from "./site";
+import { countAction } from "./metrics";
+import PhotoCredits from "./components/PhotoCredits";
+import Guide from "./components/Guide";
+import { guide, archived, indexable, keyFromPath, pageByKey, pathFor, summaries } from "./site";
 import { Header, Footer, ActionBar } from "./components/Shell";
-import { startKit } from "./kit";
+import { HillProvider } from "./components/Hill";
 import Home from "./components/Home";
 import { ContentPage, Directory, NotFound } from "./components/ContentPage";
 
 export function titleFor(key) {
   if (key === "index") return "Hart Ski Hill: community ski hill in Prince George";
-  const page = pageByKey[key];
+  if (key === "credits") return "Photograph credits · Hart Ski Hill";
+  const page = key === guide.key ? guide : pageByKey[key];
   const name =
     page?.title || (key === "all-pages" ? "All pages" : "Page not found");
   return name + " · Hart Ski Hill";
@@ -34,13 +38,30 @@ export default function App() {
   const main = useRef(null);
   const first = useRef(true);
   useEffect(() => {
+    countAction(key === "index" ? "home" : key);
     document.title = titleFor(key);
     const meta = document.querySelector('meta[name="description"]');
     if (!meta) return;
-    siteDescription ??= meta.getAttribute("content");
-    meta.setAttribute("content", descriptionFor(key) || siteDescription);
+    siteDescription ??= document.head.dataset.description || meta.content;
+    meta.content = descriptionFor(key) || siteDescription;
+    const share = (field, text) =>
+      document.querySelector('meta[property="og:' + field + '"]')?.setAttribute("content", text);
+    share("title", document.title);
+    share("description", meta.content);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = new URL(import.meta.env.BASE_URL + pathFor(key).slice(1), new URL(canonical.href).origin).href;
+      share("url", canonical.href);
+    }
+    const robots = document.querySelector('meta[name="robots"]');
+    if (indexable(key)) robots?.remove();
+    else if (!robots) {
+      const tag = document.createElement("meta");
+      tag.name = "robots";
+      tag.content = "noindex";
+      document.head.appendChild(tag);
+    }
   }, [key]);
-  useEffect(() => startKit(), []);
   // After an in-app navigation, start at the top of the new page and move
   // keyboard focus to it, as a full page load would. Anchors (#…) are
   // scrolled to by the page once its content is in.
@@ -57,17 +78,19 @@ export default function App() {
   if (pathname !== pathFor(key) && decodeURI(pathname) !== pathFor(key))
     return <Navigate replace to={{ pathname: pathFor(key), search, hash }} />;
   return (
-    <>
+    <HillProvider>
       <Header />
       <main id="main" ref={main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/credits" element={<PhotoCredits />} />
+          <Route path="/plan" element={<Guide />} />
           <Route path="/all-pages" element={<Directory />} />
           <Route path="*" element={<PageRoute />} />
         </Routes>
       </main>
       <Footer />
       <ActionBar />
-    </>
+    </HillProvider>
   );
 }

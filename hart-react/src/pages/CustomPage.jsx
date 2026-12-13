@@ -21,7 +21,13 @@ function Block({ block }) {
     );
   return createElement(
     block.as,
-    { className: block.className || undefined },
+    {
+      className: block.className || undefined,
+      ...(block.className === "page-section section-day-passes" ? {id:"price-list", tabIndex:-1} : {}),
+      ...(block.className === "page-section section-season-passes"
+        ? { id: "season-passes", tabIndex: -1 }
+        : {}),
+    },
     block.children.map((b, i) => <Block key={i} block={b} />),
   );
 }
