@@ -1413,7 +1413,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--s-6);
-  padding-block: var(--s-4) var(--s-6);
+  padding-block: 0.5rem var(--s-6);
   border-top: var(--hair);
   font-size: var(--t-small);
   color: var(--muted);
@@ -1446,36 +1446,71 @@ img {
   }
 }
 @media (max-width: 760px) {
+  /* Two columns of visit links alongside the club list keep the whole
+     directory visible without shrinking the phone's touch targets. */
   .site-footer__body {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 0.875rem;
-    font-size: 1rem;
+    --footer-gap: clamp(.5rem, 2.75vw, 1rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem var(--footer-gap);
+    padding-block: .75rem .375rem;
+    font-size: .875rem;
   }
   .site-footer__club {
     grid-column: 1 / -1;
-    gap: 0.5rem;
+    grid-template-columns: minmax(120px, 2fr) minmax(0, 2.7fr);
+    gap: 0 var(--footer-gap);
+    align-items: center;
+    padding-bottom: .25rem;
+    border-bottom: var(--hair);
   }
-  .site-footer__col a {
-    line-height: 1.25;
-    padding-block: 0.4rem;
-    overflow-wrap: anywhere;
-  }
-  .site-footer__legal > span > span {
-    flex-basis: 100%;
-    padding-block: var(--s-2);
-  }
-  /* A phone's thumb: footer links and the phone numbers are 44px targets,
-     and the phone bar never covers the last line. */
-  .site-footer__col a,
-  .site-footer__legal a,
-  .footer__visit a {
-    display: inline-flex;
+  .footer__logo {
+    display: flex;
     align-items: center;
     min-height: 44px;
   }
-  .site-footer__legal {
-    padding-bottom: calc(var(--s-6) + var(--bar, 0px));
+  .footer__logo img {
+    width: clamp(120px, 36vw, 180px);
+    height: auto;
   }
+  .footer__visit { display: contents; }
+  .footer__visit a {
+    max-width: 100%;
+    line-height: 1.35;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .site-footer__col:first-of-type { grid-column: span 2; }
+  #footer-visit + ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--footer-gap);
+  }
+  .site-footer__col h3 { margin: .25rem 0 0; font-size: 1.08rem; }
+  .site-footer__col ul { font-size: clamp(.8125rem, 3.76vw, .9375rem); }
+  .site-footer__col a {
+    width: 100%;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .site-footer__col a,
+  .site-footer__legal a,
+  .footer__visit a { min-height: 44px; }
+
+  .site-footer__legal {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 0 .5rem;
+    font-size: .8125rem;
+    padding: .25rem 0 calc(.875rem + env(safe-area-inset-bottom));
+  }
+  .site-footer__legal > span { display: contents; }
+  .site-footer__legal > span > span {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 355px) {
+  .site-footer__body { font-size: .8125rem; }
+  .site-footer__legal { font-size: .75rem; gap: 0 .375rem; }
 }
 
 /* React's root holds the page but draws no box of its own. */

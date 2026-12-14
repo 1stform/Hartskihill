@@ -166,6 +166,29 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
       expect(m.sideways, at).toBe(true);
     }
   });
+  test("on phones the entire footer fits in 500px with all links visible", async ({ page }) => {
+    await open(page, "/about", 390);
+    const footer = page.locator("footer");
+    await footer.locator("img").evaluate(img => { img.loading = "eager"; return img.decode(); });
+    for (const width of [320, 360, 390, 430, 640, 760]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+      await expect(page.locator(".actionbar")).toBeHidden();
+      await expect(footer.locator("a:visible")).toHaveCount(21);
+      const size = await footer.boundingBox();
+      expect(size.height, String(width)).toBeLessThanOrEqual(500);
+      expect(size.width, String(width)).toBeLessThanOrEqual(width);
+      const links = await footer.locator("a").evaluateAll(nodes =>
+        nodes.map(a => a.getBoundingClientRect().toJSON()));
+      for (const [i, link] of links.entries()) {
+        expect(link.height).toBeGreaterThanOrEqual(44);
+        expect(link.right).toBeLessThanOrEqual(width);
+        expect(links.slice(i + 1).some(other =>
+          other.left < link.right && other.right > link.left &&
+          other.top < link.bottom && other.bottom > link.top)).toBe(false);
+      }
+    }
+  });
   test("on the tickets page the phone bar stays away; elsewhere it carries the main action", async ({ page }) => {
     await open(page, "/rates", 375);
     await expect(page.locator("body > .actionbar")).toBeHidden();
