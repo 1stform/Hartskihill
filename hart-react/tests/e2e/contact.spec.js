@@ -108,6 +108,49 @@ test("the street map fits the city and offers a return button after panning the 
   await expect(pin).toBeInViewport({ ratio: 1 });
 });
 
+test("the street map fills the screen and keeps the city in view on return", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "/contact", 320);
+  const frame = page.locator(".location-frame");
+  const expand = frame.getByRole("button", { name: "Full screen", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Hart Ski Hill street map" });
+  const canvas = await frame.locator("canvas").elementHandle();
+  await expand.click();
+  const exit = dialog.getByRole("button", { name: "Exit full screen" });
+  await expect(exit).toBeFocused();
+  await expect(dialog.locator(".maplibregl-cooperative-gestures")).toHaveCount(0);
+  for (const [width, height] of [[320, 900], [844, 390], [768, 1024]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => dialog.locator("canvas").boundingBox()).toEqual({ x: 0, y: 0, width, height });
+    await expect(exit).toBeInViewport({ ratio: 1 });
+  }
+  await dialog.getByRole("button", { name: "Show all of Prince George" }).click();
+  await expect(dialog.locator(".location-scale")).toHaveText(/km$/);
+  await exit.click();
+  await expect(expand).toBeFocused();
+  await expect(frame.locator(".maplibregl-cooperative-gestures")).toHaveCount(1);
+  expect(await canvas.evaluate(node => node.isConnected)).toBe(true);
+  await expect(frame.getByRole("button", { name: "Zoom out" })).toBeDisabled();
+  await page.setViewportSize({ width: 320, height: 900 });
+  await expect.poll(async () => {
+    const pin = await frame.locator(".location-pin").boundingBox();
+    return pin.x + pin.width <= (await expand.boundingBox()).x;
+  }).toBe(true);
+});
+
+test("phones without native fullscreen can expand the map and escape back to the page", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(document, "fullscreenEnabled", { value: false }));
+  await open(page, "/contact", 390);
+  const expand = page.getByRole("button", { name: "Full screen", exact: true });
+  await expand.click();
+  await expect(page.getByRole("dialog", { name: "Hart Ski Hill street map" })).toBeVisible();
+  await expect.poll(() => page.locator(".location-canvas canvas").boundingBox())
+    .toEqual({ x: 0, y: 0, width: 390, height: 900 });
+  await page.keyboard.press("Escape");
+  await expect(expand).toBeFocused();
+  await expect(page.locator(".location-dialog")).toBeHidden();
+});
+
 test("a blocked interactive map leaves a readable street map and directions", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 810 });
   await page.route("**/map/streets.geojson", route => route.fulfill({ status: 503, body: "Offline" }));
@@ -120,6 +163,7 @@ test("a blocked interactive map leaves a readable street map and directions", as
   await fallback.evaluate(img => img.decode());
   expect(await fallback.evaluate(img => img.naturalWidth)).toBeGreaterThan(300);
   await expect(page.locator(".location-controls")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Full screen", exact: true })).toBeHidden();
   await expect(page.locator(".map-links a")).toHaveCount(2);
   await expect(page.locator(".location-pin")).toHaveCount(0);
 });

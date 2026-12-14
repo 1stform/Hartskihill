@@ -16,6 +16,7 @@ const paths = {
   next: "M4 12h16m-7-7 7 7-7 7",
   add: "M5 12h14M12 5v14",
   remove: "M5 12h14",
+  expand: "M4 10V4h6m4 16h6v-6M4 4l6.5 6.5M20 20l-6.5-6.5",
   extent: "M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5",
   reset: "M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.4 7",
   mail: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 6l9 7 9-7",

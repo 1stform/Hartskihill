@@ -65,7 +65,37 @@
   border: 1px solid var(--line);
   border-radius: var(--control-corner);
 }
-.location-frame .location-canvas, .location-static {
+.location-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: var(--frost);
+}
+html:has(.location-dialog[open]) { overflow: hidden; }
+.location-surface {
+  display: grid;
+  background: var(--frost);
+  --map-top: max(.5rem, env(safe-area-inset-top));
+  --map-right: max(.5rem, env(safe-area-inset-right));
+  --map-bottom: max(.5rem, env(safe-area-inset-bottom));
+  --map-left: max(.5rem, env(safe-area-inset-left));
+}
+.location-expand {
+  position: absolute;
+  z-index: 1;
+  top: var(--map-top);
+  right: var(--map-right);
+  --button-pad: .625rem;
+}
+.location-surface, .location-frame .location-canvas, .location-static {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -78,10 +108,15 @@
   display: flex;
   flex-direction: column;
   place-self: end;
-  margin: .5rem;
+  margin: 0 var(--map-right) var(--map-bottom) 0;
   z-index: 1;
 }
-.location-back { position: absolute; top: .5rem; left: 50%; transform: translateX(-50%); width: max-content; }
+.location-back {
+  position: absolute;
+  top: calc(var(--map-top) + 3rem);
+  left: var(--map-left);
+  width: max-content;
+}
 .location-scale, .location-pin {
   background: var(--snow);
   font-family: var(--font-text);
@@ -118,8 +153,8 @@
 }
 .location-scale {
   position: absolute;
-  bottom: .75rem;
-  left: .75rem;
+  bottom: calc(var(--map-bottom) + .25rem);
+  left: calc(var(--map-left) + .25rem);
   text-align: center;
   white-space: nowrap;
   font-weight: 700;

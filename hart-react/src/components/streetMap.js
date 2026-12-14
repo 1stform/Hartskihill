@@ -176,6 +176,11 @@ export function createLocationMap(container, pin, scale, onReady, onError, onVie
       zoom: map.getZoom() + delta,
       center: delta > 0 && (isOverview() || previous.atCity) ? hillPoint : map.getCenter(),
     }),
+    setExpanded(expanded) {
+      if (expanded) map.cooperativeGestures.disable();
+      else map.cooperativeGestures.enable();
+      map.resize();
+    },
     showCity: () => map.fitBounds(bounds, { ...cityFraming, duration: 300 }),
     reset: () => reset(300),
     remove() {
