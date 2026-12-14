@@ -1,7 +1,7 @@
 @font-face{font-family:Figtree;src:url(/text.woff2);font-weight:300 900}
 @font-face{font-family:Archivo;src:url(/title.woff2);font-weight:100 900;font-style:italic;font-stretch:62% 125%}
 @font-face{font-family:Archivo;src:url(/control.woff2);font-weight:100 900;font-stretch:62% 125%}
-:root {--night:#0a2a3f;--hart-blue:#00aeef;--deep:#00719c;--sky:#a0cdef;--snow:white;--line:#d3e0e8;--frost:#eaf5fc;--m-in:150ms;--m-out:120ms;--m-press:90ms;--ease:cubic-bezier(.2,.8,.2,1)}
+:root {--night:#0a2a3f;--hart-blue:#00aeef;--deep:#00719c;--sky:#a0cdef;--snow:white;--black:#000;--line:#d3e0e8;--frost:#eaf5fc;--m-in:150ms;--m-out:120ms;--m-press:90ms;--ease:cubic-bezier(.2,.8,.2,1)}
 * {box-sizing:border-box}
 body {margin:0;font:1rem/1.5 Figtree,sans-serif;color:#0a2a3f;background:white}
 header {background:#eaf5fc;color:#0a2a3f}

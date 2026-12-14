@@ -13,6 +13,7 @@ export const KIT = {
   slate: rgb("#566B78"),
   line: rgb("#D3E0E8"),
   snow: rgb("#FFFFFF"),
+  black: rgb("#000000"),
 };
 
 export async function open(page, path, width = 1440) {

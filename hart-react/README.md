@@ -13,11 +13,12 @@ Every visitor page shares the white header, search, navigation and expanded foot
   - `--sky`
   - `--frost` and `--snow`, the light grounds
   - `--night`, for text and rules
+  - `--black`, for labels and icons on filled controls
   - `--deep`, for links and selected controls on light backgrounds
   - `--slate`, for muted text and control edges
   - `--line`, for hairlines
 
-  Never use Hart blue or sky for text on a light ground. Text on Hart blue is night.
+  Never use Hart blue or sky for text on a light ground. Filled controls use black labels and icons with a deep blue edge. Other text on Hart blue uses night.
 - **Type.** The homepage, page titles and visitor tools share the same condensed Archivo display face. Inner pages use Gabarito for section headings and Figtree for reading. The browser loads the Latin variable fonts from `public/fonts/faces.css`. Fontsource 5.3.1 supplied the WOFF2 files and their accompanying SIL Open Font Licenses.
 - **Logo.**
   - The header and footer use the blue horizontal logo on white. Both use the 280px and 440px PNG files in `public/brand/`. The browser tab uses `hart-ski-hill-avatar-blue.png`.

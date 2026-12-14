@@ -57,9 +57,10 @@
     pointer-events: none;
   }
   &:is(.btn--primary, .hh-nav-pass, .hh-btn-primary, a.tool-button, .primary, [aria-pressed="true"]):not(:disabled) {
+    /* The deep blue edge stays visible on snow and frost. Icons inherit the label colour. */
     --button-fill: var(--hart-blue);
-    --button-edge: transparent;
     --button-hover: var(--sky);
+    color: var(--black);
   }
   &:disabled {
     --button-fill: var(--frost);

@@ -19,9 +19,9 @@ const sourceText = () => sources().map((f) => read(f)).join("\n");
 // checks cover the app's own source: src/ and index.html.
 
 describe("kit colours (AC-001)", () => {
-  it("declares the eight kit colours in :root (AC-001a)", () => {
+  it("declares the nine kit colours in :root (AC-001a)", () => {
     const vars = rootVars();
-    const map = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white" };
+    const map = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white", black: "black" };
     for (const [token, kit] of Object.entries(map))
       expect(vars[token]?.toLowerCase(), token).toBe(brand.colours[kit].toLowerCase());
   });

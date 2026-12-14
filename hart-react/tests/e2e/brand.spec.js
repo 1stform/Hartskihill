@@ -411,19 +411,46 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
         if ([KIT.snow, KIT.frost].includes(l.ground)) expect([KIT.night, KIT.deep], path + " " + l.text).toContain(l.color);
     }
   });
-  test("text on Hart blue is night", async ({ page }) => {
+  test("filled buttons use black ink on Hart blue and retain the deep edge", async ({ page }) => {
     for (const path of ["/", "/rates", "/about", "/contact", "/snow-school"]) {
       await open(page, path);
       await installHelpers(page);
-      const colors = await page.evaluate(() => {
+      const controls = await page.evaluate(() => {
         const { elementSet, ground } = window.__hart;
         return elementSet(document.body)
-          .filter((el) => el.tagName !== "IMG" && ground(el) === "rgb(0, 174, 239)")
-          .map((el) => getComputedStyle(el).color);
+          .filter(el => el.tagName !== "IMG" && ground(el) === "rgb(0, 174, 239)")
+          .map(el => {
+            const button = el.closest("button, .btn, .hh-btn, .hh-nav-pass, .tool-button");
+            const icon = button?.querySelector("svg.control-icon");
+            return {
+              color: getComputedStyle(el).color,
+              edge: button && getComputedStyle(button, "::before").borderColor,
+              stroke: icon && getComputedStyle(icon).stroke,
+            };
+          });
       });
-      expect(colors.length, path).toBeGreaterThanOrEqual(1);
-      expect(colors.every((c) => c === KIT.night), path).toBe(true);
+      expect(controls.length, path).toBeGreaterThan(0);
+      for (const { color, edge, stroke } of controls) {
+        expect(color, path).toBe(edge ? KIT.black : KIT.night);
+        if (edge) expect(edge, path).toBe(KIT.deep);
+        if (stroke) expect(stroke, path).toBe(KIT.black);
+      }
     }
+  });
+  test("the calendar button keeps its contrast on hover and keyboard focus", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/");
+    const calendar = page.getByRole("link", { name: "See the calendar" });
+    await expect(calendar).toHaveCSS("background-color", KIT.hartBlue);
+    await calendar.hover();
+    await expect(calendar).toHaveCSS("background-color", KIT.sky);
+    await expect(calendar).toHaveCSS("color", KIT.black);
+    await expect(calendar.locator("svg")).toHaveCSS("stroke", KIT.black);
+    await page.mouse.move(0, 0);
+    await page.keyboard.press("Tab");
+    await calendar.focus();
+    await expect(calendar).toHaveCSS("outline-style", "solid");
+    await expect(calendar).toHaveCSS("color", KIT.black);
   });
   test("the main action uses Hart blue on both mobile and desktop", async ({ page }) => {
     await open(page, "/hours", 375);
@@ -436,9 +463,9 @@ test.describe("colour rules (AC-005d, AC-015c)", () => {
     // D-061), then the header's on a desktop.
     expect(buttons.length).toBeGreaterThanOrEqual(1);
     await open(page, "/hours");
-    expect(buttons[0]).toEqual([KIT.hartBlue, KIT.night]);
+    expect(buttons[0]).toEqual([KIT.hartBlue, KIT.black]);
     await expect(page.locator(".hh-nav-pass")).toHaveCSS("background-color",KIT.hartBlue);
-    await expect(page.locator(".hh-nav-pass")).toHaveCSS("color",KIT.night);
+    await expect(page.locator(".hh-nav-pass")).toHaveCSS("color",KIT.black);
   });
 });
 
