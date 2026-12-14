@@ -1,0 +1,151 @@
+.contact-head > .wrap, .contact-head + .interior {
+  width: calc(min(100%, var(--hh-max)) - 2 * var(--hh-gutter));
+}
+.contact-head > .wrap { padding-block: clamp(1rem, 2vw, 2rem) 1rem; }
+.contact-head .visit-links { margin-top: .6rem; }
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  color: var(--night);
+  line-height: 1.5;
+}
+.contact-layout > section { min-width: 0; }
+.contact-layout :is(section, #lost) { scroll-margin-top: 6rem; }
+.contact-layout .hill-title { margin: 0 0 .5rem; }
+.contact-layout p { margin: 0; }
+.contact-directory {
+  border-top: var(--hair);
+  padding-top: 2rem;
+  margin: clamp(2rem, 4vw, 3.5rem) 0 1.5rem;
+}
+.contact-fields, .message-review { margin-top: 1.25rem; }
+.contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .95rem 1rem;
+}
+.contact-fields label, .message-review dt {
+  min-width: 0;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.contact-fields :is(select, input, textarea) {
+  display: block;
+  margin-top: .3rem;
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--control-corner);
+  border: 1px solid var(--slate);
+  padding: .5rem .7rem;
+  background-color: var(--snow);
+  font: 400 1rem/1.45 var(--font-text);
+  color: var(--night);
+}
+.contact-fields textarea { min-height: 7rem; resize: vertical; }
+.contact-fields textarea::placeholder { color: var(--slate); opacity: 1; }
+.contact-fields :is(textarea, input, select):focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+.contact-wide { grid-column: 1 / -1; }
+.contact-fields button { justify-self: start; }
+.message-review dd {
+  margin: .1rem 0 .85rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* The map and its fallback occupy the same space before and after hydration. */
+.location-frame {
+  margin: 1.25rem 0 .5rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 18rem;
+  background: var(--frost);
+  border: 1px solid var(--line);
+  border-radius: var(--control-corner);
+}
+.location-frame .location-canvas, .location-static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.location-static { object-fit: cover; z-index: 1; }
+.location-controls:not([hidden]) {
+  display: flex;
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+}
+.location-scale, .location-pin {
+  background: var(--snow);
+  font-family: var(--font-text);
+  color: var(--night);
+}
+.location-pin {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 800;
+  font-size: .95rem;
+  padding: .55rem .8rem;
+  border: 2px solid var(--deep);
+  border-radius: var(--control-corner);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.location-pin img { width: 2rem; height: auto; }
+.location-pin::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 26px);
+  bottom: -14px;
+  border: solid transparent;
+  border-width: 13px 9px 0;
+  border-top-color: var(--deep);
+}
+.location-scale {
+  position: absolute;
+  bottom: .75rem;
+  left: .75rem;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: .75rem;
+  border: 2px solid var(--night);
+  border-top: 0;
+  pointer-events: none;
+}
+.location-source { font-size: .75rem; color: var(--slate); line-height: 1.4; }
+.location-source a { color: var(--deep); text-underline-offset: 2px; }
+.contact-location .map-links { gap: .6rem; margin-top: .75rem; }
+
+@media (min-width: 52rem) {
+  .contact-head > .wrap {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .contact-head .crumb { grid-column: 1 / -1; }
+  .contact-head .visit-links { justify-self: end; max-width: 100%; justify-content: end; }
+}
+@media (max-width: 51.99rem) {
+  .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .location-frame { height: clamp(15rem, 60vw, 19rem); }
+  .contact-head .visit-links { gap: 0 1rem; }
+}
+@media (max-width: 36rem), (min-width: 52rem) and (max-width: 66rem) {
+  .location-pin { font-size: .8rem; padding: .35rem .55rem; flex-direction: column; gap: .15rem; }
+  .location-pin img { width: 1.75rem; }
+}
+@media (max-width: 31rem) {
+  .contact-head .visit-links { display: grid; grid-template-columns: auto auto; justify-content: start; }
+  .contact-head .visit-links a { width: fit-content; }
+  .contact-fields { grid-template-columns: minmax(0, 1fr); }
+  .contact-head .visit-links { font-size: .9rem; }
+  .contact-location .map-links { --button-pad: .65rem; }
+  .contact-location .map-links a { flex: 1; }
+}

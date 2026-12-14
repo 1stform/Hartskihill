@@ -68,7 +68,7 @@
     color: var(--slate);
     cursor: default;
   }
-  &:is(.hh-search, .hh-menu-btn, .search-close, .viewer-close, .viewer-nav button, .ticket-row button) {
+  &:is(.hh-search, .hh-menu-btn, .search-close, .viewer-close, .viewer-nav button, .ticket-row button, .location-controls button) {
     --inset-x: 6px;
     --inset-y: 6px;
     width: 44px;

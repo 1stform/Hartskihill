@@ -2,7 +2,7 @@ import { Button, ChoiceGroup } from "./Button";
 import BookingAction from "./BookingAction";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { asset, email, phone, rentalStore, school } from "../site";
+import { asset, hillPoint, rentalStore, school } from "../site";
 import { useHill } from "./Hill";
 
 const equipment = {
@@ -234,49 +234,17 @@ export function Lessons() {
   );
 }
 
-export function MapLinks() {
-  const place = "3740%20Winslow%20Crescent%2C%20Prince%20George%2C%20BC";
+export function MapLinks({ destination }) {
+  const withPin = destination === "hill";
+  const place = withPin ? hillPoint.slice().reverse().join(",") :
+    "3740%20Winslow%20Crescent%2C%20Prince%20George%2C%20BC";
+  const Control = withPin ? Button : "a";
+  const props = withPin ? { icon: "pin" } : {};
   return (
     <div className="map-links">
-      <a href={"https://www.google.com/maps/dir/?api=1&destination=" + place}>Google Maps</a>
-      <a href={"https://maps.apple.com/?daddr=" + place}>Apple Maps</a>
+      <Control {...props} href={"https://www.google.com/maps/dir/?api=1&destination=" + place}>Google Maps</Control>
+      <Control {...props} href={"https://maps.apple.com/?daddr=" + place}>Apple Maps</Control>
     </div>
-  );
-}
-
-export function Help() {
-  const [item, setItem] = useState("");
-  const [where, setWhere] = useState("");
-  const body =
-    "I lost: " + item + "\nWhen and where: " + where + "\nPlease reply to this email.";
-  return (
-    <section className="visit-tools editorial" id="lost" tabIndex={-1}>
-      <h2 className="hill-title">Lost &amp; found</h2>
-      <p>
-        Describe the item and where you last saw it. Leave out ID numbers and payment
-        information.
-      </p>
-      <div className="fields">
-        <label>
-          Missing item
-          <input maxLength={160} value={item} onChange={(e) => setItem(e.target.value)} />
-        </label>
-        <label>
-          Date and location
-          <input maxLength={160} value={where} onChange={(e) => setWhere(e.target.value)} />
-        </label>
-      </div>
-      <Button
-        icon="mail"
-        className="tool-button"
-        href={"mailto:" + email + "?subject=Lost%20item&body=" + encodeURIComponent(body)}
-      >
-        Open email draft
-      </Button>
-      <p>
-        Send the draft in your email app or call <a href={phone.href}>{phone.text}</a>.
-      </p>
-    </section>
   );
 }
 

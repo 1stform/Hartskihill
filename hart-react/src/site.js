@@ -49,6 +49,8 @@ export const address = {
   town: "Prince George, BC",
   mailing: "PO Box 10058, Prince George, BC V2K 5Y1",
 };
+// The club’s map pin, in [longitude, latitude] order, from the original contact page.
+export const hillPoint = [-122.7925074, 53.9836278];
 export const phone = { text: "250-962-8006", href: "tel:+12509628006" };
 export const email = "manager@hartskihill.com";
 // The site's one main action, word for word in the header, the hero, the
@@ -121,7 +123,7 @@ export const summaries = {
   reciprocals:
     "Hills in British Columbia, Alberta, Yukon, Saskatchewan and Manitoba with a reciprocal arrangement. Contact each hill for details.",
   contact:
-    "The club’s mailing and street addresses, phone and email, and the 2023/24 board archive.",
+    "Find Hart Ski Hill in Prince George, get directions or contact the club.",
   about:
     "A not-for-profit winter club in the Hart Highlands of Prince George, BC.",
   events:
@@ -174,7 +176,7 @@ const searchWords = {
   about: "volunteer team sponsors partnerships history fundraising",
   hours: "alerts webcam forecast opening closing times schedule lifts open today holidays weather snow conditions temperature depth closed half day",
   rates: "rates prices cost day lift tickets passes season family adult kids child night skiing calculator trip cost",
-  contact: "lost and found missing items directions address location parking map getting here phone number email",
+  contact: "lost and found missing items directions address location parking map getting here phone number email contact form message inquiry",
   "snow-school": "lessons classes learn beginners ski snowboard kids children private prices cost",
   rentals: "rent equipment sizing guide boots skis snowboard prices cost gear",
   "pre-book-equipment": "book reserve rental shop online",

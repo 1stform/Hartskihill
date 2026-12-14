@@ -95,10 +95,14 @@ test("equipment choices, lessons, map links and an unsent item report", async ({
   await expect(page.locator(".lesson-advice")).toContainText("children’s group");
   await page.goto("/contact#lost");
   await page.getByLabel("Missing item").fill("Ski & strap");
-  await expect(page.getByText("Open email draft")).toHaveAttribute(
-    "href",
-    /^mailto:.*Ski%20%26%20strap/,
-  );
+  await page.getByLabel("Date and location").fill("Friday at the lodge");
+  await page.getByLabel("Your name").fill("Taylor");
+  await page.getByLabel("Email address").fill("taylor@example.org");
+  await page.getByLabel("Message", { exact: true }).fill("Green strap");
+  await page.getByRole("button", { name: "Preview message" }).click();
+  await expect(page.locator(".message-review")).toContainText("Ski & strap");
+  await expect(page.locator(".message-review")).toContainText("Friday at the lodge");
+  await expect(page.locator(".contact-message a")).toHaveCount(0);
   await expect(page.locator(".map-links a")).toHaveCount(2);
 });
 

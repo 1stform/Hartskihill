@@ -4,7 +4,8 @@ This local preview uses the pre-animation branch’s deployment files. The instr
 
 ## Before moving the club domain
 
-- The [contact form](https://www.hartskihill.com/contact.html#form-508220330758451947) and the [District 57 booking form](https://www.hartskihill.com/snow-school.html#form-582531768784212687) run on the existing Weebly site. Point the visitor links at working forms on a separate host or connect replacements before moving the domain. The original URLs on the new host would lead back to the visitor pages. Check delivery with the club. Individual lessons use the separate [Hart Snow School site](https://www.hartsnowschool.com/).
+- The contact page replaces the [old Weebly inquiry form](https://www.hartskihill.com/contact.html#form-508220330758451947) with a preview. It sends and stores nothing. Keep the preview label until the club selects a recipient and Cloudflare delivery has been connected and verified. Keep recipient configuration on the server. The contact phone and email links work independently.
+- The [District 57 booking form](https://www.hartskihill.com/snow-school.html#form-582531768784212687) still runs on Weebly. Replace the booking link before moving the domain to avoid sending visitors back to the same page. The District 57 topic on the contact page is only an inquiry preview. Individual lessons use the separate [Hart Snow School site](https://www.hartsnowschool.com/).
 - Archived posts link to the old site to add comments. If comments are retired, remove those submission links and keep the published comments. Preserve the old news subscription URL by serving the archived feed at `/1/feed` or redirecting it to `/media/feed.xml`.
 
 ## Publish the staff dashboard

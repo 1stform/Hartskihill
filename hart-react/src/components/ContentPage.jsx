@@ -16,6 +16,7 @@ import {
   asset,
   donate,
   routeFor,
+  email,
   phone,
   rentalStore,
   school,
@@ -36,7 +37,8 @@ import { PassShop, Pickup } from "./Booking";
 import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
 import PassComparison from "./PassComparison";
-import { Rentals, Lessons, Help, MapLinks } from "./VisitTools";
+import { Rentals, Lessons } from "./VisitTools";
+import Contact from "./Contact";
 import { AboutLead, ClubStory } from "./Club";
 import sponsors from "../content/sponsors.json";
 import webpFor from "../media-webp.json";
@@ -311,9 +313,10 @@ function VisitLinks({ pageKey }) {
       </>;
     case "contact":
       return <>
-        <MapLinks />
+        <a href={phone.href}>{phone.text}</a>
+        <a href={"mailto:" + email}>{email}</a>
+        <Link to="/contact#message">Write to us</Link>
         <Link to="/contact#lost">Lost &amp; found</Link>
-        <a href={phone.href}>Call {phone.text}</a>
       </>;
     default:
       return null;
@@ -323,7 +326,7 @@ function VisitLinks({ pageKey }) {
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
   return (
-    <header className={pageKey === "hours" ? "page-head hours-head" : "page-head"}>
+    <header className={"page-head" + (["hours", "contact"].includes(pageKey) ? " " + pageKey + "-head" : "")}>
       <div className="wrap">
         <nav className="crumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
@@ -346,7 +349,7 @@ export function PageHeader({ title, pageKey, summary, group }) {
           )}
         </nav>
         <h1>{title}</h1>
-        {pageKey === "hours" ? <TodaySummary /> : summary && <p className="page-head__lead">{summary}</p>}
+        {pageKey === "hours" ? <TodaySummary /> : pageKey !== "contact" && summary && <p className="page-head__lead">{summary}</p>}
         <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>
       </div>
     </header>
@@ -462,10 +465,11 @@ export function loadPage(key) {
 }
 export function ContentPage({ page, load }) {
   const View = visitorPages[page.key];
-  return View ? <VisitorPage page={page} View={View} /> : <ArchivePage page={page} load={load} />;
+  if (View) return <VisitorPage page={page} View={View} />;
+  return <ArchivePage page={page} load={load} Layout={page.key === "contact" ? Contact : CustomPage} />;
 }
 
-export function ArchivePage({ page, load = loadPage }) {
+export function ArchivePage({ page, load = loadPage, Layout = CustomPage }) {
   const preloaded = useContext(PreloadedContent)?.[page.key];
   const initial = Array.isArray(preloaded) ? preloaded : null;
   const [source, setBlocks] = useState(initial);
@@ -533,7 +537,7 @@ export function ArchivePage({ page, load = loadPage }) {
         {checkout && blocks && <PassShop blocks={blocks} table={getRateTable(withPrices(undefined, hill.data.prices))} />}
         {booking && blocks && <Pickup />}
         {(checkout || booking) && blocks ? null : model ? (
-          <CustomPage pageKey={page.key} model={model} />
+          <Layout pageKey={page.key} model={model} />
         ) : (
           <article className={"page-copy page-" + page.key.split("/")[0]}>
             {page.heading &&
@@ -577,7 +581,6 @@ export function ArchivePage({ page, load = loadPage }) {
             )}
           </article>
         )}
-        {page.key === "contact" && <Help />}
       </div>
     </TableLabels.Provider>
   );
