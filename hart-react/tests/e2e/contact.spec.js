@@ -65,6 +65,49 @@ test("street map uses local sources once, zooms and returns to the hill", async 
   }
 });
 
+test("the street map fits the city and offers a return button after panning the hill offscreen", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "/contact", 768);
+  const frame = page.locator(".location-frame");
+  const pin = frame.locator(".location-pin");
+  const scale = frame.locator(".location-scale");
+  const city = frame.getByRole("button", { name: "Show all of Prince George" });
+  const back = frame.getByRole("button", { name: "Back to Hart Ski Hill" });
+  const zoomOut = frame.getByRole("button", { name: "Zoom out" });
+  await expect(city).toBeVisible();
+  const initial = await scale.innerText();
+  await expect(back).toBeHidden();
+  await city.click();
+  await expect(scale).toHaveText(/km$/);
+  await expect(zoomOut).toBeDisabled();
+  await expect(pin).toBeInViewport({ ratio: 1 });
+  for (const width of [320, 1024, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(pin).toBeInViewport({ ratio: 1 });
+    await expect(city).toBeDisabled();
+  }
+
+  await frame.getByRole("button", { name: "Reset map to Hart Ski Hill" }).click();
+  await expect(scale).toHaveText(initial);
+  const box = await frame.boundingBox();
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width * .7, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 12, y, { steps: 10 });
+  await page.mouse.up();
+  await expect(back).toBeVisible();
+  await expect(pin).not.toBeInViewport();
+  await back.click();
+  await expect(back).toBeHidden();
+  await expect(pin).toBeInViewport({ ratio: 1 });
+  await expect(scale).toHaveText(initial);
+
+  for (let step = 0; step < 7 && await zoomOut.isEnabled(); step++) await zoomOut.click();
+  await expect(zoomOut).toBeDisabled();
+  await expect(scale).toHaveText(/km$/);
+  await expect(pin).toBeInViewport({ ratio: 1 });
+});
+
 test("a blocked interactive map leaves a readable street map and directions", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 810 });
   await page.route("**/map/streets.geojson", route => route.fulfill({ status: 503, body: "Offline" }));

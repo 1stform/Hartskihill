@@ -8,6 +8,7 @@ export default function LocationMap() {
   const scale = useRef(null);
   const map = useRef(null);
   const [ready, setReady] = useState(false);
+  const [{ away, atCity, atDetail }, setView] = useState({});
 
   useEffect(() => {
     let disposed = false;
@@ -27,7 +28,7 @@ export default function LocationMap() {
       pin.append(mark, "Hart Ski Hill");
       map.current = createLocationMap(container.current, pin, scale.current, () => {
         if (!disposed) setReady(true);
-      }, fallback);
+      }, fallback, setView);
     }).catch(fallback);
     return () => {
       disposed = true;
@@ -43,7 +44,7 @@ export default function LocationMap() {
       <div className="location-frame">
         {!ready && (
           <picture>
-            <source media="(max-width: 36rem), (min-width: 52rem) and (max-width: 66rem)"
+            <source media="(max-width: 36rem), (min-width: 761px) and (max-width: 66rem)"
               srcSet={asset("/map/hart-small.webp")} />
             <img className="location-static" src={asset("/map/hart.webp")}
               alt="Hart Ski Hill, west of Hart Highway in Prince George" />
@@ -51,9 +52,20 @@ export default function LocationMap() {
         )}
         <div ref={container} className="location-canvas" aria-hidden={!ready} inert={!ready} />
         <div className="location-controls" hidden={!ready}>
-          <Button icon="add" aria-label="Zoom in" onClick={() => map.current.zoom(1)} />
-          <Button icon="remove" aria-label="Zoom out" onClick={() => map.current.zoom(-1)} />
-          <Button icon="reset" aria-label="Reset map to Hart Ski Hill" onClick={() => map.current.reset()} />
+          <div className={away ? "location-back" : undefined}>
+            <Button icon={away ? "pin" : "reset"} primary={away}
+              aria-label={away ? undefined : "Reset map to Hart Ski Hill"}
+              title={away ? undefined : "Reset map to Hart Ski Hill"}
+              onClick={() => map.current.reset()}>
+              {away && "Back to Hart Ski Hill"}
+            </Button>
+          </div>
+          <Button icon="add" aria-label="Zoom in" title="Zoom in"
+            disabled={atDetail} onClick={() => map.current.zoom(1)} />
+          <Button icon="remove" aria-label="Zoom out" title="Zoom out"
+            disabled={atCity} onClick={() => map.current.zoom(-1)} />
+          <Button icon="extent" aria-label="Show all of Prince George" title="Show all of Prince George"
+            disabled={atCity} onClick={() => map.current.showCity()} />
         </div>
         <div className="location-scale" hidden={!ready} ref={scale} />
       </div>

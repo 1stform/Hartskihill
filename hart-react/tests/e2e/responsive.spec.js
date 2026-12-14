@@ -90,6 +90,25 @@ test.describe("compact layouts", () => {
     expect(main.right).toBeLessThan(conveyor.left);
   });
 
+  test("tablet layouts pair the map and message form, schedule and report, and sizing example and diagram", async ({ page }) => {
+    for (const [path, left, right] of [
+      ["/contact", ".contact-location", ".contact-message"],
+      ["/hours", ".lift-schedule", ".conditions-tools"],
+      ["/rentals", ".step-example", ".step-figure"],
+    ]) {
+      await open(page, path, 768);
+      for (const width of [761, 768, 834, 1024]) {
+        await page.setViewportSize({ width, height: 980 });
+        const a = await page.locator(left).first().boundingBox();
+        const b = await page.locator(right).first().boundingBox();
+        expect(a.x + a.width, path + " at " + width).toBeLessThan(b.x);
+        expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+        await expect(page.locator("footer nav a:visible")).toHaveCount(13);
+        expect((await page.locator(".site-footer__body").boundingBox()).height).toBeLessThan(300);
+      }
+    }
+  });
+
   test("each reciprocal hill logo sits beside its name, including unlinked logos", async ({ page }) => {
     await open(page, "/reciprocals", 390);
     const logos = page.locator(".page-reciprocals img");

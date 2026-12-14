@@ -137,9 +137,11 @@
   .home-events { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .home-events > :is(.event-list, p) { grid-area: auto; }
   .home-events li:first-child .calendar-day { padding-top: 0.5rem; }
-  .calendar-toolbar { flex-direction: column; align-items: start; }
+  .calendar-toolbar { column-gap: 1rem; }
+  .month-buttons { --button-pad: .625rem; }
 }
 @media (max-width: 47.5rem) {
+  .calendar-toolbar { flex-direction: column; align-items: start; }
   .calendar-toolbar { gap: .5rem; margin-bottom: .75rem; }
   .month-buttons {
     gap: 0.25rem 0.375rem;

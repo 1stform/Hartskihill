@@ -409,6 +409,7 @@ img {
   .page-copy[class$="-sponsors"] .paragraph > br:is(:first-child, :last-child) { display: none; }
 
   .page-auction { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .page-auction .btn br + br { display: none; }
   .page-auction > :is(h2, .btn) { grid-column: 1 / -1; justify-self: start; margin: 0; }
 }
 
@@ -546,7 +547,7 @@ img {
 }
 
 /* Give the archive links their own column alongside the posts. */
-@media (min-width: 961px) {
+@media (min-width: 761px) {
   .page-news {
     display: grid;
     grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
@@ -741,7 +742,7 @@ img {
 .section-sizing > .paragraph {
   margin-block: 20px;
 }
-@media (min-width: 801px) {
+@media (min-width: 761px) {
   .section-sizing {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 11rem;
@@ -779,7 +780,7 @@ img {
   .section-sizing .card-grid { margin-block: .5rem 0; }
   .section-sizing > .paragraph { margin-block: 1rem; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 961px) {
   /* Keep the skier chart beside the booking checklist at its natural ratio. */
   .page-custom-rentals {
     display: grid;
@@ -793,6 +794,10 @@ img {
 }
 
 /* Day tickets and season passes */
+/* The conveyor table only has two prices, leaving room for longer labels. */
+@media (min-width: 801px) {
+  .section-day-passes .price-table:last-child :is(th, td):first-child { width: 52%; }
+}
 .section-day-passes > h2 br {
   display: none;
 }
@@ -1075,7 +1080,7 @@ img {
   }
   .section-day-passes h2 { grid-column: 1 / -1; }
   .section-day-passes .price-table { margin-block: 0; }
-  .section-day-passes .price-table:last-child :is(th, td):first-child { width: 52%; }
+  .section-day-passes .price-table:first-of-type :is(th, td):first-child { width: 35%; }
   .section-day-passes .price-table :is(th, td) { padding-right: .625rem; }
 }
 
@@ -1209,7 +1214,7 @@ img {
   gap: 16px 32px;
   margin-block: 8px 0;
 }
-@media (min-width: 901px) {
+@media (min-width: 761px) {
   .page-custom-contact {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1607,7 +1612,7 @@ img {
   padding: 0;
   list-style: none;
 }
-@media (min-width: 64rem) {
+@media (min-width: 761px) {
   #footer-visit + ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.2rem;
@@ -1673,11 +1678,15 @@ img {
   color: var(--deep);
   font-size: var(--t-small);
 }
-@media (max-width: 1023px) {
+@media (min-width: 761px) and (max-width: 1100px) {
   .site-footer__body {
-    grid-template-columns: 1.4fr 1fr 0.9fr;
-    gap: 1.25rem;
+    grid-template-columns: 1.18fr 1.65fr .75fr;
+    gap: 1rem;
+    font-size: .9375rem;
   }
+  .footer__visit a { text-wrap: balance; }
+  .site-footer__col h3 { font-size: 1.375rem; }
+  #footer-visit + ul { column-gap: .75rem; }
 }
 @media (max-width: 760px) {
   /* Keep the frequent visit links on one line. All pages opens the full directory. */
@@ -1791,7 +1800,7 @@ img {
 .album > div { display:grid; gap:1.6rem; margin-top:1.4rem; grid-template-columns: 1fr 1fr 1.75fr; max-width:48rem; }
 .album img { width:100%; height:13rem; object-fit: cover; display:block; }
 .album figcaption { font-weight:600; margin-top:.5rem; }
-@media(max-width: 850px) {
+@media(max-width: 760px) {
   .arrival { grid-template-columns:1fr; gap:1rem; }
   .arrival img { height: min(54vw,20rem); object-position:50% 65%; }
 }
@@ -1830,7 +1839,7 @@ img {
   .guide .faq p { margin-block: .5rem 0; }
   .album > div { margin-top: 1rem; }
 }
-@media (min-width: 851px) {
+@media (min-width: 761px) {
   .arrival img { height: clamp(22rem, 28vw, 26rem); object-position: 50% 82%; }
   .guide > .map-links { margin-top: .75rem; }
   .pickup {

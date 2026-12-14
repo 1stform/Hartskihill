@@ -100,10 +100,8 @@ main .wrap {
 @media (min-width: 761px) {
   .page-head .crumb { margin-bottom: .5rem; }
   .page-head h1::after { margin-top: .18em; width: 1.65em; }
-  .page-head__lead { font-size: 1.125rem; margin: .75rem 0 0; }
+  .page-head__lead { font-size: 1.125rem; margin: 0; }
   .page-head .visit-links { column-gap: 1.125rem; }
-}
-@media (min-width: 961px) {
   .page-head > .wrap:has(.page-head__intro) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -115,8 +113,17 @@ main .wrap {
     grid-area: 1 / 2 / 3;
     align-self: center;
   }
-  .page-head__lead { margin: 0; }
   .page-head__intro:has(.visit-links a) { margin-bottom: -.625rem; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  :root { --visitor-gap: 1.5rem; }
+  .page-head > .wrap:has(.page-head__intro) { grid-template-columns: 44fr 56fr; }
+  .page-head .visit-links { column-gap: .875rem; font-size: .9375rem; }
+  .page-head__lead { font-size: 1rem; }
+  .page-head h1 { font-size: min(4.8vw, 2.5rem); text-wrap: balance; }
+  .ticket-estimate .trip-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  .ticket-row { grid-template-columns: 1fr 44px 2rem 44px; }
+  .club-page #sponsor ~ a { white-space: nowrap; }
 }
 .hill-alert {
   position: fixed;

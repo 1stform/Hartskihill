@@ -164,7 +164,11 @@
   .lift-times :is(th, td) { padding-block: .625rem; }
   .hill-weather { margin-top: 1.5rem; padding-top: 1.5rem; }
 }
-@media (max-width: 850px) {
+@media (min-width: 761px) and (max-width: 900px) {
+  .hours-head > .wrap, .conditions { column-gap: 1.5rem; }
+  .lift-times :is(th, td) { padding-inline: .35rem; }
+}
+@media (max-width: 760px) {
   .hours-head > .wrap, .conditions { display: block; }
   .hours-head > .wrap { padding-bottom: .5rem; }
   .hours-today { margin-top: 1.25rem; }
