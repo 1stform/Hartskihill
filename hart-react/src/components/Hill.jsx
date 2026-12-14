@@ -1,20 +1,16 @@
 import { Button } from "./Button";
-import { lazy, Suspense, useRef, createContext, useContext, useEffect, useState } from "react";
+import { useRef, createContext, useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { asset, directions, phone } from "../site";
+import { asset } from "../site";
 import {
   checkBulletin,
   localDate,
-  calendarDate,
-  clockTime,
+  nextOpening,
   todayReport,
   scheduleFor,
-  timeRange,
   upcoming,
 } from "../bulletin.mjs";
 
-const Outlook = lazy(() => import("./Outlook"));
-const camera = import.meta.env.VITE_WEBCAM_URL;
 const empty = { hours: [], events: [], prices: {}, extras: {} };
 const HillContext = createContext({
   data: empty, day: "", events: [], ready: true, offline: false,
@@ -125,6 +121,8 @@ export function HillProvider({ children }) {
     offline,
     report,
     hours,
+    next: !offline && (status === "Closed" || (!status && !hours))
+      ? nextOpening(data.hours, day) : null,
     events,
     status,
     watching,
@@ -142,156 +140,5 @@ export function HillProvider({ children }) {
       )}
       {children}
     </HillContext.Provider>
-  );
-}
-
-export function StatusStrip({ adult }) {
-  const { report, hours, offline, status } = useHill();
-  const closed = status === "Closed";
-  const weather = report && report.temperature !== "" ? report.temperature + " °C" : null;
-  const snow = report && report.snow !== "" ? report.snow + " cm" : null;
-  return (
-    <aside className="hh-today" aria-label="Today at the hill">
-      <div className="hh-wrap">
-        <Link to="/hours">
-          <span>Today</span>
-          <strong>
-            {offline ? "Offline" : status || (hours ? timeRange(hours) : "Check hours")}
-          </strong>
-        </Link>
-        <Link to="/hours#weather">
-          <span>Weather</span>
-          <strong>{weather || "Forecast"}</strong>
-        </Link>
-        {closed || report?.lifts ? (
-          <Link to="/hours#report-title">
-            <span>Lifts</span>
-            <strong>{closed ? "Closed" : report.lifts}</strong>
-          </Link>
-        ) : (
-          <a href={phone.href}>
-            <span>Lifts</span>
-            <strong>Call to check</strong>
-          </a>
-        )}
-        {snow && (
-          <Link to="/hours">
-            <span>Snow depth</span>
-            <strong>{snow}</strong>
-          </Link>
-        )}
-        {adult && !offline && (
-          <Link to="/rates">
-            <span>Day ticket</span>
-            <strong>{adult.full} adult</strong>
-          </Link>
-        )}
-        {!status && !hours ? (
-          <a href={directions}>Get directions</a>
-        ) : (
-          <Link to="/hours">{report ? "Updated " + report.time : "Full schedule"}</Link>
-        )}
-      </div>
-      {report?.note && <p className="hh-wrap">{report.note}</p>}
-    </aside>
-  );
-}
-
-export function Conditions() {
-  const { watching, toggleAlerts, report, data, day, hours, offline, status } = useHill();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const schedule = data.hours
-    .filter((row) => row.to >= day)
-    .sort((a, b) => a.from.localeCompare(b.from));
-  return (
-    <section className="conditions" aria-labelledby="report-title">
-      <h2 className="hill-title" id="report-title" tabIndex={-1}>
-        Today at the hill
-      </h2>
-      <p className="report-date">
-        {day && calendarDate(day)}
-        {report && " · Updated " + report.time + " in Prince George"}
-      </p>
-      {offline && <p>Live updates are unavailable. Call before travelling.</p>}
-      <p className="report-line">
-        {status || (hours ? "Scheduled hours" : "Hours unconfirmed")}
-        {hours && status !== "Closed" && " · " + timeRange(hours)}
-      </p>
-      {report?.note && <p>{report.note}</p>}
-      {report && (
-        <dl className="measurements">
-          {report.temperature !== "" && (
-            <div>
-              <dt>Temperature</dt>
-              <dd>{report.temperature} °C</dd>
-            </div>
-          )}
-          {report.snow !== "" && (
-            <div>
-              <dt>Snow depth</dt>
-              <dd>{report.snow} cm</dd>
-            </div>
-          )}
-          {report.lifts && (
-            <div>
-              <dt>Lifts running</dt>
-              <dd>{report.lifts}</dd>
-            </div>
-          )}
-        </dl>
-      )}
-      {!report && (
-        <p>
-          Call <a href={phone.href}>{phone.text}</a> for lift status and snow conditions.
-        </p>
-      )}
-      <div className="alert-controls">
-        <Button
-          icon="bell"
-          className="tool-button"
-          aria-pressed={!!watching}
-          onClick={toggleAlerts}
-        >
-          {watching ? "Stop lift alerts" : "Watch for lift changes"}
-        </Button>
-        <p>
-          Keep this tab open for changes to the posted lift status. Background updates can be
-          delayed. Allow browser notifications for desktop alerts.
-        </p>
-      </div>
-      <Link to="/plan#map">Explore the hill map</Link>
-      {camera?.startsWith("https://") && (
-        <p>
-          <a href={camera}>View the live hill webcam</a>
-        </p>
-      )}
-      <h2 className="hill-title" id="weather" tabIndex={-1}>
-        Mountain weather
-      </h2>
-      {mounted && (
-        <Suspense fallback={<p>Loading weather tools…</p>}>
-          <Outlook />
-        </Suspense>
-      )}
-      {(schedule.length > 0 || data.extras.scheduleNote) && (
-        <>
-          <h2 className="hill-title">Lift schedule</h2>
-          {schedule.map((row, i) => (
-            <div key={i} className="opening-row">
-              <span>
-                {calendarDate(row.from)}
-                {row.from !== row.to && " – " + calendarDate(row.to) + " · " + row.days}
-              </span>
-              <strong>
-                {timeRange(row)}
-                {!row.closed && row.half && " · Half day from " + clockTime(row.half)}
-              </strong>
-            </div>
-          ))}
-          {data.extras.scheduleNote && <p className="schedule-note">{data.extras.scheduleNote}</p>}
-        </>
-      )}
-    </section>
   );
 }

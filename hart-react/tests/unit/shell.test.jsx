@@ -124,11 +124,11 @@ describe("footer (D-061)", () => {
       );
     }
   });
-  it("credits the photographs in one line that opens their own page", () => {
+  it("credits First Form in place of the photo link", () => {
     const { container } = render(<Footer />);
-    const credits = container.querySelectorAll(".credits");
-    expect(credits).toHaveLength(1);
-    expect(credits[0].getAttribute("href")).toBe("/credits");
+    expect(container.querySelector("a[href='/credits']")).toBeNull();
+    expect(screen.getByRole("link", { name: "Made by First Form" }).getAttribute("href"))
+      .toBe("https://1stform.ca/");
   });
 });
 

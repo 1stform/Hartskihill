@@ -245,9 +245,9 @@ export function Footer() {
             <a href="https://www.facebook.com/HartSkiHill/">Facebook</a>
             <Link to="/all-pages">All pages</Link>
           </span>
-          <Link className="credits" to="/credits">
-            Photo credits
-          </Link>
+          <a className="footer-maker" href="https://1stform.ca/">
+            Made by <strong>First Form</strong>
+          </a>
         </div>
       </div>
     </footer>

@@ -28,7 +28,8 @@ import {
 } from "../site";
 import { customModelFor } from "../pages";
 import TicketEstimate, { EarlyBirdRates } from "./TicketEstimate";
-import { Conditions, useHill } from "./Hill";
+import { useHill } from "./Hill";
+import { Conditions, TodaySummary } from "./Hours";
 import { Calendar } from "./Calendar";
 import { getRateTable, withPrices } from "../rates";
 import { PassShop, Pickup } from "./Booking";
@@ -298,8 +299,9 @@ function VisitLinks({ pageKey }) {
     case "hours":
       return (
         <>
+          <a href="#schedule">Schedule</a>
           <a href="#report-title">Lift report</a>
-          <a href="#weather">Weather forecast</a>
+          <a href="#weather">Weather</a>
         </>
       );
     case "rentals":
@@ -321,7 +323,7 @@ function VisitLinks({ pageKey }) {
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
   return (
-    <header className="page-head">
+    <header className={pageKey === "hours" ? "page-head hours-head" : "page-head"}>
       <div className="wrap">
         <nav className="crumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
@@ -344,7 +346,7 @@ export function PageHeader({ title, pageKey, summary, group }) {
           )}
         </nav>
         <h1>{title}</h1>
-        {summary && <p className="page-head__lead">{summary}</p>}
+        {pageKey === "hours" ? <TodaySummary /> : summary && <p className="page-head__lead">{summary}</p>}
         <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>
       </div>
     </header>
@@ -437,7 +439,7 @@ const visitorPages = {
 
 function VisitorPage({ page, View }) {
   const { ready } = useHill();
-  usePageAnchor(page.key !== "events" || ready);
+  usePageAnchor(!["events", "hours"].includes(page.key) || ready);
   return (
     <>
       <PageHeader title={page.title} pageKey={page.key} summary={summaries[page.key]} group={groupOf(page)} />
@@ -629,6 +631,7 @@ export function Directory() {
           <p className="count" role="status">
             {hits.length} {hits.length === 1 ? "page" : "pages"}
           </p>
+          <Link className="directory-credits" to="/credits">Photo credits</Link>
         </div>
         <div className="directory-results">
           {group === "Sponsors" && !query && (

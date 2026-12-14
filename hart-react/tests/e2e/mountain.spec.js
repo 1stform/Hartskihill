@@ -190,7 +190,49 @@ test("a first opening alert works from unconfirmed and a failed feed clears the 
   await expect(page.locator(".hh-today")).not.toContainText("Magic carpet");
 });
 
+test("after closing, the strip and schedule point to the same next opening", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-14T01:45:00Z"));
+  await open(page, "/", 1040);
+  const strip = page.locator(".hh-today");
+  expect((await strip.innerText()).match(/Closed/g)).toHaveLength(1);
+  await expect(strip.locator("time")).toHaveAttribute("datetime", "2026-12-19");
+  await expect(strip.locator("time")).toContainText("10 am");
+  expect((await strip.boundingBox()).height).toBeLessThanOrEqual(50);
+  await strip.getByRole("link", { name: "Full schedule" }).click();
+  await expect(page).toHaveURL(/\/hours#schedule$/);
+  await expect(page.locator("#schedule")).toBeInViewport();
+  await expect(page.locator(".hours-today time")).toHaveAttribute("datetime", "2026-12-19");
+  const schedule = page.getByRole("table", { name: "Lift schedule" });
+  const next = schedule.getByRole("row", { name: /Next opening/ });
+  await expect(next).toContainText("Dec 19–23");
+  await expect(next.getByRole("cell")).toHaveText(["10 am to 4 pm", "1 pm"]);
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    const box = await schedule.boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("the phone strip links to today's hours and the next posted day skips Christmas", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-24T23:30:00Z"));
+  await open(page, "/", 375);
+  const strip = page.locator(".hh-today");
+  await expect(strip.locator("time")).toHaveAttribute("datetime", "2026-12-26");
+  await expect(strip.locator(".strip-weather")).toBeVisible();
+  await strip.locator(".strip-hours").click();
+  await expect(page.locator(".report-line")).toHaveText("Closed");
+  await expect(page.locator(".hours-today time")).toHaveAttribute("datetime", "2026-12-26");
+  await expect(page.getByRole("row", { name: /Dec 25/ })).toContainText("Closed");
+});
+
 test("photo credits use the shared navigation and keep the old address", async ({ page }) => {
+  await open(page, "/all-pages", 390);
+  await expect(page.locator("footer a[href='/credits']")).toHaveCount(0);
+  await expect(page.locator("footer").getByRole("link", { name: "Made by First Form" }))
+    .toHaveAttribute("href", "https://1stform.ca/");
+  await page.getByRole("link", { name: "Photo credits" }).click();
+  await expect(page).toHaveURL(/\/credits$/);
   await open(page, "/credits.html", 390);
   await expect(page.locator("header.hh-top")).toHaveCount(1);
   await expect(page.locator("main h1")).toHaveText("Photograph credits");

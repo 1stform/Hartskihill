@@ -336,7 +336,7 @@ test.describe("one pattern, used sparingly (D-054, D-060)", () => {
   });
   for (const path of ["/rates", "/snow-school", "/all-pages", "/no-such-page"]) {
     for (const width of WIDTHS) {
-      test(path + " centred footer divider at " + width + "px", async ({ page }) => {
+      test(path + " full footer divider at " + width + "px", async ({ page }) => {
         await open(page, path, width);
         const dividers = await page.evaluate(() => {
           const items = [];
@@ -367,11 +367,12 @@ test.describe("one pattern, used sparingly (D-054, D-060)", () => {
           background: "none",
           color: KIT.sky,
           position: "50% 100%",
-          repeat: "no-repeat",
+          repeat: "round no-repeat",
           clear: true,
         });
         expect(dividers[0].height).toBeGreaterThanOrEqual(28);
-        expect(dividers[0].width).toBeLessThanOrEqual(120);
+        const line = await page.locator(".site-footer > .wrap").boundingBox();
+        expect(Math.abs(dividers[0].width - line.width)).toBeLessThan(1);
       });
     }
   }

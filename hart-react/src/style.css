@@ -1346,7 +1346,7 @@ img {
   display: none !important;
 }
 
-/* The kit’s six trees sit on a hairline above the expanded navigation. */
+/* Keep complete repeats of the club's trees along the full footer rule. */
 .site-footer {
   color: var(--ink);
   background: var(--snow);
@@ -1356,12 +1356,14 @@ img {
   display: block;
   margin-inline: auto;
   height: clamp(28px, 2.25vw, 36px);
-  aspect-ratio: 1222 / 370;
   background: var(--sky);
-  mask: url("/pattern/hart-treeline-snow.png") center bottom / contain no-repeat;
+  mask: url("/pattern/hart-treeline-snow.png") center bottom / auto 100% round no-repeat;
 }
+.site-footer::before,
 .site-footer > .wrap {
   width: calc(min(100%, var(--hh-max)) - 2 * var(--hh-gutter));
+}
+.site-footer > .wrap {
   border-top: var(--hair);
 }
 .site-footer__body {
@@ -1451,9 +1453,17 @@ img {
 .site-footer__legal a {
   color: var(--ink);
 }
-.site-footer__legal .credits {
-  flex-basis: auto;
-  font-size: inherit;
+.site-footer__legal .footer-maker {
+  gap: 0.25em;
+  color: var(--slate);
+}
+.footer-maker strong { color: var(--deep); font-weight: 750; }
+.directory-credits {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--deep);
+  font-size: var(--t-small);
 }
 @media (max-width: 1023px) {
   .site-footer__body {
@@ -1526,19 +1536,6 @@ img {
   width: 8rem; height: 44px; background: white; border: 1px solid var(--slate); padding: .5rem;
 }
 .ticket-controls .ticket-total { background: var(--frost); padding-inline: .6rem; gap: .4rem; }
-.conditions { max-width: 55rem; }
-.conditions p, .conditions > a { margin: .55rem 0; line-height: 1.5; }
-.conditions .report-line { font-size: 1.25rem; font-weight: 700; }
-.report-date { color: var(--slate); }
-.measurements { display: flex; gap: 1rem 2.5rem; flex-wrap: wrap; margin: 1.25rem 0; }
-.measurements dd { font-size: 1.5rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
-.conditions h2:not(:first-child) { margin: 2rem 0 1rem; }
-.conditions .opening-row { font-variant-numeric: tabular-nums; }
-.conditions .schedule-note { padding-top: 1rem; max-width: 65ch; border-top: var(--hair); }
-.opening-row {
-  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
-  gap: .5rem 1.25rem; padding: 1rem 0; border-top: var(--hair);
-}
 
 /* First visit */
 .guide { padding-bottom: 4rem; }

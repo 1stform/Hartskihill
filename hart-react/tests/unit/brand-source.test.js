@@ -166,10 +166,10 @@ describe("one pattern, used once (D-054)", () => {
     expect(png.subarray(1, 4).toString()).toBe("PNG");
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1222, 370]);
   });
-  it("uses the kit’s Treeline as one centred sky-blue divider", () => {
+  it("uses the kit’s Treeline as a sky-blue divider across the footer", () => {
     const text = stripComments(css());
     expect(text.match(/url\(([^)]*)\)/g)).toEqual(['url("/pattern/hart-treeline-snow.png")']);
-    expect(text).toContain("center bottom / contain no-repeat");
+    expect(text).toContain("center bottom / auto 100% round no-repeat");
     const masks = rules().filter(({ body }) => /mask(?:-image)?:/.test(body));
     expect(masks.map((r) => r.selector)).toEqual([".site-footer::before"]);
     expect(masks[0].body).toContain("background: var(--sky)");

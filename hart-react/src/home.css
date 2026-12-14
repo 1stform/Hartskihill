@@ -354,7 +354,7 @@
 /* Community photos and the club's visitor information. */
 .family { padding-block: var(--hh-section) 1.6rem; }
 /* Keep the text on opaque snow above the oversized, clipped photo strip. */
-.family-intro { position: relative; z-index: 1; background: var(--snow); }
+.family-intro, .family-links { position: relative; z-index: 1; background: var(--snow); }
 .family-intro, .partners {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;

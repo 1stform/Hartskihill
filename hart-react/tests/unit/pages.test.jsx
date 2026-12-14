@@ -214,11 +214,11 @@ describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () =
       expect(container.querySelector(".section-nav, .page-aside")).toBeNull();
     },
   );
-  it("says what the page holds under its title", async () => {
+  it("shows today's hours or a fallback and links to the lift schedule under the title", async () => {
     const { container } = await renderPage("hours");
-    expect(container.querySelector(".page-head__lead").textContent).toMatch(
-      /^Opening times/,
-    );
+    expect(container.querySelector(".hours-today .report-line").textContent).toBe("Check hours");
+    expect(container.querySelector(".visit-links a").getAttribute("href")).toBe("#schedule");
+    expect(container.querySelector(".conditions h2").textContent).toBe("Lift schedule");
   });
 });
 
