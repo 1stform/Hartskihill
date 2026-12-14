@@ -1427,6 +1427,18 @@ img {
 .site-footer__legal a {
   color: var(--ink);
 }
+.footer-social { display: flex; }
+.site-footer__legal .footer-social a {
+  width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  color: var(--deep);
+}
+.footer-social .control-icon { width: 24px; height: 24px; }
+.site-footer__legal .footer-social a:hover {
+  background: var(--frost);
+  color: var(--night);
+}
 .site-footer__legal .footer-maker {
   gap: 0.25em;
   color: var(--slate);
@@ -1446,19 +1458,17 @@ img {
   }
 }
 @media (max-width: 760px) {
-  /* Two columns of visit links alongside the club list keep the whole
-     directory visible without shrinking the phone's touch targets. */
+  /* Keep the frequent visit links on one line. All pages opens the full directory. */
   .site-footer__body {
-    --footer-gap: clamp(.5rem, 2.75vw, 1rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .5rem var(--footer-gap);
-    padding-block: .75rem .375rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: .5rem 0;
     font-size: .875rem;
   }
   .site-footer__club {
     grid-column: 1 / -1;
     grid-template-columns: minmax(120px, 2fr) minmax(0, 2.7fr);
-    gap: 0 var(--footer-gap);
+    gap: 0 clamp(.5rem, 2.75vw, 1rem);
     align-items: center;
     padding-bottom: .25rem;
     border-bottom: var(--hair);
@@ -1479,17 +1489,16 @@ img {
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  .site-footer__col:first-of-type { grid-column: span 2; }
-  #footer-visit + ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--footer-gap);
-  }
-  .site-footer__col h3 { margin: .25rem 0 0; font-size: 1.08rem; }
-  .site-footer__col ul { font-size: clamp(.8125rem, 3.76vw, .9375rem); }
-  .site-footer__col a {
-    width: 100%;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+  .site-footer__col[data-section="club"],
+  .site-footer__col h3,
+  .site-footer__col li:not(.footer-shortcut) { display: none; }
+  .site-footer__col ul {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 .6rem;
+    font-size: clamp(.8125rem, 3.8vw, .9375rem);
+    font-weight: 650;
   }
   .site-footer__col a,
   .site-footer__legal a,
@@ -1497,13 +1506,15 @@ img {
 
   .site-footer__legal {
     display: grid;
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: auto 1fr auto;
     gap: 0 .5rem;
     font-size: .8125rem;
     padding: .25rem 0 calc(.875rem + env(safe-area-inset-bottom));
   }
   .site-footer__legal > span { display: contents; }
-  .site-footer__legal > span > span {
+  .site-footer__legal > span > a { justify-self: start; }
+  .site-footer__legal .footer-social { margin-left: -.5rem; }
+  .site-footer__legal .footer-copyright {
     grid-row: 2;
     grid-column: 1 / -1;
   }

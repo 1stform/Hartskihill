@@ -141,12 +141,12 @@ describe("footer links (AC-014c)", () => {
   });
 });
 
-describe("named header controls", () => {
+describe("named header and footer controls", () => {
   it("names the header buttons in words", () => {
     render(<Header />);
     expect(screen.getByRole("button", { name: "Search" }).textContent).toBe("Search");
   });
-  it("keeps the menu, search and ticket symbols out of the accessibility tree", () => {
+  it("keeps the menu, search, ticket and social symbols out of the accessibility tree", () => {
     const { container } = render(
       <>
         <Header />
@@ -154,7 +154,8 @@ describe("named header controls", () => {
       </>,
     );
     const svgs = [...container.querySelectorAll("svg")];
-    expect(svgs).toHaveLength(3);
+    expect(container.querySelectorAll("header svg")).toHaveLength(3);
+    expect(container.querySelectorAll("footer svg")).toHaveLength(2);
     for (const svg of svgs) {
       expect(svg.matches(":is(button, a) > .control-icon[aria-hidden='true'][focusable='false']")).toBe(true);
       expect(svg.querySelector("path").getAttribute("d")).toBeTruthy();

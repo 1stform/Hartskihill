@@ -1,4 +1,5 @@
 import { Button } from "./Button";
+import Icon from "./Icon";
 import BookingAction from "./BookingAction";
 import { useSearch } from "./useSearch";
 import { useState, useRef, useEffect } from "react";
@@ -204,6 +205,8 @@ export function Header() {
   );
 }
 
+const mobileFooterLinks = new Set(["rates", "hours", "snow-school", "rentals"]);
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -222,11 +225,11 @@ export function Footer() {
             </address>
           </div>
           {sections.map((group) => (
-            <nav className="site-footer__col" aria-labelledby={"footer-" + group.id} key={group.id}>
+            <nav className="site-footer__col" data-section={group.id} aria-labelledby={"footer-" + group.id} key={group.id}>
               <h3 id={"footer-" + group.id}>{group.title}</h3>
               <ul>
                 {group.links.map(([key, text]) => (
-                  <li key={key}>
+                  <li key={key} className={mobileFooterLinks.has(key) ? "footer-shortcut" : undefined}>
                     <Link to={pathFor(key)}>{text}</Link>
                   </li>
                 ))}
@@ -238,11 +241,19 @@ export function Footer() {
           <span>
             {/* The year is the build's in the prerendered HTML; the browser's own
                 year replaces it without a hydration warning. */}
-            <span suppressHydrationWarning>
+            <span className="footer-copyright" suppressHydrationWarning>
               © {new Date().getFullYear()} Hart Highlands Winter Club
             </span>
-            <a href="https://www.instagram.com/hart_ski_hill_hhwc/">Instagram</a>
-            <a href="https://www.facebook.com/HartSkiHill/">Facebook</a>
+            <span className="footer-social">
+              <a href="https://www.instagram.com/hart_ski_hill_hhwc/" title="Instagram">
+                <Icon name="instagram" />
+                <span className="sr-only">Instagram</span>
+              </a>
+              <a href="https://www.facebook.com/HartSkiHill/" title="Facebook">
+                <Icon name="facebook" />
+                <span className="sr-only">Facebook</span>
+              </a>
+            </span>
             <Link to="/all-pages">All pages</Link>
           </span>
           <a className="footer-maker" href="https://1stform.ca/">

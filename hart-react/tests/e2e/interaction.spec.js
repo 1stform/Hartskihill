@@ -142,7 +142,11 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
     for (const width of [1440, 768, 375, 320]) {
       await open(page, "/rates", width);
       await expect(page.locator("footer details, footer summary")).toHaveCount(0);
-      await expect(page.locator("footer nav a:visible")).toHaveCount(13);
+      await expect(page.locator("footer nav a:visible")).toHaveCount(width <= 760 ? 4 : 13);
+      for (const name of ["Instagram", "Facebook"]) {
+        const link = page.locator("footer").getByRole("link", { name, exact: true });
+        await expect(link.locator("svg.icon-" + name.toLowerCase())).toBeVisible();
+      }
       const m = await page.evaluate(() => {
         const footer = document.querySelector("footer");
         const street = footer.querySelector(".footer__visit a");
@@ -166,7 +170,7 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
       expect(m.sideways, at).toBe(true);
     }
   });
-  test("on phones the entire footer fits in 500px with all links visible", async ({ page }) => {
+  test("on phones the footer fits in 300px with four shortcuts and a link to the full directory", async ({ page }) => {
     await open(page, "/about", 390);
     const footer = page.locator("footer");
     await footer.locator("img").evaluate(img => { img.loading = "eager"; return img.decode(); });
@@ -174,11 +178,13 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
       await page.setViewportSize({ width, height: 812 });
       await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
       await expect(page.locator(".actionbar")).toBeHidden();
-      await expect(footer.locator("a:visible")).toHaveCount(21);
+      await expect(footer.locator("nav a:visible")).toHaveText(["Tickets & passes", "Hill hours", "Lessons", "Rentals"]);
+      await expect(footer.getByRole("link", { name: "All pages" })).toBeVisible();
+      await expect(footer.locator("a:visible")).toHaveCount(12);
       const size = await footer.boundingBox();
-      expect(size.height, String(width)).toBeLessThanOrEqual(500);
+      expect(size.height, String(width)).toBeLessThanOrEqual(300);
       expect(size.width, String(width)).toBeLessThanOrEqual(width);
-      const links = await footer.locator("a").evaluateAll(nodes =>
+      const links = await footer.locator("a:visible").evaluateAll(nodes =>
         nodes.map(a => a.getBoundingClientRect().toJSON()));
       for (const [i, link] of links.entries()) {
         expect(link.height).toBeGreaterThanOrEqual(44);

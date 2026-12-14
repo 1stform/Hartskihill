@@ -1,5 +1,7 @@
 // The button or link provides the accessible name. All symbols share a 24px grid.
 const paths = {
+  instagram: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17.4 6.6h.05",
+  facebook: "M22 12a10 10 0 1 0-11.6 9.87V14.9H7.85V12h2.55V9.8c0-2.5 1.5-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.62.77-1.62 1.56V12h2.76l-.44 2.9h-2.32v6.98A10 10 0 0 0 22 12Z",
   menu: "M3 6h18M3 12h18M3 18h18",
   close: "M5.5 5.5l13 13M18.5 5.5l-13 13",
   search: "M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5",
@@ -30,7 +32,8 @@ export default function Icon({ name }) {
     <svg className={"control-icon icon-" + name} viewBox="0 0 24 24" width="20" height="20"
       fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"
       strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <path d={paths[name]} />
+      <path d={paths[name]} fill={name === "facebook" ? "currentColor" : undefined}
+        stroke={name === "facebook" ? "none" : undefined} />
     </svg>
   );
 }
