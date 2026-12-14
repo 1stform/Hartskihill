@@ -17,7 +17,7 @@ The files are named `hart-ski-hill-<logo>-<colourway>`:
 | Colourway | What it is |
 | --- | --- |
 | `blue` | Hart blue `#00AEEF`, for snow and other light grounds. The logo as supplied. |
-| `night` | Hart blue, for the night ground `#0A2A3F`. The same paint as `blue`; the profile picture differs. |
+| `night` | Hart blue, for the night ground `#0A2A3F`. The same artwork as `blue`, named for the ground it goes on. |
 | `reverse` | Snow, for a Hart blue ground. |
 | `ink` | One dark ink (night), for photocopies, stamps and engraving. |
 

@@ -32,12 +32,12 @@ The service counts allowlisted actions in memory when enabled. These include pag
 ## Verify the release
 
 1. Run `npm ci`, `npm test` and `npm run test:e2e` in `hart-react`. Configure **Settings → Pages → Source → GitHub Actions**. The workflow publishes `dist/` on a push to `main` or a manual run.
-2. Check the workflow’s HTTPS step on the main branch. It requests the HTTPS page to verify its certificate before enabling HTTPS using the workflow’s Pages write permission. It also checks the HTTP response redirects to the same page. A warning leaves the deployment available. If the setting is still off, select **Settings → Pages → Enforce HTTPS** once the certificate is ready. If this is a project inheriting the owner’s domain, check the owner site’s Pages setting as well. The browser redirect in `index.html` only helps visitors with JavaScript enabled.
-3. Check the deployment from a network that can reach the public host. For the currently configured domain, the first response below should redirect to HTTPS, the second should succeed with a trusted certificate, and GitHub should report `https_enforced` as true.
+2. The Pages site at [1stform.github.io/Hartskihill](https://1stform.github.io/Hartskihill/) enforces HTTPS on the server. The workflow checks the certificate and redirect. If enforcement is already on, it skips the settings write. A browser fallback in `index.html` also covers the current host and two previous hosts.
+3. Verify that the HTTP request to the homepage and a deep link each returns a permanent redirect to the same HTTPS path, including the query string. Confirm the final response is 200 and GitHub reports `https_enforced` as true.
 
 ```sh
-curl -I http://proto.amrad.ca/Hartskihill/
-curl -fI https://proto.amrad.ca/Hartskihill/
+curl -IL http://1stform.github.io/Hartskihill/
+curl -IL 'http://1stform.github.io/Hartskihill/events?month=2026-12'
 gh api repos/1stform/Hartskihill/pages --jq '{html_url,https_enforced,https_certificate}'
 ```
 

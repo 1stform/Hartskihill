@@ -18,6 +18,26 @@ const sourceText = () => sources().map((f) => read(f)).join("\n");
 // The kit (public/assets, the taste-skill system, D-060) draws the page; these
 // checks cover the app's own source: src/ and index.html.
 
+describe("visitor brand pack", () => {
+  it("shares its identity, wording and fonts with the website", () => {
+    const pack = JSON.parse(read("brand/brandkit-pack.json"));
+    expect([pack.id, pack.brandVersion]).toEqual([brand.id, brand.version]);
+    expect(brand.copy.tagline).toBe("Ride the Hart");
+    expect(brand.web.landing.cta).toBe("Tickets and passes");
+    expect(brand.fonts.body.family).toBe("Figtree");
+    expect(brand.fonts.displayRegular.family).toBe("Gabarito");
+    expect(brand.fonts.hero.family).toBe("Archivo Hart 66");
+    expect(brand.fonts.display.family).toBe("Archivo Hart 74");
+    expect(brand.fonts.label.family).toBe("Archivo Hart 94");
+  });
+  it("has distinct icons for expanding the map and seeing the full city", () => {
+    const paths = JSON.parse(read("brand/digital/icons.json"));
+    expect(paths.expand).toBeTruthy();
+    expect(paths.extent).toBeTruthy();
+    expect(paths.expand).not.toBe(paths.extent);
+  });
+});
+
 describe("kit colours (AC-001)", () => {
   it("declares the nine kit colours in :root (AC-001a)", () => {
     const vars = rootVars();
@@ -147,11 +167,17 @@ describe("one system of controls (D-058, D-059)", () => {
 
 describe("one pattern, used once (D-054)", () => {
   const file = "public/pattern/hart-treeline-snow.png";
-  it("is the kit's Treeline: the kit tree at the kit's placements, in snow", async () => {
+  it("masks the kit’s sky trees in the same positions on the white footer", async () => {
     const { treeline, TOP } = await import("../../scripts/treeline.mjs");
     const field = brand.patterns.find((p) => p.id === "field");
     const { width, height, markup } = treeline(brand);
-    expect([field.title, field.background, width, height]).toEqual(["Treeline", "blue", 1222, 370]);
+    expect([field.title, field.background, width, height]).toEqual(["Treeline", "white", 1222, 370]);
+    expect(field.width).toBe(width);
+    for (const tree of field.place) {
+      expect(tree.colour).toBe("sky");
+      expect(tree.x).toBeGreaterThanOrEqual(0);
+      expect(tree.x + tree.scale * brand.symbols.tree.viewBox[2]).toBeLessThanOrEqual(width);
+    }
     expect(markup).toContain(`fill="${brand.colours.white}"`);
     // Six trees, and the same six again one repeat on, so the row has no seam.
     expect(markup.split(brand.symbols.tree.markup)).toHaveLength(2 * field.place.length + 1);
@@ -192,8 +218,11 @@ describe("content and kit integrity (AC-014k, AC-015a, AC-015b)", () => {
     for (const [file, hash] of Object.entries(manifest)) expect(sha(file), file).toBe(hash);
   });
   it("keeps the kit files byte-identical to the zip (AC-015a)", () => {
-    const { files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
-    expect(Object.keys(manifest).length).toBe(11);
+    const { version, zipSha256, files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
+    expect(version).toBe(brand.version);
+    expect(zipSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(Object.keys(manifest)).toHaveLength(19);
+    expect(Object.keys(manifest).filter(path => path.startsWith("brand/")).sort()).toEqual(files("brand").sort());
     for (const [file, hash] of Object.entries(manifest)) expect(sha(file), file).toBe(hash);
   });
   it("serves only kit logo artwork from public/brand (AC-015b)", () => {

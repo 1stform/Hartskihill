@@ -1,11 +1,16 @@
-# Hart Ski Hill typefaces
+# Hart Ski Hill type
 
-Montserrat Bold sets headlines and, in capitals with a little tracking, labels, as it does in the
-title and menu of hartskihill.com. SemiBold and ExtraBold are there for a step down or up.
-Open Sans Regular and Bold set text, as on the site.
+Install the eight static TTFs in desktop/ to work with the print and club templates. Each Archivo width has its own family name so desktop software can distinguish the two italic cuts. Set the type at its natural width.
 
-The logo's lettering is not a typeface: it is drawn, and comes only as outlines in the artwork.
+| Family | Use |
+| --- | --- |
+| Archivo Hart 66 ExtraBold Italic | Home headline and large social headlines |
+| Archivo Hart 74 ExtraBold Italic | Page titles and large section headings |
+| Archivo Hart 94 Bold | Actions and short labels |
+| Archivo Regular | Home introduction and short updates |
+| Gabarito Medium (550) and Bold | Supporting headings and staff names |
+| Figtree Regular and Bold | Reading, contact details, prices and hours |
 
-The five files are static instances of the Google Fonts variable fonts (Open Sans at normal
-width). Each family has its SIL Open Font License here. The upstream revision is in
-`reference/SOURCES.md`.
+The four variable WOFF2 files in web/ match the website. Load faces.css from that folder. See digital/README.md for the screen settings. The logo lettering stays in its original vector outlines.
+
+All three families use the SIL Open Font License. Keep the family licence files with the fonts.

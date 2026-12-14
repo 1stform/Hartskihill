@@ -1,6 +1,6 @@
 // Makes public/pattern/hart-treeline-snow.png: the brand kit's Treeline
-// pattern (brand/brand.json, patterns "field": the logo's single tree, in
-// snow, for a Hart blue ground) as one row that repeats sideways. Run:
+// pattern (brand/brand.json, patterns "field") rendered as a white alpha mask.
+// The footer applies sky to the mask on a white background. Run:
 //   npm run make:treeline
 // The kit sets six trees 6 units apart; the row keeps that spacing across the
 // join, so every tree is whole and the row has no seam.

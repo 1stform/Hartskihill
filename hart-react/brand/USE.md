@@ -4,7 +4,7 @@
 
 [Open this brand](https://projects.ahmadjalil.com/brandkit/?brand=hart-ski-hill&share=1) · [Browse patterns](https://projects.ahmadjalil.com/brandkit/?brand=hart-ski-hill&share=1&view=patterns) · [Open document examples](https://projects.ahmadjalil.com/brandkit/?brand=hart-ski-hill&share=1&view=documents)
 
-Identity version 1.0. Document application version 1.1.
+Identity version 2.0. Document application version 1.1.
 
 Uses the identity artwork supplied by this brand kit.
 
@@ -18,7 +18,7 @@ Focused packs contain selected formats. Check `web/asset-catalog.json` or the pa
 
 The preferred logo is the supplied primary signature. Keep its proportions. Minimum width: 25 mm. Leave at least the height of the h of hart clear on every side. The document profile adds 8 mm of layout spacing; the identity clear-space rule remains authoritative.
 
-Artwork provenance: The supplied vector logo (hart-ski-hill.svg). Colours, faces and copy from hartskihill.com, read 2026-12-02. Night, deep blue, frost and the horizontal logo are this kit's additions.
+Artwork provenance: The club supplied the Hart Ski Hill vector logo. The type, colour, interface and photography guidance follow the December 2026 visitor site by First Form.
 
 ## Document styles
 
@@ -26,11 +26,11 @@ The examples support US Letter and A4. This profile uses US Letter (215.9 × 279
 
 | Style | Family | Weight | Size | Line height |
 | --- | --- | --- | --- | --- |
-| title | Montserrat | 700 | 30 pt | 1.12 |
-| heading1 | Montserrat | 700 | 22 pt | 1.2 |
-| body | Open Sans | 400 | 10.5 pt | 1.45 |
-| caption | Montserrat | 700 | 8.5 pt | 1.35 |
-| table | Open Sans | 400 | 9.5 pt | 1.3 |
+| title | Archivo Hart 74 | 800 | 30 pt | 1.12 |
+| heading1 | Archivo Hart 74 | 800 | 22 pt | 1.2 |
+| body | Figtree | 400 | 10.5 pt | 1.45 |
+| caption | Archivo Hart 94 | 700 | 8.5 pt | 1.35 |
+| table | Figtree | 400 | 9.5 pt | 1.3 |
 
 Install the supplied fonts before editing outside the kit. The existing Word exporter embeds eligible fonts; a face with an explicit Office substitution uses that declared installed face. Font files and their licences remain in the kit.
 

@@ -1,16 +1,25 @@
 {
- "_about": "SHA-256 of each file as extracted from the user-supplied brand kit hart-ski-hill.zip (zip SHA-256 6aadfc7a6661848d58d814cb0b04de6eee6137313226d331f1ca34565ce861ea), keyed by its path in this project. Taken from the extracted kit, not from the project copy.",
- "files": {
-  "brand/brand.json": "12c8d0948348be15449595032deec4002b67bbfc526e446c612d6842548a6d42",
-  "brand/USE.md": "2292d200c5d1f0b9f864fcd50ef5915a1239b1e946c71ce1995096098663f08c",
-  "brand/ARTWORK.md": "b26ef7b2d17a65b91a6ce3eb5cbdd1374e386a940a6fac8cb1f04cd1321ba8ac",
-  "brand/fonts/README.md": "977c56251fc0b733b1e3db90f20011b21d5f0425dd6d7ec72bcbf918636053d9",
-  "brand/fonts/Montserrat-OFL.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
-  "brand/fonts/OpenSans-OFL.txt": "fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602",
-  "brand/brandkit-pack.json": "e21aa141d67a4b16bb22978ef98b86bc652c8311217ccfe24960f63429717e6e",
-  "public/brand/hart-ski-hill-horizontal-blue.png": "6c5bce712523b467f287a6acfa0200d1c42ec18a3d8cd35d2a5f7b41e7eb7d57",
-  "public/brand/hart-ski-hill-mark-blue.png": "024342e962c9f9aa3e49a03b356bfcab90e9b768929133403c0855f9637b3c07",
-  "public/brand/hart-ski-hill-primary-blue.png": "c59c7d6e223f0baa432fb88717c98525fce35320235451835e80e4d861d08d60",
-  "public/brand/hart-ski-hill-avatar-blue.png": "a926981e81413d63e379ce9d83711650572616a4e393d2f41738f039ef79fcb6"
- }
+  "version": "2.0",
+  "zipSha256": "12dc419380da3488a5097bba54a18c1a9c70c9925fbf21976ff5414dfb33a204",
+  "files": {
+    "brand/brandkit-pack.json": "0c774d0f209a6aca5a413fceb8834c9fdc5b99a83b8b3351d323565ffdf818a0",
+    "brand/brand.json": "9170eef9a6327d9525bf572330e0f0618679af25c3bd729cc9b09aaf2d9aaa32",
+    "brand/USE.md": "b8957cea22d543798505fe758b49c1901708e11b3fd2a4ba16bb00c664edf164",
+    "brand/ARTWORK.md": "0c82ddc54309e59fe078207812f61c810980c2bfe6aebbdfa09653ade6bf0292",
+    "brand/digital/README.md": "13e6c3c99b846a5f393e762186815b50af15401eb6f10e7d6b22d309df6df415",
+    "brand/digital/icons.json": "5e33f8772a3c057451b29d2431b8ea2b11d0e59f6eb89d1944bed40a980cfd51",
+    "brand/fonts/README.md": "4d8a22ec3d4b71dab03af928a3493e6b2c2a557cee618408f5a64a85d85084c2",
+    "brand/fonts/Archivo-OFL.txt": "1778201b7bd33e8c08a2eda32a4ad2f69bc38ced9731b01cc3fc47f268c8ef3c",
+    "brand/fonts/Figtree-OFL.txt": "bb272dfcd8801eb31fb98fe51828f76f0e41ac82f89256101df8021aa3d30ce2",
+    "brand/fonts/Gabarito-OFL.txt": "24cee6651b08e75e50866dc4104ce233412be3551025ee9163d6d042d9618703",
+    "public/fonts/faces.css": "87b93f3b425d0595f075188b067a76c9711895b9844111ccc0be0281addfbe71",
+    "public/fonts/archivo-latin-standard-normal.woff2": "e3a28eade21a900c7155a247757f4b2834c07bb7ef07ad7efa55cebaac1e8f5e",
+    "public/fonts/archivo-latin-standard-italic.woff2": "d63de74ee5ad92cd506c8dd0f795e84bd084aea8eef90173b5d2464096c5fa4a",
+    "public/fonts/figtree-latin-wght-normal.woff2": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd",
+    "public/fonts/gabarito-latin-wght-normal.woff2": "780dd129f53815f23c37d4b786c98139c3cfa3086c391ec0bb9aa40d26e7a8fe",
+    "public/brand/hart-ski-hill-primary-blue.png": "c59c7d6e223f0baa432fb88717c98525fce35320235451835e80e4d861d08d60",
+    "public/brand/hart-ski-hill-mark-blue.png": "024342e962c9f9aa3e49a03b356bfcab90e9b768929133403c0855f9637b3c07",
+    "public/brand/hart-ski-hill-avatar-blue.png": "a926981e81413d63e379ce9d83711650572616a4e393d2f41738f039ef79fcb6",
+    "public/brand/hart-ski-hill-horizontal-blue.png": "6c5bce712523b467f287a6acfa0200d1c42ec18a3d8cd35d2a5f7b41e7eb7d57"
+  }
 }

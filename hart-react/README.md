@@ -4,9 +4,11 @@ Hart Ski Hill uses React 19, React Router and Vite 8. It includes 44 pages from 
 
 ## Brand system
 
-The brand kit supplies the colours and the logo. Its definition, `brand/brand.json`, is stored in `brand/` with the kit's `USE.md`, `ARTWORK.md` and font licences. The kit's logo artwork is served unmodified from `public/brand/`.
+Hart Ski Hill 2.0 comes from the [Hart folder in Brands](https://github.com/1stform/Brands/tree/9ad64970b659547ec97792a2eda3c92f2a3e4ba3/brands/hart-ski-hill). The website keeps the definition in `brand/brand.json`, the pack manifest, the artwork and font notes, the licences and the [screen guide](brand/digital/README.md). The React controls share `brand/digital/icons.json` with the pack. Print templates and installable desktop fonts ship in the private pack.
 
-Every visitor page shares the white header, search, navigation and expanded footer in `src/components/Shell.jsx`. The homepage pairs the original hill photograph with the “Ride the Hart” headline in `src/components/Home.jsx` and `src/home.css`. The original kit styles in `public/assets` provide a base for `src/style.css` and `src/mountain.css`. React manages navigation and the mobile booking bar. The footer uses the club’s Treeline pattern in `public/pattern/hart-treeline-snow.png`, drawn by `npm run make:treeline`.
+To sync a release, extract just `hart-ski-hill.zip` from the private [brand packs download](https://github.com/1stform/Brands/releases/tag/brand-packs). Run `node scripts/sync-brand.mjs /path/to/hart-ski-hill.zip` from this folder with Node and unzip installed. Run `npm run make:treeline`, review the changes including `tests/fixtures/brand-manifest.json`, then run the unit and browser tests. Each checksum comes from the ZIP. If the source logo changes, update and review the 280 px and 440 px variants separately.
+
+Every visitor page shares the white header, search, navigation and footer in `src/components/Shell.jsx`. The homepage pairs the original hill photograph with the “Ride the Hart” headline in `src/components/Home.jsx` and `src/home.css`. The full-width treeline uses sky on white. The mobile footer keeps tickets, hours, lessons, rentals, social icons and the First Form credit.
 
 - **Colours.** The club's own colours, as CSS custom properties in `src/style.css` `:root`, mirrored in `src/tokens.js`; the kit's tokens in `index.html` are set from them:
   - `--hart-blue` (#00AEEF), the primary colour for the logo, actions and accents
@@ -23,7 +25,7 @@ Every visitor page shares the white header, search, navigation and expanded foot
 - **Logo.**
   - The header and footer use the blue horizontal logo on white. Both use the 280px and 440px PNG files in `public/brand/`. The browser tab uses `hart-ski-hill-avatar-blue.png`.
   - Never re-type the name, recolour the artwork, or show a logo with the name below 120 px wide.
-  - Keep a quarter of the logo's height clear on every side.
+  - Leave at least the height of the “h” in “hart” clear on every side.
 - **Artwork.** The club photograph is `public/media/hart-winter.webp`. The first-visit guide also uses the hill’s January 2018 newsletter photographs of snowmaking, night lighting and the concession.
 
 See [Deployment and operations](docs/DEPLOYMENT.md) for release checks, live updates and optional features. Historical design decisions and specifications are preserved in `docs/`.
@@ -75,7 +77,7 @@ When using the main branch’s deployment workflow, set the repository Actions v
   - the responsive hill photograph, headline contrast and reduced motion
   - phone shortcuts, day ticket estimates, the pass waiver and the rental sizing guide
   - the hill map and its keyboard-accessible landmarks
-  - the centred Treeline divider above the expanded footer
+  - the full-width Treeline and compact mobile footer
   - axe colour contrast
   - focus rings
   - reduced motion
