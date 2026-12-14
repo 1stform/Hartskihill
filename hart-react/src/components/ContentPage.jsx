@@ -295,7 +295,13 @@ function VisitLinks({ pageKey }) {
     case "pre-book-equipment":
       return <a href={rentalStore} onClick={()=>countAction("rental-checkout")}>Reserve equipment online</a>;
     case "rates":
-      return <><a href="#price-list">All prices</a><Link to="/rates#trip">Trip calculator</Link><a href="#season-passes">How to buy a season pass</a></>;
+      return (
+        <>
+          <a href="#price-list">All prices</a>
+          <Link to="/rates#trip">Trip calculator</Link>
+          <a href="#season-passes"><span className="pass-link"><span>How to buy a </span>season pass</span></a>
+        </>
+      );
     case "snow-school":
       return <a href={school} onClick={() => countAction("school-booking")}>Book a lesson</a>;
     case "hours":

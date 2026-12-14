@@ -235,8 +235,7 @@ img {
   color: var(--ink);
   text-wrap: pretty;
 }
-/* The section's pages as one row of words; on a narrow screen the row
-   scrolls sideways rather than wrapping into a block. */
+/* Jump links wrap when they run out of room. */
 .visit-links {
   display: flex;
   flex-wrap: wrap;
@@ -344,6 +343,33 @@ img {
 .orphan-tbody {
   flex: 1;
   min-width: 0;
+}
+
+/* The archived hill directory has nested columns, standalone logos and a
+   text-only entry. Let the name set the second column even without an image. */
+@media (max-width: 760px) {
+  .page-reciprocals {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    align-items: center;
+    gap: .75rem 1rem;
+  }
+  .page-reciprocals :is(.content-columns, .orphan-tbody, .orphan-tr, .orphan-tr > div) {
+    display: contents;
+  }
+  .page-reciprocals h2 {
+    grid-column: 1 / -1;
+    margin: .75rem 0 .25rem;
+    padding-bottom: .5rem;
+    border-bottom: var(--hair);
+  }
+  .page-reciprocals .paragraph { grid-column: 2; margin: 0; line-height: 1.4; }
+  /* Source candidates must not take up cells beside their fallback images. */
+  .page-reciprocals :is(source, .paragraph br) { display: none; }
+  /* The summary already asks visitors to contact each hill. */
+  .page-reciprocals > .paragraph:first-child { display: none; }
+  .page-reciprocals h2:first-of-type { margin-top: 0; }
+  .page-reciprocals img { display: block; width: 100%; height: 3.5rem; object-fit: contain; }
 }
 
 /* Tables: column names in small type over a heavy rule, hairlines between
@@ -902,13 +928,55 @@ img {
   .gear-grid .info-card {
     padding: 8px;
   }
-  /* Stacked on a phone, the badge and button keep the left edge. */
-  .action-row .content-columns {
-    align-items: stretch;
+}
+
+@media (max-width: 760px) {
+  .page-section, .intro-panel, .action-row { margin-bottom: 1.25rem; }
+  .page-custom > :last-child, .page-copy > :last-child { margin-bottom: 0; }
+  .action-row .orphan-tr { gap: .75rem; --button-pad: .625rem; }
+  .action-row .orphan-tr > div:first-child { flex: 1 1 7.5rem; }
+  .action-row img { max-width: min(100%, 12rem); min-height: 44px; }
+  .checklist { margin-block: 1rem; }
+  .checklist li { padding-block: .625rem; }
+  .checklist li::before { top: 1.15em; }
+  .cta-panel { margin-block: 1.25rem; padding: 1rem; gap: .625rem; }
+  .policy-panel { margin-block: 1rem; padding: .75rem 1rem; }
+  .price-table { margin-block: 1rem; }
+
+  .page-custom-rentals .card-grid { margin-block: 1rem; }
+  .section-sizing {
+    display: grid;
+    grid-template-columns: 1fr min(25vw, 8rem);
+    align-items: center;
+    gap: .875rem;
   }
-  .action-row .orphan-tr {
-    align-items: flex-start;
+  .section-sizing > * { grid-column: 1 / -1; margin-block: 0; }
+  .section-sizing > h2 { margin-bottom: 0; }
+  .section-sizing .step-list { gap: 0; grid-template-columns: 1fr; }
+  .step {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    align-items: baseline;
+    padding-block: .6rem;
+    border-top: var(--hair);
   }
+  .step > strong:first-child { margin: 0; font-size: 1.5rem; color: var(--deep); }
+  .step-example { grid-column: 1; padding: .75rem; font-size: .9375rem; }
+  .step-example > div { margin: 0; }
+  .step-figure { grid-column: 2; }
+  .step-figure img { width: 100%; }
+  .section-sizing > .paragraph { margin: 0; }
+  .section-sizing .orphan-tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(25vw, 8rem);
+    align-items: center;
+    margin: 0;
+    gap: .75rem;
+  }
+  .section-sizing .info-card { padding-top: 1rem; }
+  .section-sizing .info-card h2 { margin-top: 0; }
+  .section-sizing .info-card :is(figure, .paragraph) { margin: 0; }
+  .section-sizing .info-card img { max-height: 11rem; }
 }
 
 /* Events: the months two to a row, each as long as its own list. */
@@ -1237,13 +1305,10 @@ img {
     padding-inline: 16px;
   }
 
-  .directory-links {
-    grid-template-columns: 1fr;
-  }
-  .content-columns,
-.orphan-tr {
-    flex-direction: column;
-  }
+  .content-columns, .orphan-tr { flex-direction: column; }
+  .action-row .content-columns, .action-row .orphan-tr { flex-direction: row; }
+  .action-row .orphan-tr > div { min-width: 0; }
+  .directory-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Tighter cells, so most tables fit a phone without scrolling. */
   :is(.page-copy, .page-custom) :is(td, th) {
     padding: 11px 10px 11px 0;
@@ -1253,6 +1318,26 @@ img {
   :is(.price-table, .schedule-table) tbody :is(.figure, .name-cell) {
     font-size: 0.95rem;
   }
+}
+
+@media (max-width: 760px) {
+  .directory { padding-block: 1.25rem 1.5rem; }
+  .directory .filters { margin-block: .75rem; gap: .25rem .5rem; }
+  .directory section { margin-top: 1.25rem; }
+  .directory-links { margin-bottom: 0; column-gap: 1rem; }
+  .directory-links a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding-block: .5rem;
+    font-size: .9375rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .archive-note { padding: .75rem 1rem; margin-bottom: 1.25rem; }
+  .news-list li { padding-block: 1rem; }
+  .news-more { margin-top: 1.25rem; }
+  .page-copy[class$="-sponsors"] img { max-height: 7.5rem; max-width: min(100%, 14rem); }
 }
 
 /* Wide desktop: on All pages the search and the categories are a rail beside
@@ -1573,10 +1658,24 @@ img {
   .arrival { grid-template-columns:1fr; gap:1rem; }
   .arrival img { height: min(54vw,20rem); object-position:50% 65%; }
 }
-@media(max-width: 640px) {
-  .album > div {grid-template-columns: 1fr 1fr; gap:1rem;}
-  .album figure:last-child {grid-column:1/-1;}
-  .album img {height:11rem;}
+@media (max-width: 760px) {
+  .guide { padding-bottom: 1.5rem; }
+  .guide nav { gap: 0 .625rem; justify-content: space-between; padding-block: .5rem; font-size: .9rem; }
+  .arrival img { height: min(45vw, 16rem); object-position: 50% 82%; }
+  .guide h2:not(:first-child) { margin-top: 1.25rem; }
+  .guide > section { margin-top: 1.25rem; padding-top: 1.25rem; }
+  .album > div { grid-template-columns: 1fr 1fr 1.3fr; gap: .625rem; margin-top: .875rem; }
+  .album img { height: min(29vw, 10rem); }
+  .album figcaption { font-size: .875rem; line-height: 1.35; }
+  .pass-shop ul { margin-block: 1rem; }
+  .pass-shop li { padding-block: .5rem; }
+  .pickup h2:not(:first-child) { margin-top: 1.25rem; }
+}
+@media (max-width: 365px) {
+  .guide nav { display: grid; grid-template-columns: 1fr 1fr; padding-block: .25rem; }
+  .album > div { grid-template-columns: 1fr 1fr; }
+  .album figure:last-child { grid-column: 1 / -1; }
+  .album img { height: 8rem; }
 }
 
 .equipment-pics { display:flex; gap: 1rem; flex-wrap: wrap; }

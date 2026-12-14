@@ -134,6 +134,32 @@ button:not([hidden], .hh-menu-btn, .family-photos button, .hill-map button) { di
   .map-views, .map-locations { --button-pad: 0.25rem; }
   .hh-top, .viewer-nav, .ticket-total, .pass-shop, .filters { --button-pad: 0.65rem; }
 }
+/* Native WebKit menus ignore min-height. Keep the native picker and draw
+   the chevron on the field wrapper so the entire row remains tappable. */
+@media (max-width: 760px) and (forced-colors: none) {
+  :root main :is(label, .contact-wide):has(> select) {
+    position: relative;
+    & > select {
+      appearance: none;
+      border-radius: var(--control-corner);
+      min-height: max(44px, 2.75rem);
+      padding-inline: .625rem 1.75rem;
+      font-size: 1rem;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      right: .8rem;
+      bottom: max(20px, 1.25rem);
+      width: .5rem;
+      height: .5rem;
+      border: solid var(--night);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+  }
+}
 @media (max-width: 360px), (min-width: 761px) and (max-width: 850px) {
   :root .hh-actions .hh-btn:not([hidden]) {
     gap: 0.25rem;

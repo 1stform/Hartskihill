@@ -139,6 +139,18 @@
   .location-pin { font-size: .8rem; padding: .35rem .55rem; flex-direction: column; gap: .15rem; }
   .location-pin img { width: 1.75rem; }
 }
+@media (max-width: 760px) {
+  .contact-head .visit-links { margin-top: .25rem; }
+  .contact-layout { row-gap: 1.25rem; }
+  .location-frame { margin-top: .75rem; }
+  .contact-location .map-links { margin-top: .5rem; }
+  .contact-fields, .message-review { margin-top: .75rem; }
+  .contact-fields { row-gap: .75rem; }
+  .contact-directory { padding-top: 1.25rem; margin-block: 1.25rem .875rem; }
+  .page-custom-contact .contact-card { padding-block: .625rem; }
+  .page-custom-contact .card-grid { margin-bottom: 1.25rem; }
+  .page-custom-contact .people { gap: 1.25rem; margin-bottom: 0; }
+}
 @media (max-width: 31rem) {
   .contact-head .visit-links { display: grid; grid-template-columns: auto auto; justify-content: start; }
   .contact-head .visit-links a { width: fit-content; }

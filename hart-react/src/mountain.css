@@ -438,6 +438,23 @@
   }
 }
 @media (max-width: 760px) {
+  :root { --nav: 53px; }
+  .hh-top { padding-block: .25rem; }
+  .hh .hh-nav a:not(.hh-nav-pass) { padding-block: .4rem; font-size: 1rem; }
+
+  /* Use the same edges for the page title, content, and footer on phones. */
+  main .wrap { width: calc(100% - 2 * var(--hh-gutter)); }
+  .page-head > .wrap { padding-block: .875rem .75rem; }
+  .page-head:has(.visit-links a) > .wrap { padding-bottom: .25rem; }
+  .page-head .crumb { margin-bottom: .5rem; }
+  .page-head h1 { font-size: clamp(2.125rem, 10vw, 2.5rem); }
+  .page-head h1::after { width: 1.7em; height: 3px; }
+  .page-head__lead { margin: .75rem 0 0; font-size: 1rem; line-height: 1.4; }
+  .page-head .visit-links { column-gap: .875rem; font-size: .9375rem; }
+  .pass-link span { display: none; }
+  .pass-link::first-letter { text-transform: uppercase; }
+  .interior, .about-head + .interior { padding-block: 1.25rem 1.5rem; }
+
   .home-links,
   .pass-compare,
   .gear-layout,
@@ -450,12 +467,33 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
-  .gear-layout img {
-    max-width: 15rem;
+  .visit-tools .hill-title, .pass-compare .hill-title, .faq .hill-title {
+    margin-bottom: .75rem;
   }
-  .gear-layout figure {
-    order: 1;
+  .visit-tools .eyebrow, .pass-compare .eyebrow { margin-bottom: .5rem; }
+  .editorial, .club-page > .editorial { margin-top: 1.25rem; padding-top: 1.25rem; }
+  .editorial { margin-bottom: 1.25rem; }
+  .visit-tools:last-child .editorial:last-child { margin-bottom: 0; }
+  .faq > div { padding-block: .875rem .25rem; }
+  .fields { gap: .625rem; margin: .75rem 0; }
+  .choices { margin: .5rem 0 .75rem; }
+  .lesson-advice, .comparison-result { padding: 1rem; border-top-width: 3px; }
+  .lesson-advice > :last-child { margin-bottom: 0; }
+  .comparison-result {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: .5rem;
   }
+  .comparison-result > strong { grid-area: 1 / 2 / 3; font-size: 2.5rem; }
+  .comparison-result p { margin: 0; }
+  .comparison-result p:nth-of-type(n+3) { grid-column: 1 / -1; }
+  .comparison-result p:last-child { margin-top: .625rem; padding-top: .625rem; }
+  .pass-compare { gap: .5rem; }
+  .pass-compare .visits { row-gap: 0; }
+  .rate-rules p, .steps li { margin: 0; }
+  .steps strong { display: inline; font-size: inherit; }
+  .ticket-estimate { margin: 1.25rem 0; padding-top: 1.25rem; }
   .rate-rules,
   .steps {
     gap: 0.4rem;
@@ -465,7 +503,10 @@
     display: inline;
     font-size: 1rem;
   }
-  .club-story { row-gap: 1.5rem; }
+  .club-story { row-gap: 1rem; }
+  .history li { padding-block: .75rem; }
+  .about-facts { gap: .25rem; margin-block: .75rem; }
+  .club-crew img { aspect-ratio: 1; }
   .club-story > figure { grid-area: auto; contain: none; }
   .club-story img { height: clamp(13rem, 63vw, 21rem); flex: none; }
   .about-lead .link-row { --button-pad: .25rem; width: min(100%, 20rem); }
@@ -520,6 +561,14 @@
   .itinerary .fields {
     grid-template-columns: minmax(0, 1fr);
   }
+  .booking-cost select { max-width: 70%; }
+  /* Leave the label above the field if the longest rider name would clip. */
+  @media (min-width: 350px) {
+    :is(.pass-compare, .itinerary) .fields label {
+      grid-template-columns: 5.75rem minmax(0, 1fr);
+      align-items: center;
+    }
+  }
   .ticket-row {
     font-size: 0.95rem;
   }
@@ -536,19 +585,25 @@
   }
   .gear-layout figure {
     grid-row: 4;
-    margin: 0.25rem 0;
+    display: grid;
+    grid-template-columns: min(28vw, 8rem) 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
   }
-  .gear-layout img {
-    max-width: 12rem;
-  }
+  .gear-layout figcaption { margin: 0; text-align: left; }
+  .gear-controls > :is(.fields, .fit-result, p) { margin-block: .25rem; }
+  .fit-result p { margin-block: 0; }
   .gear-layout .choices,
   .gear-layout .hill-title {
     margin: 0;
   }
-  .page-head .visit-links {
-    column-gap: 0.9rem;
-    font-size: 0.96rem;
-  }
+  .home-links { gap: .5rem; }
+  .home-links p { margin-top: .625rem; }
+  .hh .home-links nav a { padding-block: .5rem; }
+}
+@media (max-width: 360px) {
+  .page-head .visit-links { column-gap: .625rem; font-size: .875rem; }
 }
 
 /* First-visit aerial map */

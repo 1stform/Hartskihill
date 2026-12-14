@@ -112,7 +112,12 @@ test("quick actions follow mobile route changes and hide next to the same action
   const bar = page.locator(".actionbar");
   await expect(page.locator("main .visit-links a").first()).toBeVisible();
   await expect(bar).toBeHidden();
-  await page.evaluate(()=>window.scrollTo(0,800));
+  const reserve = page.getByRole("link", { name: "Continue to reservations" });
+  await reserve.evaluate(link => link.scrollIntoView({ block: "center" }));
+  await expect(reserve).toBeInViewport();
+  await expect(bar).toBeHidden();
+  await page.locator("#sizing-guide").evaluate(heading => heading.scrollIntoView());
+  await expect(reserve).not.toBeInViewport();
   await expect(bar.getByRole("link",{name:"Reserve equipment"})).toBeVisible();
   await bar.getByRole("link").click();
   await expect(page).toHaveURL(/pre-book-equipment$/);

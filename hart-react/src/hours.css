@@ -176,9 +176,17 @@
     border-top: var(--hair);
   }
 }
+@media (max-width: 760px) {
+  .hours-today { margin-top: .875rem; }
+  .hours-head .visit-links { margin-top: .125rem; }
+  .conditions .hill-title { margin-bottom: .5rem; }
+  .conditions p { margin-bottom: .75rem; }
+  .conditions .schedule-note { margin-top: .875rem; }
+  .conditions-tools, .hill-weather { margin-top: 1.25rem; padding-top: 1.25rem; }
+}
 @media (max-width: 540px) {
   .lift-times { font-size: .9rem; }
-  .lift-times :is(th, td) { padding: .75rem .4rem; }
+  .lift-times :is(th, td) { padding: .55rem .4rem; }
   .lift-times thead th { font-size: .84rem; }
   .lift-times :is(th, td):last-child { width: max(4.4rem, 22%); }
   .lift-times tbody td:nth-child(2) { min-width: 7rem; text-wrap: balance; }

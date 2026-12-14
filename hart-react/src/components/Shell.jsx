@@ -292,7 +292,8 @@ export function ActionBar() {
         }
         update();
       },
-      { rootMargin: "-61px 0px -54px 0px" },
+      // Only count links between the sticky phone header and the action bar.
+      { rootMargin: "-53px 0px -54px 0px" },
     );
     const scan = () => {
       observer.disconnect();
