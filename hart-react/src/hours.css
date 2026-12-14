@@ -73,10 +73,6 @@
   .strip-summary > strong + span { padding-left: 0; border: none; font-size: .8125rem; }
 }
 
-.hours-head > .wrap, .hours-head + .interior {
-  width: calc(min(100%, var(--hh-max)) - 2 * var(--hh-gutter));
-}
-
 /* Keep today's answer above the fold and align it with the lift report. */
 .hours-head > .wrap,
 .conditions {
@@ -151,6 +147,13 @@
 .conditions .forecast .tool-button { margin: 0; }
 .forecast div[aria-live]:not(:empty) { margin-top: 1rem; }
 
+@media (min-width: 761px) {
+  .hours-head > .wrap { padding-block: 1.25rem .625rem; }
+  .hours-head .visit-links { margin-top: .25rem; }
+  .hours-today .report-line { font-size: clamp(2rem, 3vw, 2.75rem); }
+  .lift-times :is(th, td) { padding-block: .625rem; }
+  .hill-weather { margin-top: 1.5rem; padding-top: 1.5rem; }
+}
 @media (max-width: 850px) {
   .hours-head > .wrap, .conditions { display: block; }
   .hours-head > .wrap { padding-bottom: .5rem; }

@@ -51,7 +51,7 @@ test.describe("menu button below the breakpoint (AC-010b)", () => {
   });
 });
 
-test.describe("compact phone layouts", () => {
+test.describe("compact layouts", () => {
   test("the pass comparison fits on the first screen with full-sized controls", async ({ page }) => {
     await open(page, "/rates", 390);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -78,11 +78,23 @@ test.describe("compact phone layouts", () => {
     }
   });
 
+  test("a laptop shows the pass comparison and places the two day price tables side by side", async ({ page }) => {
+    await open(page, "/rates", 1280);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator(".comparison-result")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#trip-title")).toBeInViewport({ ratio: 1 });
+    const [main, conveyor] = await page.locator(".section-day-passes .price-table").evaluateAll(tables =>
+      tables.map(table => table.getBoundingClientRect().toJSON()),
+    );
+    expect(main.top).toBe(conveyor.top);
+    expect(main.right).toBeLessThan(conveyor.left);
+  });
+
   test("each reciprocal hill logo sits beside its name, including unlinked logos", async ({ page }) => {
     await open(page, "/reciprocals", 390);
     const logos = page.locator(".page-reciprocals img");
     await expect(logos.first()).toBeVisible();
-    for (const width of [320, 390, 760]) {
+    for (const width of [320, 390, 760, 761, 1024, 1100, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       const misplaced = await logos.evaluateAll(images => images.filter(img => {
         const logo = img.getBoundingClientRect();
@@ -91,6 +103,10 @@ test.describe("compact phone layouts", () => {
         return logo.right > name.left || name.bottom <= logo.top || name.top >= logo.bottom;
       }).map(img => img.alt));
       expect(misplaced, String(width)).toEqual([]);
+      const columns = await logos.evaluateAll(images =>
+        new Set(images.map(img => Math.round(img.getBoundingClientRect().left))).size,
+      );
+      expect(columns, String(width)).toBe(width <= 760 ? 1 : width < 1100 ? 2 : 3);
     }
   });
 });

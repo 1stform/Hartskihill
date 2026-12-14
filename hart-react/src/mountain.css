@@ -1,12 +1,13 @@
 /* Shared navigation and hill report */
 :root {
-  --nav: 69px;
+  --nav: 61px;
+  --visitor-gap: clamp(1.5rem, 4vw, 4rem);
 }
 .hh-top {
   position: sticky;
   top: 0;
   z-index: 15;
-  padding-block: 0.75rem;
+  padding-block: .5rem;
 }
 .hh .hh-nav a[aria-current="page"]:not(.hh-nav-pass) {
   text-decoration: underline 3px var(--hart-blue);
@@ -77,12 +78,14 @@
   font: 700 1.2rem/1.3 var(--font-text);
   margin: 0;
 }
-.page-head > .wrap {
-  padding-block: clamp(1.25rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem);
+/* Match the content edges to the navigation and footer. */
+main .wrap {
+  width: calc(min(100%, var(--hh-max)) - 2 * var(--hh-gutter));
 }
+.page-head > .wrap { padding-block: clamp(1.25rem, 1.7vw, 1.5rem); }
 .page-head h1 {
   color: var(--night);
-  font-size: clamp(2.8rem, 5.6vw, 5.5rem);
+  font-size: clamp(2.8rem, 4.6vw, 4rem);
   max-width: 28ch;
 }
 .page-head__lead {
@@ -93,6 +96,27 @@
 }
 .page-head .visit-links:empty {
   display: none;
+}
+@media (min-width: 761px) {
+  .page-head .crumb { margin-bottom: .5rem; }
+  .page-head h1::after { margin-top: .18em; width: 1.65em; }
+  .page-head__lead { font-size: 1.125rem; margin: .75rem 0 0; }
+  .page-head .visit-links { column-gap: 1.125rem; }
+}
+@media (min-width: 961px) {
+  .page-head > .wrap:has(.page-head__intro) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--visitor-gap);
+    align-content: center;
+  }
+  .page-head:has(.page-head__intro) .crumb { align-self: end; }
+  .page-head__intro {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+  }
+  .page-head__lead { margin: 0; }
+  .page-head__intro:has(.visit-links a) { margin-bottom: -.625rem; }
 }
 .hill-alert {
   position: fixed;
@@ -164,7 +188,7 @@
 .trip-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 5vw, 6rem);
+  gap: var(--visitor-gap);
 }
 .pass-compare,
 .gear-layout,
@@ -336,11 +360,7 @@
 .steps li::marker {
   font-weight: bold;
 }
-.about-head > .wrap, .about-head + .interior {
-  width: calc(min(100%, var(--hh-max)) - 2 * var(--hh-gutter));
-}
 .about-head > .wrap { padding-block: clamp(1rem, 2vw, 2rem) 1rem; }
-.about-head + .interior { padding-bottom: clamp(2rem, 5vw, 4rem); }
 .club-page > .editorial {
   margin-block: clamp(2rem, 3.5vw, 3rem) 0;
   padding-top: clamp(1.5rem, 2.8vw, 2.5rem);
@@ -429,21 +449,43 @@
   outline: 3px solid var(--deep);
   outline-offset: 3px;
 }
-@media (max-width: 71rem) {
-  :root {
-    --nav: 61px;
+@media (min-width: 761px) {
+  .editorial, .club-page > .editorial {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
   }
-  .hh-top {
-    padding-block: 0.5rem;
+  .editorial { margin-bottom: 2rem; }
+  .visit-tools:last-child > .editorial:last-child { margin-bottom: 0; }
+  .visit-tools .hill-title, .pass-compare .hill-title, .faq .hill-title {
+    font-size: clamp(2rem, 3vw, 2.875rem);
+    margin-bottom: 1rem;
   }
+  .visit-tools .eyebrow, .pass-compare .eyebrow { margin-bottom: .625rem; }
+  .lesson-advice, .comparison-result { padding: clamp(1.25rem, 2vw, 2rem); }
+  .comparison-result > strong { font-size: clamp(2.5rem, 3vw, 3.25rem); line-height: 1; }
+  .comparison-result p:last-child { margin-top: .875rem; padding-top: .875rem; }
+  .lesson-advice p:last-child { margin-bottom: 0; }
+  .fields, .rate-rules, .steps { margin-block: 1rem; }
+  .rate-rules, .steps { gap: 1.75rem; }
+  .rate-rules p, .steps li { margin-block: 0; }
+  .ticket-estimate { margin: 1.5rem 0 2rem; padding-top: 1.5rem; }
+  .ticket-estimate > h2 { margin-bottom: .625rem; }
+  .trip-layout, .trip-summary, .ticket-controls { padding-block: 0 .75rem; }
+  .trip-summary .ticket-total { border-top: 0; background: var(--frost); padding-inline: 1rem; }
+  .gear-layout img { max-width: 22rem; }
+  .gear-controls .choices { margin-block: .5rem; }
+  .fit-result { margin-block: .75rem; padding-block: .5rem; }
+  .about-facts { margin-block: .75rem; }
+  .club-story { row-gap: 1.5rem; }
+  .club-crew img { aspect-ratio: 1; }
+  .history li { padding-block: .75rem; }
+  .club-visit .hill-title { margin-bottom: .5rem; }
 }
 @media (max-width: 760px) {
   :root { --nav: 53px; }
   .hh-top { padding-block: .25rem; }
   .hh .hh-nav a:not(.hh-nav-pass) { padding-block: .4rem; font-size: 1rem; }
 
-  /* Use the same edges for the page title, content, and footer on phones. */
-  main .wrap { width: calc(100% - 2 * var(--hh-gutter)); }
   .page-head > .wrap { padding-block: .875rem .75rem; }
   .page-head:has(.visit-links a) > .wrap { padding-bottom: .25rem; }
   .page-head .crumb { margin-bottom: .5rem; }

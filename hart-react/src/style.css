@@ -347,29 +347,69 @@ img {
 
 /* The archived hill directory has nested columns, standalone logos and a
    text-only entry. Let the name set the second column even without an image. */
-@media (max-width: 760px) {
-  .page-reciprocals {
+.page-reciprocals {
+  display: grid;
+  grid-template-columns: repeat(var(--hill-columns, 1), 4.75rem minmax(0, 1fr));
+  align-items: center;
+  gap: .75rem 1rem;
+}
+.page-reciprocals :is(.content-columns, .orphan-tbody, .orphan-tr, .orphan-tr > div) {
+  display: contents;
+}
+.page-reciprocals h2 {
+  grid-column: 1 / -1;
+  margin: .75rem 0 .25rem;
+  padding-bottom: .5rem;
+  border-bottom: var(--hair);
+}
+.page-reciprocals .paragraph { margin: 0; line-height: 1.4; }
+/* Source candidates must not take up cells beside their fallback images. */
+.page-reciprocals :is(source, .paragraph br) { display: none; }
+/* The summary already asks visitors to contact each hill. */
+.page-reciprocals > .paragraph:first-child { display: none; }
+.page-reciprocals h2:first-of-type { margin-top: 0; }
+.page-reciprocals img { display: block; width: 100%; height: 3.5rem; object-fit: contain; }
+/* One hill in the source has a name but no logo. Reserve its image column. */
+.page-reciprocals .orphan-tr > div:has(> .paragraph:only-child)::before { content: ""; }
+@media (min-width: 761px) {
+  .page-reciprocals { --hill-columns: 2; gap: 1rem 1.25rem; }
+  .page-reciprocals img { height: 4rem; }
+  .page-reciprocals .paragraph { padding-right: .75rem; }
+}
+@media (min-width: 1100px) {
+  .page-reciprocals { --hill-columns: 3; }
+}
+
+/* Keep the logo and its own description together on past sponsor pages.
+   Standalone paragraphs and headings still take the full row. */
+@media (min-width: 761px) {
+  .page-copy[class$="-sponsors"] {
     display: grid;
-    grid-template-columns: 4.75rem minmax(0, 1fr);
+    grid-template-columns: clamp(10rem, 17vw, 14rem) minmax(0, 1fr);
     align-items: center;
-    gap: .75rem 1rem;
+    justify-items: start;
+    gap: 1rem 2rem;
   }
-  .page-reciprocals :is(.content-columns, .orphan-tbody, .orphan-tr, .orphan-tr > div) {
-    display: contents;
+  .page-copy[class$="-sponsors"] > * { grid-column: 1 / -1; margin-block: 0; }
+  .page-copy[class$="-sponsors"] > h2:not(:first-child) {
+    width: 100%;
+    padding-top: 1.25rem;
+    border-top: var(--hair);
   }
-  .page-reciprocals h2 {
-    grid-column: 1 / -1;
-    margin: .75rem 0 .25rem;
-    padding-bottom: .5rem;
-    border-bottom: var(--hair);
+  .page-copy[class$="-sponsors"] source { display: none; }
+  .page-copy[class$="-sponsors"] > :is(img, a:has(img)),
+  .page-copy[class$="-sponsors"] > picture > img {
+    grid-column: 1;
+    justify-self: center;
+    max-width: 100%;
   }
-  .page-reciprocals .paragraph { grid-column: 2; margin: 0; line-height: 1.4; }
-  /* Source candidates must not take up cells beside their fallback images. */
-  .page-reciprocals :is(source, .paragraph br) { display: none; }
-  /* The summary already asks visitors to contact each hill. */
-  .page-reciprocals > .paragraph:first-child { display: none; }
-  .page-reciprocals h2:first-of-type { margin-top: 0; }
-  .page-reciprocals img { display: block; width: 100%; height: 3.5rem; object-fit: contain; }
+  .page-copy[class$="-sponsors"] > :is(img, a:has(img), picture) + .paragraph { grid-column: 2; }
+  .page-copy[class$="-sponsors"] img { max-height: 7rem; }
+  .page-copy[class$="-sponsors"] > figure img { max-height: 15rem; }
+  .page-copy[class$="-sponsors"] .paragraph > br:is(:first-child, :last-child) { display: none; }
+
+  .page-auction { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .page-auction > :is(h2, .btn) { grid-column: 1 / -1; justify-self: start; margin: 0; }
 }
 
 /* Tables: column names in small type over a heavy rule, hairlines between
@@ -503,6 +543,29 @@ img {
 }
 .news-more {
   margin-top: var(--s-7);
+}
+
+/* Give the archive links their own column alongside the posts. */
+@media (min-width: 961px) {
+  .page-news {
+    display: grid;
+    grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--visitor-gap);
+  }
+  .page-news > * { grid-column: 1; }
+  .page-news > br { display: none; }
+  .page-news > :is(.orphan-td, .news-more) {
+    grid-area: 1 / 2;
+    margin: 0;
+    padding: 1.125rem 0 0 1.5rem;
+    border-top: var(--rule);
+    border-left: var(--hair);
+  }
+  .page-news .loose-list > h2 { margin-top: 1.25rem; }
+  .page-news .loose-list > h2:first-child, .page-news .post > h2:first-child { margin-top: 0; }
+  .page-news .news-list li { padding-block: 1.125rem; }
+  .page-news .post img { max-width: 100%; }
 }
 
 /* ---- The eight main pages (SPEC-017, D-046) -------------------------------
@@ -681,7 +744,7 @@ img {
 @media (min-width: 801px) {
   .section-sizing {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-columns: minmax(0, 1fr) 11rem;
     column-gap: 20px;
   }
   .section-sizing > * {
@@ -704,6 +767,29 @@ img {
   .section-sizing .card-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (min-width: 761px) {
+  .page-section { padding-top: 0; }
+  .page-custom-rentals .gear-grid .info-card { padding: .75rem; }
+  .section-sizing .info-card img { max-height: 12rem; }
+  .step-list { margin-block: .75rem 1.25rem; }
+  .step > strong:first-child { font-size: 1.875rem; }
+  .step-figure img { max-height: 11rem; }
+  .section-sizing .card-grid { margin-block: .5rem 0; }
+  .section-sizing > .paragraph { margin-block: 1rem; }
+}
+@media (min-width: 1024px) {
+  /* Keep the skier chart beside the booking checklist at its natural ratio. */
+  .page-custom-rentals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--visitor-gap);
+  }
+  .page-custom-rentals > :not(.section-more) { grid-column: 1 / -1; }
+  .page-custom-rentals .section-more { margin-bottom: 0; }
+  .page-custom-rentals .section-more figure img { width: 100%; }
+  .page-custom-rentals .section-more .policy-panel { padding: .625rem 1rem; }
 }
 
 /* Day tickets and season passes */
@@ -979,6 +1065,20 @@ img {
   .section-sizing .info-card img { max-height: 11rem; }
 }
 
+@media (min-width: 1100px) {
+  /* Compare the main hill and conveyor prices without a second scroll. */
+  .section-day-passes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .section-day-passes h2 { grid-column: 1 / -1; }
+  .section-day-passes .price-table { margin-block: 0; }
+  .section-day-passes .price-table:last-child :is(th, td):first-child { width: 52%; }
+  .section-day-passes .price-table :is(th, td) { padding-right: .625rem; }
+}
+
 /* Events: the months two to a row, each as long as its own list. */
 .month-grid {
   display: grid;
@@ -1194,6 +1294,26 @@ img {
   }
 }
 
+@media (min-width: 1024px) {
+  .page-custom-memorial-park {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    max-width: none;
+    column-gap: 2.5rem;
+  }
+  .page-custom-memorial-park .media-feature { grid-area: 1 / 1; gap: .625rem; margin-bottom: 1rem; }
+  .page-custom-memorial-park .media-feature > * { margin: 0; }
+  .page-custom-memorial-park .story-column { display: contents; }
+  .story-column source { display: none; }
+  .story-column img { grid-area: 1 / 2; width: 100%; align-self: center; }
+  .page-custom-memorial-park .paragraph, .page-custom-memorial-park .contributors {
+    grid-column: 1 / -1;
+  }
+  .page-custom-memorial-park .story-column > .paragraph,
+  .page-custom-memorial-park > .paragraph { max-width: 76ch; }
+  .page-custom-memorial-park .contributors { margin: 1.5rem 0; }
+}
+
 /* All pages */
 .directory {
   padding-block: clamp(36px, 5vw, 64px) clamp(56px, 8vw, 104px);
@@ -1385,6 +1505,23 @@ img {
   }
 }
 
+@media (min-width: 761px) {
+  .interior, .directory { padding-block: clamp(1.5rem, 2vw, 2rem) 2.25rem; }
+  .directory section { margin-top: 1.75rem; }
+  .directory section:first-child { margin-top: 0; }
+  .directory-links { margin-bottom: 0; }
+  .directory-links a { display: flex; align-items: center; min-height: 44px; padding-block: .5rem; }
+  .directory-links + h2 { margin-top: 1.5rem; }
+  .archive-note { padding: .875rem 1.25rem; margin-bottom: 1.5rem; }
+  .page-section, .intro-panel, .action-row, .card-grid { margin-bottom: 2rem; }
+  .page-custom > :last-child, .page-copy > :last-child { margin-bottom: 0; }
+  .cta-panel { margin-block: 2rem; padding: 1.5rem; }
+  .checklist li { padding-block: .625rem; }
+  .price-table { margin-block: 1rem; }
+  .price-table :is(td, th) { padding-block: .75rem; }
+  .ticket-row { padding-block: .125rem; }
+}
+
 /* Logo dimensions for the shared footer. */
 .nav__logo img {
   display: block;
@@ -1429,7 +1566,7 @@ img {
   display: grid;
   grid-template-columns: 1.25fr 1.6fr 0.85fr;
   gap: 2rem;
-  padding-block: clamp(1.75rem, 3.1vw, 3.25rem);
+  padding-block: clamp(1.375rem, 1.8vw, 1.875rem);
 }
 .site-footer__club {
   display: grid;
@@ -1459,7 +1596,7 @@ img {
   text-decoration-color: currentColor;
 }
 .site-footer__col h3 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 .5rem;
   font: italic 800 1.55rem/1.1 Archivo, sans-serif;
   font-stretch: 74%;
   color: var(--night);
@@ -1498,7 +1635,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--s-6);
-  padding-block: 0.5rem var(--s-6);
+  padding-block: .375rem .875rem;
   border-top: var(--hair);
   font-size: var(--t-small);
   color: var(--muted);
@@ -1678,6 +1815,36 @@ img {
   .album img { height: 8rem; }
 }
 
+@media (min-width: 761px) {
+  .guide { padding-bottom: 2.25rem; }
+  .guide nav { padding-block: .5rem; }
+  .guide > section { margin-top: 2rem; padding-top: 1.5rem; }
+  .guide .faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--visitor-gap);
+    margin-bottom: 0;
+  }
+  .faq .hill-title { grid-column: 1 / -1; }
+  .guide .faq > div { padding-block: 1rem; }
+  .guide .faq p { margin-block: .5rem 0; }
+  .album > div { margin-top: 1rem; }
+}
+@media (min-width: 851px) {
+  .arrival img { height: clamp(22rem, 28vw, 26rem); object-position: 50% 82%; }
+  .guide > .map-links { margin-top: .75rem; }
+  .pickup {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    grid-auto-flow: column;
+    column-gap: var(--visitor-gap);
+  }
+  .pickup h2:not(:first-child) { margin-top: 0; }
+  .pickup p { margin-bottom: 0; }
+  .pickup .equipment-pics { grid-column: 1 / -1; grid-row: 4; margin-top: 1.5rem; }
+}
 .equipment-pics { display:flex; gap: 1rem; flex-wrap: wrap; }
 .equipment-pics figure { flex:1; }
 .equipment-pics img { height: 9rem; object-fit: contain; }

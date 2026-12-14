@@ -1,6 +1,3 @@
-.contact-head > .wrap, .contact-head + .interior {
-  width: calc(min(100%, var(--hh-max)) - 2 * var(--hh-gutter));
-}
 .contact-head > .wrap { padding-block: clamp(1rem, 2vw, 2rem) 1rem; }
 .contact-head .visit-links { margin-top: .6rem; }
 .contact-layout {
@@ -121,6 +118,13 @@
 }
 .contact-location .map-links { margin-top: .75rem; }
 
+@media (min-width: 761px) {
+  .contact-fields { gap: .75rem 1rem; }
+  .contact-fields, .message-review, .location-frame { margin-top: 1rem; }
+  .contact-directory { padding-top: 1.5rem; margin-block: 1.75rem 1.25rem; }
+  .contact-card { padding-block: .75rem; }
+  .page-custom-contact .people { gap: 1.5rem; margin-bottom: 0; }
+}
 @media (min-width: 52rem) {
   .contact-head > .wrap {
     display: grid;

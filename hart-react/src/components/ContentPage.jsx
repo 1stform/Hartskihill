@@ -331,6 +331,7 @@ function VisitLinks({ pageKey }) {
 
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
+  const links = <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>;
   return (
     <header className={"page-head" + (["hours", "contact", "about"].includes(pageKey) ? " " + pageKey + "-head" : "")}>
       <div className="wrap">
@@ -355,8 +356,13 @@ export function PageHeader({ title, pageKey, summary, group }) {
           )}
         </nav>
         <h1>{title}</h1>
-        {pageKey === "hours" ? <TodaySummary /> : pageKey !== "contact" && summary && <p className="page-head__lead">{summary}</p>}
-        <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>
+        {pageKey === "hours" && <TodaySummary />}
+        {summary && pageKey !== "hours" && pageKey !== "contact" ? (
+          <div className="page-head__intro">
+            <p className="page-head__lead">{summary}</p>
+            {links}
+          </div>
+        ) : links}
       </div>
     </header>
   );
