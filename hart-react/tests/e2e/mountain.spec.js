@@ -201,6 +201,7 @@ test("after closing, the strip and schedule point to the same next opening", asy
   await strip.getByRole("link", { name: "Full schedule" }).click();
   await expect(page).toHaveURL(/\/hours#schedule$/);
   await expect(page.locator("#schedule")).toBeInViewport();
+  await expect(page.locator(".lift-schedule")).toContainText("Dates and hours may change.");
   await expect(page.locator(".hours-today time")).toHaveAttribute("datetime", "2026-12-19");
   const schedule = page.getByRole("table", { name: "Lift schedule" });
   const next = schedule.getByRole("row", { name: /Next opening/ });

@@ -172,7 +172,7 @@ export const listed = [...pages.filter((p) => !unlisted.has(p.key)), guide];
 const searchWords = {
   plan: "faq questions trail aerial hill map first timer terrain park guide beginner magic carpet moguls lift lines",
   about: "volunteer team sponsors partnerships history fundraising",
-  hours: "alerts webcam forecast opening closing times schedule lifts open today holidays weather snow conditions temperature depth closed",
+  hours: "alerts webcam forecast opening closing times schedule lifts open today holidays weather snow conditions temperature depth closed half day",
   rates: "rates prices cost day lift tickets passes season family adult kids child night skiing calculator trip cost",
   contact: "lost and found missing items directions address location parking map getting here phone number email",
   "snow-school": "lessons classes learn beginners ski snowboard kids children private prices cost",

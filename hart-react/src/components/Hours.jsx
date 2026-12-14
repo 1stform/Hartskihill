@@ -130,7 +130,7 @@ function LiftSchedule() {
   return (
     <section className="lift-schedule" aria-labelledby="schedule">
       <h2 className="hill-title" id="schedule" tabIndex={-1}>Lift schedule</h2>
-      <p>All times are local to Prince George.</p>
+      <p>All times are local to Prince George. Dates and hours may change.</p>
       {rows.length > 0 && (
         <table className="lift-times" aria-labelledby="schedule">
           <thead>

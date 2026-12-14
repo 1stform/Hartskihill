@@ -2,6 +2,11 @@
 
 This local preview uses the pre-animation branch’s deployment files. The instructions below for the Render blueprint, Pages variables and HTTPS verification apply to the deployment setup on the main branch. The staff dashboard needs a separate Node service with persistent storage. A build works without that service using the checked-in public bulletin. A blank bulletin deliberately shows unconfirmed conditions and no forthcoming events.
 
+## Before moving the club domain
+
+- The [contact form](https://www.hartskihill.com/contact.html#form-508220330758451947) and the [District 57 booking form](https://www.hartskihill.com/snow-school.html#form-582531768784212687) run on the existing Weebly site. Point the visitor links at working forms on a separate host or connect replacements before moving the domain. The original URLs on the new host would lead back to the visitor pages. Check delivery with the club. Individual lessons use the separate [Hart Snow School site](https://www.hartsnowschool.com/).
+- Archived posts link to the old site to add comments. If comments are retired, remove those submission links and keep the published comments. Preserve the old news subscription URL by serving the archived feed at `/1/feed` or redirecting it to `/media/feed.xml`.
+
 ## Publish the staff dashboard
 
 1. Review hosting costs and the club’s privacy requirements before provisioning resources. The repository’s Render blueprint in `render.yaml` on the main branch defines a paid Starter service with one instance and a 1 GB disk. Connect the repository to Render Blueprints and review the proposed service before applying it. Alternatively, use an existing HTTPS Node host with a persistent volume.
