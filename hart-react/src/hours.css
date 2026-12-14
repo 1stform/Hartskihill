@@ -18,6 +18,8 @@
   text-decoration: none;
   color: var(--night);
 }
+/* Keep prices, units and link labels intact. Hours can stack on narrow phones. */
+.hh .hh-today a:not(.strip-hours) { white-space: nowrap; }
 .hh .hh-today a:hover { text-decoration: underline; }
 .hh-today .control-icon {
   width: 19px;
@@ -52,24 +54,32 @@
   overflow-wrap: anywhere;
 }
 @media (max-width: 1100px) {
-  .hh-today > div { gap: 1.25rem; }
+  .hh-today > div { justify-content: space-between; gap: 1.25rem; }
+  .hh-today .strip-hours { margin-right: 0; }
   .strip-summary .next-long { display: none; }
 }
 @media (max-width: 940px) {
   .hh .hh-today .strip-snow,
   .hh .hh-today .strip-lifts { display: none; }
+  .hh-today > div { gap: 1rem; }
+  .hh .hh-today a { gap: .35rem; }
+  .strip-summary { gap: .5rem; }
+  .strip-summary > strong + span { padding-left: .5rem; }
+}
+@media (max-width: 820px) {
+  .strip-summary strong + .next-opening .next-label { display: none; }
 }
 @media (max-width: 760px) {
   .hh .hh-today .strip-ticket,
   .hh .hh-today .strip-schedule { display: none; }
   .hh-today > div { gap: .5rem; }
-  .strip-summary strong + .next-opening .next-label { display: none; }
-  .hh .hh-today a { min-height: 44px; gap: .35rem; }
-  .strip-summary { gap: .5rem; }
-  .strip-summary > strong + span { padding-left: .5rem; }
+  .hh .hh-today a { min-height: 44px; }
 }
 @media (max-width: 389px) {
-  .strip-summary { flex-direction: column; gap: 0; }
+  .hh .hh-today a { padding-block: .25rem; }
+  .strip-summary { flex-direction: column; align-items: flex-start; gap: 0; }
+  .strip-summary > .next-opening:only-child time,
+  .strip-summary > strong > span:not(.sr-only) { display: block; }
   .strip-summary > strong + span { padding-left: 0; border: none; font-size: .8125rem; }
 }
 

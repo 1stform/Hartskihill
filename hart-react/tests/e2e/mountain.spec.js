@@ -201,8 +201,15 @@ test("after closing, the strip and schedule point to the same next opening", asy
   expect((await strip.innerText()).match(/Closed/g)).toHaveLength(1);
   await expect(strip.locator("time")).toHaveAttribute("datetime", "2026-12-19");
   await expect(strip.locator("time")).toContainText("10 am");
-  expect((await strip.boundingBox()).height).toBeLessThanOrEqual(50);
-  await strip.getByRole("link", { name: "Full schedule" }).click();
+  const scheduleLink = strip.getByRole("link", { name: "Full schedule" });
+  // Check the first pixel where the extra links return and the opening label expands.
+  for (const width of [761, 768, 820, 821, 941, 1040]) {
+    await page.setViewportSize({ width, height: 850 });
+    await expect(strip.locator(".strip-ticket")).toBeInViewport({ ratio: 1 });
+    await expect(scheduleLink).toBeInViewport({ ratio: 1 });
+    expect((await strip.boundingBox()).height, `strip at ${width}px`).toBeLessThanOrEqual(48);
+  }
+  await scheduleLink.click();
   await expect(page).toHaveURL(/\/hours#schedule$/);
   await expect(page.locator("#schedule")).toBeInViewport();
   await expect(page.locator(".lift-schedule")).toContainText("Dates and hours may change.");
