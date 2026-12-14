@@ -18,7 +18,7 @@ function Hero() {
           className="hh-cover-photo"
           src={asset("/media/hart-winter.webp")}
           srcSet={asset("/media/hart-winter-750.jpg") + " 750w, " + asset("/media/hart-winter.webp") + " 1125w"}
-          sizes="(max-width: 760px) 100vw, 54vw"
+          sizes="(max-width: 760px) 100vw, min(50vw, 39rem)"
           alt="Skiers and snowboarders lined up at the bottom of Hart Ski Hill, with the run climbing between snowy spruce behind them."
           width="1125"
           height="1500"

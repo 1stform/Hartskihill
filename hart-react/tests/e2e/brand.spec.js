@@ -221,8 +221,8 @@ test.describe("type (AC-003d–f, D-060)", () => {
 });
 
 test.describe("the hill on the first screen (AC-004b, D-063)", () => {
-  for (const width of [320, 375, 640, 768, 1024, 1440]) {
-    test(`the hill photo leaves room for the sloped headline at ${width}px`, async ({ page }) => {
+  for (const width of [320, 375, 640, 760, 761, 768, 1024, 1440, 1674, 2100]) {
+    test(`the hill photo follows the layout and clears the headline at ${width}px`, async ({ page }) => {
       await open(page, "/", width);
       await installHelpers(page);
       const photo = page.locator(".hh-cover-photo");
@@ -233,13 +233,18 @@ test.describe("the hill on the first screen (AC-004b, D-063)", () => {
         const m = new DOMMatrix(getComputedStyle(el).transform);
         return Math.atan2(m.b, m.a) * 180 / Math.PI;
       });
-      expect(Math.abs(box.x + box.width - width)).toBeLessThan(1);
       if (width <= 760) {
         expect(box.x).toBeCloseTo(0);
+        expect(box.width).toBeCloseTo(width);
       } else {
+        const gallery = await page.locator(".family-photos").boundingBox();
+        const lastFrame = await page.locator(".family-photos .club-frame").last().boundingBox();
         const words = await title.locator("span").boundingBox();
-        expect(box.width).toBeGreaterThan(width / 2);
+        const intro = await page.locator(".hh-snowfield").boundingBox();
+        expect(Math.abs(box.x + box.width - (lastFrame.x + lastFrame.width))).toBeLessThan(1);
+        expect(box.width).toBeGreaterThan(gallery.width / 2);
         expect(words.x + words.width).toBeLessThan(box.x);
+        expect(box.x - (intro.x + intro.width)).toBeGreaterThanOrEqual(16);
       }
       expect(box.y).toBeCloseTo(await page.locator(".hh-today").evaluate((el) => el.getBoundingClientRect().bottom));
       await expect(photo).toHaveCSS("object-fit", "cover");
