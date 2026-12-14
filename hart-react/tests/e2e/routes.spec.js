@@ -24,7 +24,7 @@ function watchErrors(page) {
 test.describe("one React app (AC-007b)", () => {
   // The app is one React app; the build writes each page as its own HTML
   // file from it (D-062), plus 404.html, the empty app for unknown
-  // addresses. Beside them: the photo credits (a page the footer
+  // addresses. Beside them: the photo credits (a page the directory
   // links to) and the design kit's own files under dist/assets (D-060).
   test("the build writes one HTML file per page and the not-found shell", () => {
     const own = htmlFiles("dist").filter((f) => !f.startsWith(path.join("dist", "assets") + path.sep));
@@ -44,6 +44,7 @@ test.describe("one React app (AC-007b)", () => {
       const response = await request.get(pathFor(p.key));
       expect(response.status(), p.key).toBe(200);
       const html = await response.text();
+      expect(html, p.key).not.toMatch(/<(details|summary)\b/i);
       expect(html, p.key).toContain(`data-route="${p.key}"`);
       const title = p.title.replaceAll("&", "&amp;");
       expect(html, p.key).toContain(`<title>${title} · Hart Ski Hill</title>`);
@@ -80,6 +81,7 @@ test.describe("one React app (AC-007b)", () => {
       await expect(browser.locator("main h1")).toHaveText(heading(page.title));
       await expect(browser).toHaveTitle(page.title + " · Hart Ski Hill");
       expect(new URL(browser.url()).pathname).toBe(pathFor(page.key));
+      await expect(browser.locator("details, summary, main [aria-expanded]")).toHaveCount(0);
       expect(errors).toEqual([]);
     });
   }

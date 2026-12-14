@@ -1,81 +1,94 @@
-import { countAction } from "../metrics";
+import Icon from "./Icon";
+import BookingAction from "./BookingAction";
 import { Link } from "react-router-dom";
-import WinterSky from "./WinterSky";
-import { asset, directions, mainAction, school as snowSchool } from "../site";
-import { Calendar, StatusStrip, useHill } from "./Hill";
+import { address, asset, directions } from "../site";
+import { useHill } from "./Hill";
+import { StatusStrip } from "./Hours";
+import { HomeEvents } from "./Calendar";
+import { MapLinks } from "./VisitTools";
+import { usePageAnchor } from "./usePageAnchor";
+import { Community, Supporters } from "./Community";
 import { getRateTable, withPrices } from "../rates";
-
-const TREES = [
-  [74.5, 0.78],
-  [79, 1],
-  [83.5, 0.66],
-  [87.5, 0.9],
-  [98.5, 0.82],
-];
-const LAMPS = [67, 93];
 
 function Hero() {
   return (
     <section className="hh-hero" aria-labelledby="hh-title">
-      <div className="hh-sky">
-        <WinterSky />
-        <div className="hh-run">
-          <h1 className="hh-display hh-title" id="hh-title">
-            <span>
-              Ride the Hart
-              <i className="hh-skier-mark" aria-hidden="true" />
-            </span>
-          </h1>
-        </div>
-        <div className="hh-ridge" aria-hidden="true">
-          <div className="hh-prop hh-lamp" style={{ "--x": LAMPS[0] }}>
-            <i />
-          </div>
-          {TREES.slice(0, 4).map(([x, s]) => (
-            <div className="hh-prop hh-tree" key={x} style={{ "--x": x, "--s": s }} />
-          ))}
-          <div className="hh-prop hh-lamp hh-lamp-b" style={{ "--x": LAMPS[1] }}>
-            <i />
-          </div>
-          <div className="hh-prop hh-tree" style={{ "--x": TREES[4][0], "--s": TREES[4][1] }} />
-        </div>
+      <div className="hh-cover">
+        <img
+          className="hh-cover-photo"
+          src={asset("/media/hart-winter.webp")}
+          srcSet={asset("/media/hart-winter-750.jpg") + " 750w, " + asset("/media/hart-winter.webp") + " 1125w"}
+          sizes="(max-width: 760px) 100vw, 54vw"
+          alt="Skiers and snowboarders lined up at the bottom of Hart Ski Hill, with the run climbing between snowy spruce behind them."
+          width="1125"
+          height="1500"
+          fetchPriority="high"
+          data-source="client"
+        />
+        <h1 className="hh-display hh-title" id="hh-title">
+          <span>Ride the Hart</span>
+        </h1>
       </div>
       <div className="hh-snowfield">
-        <div className="hh-pool" style={{ "--x": LAMPS[0] }} aria-hidden="true" />
-        <div className="hh-pool hh-pool-b" style={{ "--x": LAMPS[1] }} aria-hidden="true" />
-        <div className="hh-wrap">
-          <div className="hh-intro">
-            <p className="hh-lede">
-              Ski and snowboard on 22 acres inside city limits, just 15 minutes from downtown
-              Prince George.
-            </p>
-            <div className="hh-actions">
-              <Link className="hh-btn hh-btn-flood" to={mainAction.to}>
-                {mainAction.label}
-              </Link>
-              <a
-                className="hh-btn"
-                href={snowSchool}
-                onClick={() => countAction("school-booking")}
-              >
-                Book a lesson
-              </a>
-            </div>
+        <div className="hh-intro">
+          <p className="hh-lede">
+            Ski and snowboard on over 22 acres in Prince George, just 15 minutes from downtown.
+          </p>
+          <div className="hh-actions">
+            <BookingAction className="hh-btn hh-btn-primary" />
+            <BookingAction className="hh-btn" page="snow-school" primary={false} />
           </div>
-          <nav className="hh-shortcuts" aria-label="Plan your visit">
-            <Link to="/hours">Hours</Link>
-            <Link to="/rentals">Rentals</Link>
-            <Link to="/events">Events</Link>
-            <a href={directions}>Directions</a>
-          </nav>
         </div>
+        <nav className="hh-shortcuts" aria-label="Plan your visit">
+          <Link to="/hours"><Icon name="clock" />Hours</Link>
+          <Link to="/rentals"><Icon name="goggles" />Rentals</Link>
+          <Link to="/events"><Icon name="calendar" />Events</Link>
+          <a href={directions}><Icon name="pin" />Directions</a>
+        </nav>
+      </div>
+    </section>
+  );
+}
+
+function Visit() {
+  return (
+    <section className="hh-club hh-wrap home-section" aria-labelledby="hh-club">
+      <div className="home-links">
+        <div>
+          <h2 className="hh-display hh-h2" id="hh-club">Your day on the hill</h2>
+          <p>
+            Start on the magic carpet, explore the trails or head to the terrain park.
+            Our <Link to="/snow-school">Snow School</Link> teaches skiers and snowboarders
+            of every age and skill level.
+          </p>
+          <p>Pay at the hill with cash, cheque, credit or debit.</p>
+        </div>
+        <nav aria-label="Visit guides">
+          <Link to="/plan">First visit &amp; hill map</Link>
+          <Link to="/rates#trip">Plan a trip &amp; estimate costs</Link>
+          <Link to="/rates#season-passes">Buy a season pass</Link>
+          <Link to="/about">About the club</Link>
+        </nav>
+      </div>
+      <div className="visit-address">
+        <address>
+          <strong>Visit Hart Ski Hill</strong>
+          {address.street}, {address.town}
+        </address>
+        <address>
+          <strong>Mailing address</strong>
+          {address.mailing}
+        </address>
+        <MapLinks />
       </div>
     </section>
   );
 }
 
 export default function Home() {
-  const { data } = useHill();
+  const { data, ready } = useHill();
+  // The calendar above the sponsor section changes height on the first refresh.
+  usePageAnchor(ready);
   const adult = getRateTable(withPrices(undefined, data.prices)).rows.find(
     (row) => row.label === "Adult",
   );
@@ -83,39 +96,10 @@ export default function Home() {
     <div className="hh hh-home">
       <StatusStrip adult={adult} />
       <Hero />
-      <section className="hh-club" aria-labelledby="hh-club">
-        <img
-          className="hh-club-photo"
-          src={asset("/media/hart-winter.webp")}
-          srcSet={`${asset("/media/hart-winter-750.jpg")} 750w, ${asset("/media/hart-winter.webp")} 1125w`}
-          sizes="100vw"
-          alt="Skiers and snowboarders lined up at the bottom of Hart Ski Hill, with the run climbing between snowy spruce behind them."
-          width="1125"
-          height="1500"
-          loading="lazy"
-          data-source="client"
-        />
-        <div className="hh-wrap home-links">
-          <div>
-            <p className="eyebrow">Community skiing · Prince George</p>
-            <h2 className="hh-display hh-h2" id="hh-club">
-              Your day on the hill
-            </h2>
-          </div>
-          <nav aria-label="Visit guides">
-            <Link to="/plan">First visit &amp; hill map</Link>
-            <Link to="/rates#trip">Plan a trip &amp; estimate costs</Link>
-            <Link to="/rates#season-passes">Buy a season pass</Link>
-            <Link to="/about">About the club</Link>
-          </nav>
-        </div>
-      </section>
-      <section className="hh-wrap home-events" id="events" aria-labelledby="hh-events">
-        <h2 className="hh-display hh-h2" id="hh-events">
-          What’s on at the Hart
-        </h2>
-        <Calendar compact />
-      </section>
+      <Community />
+      <Visit />
+      <HomeEvents />
+      <Supporters />
     </div>
   );
 }

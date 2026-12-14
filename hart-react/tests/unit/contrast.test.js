@@ -14,15 +14,17 @@ function sourceFiles(dir = "src") {
 }
 
 const brand = JSON.parse(fs.readFileSync("brand/brand.json", "utf8"));
-const KIT = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white" };
-// D-019, verbatim.
-const D019 = [
+const KIT = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white", black: "black" };
+// D-019 plus the stronger label and boundary targets for filled controls.
+const expectedPairs = [
   ["night", "snow", 4.5, "text"], ["night", "frost", 4.5, "text"], ["night", "hart-blue", 4.5, "text"],
   ["slate", "snow", 4.5, "text"], ["slate", "frost", 4.5, "text"], ["deep", "snow", 4.5, "text"],
   ["deep", "frost", 4.5, "text"], ["snow", "night", 4.5, "text"], ["frost", "night", 4.5, "text"],
   ["sky", "night", 4.5, "text"], ["hart-blue", "night", 4.5, "text"],
+  ["black", "hart-blue", 7, "text"], ["black", "sky", 7, "text"],
   ["night", "snow", 3, "focus"], ["night", "frost", 3, "focus"], ["night", "hart-blue", 3, "focus"],
   ["hart-blue", "night", 3, "focus"],
+  ["deep", "snow", 3, "ui"], ["deep", "frost", 3, "ui"],
   ["slate", "snow", 3, "ui"], ["slate", "frost", 3, "ui"], ["hart-blue", "night", 3, "ui"],
 ];
 
@@ -33,8 +35,8 @@ function resolve(value, vars = rootVars()) {
 }
 
 describe("contrast pairs (AC-005a)", () => {
-  it("lists exactly the D-019 pairs", () => {
-    expect(CONTRAST_PAIRS.map((p) => [p.fg, p.bg, p.min, p.use])).toEqual(D019);
+  it("covers the palette and all filled control pairs", () => {
+    expect(CONTRAST_PAIRS.map((p) => [p.fg, p.bg, p.min, p.use])).toEqual(expectedPairs);
   });
   it("defines tokens as the kit palette, in :root and in brand.json", () => {
     const vars = rootVars();
@@ -87,26 +89,19 @@ describe("kit colour rules (AC-015c, static part)", () => {
       );
     expect(offenders.map((r) => r.selector)).toEqual([]);
   });
-  it("puts .on-night on exactly the CTA panels (the footer is the kit's closing screen, D-060)", () => {
-    // Every string literal in src that mentions on-night, however it is written.
-    // The three CTA-panel literals are in src/pages/models.js (rates, snow
-    // school, contact); the AC-017e DOM check covers the panels at runtime.
-    const uses = sourceFiles().flatMap((file) =>
-      [...fs.readFileSync(file, "utf8").matchAll(/["'`]([^"'`\n]*\bon-night\b[^"'`\n]*)["'`]/g)].map((m) => m[1]),
-    );
-    expect(uses.sort()).toEqual([
-      "cta-panel on-night",
-      "cta-panel on-night",
-      "cta-panel on-night",
-    ]);
+  it("uses a frost panel and Hart blue accent for booking actions", () => {
+    const panel = rules().find(({ selector }) => selector === ".cta-panel");
+    expect(panel.body).toContain("background: var(--frost)");
+    expect(panel.body).toContain("border-top: 5px solid var(--hart-blue)");
+    expect(panel.body).toContain("color: var(--night)");
   });
-  it("puts no element on a Hart blue band: the footer's Treeline strip is its ground (D-061)", () => {
+  it("keeps the footer links clear of coloured bands", () => {
     const uses = sourceFiles().flatMap((file) =>
       [...fs.readFileSync(file, "utf8").matchAll(/["'`]([^"'`\n]*\bon-blue\b[^"'`\n]*)["'`]/g)].map((m) => m[1]),
     );
     expect(uses).toEqual([]);
   });
-  it("sets only night text on Hart blue", () => {
+  it("keeps night text on non-button Hart blue bands", () => {
     const vars = rootVars();
     const offenders = rules()
       .filter(({ selector }) => selector.split(",").some((s) => s.trim().startsWith(".on-blue")))

@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";
+import AxeBuilder from "@axe-core/playwright";
+
+test("desktop landmark labels match their accessible names", async ({ page }) => {
+  await open(page, "/plan#map", 1440);
+  await expect(page.locator(".hill-map .pin-name:visible")).toHaveCount(7);
+  const audit = await new AxeBuilder({ page })
+    .include(".hill-map")
+    .withRules(["label-content-name-mismatch"])
+    .analyze();
+  expect(audit.violations).toEqual([]);
+});
 
 test("the aerial map keeps the active landmark in sync with the view and legend", async ({
   page,

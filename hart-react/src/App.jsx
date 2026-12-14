@@ -11,7 +11,7 @@ import { ContentPage, Directory, NotFound } from "./components/ContentPage";
 
 export function titleFor(key) {
   if (key === "index") return "Hart Ski Hill: community ski hill in Prince George";
-  if (key === "credits") return "Photograph credits · Hart Ski Hill";
+  if (key === "credits") return "Photo and map credits · Hart Ski Hill";
   const page = key === guide.key ? guide : pageByKey[key];
   const name =
     page?.title || (key === "all-pages" ? "All pages" : "Page not found");
@@ -71,7 +71,9 @@ export default function App() {
       return;
     }
     if (!hash) window.scrollTo(0, 0);
-    main.current?.focus({ preventScroll: true });
+    if (!hash || !main.current?.contains(document.activeElement)) {
+      main.current?.focus({ preventScroll: true });
+    }
   }, [pathname]);
   // Old addresses ("/rates.html", "/news/x/index.html", trailing slashes)
   // redirect to the clean path, so existing links and bookmarks still work.

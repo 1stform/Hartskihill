@@ -1,7 +1,6 @@
 // SPEC-021 under the design kit (D-060): the kit's motion layer answers the
 // pointer, the first screen is whole at every size, and the footer closes on
-// the season passes and the way to the hill. Search is a word in the bar on a
-// desktop and in the menu sheet on a phone (D-059 superseded).
+// the season passes and the way to the hill. Search opens from the header.
 import { expect, test } from "@playwright/test";
 import { open, settled } from "./helpers";
 
@@ -88,7 +87,7 @@ test.describe("the first screen (SPEC-021, D-063)", () => {
       await page.setViewportSize({ width, height });
       const m = await page.evaluate(() => {
         const box = (s) => document.querySelector(s).getBoundingClientRect();
-        // The words themselves: the heading's box is wider, and turned.
+        // Measure the text inside the rotated heading.
         const words = [...document.querySelectorAll("#hh-title span")].flatMap((line) => {
           const range = document.createRange();
           range.selectNodeContents(line);
@@ -128,11 +127,11 @@ test.describe("the first screen (SPEC-021, D-063)", () => {
     });
     expect(m).toEqual({ headline: true, sideways: true });
   });
-  test("the words are on screen from the first paint: only the floodlights come on", async ({ page }) => {
+  test("the photograph and headline are visible without an entrance animation", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     const names = await page.evaluate(() => [...new Set(document.getAnimations().map((a) => a.animationName))]);
-    expect(names.every((name) => name === "hh-lights-on")).toBe(true);
+    expect(names).toEqual([]);
     expect(await page.$eval("#hh-title", (el) => getComputedStyle(el).opacity)).toBe("1");
     expect(await page.$eval("#hh-title", (el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   });
@@ -142,11 +141,17 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
   test("the street links to the map, the strip holds nothing, and nothing runs sideways", async ({ page }) => {
     for (const width of [1440, 768, 375, 320]) {
       await open(page, "/rates", width);
+      await expect(page.locator("footer details, footer summary")).toHaveCount(0);
+      await expect(page.locator("footer nav a:visible")).toHaveCount(width <= 760 ? 4 : 13);
+      for (const name of ["Instagram", "Facebook"]) {
+        const link = page.locator("footer").getByRole("link", { name, exact: true });
+        await expect(link.locator("svg.icon-" + name.toLowerCase())).toBeVisible();
+      }
       const m = await page.evaluate(() => {
         const footer = document.querySelector("footer");
         const street = footer.querySelector(".footer__visit a");
         return {
-          strip: getComputedStyle(footer, "::before").backgroundImage,
+          strip: getComputedStyle(footer, "::before").maskImage,
           wraps: [...footer.children].map((c) => c.className),
           sections: [...footer.querySelectorAll("nav h3")].map((h) => h.textContent),
           action: footer.querySelectorAll(".btn").length,
@@ -165,18 +170,42 @@ test.describe("the footer: the Treeline, the club and the site map (D-061)", () 
       expect(m.sideways, at).toBe(true);
     }
   });
+  test("on phones the footer fits in 300px with four shortcuts and a link to the full directory", async ({ page }) => {
+    await open(page, "/about", 390);
+    const footer = page.locator("footer");
+    await footer.locator("img").evaluate(img => { img.loading = "eager"; return img.decode(); });
+    for (const width of [320, 360, 390, 430, 640, 760]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+      await expect(page.locator(".actionbar")).toBeHidden();
+      await expect(footer.locator("nav a:visible")).toHaveText(["Tickets & passes", "Hill hours", "Lessons", "Rentals"]);
+      await expect(footer.getByRole("link", { name: "All pages" })).toBeVisible();
+      await expect(footer.locator("a:visible")).toHaveCount(12);
+      const size = await footer.boundingBox();
+      expect(size.height, String(width)).toBeLessThanOrEqual(300);
+      expect(size.width, String(width)).toBeLessThanOrEqual(width);
+      const links = await footer.locator("a:visible").evaluateAll(nodes =>
+        nodes.map(a => a.getBoundingClientRect().toJSON()));
+      for (const [i, link] of links.entries()) {
+        expect(link.height).toBeGreaterThanOrEqual(44);
+        expect(link.right).toBeLessThanOrEqual(width);
+        expect(links.slice(i + 1).some(other =>
+          other.left < link.right && other.right > link.left &&
+          other.top < link.bottom && other.bottom > link.top)).toBe(false);
+      }
+    }
+  });
   test("on the tickets page the phone bar stays away; elsewhere it carries the main action", async ({ page }) => {
     await open(page, "/rates", 375);
     await expect(page.locator("body > .actionbar")).toBeHidden();
     await open(page, "/hours", 375);
-    await page.locator(".past-season summary").click();
     await page.evaluate(() => scrollTo(0, 600));
     await expect(page.locator("body > .actionbar .btn")).toBeVisible();
   });
 });
 
 test.describe("search (D-060)", () => {
-  test("on a desktop it is the word in the bar, and the field is a popover under the bar", async ({ page }) => {
+  test("desktop search has an accessible name and opens a popover below the bar", async ({ page }) => {
     await open(page, "/hours", 1440);
     const button = page.getByRole("button", { name: "Search", exact: true });
     await expect(button).toBeVisible();

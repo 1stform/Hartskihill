@@ -5,9 +5,13 @@ import "./style.css";
 // The home page's own sheet (D-063); every rule in it sits under .hh.
 import "./home.css";
 import "./mountain.css";
+import "./controls.css";
+import "./calendar.css";
+import "./hours.css";
+import "./contact.css";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
-import { PreloadedContent, loadPage } from "./components/ContentPage";
+import { PreloadedContent, loadPage, needsArchive } from "./components/ContentPage";
 import { keyFromPath, pageByKey, pathFor } from "./site";
 
 const base = import.meta.env.BASE_URL;
@@ -47,7 +51,7 @@ async function start() {
       "",
       base + clean.slice(1) + location.search + location.hash,
     );
-  const content = pageByKey[key] && key !== "index"
+  const content = pageByKey[key] && needsArchive(key)
     ? await loadPage(key).catch(() => null)
     : null;
   hydrateRoot(

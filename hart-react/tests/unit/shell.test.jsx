@@ -16,7 +16,7 @@ describe("brand links (AC-002)", () => {
     const link = within(container).getByRole("link", { name: "Hart Ski Hill" });
     expect(link.getAttribute("href")).toBe("/");
     const img = link.querySelector("img");
-    const tone = Part === Header ? "reverse" : "blue";
+    const tone = "blue";
     expect(img.getAttribute("src")).toBe("/brand/hart-ski-hill-horizontal-"+tone+"-280.png");
     expect(img.getAttribute("srcset")).toContain("hart-ski-hill-horizontal-"+tone+"-440.png 440w");
     expect(img.getAttribute("alt")).toBe("");
@@ -102,6 +102,8 @@ describe("footer (D-061)", () => {
   it("holds one .wrap, the Treeline as its own ground, and no call to action", () => {
     const { container } = render(<Footer />);
     const footer = container.querySelector("footer.site-footer");
+    expect(footer.querySelector("details, summary")).toBeNull();
+    expect(footer.querySelectorAll("nav a")).toHaveLength(13);
     expect([...footer.children].map((c) => c.className)).toEqual(["wrap"]);
     expect(container.querySelector(".treeline, .on-blue")).toBeNull();
     expect(container.querySelector(".btn")).toBeNull();
@@ -122,11 +124,11 @@ describe("footer (D-061)", () => {
       );
     }
   });
-  it("credits the photographs in one line that opens their own page", () => {
+  it("credits First Form in place of the photo link", () => {
     const { container } = render(<Footer />);
-    const credits = container.querySelectorAll(".credits");
-    expect(credits).toHaveLength(1);
-    expect(credits[0].getAttribute("href")).toBe("/credits");
+    expect(container.querySelector("a[href='/credits']")).toBeNull();
+    expect(screen.getByRole("link", { name: "Made by First Form" }).getAttribute("href"))
+      .toBe("https://1stform.ca/");
   });
 });
 
@@ -139,12 +141,12 @@ describe("footer links (AC-014c)", () => {
   });
 });
 
-describe("words, not icons (D-053, D-060)", () => {
+describe("named header and footer controls", () => {
   it("names the header buttons in words", () => {
     render(<Header />);
     expect(screen.getByRole("button", { name: "Search" }).textContent).toBe("Search");
   });
-  it("draws no picture of its own: the only SVG is the kit's menu bars", () => {
+  it("keeps the menu, search, ticket and social symbols out of the accessibility tree", () => {
     const { container } = render(
       <>
         <Header />
@@ -152,6 +154,11 @@ describe("words, not icons (D-053, D-060)", () => {
       </>,
     );
     const svgs = [...container.querySelectorAll("svg")];
-    expect(svgs.every((svg) => svg.closest("button.nav__toggle"))).toBe(true);
+    expect(container.querySelectorAll("header svg")).toHaveLength(3);
+    expect(container.querySelectorAll("footer svg")).toHaveLength(2);
+    for (const svg of svgs) {
+      expect(svg.matches(":is(button, a) > .control-icon[aria-hidden='true'][focusable='false']")).toBe(true);
+      expect(svg.querySelector("path").getAttribute("d")).toBeTruthy();
+    }
   });
 });

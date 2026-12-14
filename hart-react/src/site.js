@@ -44,7 +44,13 @@ export function routeFor(href) {
 export const directions =
   "https://www.openstreetmap.org/search?query=3740%20Winslow%20Crescent%2C%20Prince%20George";
 // The club's real address and phone, kept exactly as the club gives them.
-export const address = { street: "3740 Winslow Crescent", town: "Prince George, BC" };
+export const address = {
+  street: "3740 Winslow Crescent",
+  town: "Prince George, BC",
+  mailing: "PO Box 10058, Prince George, BC V2K 5Y1",
+};
+// The club’s map pin, in [longitude, latitude] order, from the original contact page.
+export const hillPoint = [-122.7925074, 53.9836278];
 export const phone = { text: "250-962-8006", href: "tel:+12509628006" };
 export const email = "manager@hartskihill.com";
 // The site's one main action, word for word in the header, the hero, the
@@ -102,7 +108,7 @@ export function sectionFor(key) {
 // One line under an inner page's title, saying what the page holds. Each is
 // drawn from the page's own content; it is also the page's meta description.
 export const summaries = {
-  credits: "Photographers and licences for the Hart Ski Hill website.",
+  credits: "Photography and street map sources for the Hart Ski Hill website.",
   plan: "Plan your first ski day at the Hart. Explore the hill, find equipment pickup and learn what to bring.",
   rates:
     "Day ticket and season pass prices for 2026/27. Buy day tickets at the rental shop or upstairs at the concession. Season passes are available online.",
@@ -117,7 +123,7 @@ export const summaries = {
   reciprocals:
     "Hills in British Columbia, Alberta, Yukon, Saskatchewan and Manitoba with a reciprocal arrangement. Contact each hill for details.",
   contact:
-    "The club’s mailing and street addresses, phone and email, and the 2023/24 board archive.",
+    "Find Hart Ski Hill in Prince George, get directions or contact the club.",
   about:
     "A not-for-profit winter club in the Hart Highlands of Prince George, BC.",
   events:
@@ -167,10 +173,10 @@ export const listed = [...pages.filter((p) => !unlisted.has(p.key)), guide];
 // Visitor vocabulary that isn't necessarily in the archived page titles.
 const searchWords = {
   plan: "faq questions trail aerial hill map first timer terrain park guide beginner magic carpet moguls lift lines",
-  about: "volunteer team partnerships history fundraising",
-  hours: "alerts webcam forecast opening closing times schedule lifts open today holidays weather snow conditions temperature depth closed",
+  about: "volunteer team sponsors partnerships history fundraising",
+  hours: "alerts webcam forecast opening closing times schedule lifts open today holidays weather snow conditions temperature depth closed half day",
   rates: "rates prices cost day lift tickets passes season family adult kids child night skiing calculator trip cost",
-  contact: "lost and found missing items directions address location parking map getting here phone number email",
+  contact: "lost and found missing items directions address location parking map getting here phone number email contact form message inquiry",
   "snow-school": "lessons classes learn beginners ski snowboard kids children private prices cost",
   rentals: "rent equipment sizing guide boots skis snowboard prices cost gear",
   "pre-book-equipment": "book reserve rental shop online",

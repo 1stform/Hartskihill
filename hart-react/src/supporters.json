@@ -1,0 +1,94 @@
+{
+  "partners": [
+    {
+      "name": "Prince George Community Foundation",
+      "src": "/media/supporters/prince-george-community-foundation.svg"
+    },
+    {
+      "name": "City of Prince George",
+      "src": "/media/supporters/city-of-prince-george.svg"
+    }
+  ],
+  "tiers": [
+    {
+      "name": "Double Black",
+      "marker": "double-diamond",
+      "logos": [
+        {
+          "name": "RE/MAX Core Realty",
+          "src": "/media/supporters/remax-core-realty.svg"
+        },
+        {
+          "name": "Lakewood Electric",
+          "src": "/media/supporters/lakewood-electric.svg"
+        },
+        {
+          "name": "Jepson Petroleum",
+          "src": "/media/supporters/jepson-petroleum.svg"
+        },
+        {
+          "name": "Precision Machinery",
+          "src": "/media/supporters/precision-machinery.svg"
+        }
+      ]
+    },
+    {
+      "name": "Black Diamond",
+      "marker": "diamond",
+      "logos": [
+        {
+          "name": "Hart Home Hardware",
+          "src": "/media/supporters/hart-home-hardware.svg"
+        },
+        {
+          "name": "I.D.A. Hart Drugs",
+          "src": "/media/supporters/ida-hart-drugs.svg"
+        },
+        {
+          "name": "Wood Wheaton Supercentre",
+          "src": "/media/supporters/wood-wheaton-supercentre.svg"
+        },
+        {
+          "name": "W.G. Davis & Sons Trucking",
+          "src": "/media/supporters/wg-davis-and-sons.svg"
+        }
+      ]
+    },
+    {
+      "name": "Blue Square",
+      "marker": "square",
+      "logos": [
+        {
+          "name": "Save-On-Foods",
+          "src": "/media/supporters/save-on-foods.svg"
+        },
+        {
+          "name": "Everguard Fire Equipment",
+          "src": "/media/supporters/everguard.svg"
+        },
+        {
+          "name": "Scouten Engineering",
+          "src": "/media/supporters/scouten-engineering.svg"
+        },
+        {
+          "name": "Erickson Roofing",
+          "src": "/media/supporters/erickson-roofing.svg"
+        }
+      ]
+    },
+    {
+      "name": "Green Circle",
+      "marker": "circle",
+      "logos": [
+        {
+          "name": "Canadian Western Bank",
+          "src": "/media/supporters/canadian-western-bank.svg"
+        },
+        {
+          "name": "Wolftek Industries",
+          "src": "/media/supporters/wolftek-industries.svg"
+        }
+      ]
+    }
+  ]
+}

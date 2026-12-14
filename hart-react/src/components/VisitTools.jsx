@@ -1,7 +1,8 @@
-import { countAction } from "../metrics";
+import { Button, ChoiceGroup } from "./Button";
+import BookingAction from "./BookingAction";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { asset, email, phone, rentalStore, school } from "../site";
+import { asset, hillPoint, rentalStore, school } from "../site";
 import { useHill } from "./Hill";
 
 const equipment = {
@@ -34,18 +35,12 @@ export function Rentals() {
           <h2 className="hill-title" id="gear-title">
             Find your fit
           </h2>
-          <div className="choices" role="group" aria-label="Equipment">
-            {Object.entries(equipment).map(([key, [label]]) => (
-              <button
-                type="button"
-                key={key}
-                aria-pressed={type === key}
-                onClick={() => select(key)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <ChoiceGroup
+            label="Equipment"
+            options={Object.entries(equipment).map(([value, [label]]) => ({ value, label }))}
+            value={type}
+            onChange={select}
+          />
           <p aria-live="polite">
             {name} ·{" "}
             <Price value={extras[type]}>
@@ -113,7 +108,7 @@ export function Rentals() {
         <h2 className="hill-title">Reserve in three steps</h2>
         <ol className="steps">
           <li>
-            <strong>Measure each rider.</strong> Have their age, weight, height and ability
+            <strong>Measure each rider.</strong> Have their name, age, weight, height and ability
             ready. A parent or guardian signs for riders under 18.
           </li>
           <li>
@@ -129,9 +124,7 @@ export function Rentals() {
           <strong>Cancellations and refunds require at least 48 hours’ notice.</strong> Email{" "}
           <a href="mailto:hartskirental@gmail.com">hartskirental@gmail.com</a>.
         </p>
-        <Link className="tool-button" to="/pre-book-equipment">
-          Continue to reservations
-        </Link>
+        <BookingAction className="tool-button" page="rentals">Continue to reservations</BookingAction>
       </section>
     </div>
   );
@@ -168,18 +161,12 @@ export function Lessons() {
         <div>
           <p className="eyebrow">Skiing &amp; snowboarding</p>
           <h2 className="hill-title">Find a lesson</h2>
-          <div role="group" aria-label="Ability" className="choices">
-            {Object.keys(levels).map((k) => (
-              <button
-                type="button"
-                key={k}
-                aria-pressed={k === level}
-                onClick={() => choose(k)}
-              >
-                {k}
-              </button>
-            ))}
-          </div>
+          <ChoiceGroup
+            label="Ability"
+            options={Object.keys(levels).map(value => ({ value, label: value }))}
+            value={level}
+            onChange={choose}
+          />
           <label>
             Rider age
             <select value={age} onChange={(e) => change(e.target.value)}>
@@ -227,63 +214,38 @@ export function Lessons() {
           {extras.availability ||
             "The school confirms lesson formats, times and openings directly."}
         </p>
-        <a className="tool-button" onClick={() => countAction("school-booking")} href={school}>
+        <BookingAction className="tool-button" page="snow-school">
           Check dates &amp; book a lesson
-        </a>
+        </BookingAction>
         <p>
-          School District 57?{" "}
-          <a href="https://www.hartskihill.com/snow-school.html">
-            Open the school booking form
-          </a>
-          .
+          <a href="https://www.youtube.com/watch?v=B1eAx0AT_Fo">Watch the Hart Snow School video</a>
+          {" · "}
+          <a href={school}>www.hartsnowschool.com</a>
         </p>
+      </section>
+      <section className="editorial">
+        <h2 className="hill-title">School District 57 programs</h2>
+        <p>For a school booking, enter your name, email and a message about your group on the club’s form.</p>
+        <Button className="tool-button" icon="external" href="https://www.hartskihill.com/snow-school.html#form-582531768784212687">
+          Open the school booking form
+        </Button>
       </section>
     </div>
   );
 }
 
 export function MapLinks() {
-  const place = "3740%20Winslow%20Crescent%2C%20Prince%20George%2C%20BC";
+  const [lng, lat] = hillPoint;
+  const place = lat + "," + lng;
   return (
     <div className="map-links">
-      <a href={"https://www.google.com/maps/dir/?api=1&destination=" + place}>Google Maps</a>
-      <a href={"https://maps.apple.com/?daddr=" + place}>Apple Maps</a>
+      <Button icon="pin" href={"https://www.google.com/maps/dir/?api=1&destination=" + place}>
+        Google Maps
+      </Button>
+      <Button icon="pin" href={"https://maps.apple.com/?daddr=" + place}>
+        Apple Maps
+      </Button>
     </div>
-  );
-}
-
-export function Help() {
-  const [item, setItem] = useState("");
-  const [where, setWhere] = useState("");
-  const body =
-    "I lost: " + item + "\nWhen and where: " + where + "\nPlease reply to this email.";
-  return (
-    <section className="visit-tools editorial" id="lost" tabIndex={-1}>
-      <h2 className="hill-title">Lost &amp; found</h2>
-      <p>
-        Describe the item and where you last saw it. Leave out ID numbers and payment
-        information.
-      </p>
-      <div className="fields">
-        <label>
-          Missing item
-          <input maxLength={160} value={item} onChange={(e) => setItem(e.target.value)} />
-        </label>
-        <label>
-          Date and location
-          <input maxLength={160} value={where} onChange={(e) => setWhere(e.target.value)} />
-        </label>
-      </div>
-      <a
-        className="tool-button"
-        href={"mailto:" + email + "?subject=Lost%20item&body=" + encodeURIComponent(body)}
-      >
-        Open email draft
-      </a>
-      <p>
-        Send the draft in your email app or call <a href={phone.href}>{phone.text}</a>.
-      </p>
-    </section>
   );
 }
 
@@ -291,40 +253,40 @@ export function Questions() {
   return (
     <section className="editorial faq" id="faq">
       <h2 className="hill-title">First visit questions</h2>
-      <details>
-        <summary>Can I buy a day ticket online?</summary>
+      <div>
+        <h3>Can I buy a day ticket online?</h3>
         <p>
           Buy day tickets in person at the rental shop or upstairs concession.{" "}
           <Link to="/rates">Compare tickets and passes</Link>.
         </p>
-      </details>
-      <details>
-        <summary>Do I need a ticket to help a child?</summary>
+      </div>
+      <div>
+        <h3>Do I need a ticket to help a child?</h3>
         <p>
           Yes, even when walking beside the magic carpet. Spectators can watch from the lodge
           without a ticket.
         </p>
-      </details>
-      <details>
-        <summary>When can I cancel a rental?</summary>
+      </div>
+      <div>
+        <h3>When can I cancel a rental?</h3>
         <p>
           Give at least 48 hours’ notice for prepaid equipment.{" "}
           <Link to="/rentals#reserve">See reservation details</Link>.
         </p>
-      </details>
-      <details>
-        <summary>What if the hill closes?</summary>
+      </div>
+      <div>
+        <h3>What if the hill closes?</h3>
         <p>
           Check <Link to="/hours">lift updates</Link> and contact your lesson or rental provider
           about the booking.
         </p>
-      </details>
-      <details>
-        <summary>Where do I report a lost item?</summary>
+      </div>
+      <div>
+        <h3>Where do I report a lost item?</h3>
         <p>
           <Link to="/contact#lost">Prepare a lost item report</Link> for the club.
         </p>
-      </details>
+      </div>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { TOKENS } from "./tokens";
 import { mapPins, places, views } from "./hillMap";
 
 // Outline, shelter belts and islands traced in the proposal's image coordinates.
@@ -129,7 +130,7 @@ export default function drawHillMap(canvas, view) {
   fill("#e3eff4", "M460 77L474 52Q550 68 559 109Q512 65 503 138Q485 159 472 143Z");
   woods(ctx);
 
-  const ink = "#17284c",
+  const ink = TOKENS.night,
     red = "#c43b26";
   function lift(x1, y1, x2, y2) {
     const length = Math.hypot(x2 - x1, y2 - y1);
@@ -158,7 +159,7 @@ export default function drawHillMap(canvas, view) {
   const [cx, cy, ex, ey] = places.find((p) => p.conveyor).line;
   const belt = `M${cx} ${cy}L${ex} ${ey}`;
   line(ink, 6.5, belt);
-  line("#ffca42", 4, belt);
+  line(TOKENS["hart-blue"], 4, belt);
   ctx.setLineDash([0.12, 3.6]);
   line(ink, 1.6, belt);
   ctx.setLineDash([]);

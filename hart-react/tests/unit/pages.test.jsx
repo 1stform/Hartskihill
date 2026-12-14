@@ -61,7 +61,11 @@ describe("every archived page (AC-007a, AC-011b, AC-011c, AC-004d)", () => {
     const source = sourceOf(key);
     const posts = source.filter((n) => n?.tag === "article" && n.kind === "post");
     const drawn = posts.length > 1 ? source.filter((n) => !posts.includes(n)) : source;
-    if (key === "2627-rates") {
+    expect(container.querySelector("details, summary, main [aria-expanded]")).toBeNull();
+    if (key === "hours") {
+      expect(container.querySelector(".conditions")).toBeTruthy();
+      expect(container.querySelector(".schedule-table, .logo-strip")).toBeNull();
+    } else if (key === "2627-rates") {
       expect(rendered).toHaveLength(0);
       expect(container.querySelectorAll(".pass-shop li")).toHaveLength(5);
     } else if (key === "pre-book-equipment") {
@@ -69,8 +73,8 @@ describe("every archived page (AC-007a, AC-011b, AC-011c, AC-004d)", () => {
     } else {
       expect(rendered.map((img) => img.getAttribute("alt"))).toEqual(jsonAlts(drawn));
     }
-    // No icons or drawn artwork: the page head is type on the page ground.
-    expect(container.querySelector("svg")).toBeNull();
+    // Only controls can include a symbol.
+    expect(container.querySelector("svg:not(:is(a, button) > .control-icon[aria-hidden='true'])")).toBeNull();
     expect(container.querySelector(".page-head")).not.toBeNull();
     expect(container.querySelector(".on-blue")).toBeNull();
   });
@@ -210,11 +214,11 @@ describe("interior template features (AC-014f, AC-014i, AC-014j, AC-014l)", () =
       expect(container.querySelector(".section-nav, .page-aside")).toBeNull();
     },
   );
-  it("says what the page holds under its title", async () => {
+  it("shows today's hours or a fallback and links to the lift schedule under the title", async () => {
     const { container } = await renderPage("hours");
-    expect(container.querySelector(".page-head__lead").textContent).toMatch(
-      /^Opening times/,
-    );
+    expect(container.querySelector(".hours-today .report-line").textContent).toBe("Check hours");
+    expect(container.querySelector(".visit-links a").getAttribute("href")).toBe("#schedule");
+    expect(container.querySelector(".conditions h2").textContent).toBe("Lift schedule");
   });
 });
 
@@ -332,7 +336,7 @@ describe("directory (AC-009, AC-014d, AC-014e, AC-004d)", () => {
     const { container } = render(<Directory />);
     const head = container.querySelector(".page-head");
     expect(head.querySelector("h1").textContent).toBe("All pages");
-    expect(container.querySelector("svg")).toBeNull();
+    expect(container.querySelector("svg:not(:is(a, button) > .control-icon[aria-hidden='true'])")).toBeNull();
   });
 });
 
@@ -367,7 +371,6 @@ describe("routes and titles (AC-011a, AC-014g, AC-004d)", () => {
         .getAttribute("href"),
     ).toBe("/all-pages");
     expect(container.querySelector(".page-head")).not.toBeNull();
-    // The only SVG is the kit's menu bars in the header's phone toggle.
-    expect(container.querySelector("main svg")).toBeNull();
+    expect(container.querySelector("main svg:not(:is(a, button) > .control-icon[aria-hidden='true'])")).toBeNull();
   });
 });

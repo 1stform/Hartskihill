@@ -1,4 +1,6 @@
+import { Button, ChoiceGroup } from "./Button";
 import { countAction } from "../metrics";
+import { usePageAnchor } from "./usePageAnchor";
 import { useSearch } from "./useSearch";
 import {
   createContext,
@@ -12,8 +14,12 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   archived,
   asset,
+  donate,
+  routeFor,
+  email,
   phone,
   rentalStore,
+  school,
   groupOf,
   groups,
   pathFor,
@@ -23,14 +29,17 @@ import {
 } from "../site";
 import { customModelFor } from "../pages";
 import TicketEstimate, { EarlyBirdRates } from "./TicketEstimate";
-import { Calendar, Conditions, useHill } from "./Hill";
+import { useHill } from "./Hill";
+import { Conditions, TodaySummary } from "./Hours";
+import { Calendar } from "./Calendar";
 import { getRateTable, withPrices } from "../rates";
 import { PassShop, Pickup } from "./Booking";
 import CustomPage from "../pages/CustomPage";
 import SiteLink from "./SiteLink";
 import PassComparison from "./PassComparison";
-import { Rentals, Lessons, Help, MapLinks } from "./VisitTools";
-import { AboutLead, ClubStory } from "./Club";
+import { Rentals, Lessons } from "./VisitTools";
+import Contact from "./Contact";
+import { ClubStory } from "./Club";
 import sponsors from "../content/sponsors.json";
 import webpFor from "../media-webp.json";
 
@@ -89,6 +98,13 @@ function headerCells(table) {
   const row = kidsOf(head).find((c) => c?.tag === "tr");
   const cells = kidsOf(row).filter(isCell).map(cellText);
   return cells.length >= 4 ? cells : null;
+}
+
+function actionIcon(href) {
+  if (href === donate) return "heart";
+  if (/\.pdf(?:$|[?#])/i.test(href)) return "file";
+  if (href?.startsWith("mailto:")) return "mail";
+  return routeFor(href) ? "next" : "external";
 }
 
 // Renders one archived content node. `ctx.decorate(node)` may return an extra
@@ -228,14 +244,11 @@ export function ContentNode({ node, ctx = {} }) {
       // renders as its text inside the outer link (D-035).
       if (ctx.inLink) return <>{contents}</>;
       // Links to the site's own pages navigate inside the app (SiteLink).
-      return (
-        <SiteLink
-          {...attrs}
-          className={kind === "button" ? "btn btn--primary" : undefined}
-        >
-          {contents}
-        </SiteLink>
-      );
+      return kind === "button" ? (
+        <Button as={SiteLink} primary icon={actionIcon(attrs.href)} {...attrs}>
+          <span>{contents}</span>
+        </Button>
+      ) : <SiteLink {...attrs}>{contents}</SiteLink>;
     case "td":
     case "th": {
       const classes = [
@@ -282,10 +295,23 @@ function VisitLinks({ pageKey }) {
     case "pre-book-equipment":
       return <a href={rentalStore} onClick={()=>countAction("rental-checkout")}>Reserve equipment online</a>;
     case "rates":
-      return <><a href="#price-list">All prices</a><Link to="/rates#trip">Trip calculator</Link><a href="#season-passes">How to buy a season pass</a></>;
+      return (
+        <>
+          <a href="#price-list">All prices</a>
+          <Link to="/rates#trip">Trip calculator</Link>
+          <a href="#season-passes"><span className="pass-link"><span>How to buy a </span>season pass</span></a>
+        </>
+      );
+    case "snow-school":
+      return <a href={school} onClick={() => countAction("school-booking")}>Book a lesson</a>;
     case "hours":
-    case "events":
-      return <a href={phone.href}>Confirm {pageKey === "hours" ? "hours" : "dates"} at {phone.text}</a>;
+      return (
+        <>
+          <a href="#schedule">Schedule</a>
+          <a href="#report-title">Lift report</a>
+          <a href="#weather">Weather</a>
+        </>
+      );
     case "rentals":
       return <>
         <Link to="/pre-book-equipment">Reserve equipment</Link>
@@ -293,9 +319,10 @@ function VisitLinks({ pageKey }) {
       </>;
     case "contact":
       return <>
-        <MapLinks />
+        <a href={phone.href}>{phone.text}</a>
+        <a href={"mailto:" + email}>{email}</a>
+        <Link to="/contact#message">Write to us</Link>
         <Link to="/contact#lost">Lost &amp; found</Link>
-        <a href={phone.href}>Call {phone.text}</a>
       </>;
     default:
       return null;
@@ -304,8 +331,9 @@ function VisitLinks({ pageKey }) {
 
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
+  const links = <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>;
   return (
-    <header className="page-head">
+    <header className={"page-head" + (["hours", "contact", "about"].includes(pageKey) ? " " + pageKey + "-head" : "")}>
       <div className="wrap">
         <nav className="crumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
@@ -328,8 +356,13 @@ export function PageHeader({ title, pageKey, summary, group }) {
           )}
         </nav>
         <h1>{title}</h1>
-        {summary && <p className="page-head__lead">{summary}</p>}
-        <div className="visit-links"><VisitLinks pageKey={pageKey} /></div>
+        {pageKey === "hours" && <TodaySummary />}
+        {summary && pageKey !== "hours" && pageKey !== "contact" ? (
+          <div className="page-head__intro">
+            <p className="page-head__lead">{summary}</p>
+            {links}
+          </div>
+        ) : links}
       </div>
     </header>
   );
@@ -393,9 +426,7 @@ export function NotFound() {
           have a typo.
         </p>
         <div className="not-found-actions">
-          <Link className="btn btn--primary" to="/">
-            Back to the home page
-          </Link>
+          <Button primary icon="previous" to="/">Back to the home page</Button>
           <Link className="link" to="/all-pages">
             Browse all pages
           </Link>
@@ -412,13 +443,45 @@ export function NotFound() {
     </>
   );
 }
+// These pages use the club and bulletin components in place of the historical
+// site copies. Keep the original models available to the archive renderer.
+const visitorPages = {
+  hours: Conditions,
+  events: Calendar,
+  about: ClubStory,
+  "snow-school": Lessons,
+};
+
+function VisitorPage({ page, View }) {
+  const { ready } = useHill();
+  usePageAnchor(!["events", "hours"].includes(page.key) || ready);
+  return (
+    <>
+      <PageHeader title={page.title} pageKey={page.key} summary={summaries[page.key]} group={groupOf(page)} />
+      <div className="wrap interior is-custom">
+        <View />
+      </div>
+    </>
+  );
+}
+
+export function needsArchive(key) {
+  return key !== "index" && !visitorPages[key];
+}
+
 export function loadPage(key) {
   if (key === "rates") return Promise.resolve(withPrices());
   const file = "../content/pages/" + key.replaceAll("/", "--") + ".json";
   const loader = contentFiles[file];
   return loader ? loader() : Promise.reject(new Error("No content for " + key));
 }
-export function ContentPage({ page, load = loadPage }) {
+export function ContentPage({ page, load }) {
+  const View = visitorPages[page.key];
+  if (View) return <VisitorPage page={page} View={View} />;
+  return <ArchivePage page={page} load={load} Layout={page.key === "contact" ? Contact : CustomPage} />;
+}
+
+export function ArchivePage({ page, load = loadPage, Layout = CustomPage }) {
   const preloaded = useContext(PreloadedContent)?.[page.key];
   const initial = Array.isArray(preloaded) ? preloaded : null;
   const [source, setBlocks] = useState(initial);
@@ -426,7 +489,7 @@ export function ContentPage({ page, load = loadPage }) {
   const blocks = useMemo(() => page.key === "rates" && source
     ? withPrices(source, hill.data.prices) : source, [page.key, source, hill.data.prices]);
   const [failed, setFailed] = useState(false);
-  const { hash } = useLocation();
+  usePageAnchor(blocks);
   useEffect(() => {
     if (initial) return;
     let active = true;
@@ -445,27 +508,9 @@ export function ContentPage({ page, load = loadPage }) {
       active = false;
     };
   }, [page.key, load, initial]);
-  // Scroll to an anchor (e.g. /rentals#sizing-guide) once the content is in.
-  useEffect(() => {
-    if (!blocks || !hash) return;
-    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (target) {
-      const parent = target.closest("details");
-      if (parent) parent.open = true;
-      target.scrollIntoView();
-      target.focus({ preventScroll: true });
-    }
-  }, [blocks, hash]);
   const checkout = page.key === "2627-rates";
   const booking = page.key === "pre-book-equipment";
   const model = blocks && !failed ? customModelFor(page.key, blocks) : null;
-  const reference = {
-    hours: "Previous schedule · 2025/26",
-    events: "Event archive · unconfirmed dates",
-    rentals: "Sizing guide, safety and rental policies",
-    "snow-school": "School forms and video",
-    about: "Payment methods and location",
-  }[page.key];
   const labels = useMemo(() => (blocks ? tableLabels(blocks) : null), [blocks]);
   const isIndex = blocks && blocks.filter(isPost).length > 1;
   return (
@@ -492,10 +537,8 @@ export function ContentPage({ page, load = loadPage }) {
           </p>
         )}
         {page.key.startsWith("news") && <p className="archive-note">News archive · 2017–18. <Link to="/events">See upcoming events</Link>.</p>}
-        {page.group === "Sponsors" && <p className="archive-note">Sponsor archive · Past seasons. <Link to="/about">Partner with the club</Link>.</p>}
-        {model && page.key === "about" && <><AboutLead /><ClubStory /></>}
+        {page.group === "Sponsors" && <p className="archive-note">Past season · <Link to="/#supporters">Current sponsors</Link> · <Link to="/about#sponsor">Partner with the club</Link></p>}
         {model && page.key === "rentals" && <Rentals />}
-        {model && page.key === "snow-school" && <Lessons />}
         {model && page.key === "rates" && (
           <>
             <PassComparison blocks={blocks} />
@@ -503,17 +546,10 @@ export function ContentPage({ page, load = loadPage }) {
             <EarlyBirdRates headers={headerCells(blocks[1])} />
           </>
         )}
-        {page.key === "hours" && <Conditions />}
-        {page.key === "events" && <Calendar />}
         {checkout && blocks && <PassShop blocks={blocks} table={getRateTable(withPrices(undefined, hill.data.prices))} />}
         {booking && blocks && <Pickup />}
         {(checkout || booking) && blocks ? null : model ? (
-          reference ? (
-            <details className="past-season">
-              <summary>{reference}</summary>
-              <CustomPage pageKey={page.key} model={model} />
-            </details>
-          ) : <CustomPage pageKey={page.key} model={model} />
+          <Layout pageKey={page.key} model={model} />
         ) : (
           <article className={"page-copy page-" + page.key.split("/")[0]}>
             {page.heading &&
@@ -557,7 +593,6 @@ export function ContentPage({ page, load = loadPage }) {
             )}
           </article>
         )}
-        {page.key === "contact" && <Help />}
       </div>
     </TableLabels.Provider>
   );
@@ -600,23 +635,23 @@ export function Directory() {
               onChange={(e) => update(e.target.value, group)}
             />
           </div>
-          <div className="filters" aria-label="Page categories">
-            {["All pages", ...groups].map((g) => (
-              <button
-                key={g}
-                aria-pressed={g === group}
-                onClick={() => update(query, g)}
-              >
-                {g}
-              </button>
-            ))}
-          </div>
+          <ChoiceGroup
+            className="filters"
+            label="Page categories"
+            options={["All pages", ...groups].map(value => ({ value, label: value }))}
+            value={group}
+            onChange={value => update(query, value)}
+          />
           {limited && <p>Archive unavailable. Showing topic matches.</p>}
           <p className="count" role="status">
             {hits.length} {hits.length === 1 ? "page" : "pages"}
           </p>
+          <Link className="directory-credits" to="/credits">Photo and map credits</Link>
         </div>
         <div className="directory-results">
+          {group === "Sponsors" && !query && (
+            <p><Link to="/#supporters">See the current sponsors and community partners</Link></p>
+          )}
           {groups.map((groupName) => {
             const rows = hits
               .filter((p) => groupOf(p) === groupName);
@@ -636,12 +671,9 @@ export function Directory() {
             );
           })}
           {!hits.length && (
-            <button
-              className="btn btn--primary"
-              onClick={() => update("", "All pages")}
-            >
+            <Button primary icon="reset" onClick={() => update("", "All pages")}>
               Clear filters
-            </button>
+            </Button>
           )}
         </div>
       </div>

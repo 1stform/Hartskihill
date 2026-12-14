@@ -1,35 +1,34 @@
 @font-face{font-family:Figtree;src:url(/text.woff2);font-weight:300 900}
 @font-face{font-family:Archivo;src:url(/title.woff2);font-weight:100 900;font-style:italic;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(/control.woff2);font-weight:100 900;font-stretch:62% 125%}
+:root {--night:#0a2a3f;--hart-blue:#00aeef;--deep:#00719c;--sky:#a0cdef;--snow:white;--black:#000;--line:#d3e0e8;--frost:#eaf5fc;--m-in:150ms;--m-out:120ms;--m-press:90ms;--ease:cubic-bezier(.2,.8,.2,1)}
 * {box-sizing:border-box}
-body {margin:0;font:1rem/1.5 Figtree,sans-serif;color:#111c44;background:white}
-header {background:#101a47;color:white}
+body {margin:0;font:1rem/1.5 Figtree,sans-serif;color:#0a2a3f;background:white}
+header {background:#eaf5fc;color:#0a2a3f}
 header div,main {max-width:860px;margin:auto;padding:0 1.25rem}
 header div {display:flex;align-items:center;gap:1.3rem;min-height:76px}
 header img {width:164px}
-header span {color:#ffc83d;font-weight:600}
-header button {color:white;background:transparent;border-color:white;margin-left:auto}
+header span {color:#0a2a3f;font-weight:600}
+header button {margin-left:auto}
 h1,h2 {font:italic 800 3.3rem/1.05 Archivo,sans-serif;font-stretch:74%;margin:0}
 h2 {font-size:2rem}
 h1 {margin-top:2.25rem}
 h3 {margin:1.5rem 0 .5rem}
-p {color:#44516c;margin:.55rem 0 1rem;max-width:66ch}
+p {color:#566b78;margin:.55rem 0 1rem;max-width:66ch}
 nav {display:flex;gap:1.4rem;flex-wrap:wrap}
-a {color:#124e94;text-underline-offset:4px;font-weight:650}
+a {color:#00719c;text-underline-offset:4px;font-weight:650}
 section {border-top:2px solid;padding:1.5rem 0 .25rem;margin-top:1.6rem}
 label {display:grid;gap:.35rem;font-weight:600;min-width:0}
 label.check {display:flex;align-items:center;gap:.6rem;font-weight:500}
-input,textarea,select,button {font:inherit;color:inherit;background:white;border:1px solid #738099;padding:.55rem .7rem;min-height:44px;min-width:0}
+input,textarea,select,button {font:inherit;color:inherit;background:white;border:1px solid #566b78;padding:.55rem .7rem;min-height:44px;min-width:0}
 textarea {resize:vertical;min-height:5rem}
 input[type=checkbox] {width:19px;margin:0}
-input:disabled {background:#eff2f6}
-input::placeholder {color:#596883}
-button {cursor:pointer;font-weight:650;color:#155494;border-color:currentColor}
-button:hover {text-decoration:underline}
-button.primary {background:#ffc83d;color:#111c44;border:2px solid #111c44}
-:focus-visible {outline:3px solid #0774ad;outline-offset:2px}
+input:disabled {background:#eaf5fc}
+input::placeholder {color:#566b78}
+:focus-visible {outline:3px solid #00719c;outline-offset:2px}
 .fields,fieldset {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .wide {grid-column:1/-1}
-fieldset {padding:1rem;background:#f1f5fa;border:none;margin:0 0 1rem;min-width:0}
+fieldset {padding:1rem;background:#eaf5fc;border:none;margin:0 0 1rem;min-width:0}
 #prices fieldset {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:.6rem;padding-block:.55rem .9rem}
 #prices legend {font-size:1.08rem;float:left;grid-column:1/-1;font-weight:700}
 #prices label {font-size:.94rem}

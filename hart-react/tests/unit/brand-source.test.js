@@ -19,9 +19,9 @@ const sourceText = () => sources().map((f) => read(f)).join("\n");
 // checks cover the app's own source: src/ and index.html.
 
 describe("kit colours (AC-001)", () => {
-  it("declares the eight kit colours in :root (AC-001a)", () => {
+  it("declares the nine kit colours in :root (AC-001a)", () => {
     const vars = rootVars();
-    const map = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white" };
+    const map = { "hart-blue": "blue", sky: "sky", frost: "frost", deep: "deep", night: "night", slate: "slate", line: "line", snow: "white", black: "black" };
     for (const [token, kit] of Object.entries(map))
       expect(vars[token]?.toLowerCase(), token).toBe(brand.colours[kit].toLowerCase());
   });
@@ -32,7 +32,7 @@ describe("kit colours (AC-001)", () => {
   });
   it("sets the theme colour, site icon and a single --ink (AC-001c)", () => {
     const html = read("index.html");
-    expect(html).toMatch(/<meta name="theme-color" content="#0f1946"/i);
+    expect(html).toMatch(/<meta name="theme-color" content="#ffffff"/i);
     expect(html).toMatch(/<link rel="icon" href="\/brand\/hart-ski-hill-avatar-blue\.png"/);
     const { rest } = splitRoot();
     expect(rest).not.toMatch(/--ink\s*:/);
@@ -56,9 +56,9 @@ describe("the dealt pairing (AC-003a–c, D-060)", () => {
     for (const [, file] of files) {
       expect(fs.readFileSync("public/fonts/" + file).subarray(0, 4).toString()).toBe("wOF2");
     }
-    // The shared display lettering lives in the two mountain stylesheets.
+    // The shared display lettering also labels the footer navigation.
     const users = sources().filter((f) => f !== "index.html" && /archivo/i.test(read(f)));
-    expect(users).toEqual(["src/home.css", "src/mountain.css"]);
+    expect(users).toEqual(["src/controls.css", "src/home.css", "src/mountain.css", "src/style.css"]);
     expect(html).toMatch(/--font-display:\s*"Gabarito"/);
     expect(html).toMatch(/--font-text:\s*"Figtree"/);
     expect(read("src/main.jsx")).not.toMatch(/@fontsource/);
@@ -75,23 +75,40 @@ describe("the dealt pairing (AC-003a–c, D-060)", () => {
   });
 });
 
-describe("no icons or drawn artwork (D-053)", () => {
+describe("icons are reserved for controls", () => {
   it("ships no SVG file in public/brand", () => {
     expect(fs.readdirSync("public/brand").filter((f) => !f.endsWith(".png"))).toEqual([]);
   });
-  it("draws no SVG and loads no icon library in the source", () => {
-    expect(sources().filter(f => read(f).includes("<svg"))).toEqual([]);
+  it("only draws the shared control icons and loads no icon library", () => {
+    expect(sources().filter(f => read(f).includes("<svg"))).toEqual(["src/components/Icon.jsx"]);
+    const icon = read("src/components/Icon.jsx");
+    expect(icon).toContain('aria-hidden="true"');
+    expect(icon).toContain('focusable="false"');
     const text = sourceText().toLowerCase();
-    for (const sign of [".svg", "lucide", "mask:", "mask-size", "pattern-"])
+    expect(sources().filter(f => read(f).includes(".svg"))).toEqual(["src/supporters.json"]);
+    for (const sign of ["lucide", "pattern-"])
       expect(text, sign).not.toContain(sign);
     const pkg = JSON.parse(read("package.json"));
     const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
     expect(deps.filter((d) => /icon|lucide|heroicons|feather/.test(d))).toEqual([]);
   });
-  it("uses no template chrome: capital labels, typed arrows or gradients", () => {
+  it("ships a self-contained vector for each current partner and sponsor", () => {
+    const { partners, tiers } = JSON.parse(read("src/supporters.json"));
+    const all = [...partners, ...tiers.flatMap(tier => tier.logos)];
+    expect(new Set(all.map(mark => mark.src)).size).toBe(16);
+    for (const { name, src } of all) {
+      expect(src).toMatch(/^\/media\/supporters\/[a-z0-9-]+\.svg$/);
+      const svg = read("public" + src);
+      expect(svg).toContain("<title>" + name.replaceAll("&", "&amp;") + "</title>");
+      expect(svg).toMatch(/<svg [^>]*viewBox=/);
+      expect(svg).toContain("<path");
+      expect(svg).not.toMatch(/<(?:image|script|text|foreignObject)\b|data:|href="(?!#)|url\((?!#)/i);
+    }
+  });
+  it("keeps the page surfaces and footer free of gradients", () => {
     const { rest } = splitRoot();
     expect(rest).not.toMatch(/text-transform\s*:\s*uppercase/);
-    expect(rest).not.toMatch(/gradient\(/);
+    expect(rest).not.toContain("gradient(");
     // The kit's .link draws its own arrow; the source never types one.
     expect(sourceText()).not.toMatch(/[→↗›»]|&rarr;|&rsaquo;/);
   });
@@ -106,7 +123,10 @@ describe("one system of controls (D-058, D-059)", () => {
     const vars = rootVars();
     expect([vars["m-in"], vars["m-out"], vars["m-press"], vars["m-panel"]]).toEqual(["150ms", "120ms", "90ms", "200ms"]);
     const { rest } = splitRoot();
-    const timed = [...rest.matchAll(/transition(?:-duration)?\s*:\s*([^;]+);/g)].map((m) => m[1]);
+    const combined = rest + read("src/controls.css");
+    expect(combined).toContain("background-color var(--m-in) var(--ease)");
+    expect(combined).toContain("transform var(--m-out) var(--ease)");
+    const timed = [...combined.matchAll(/transition(?:-duration)?\s*:\s*([^;]+);/g)].map((m) => m[1]);
     expect(timed.length).toBeGreaterThan(5);
     // A literal time is allowed only as the reduced-motion zero.
     expect(timed.filter((v) => /\d(ms|s)\b/.test(v) && !/^0s/.test(v.trim()))).toEqual([]);
@@ -146,10 +166,13 @@ describe("one pattern, used once (D-054)", () => {
     expect(png.subarray(1, 4).toString()).toBe("PNG");
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1222, 370]);
   });
-  it("is the stylesheet's only image, used in one rule, with no gradient", () => {
+  it("uses the kit’s Treeline as a sky-blue divider across the footer", () => {
     const text = stripComments(css());
     expect(text.match(/url\(([^)]*)\)/g)).toEqual(['url("/pattern/hart-treeline-snow.png")']);
-    expect(text).not.toMatch(/gradient\(/);
+    expect(text).toContain("center bottom / auto 100% round no-repeat");
+    const masks = rules().filter(({ body }) => /mask(?:-image)?:/.test(body));
+    expect(masks.map((r) => r.selector)).toEqual([".site-footer::before"]);
+    expect(masks[0].body).toContain("background: var(--sky)");
     const users = rules().filter(({ body }) => body.includes("url("));
     expect(users.map((r) => r.selector)).toEqual([".site-footer::before"]);
     expect(sourceText().match(/hart-treeline-snow/g)).toHaveLength(1);
@@ -177,8 +200,7 @@ describe("content and kit integrity (AC-014k, AC-015a, AC-015b)", () => {
     const { files: manifest } = JSON.parse(read("tests/fixtures/brand-manifest.json"));
     // The kit's files, and the horizontal logo scaled down for the bar
     // (280 and 440 wide: the kit's file is 2400 wide, D-060).
-    // The reverse logo, scaled the same way from the kit's zip, is the home
-    // page's (D-063): its header and footer are dusk blue.
+    // Keep the scaled versions of both official logo colours available.
     const scaled = [
       "public/brand/hart-ski-hill-horizontal-blue-280.png",
       "public/brand/hart-ski-hill-horizontal-blue-440.png",

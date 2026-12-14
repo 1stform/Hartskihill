@@ -1,22 +1,20 @@
-import { lazy, Suspense, useRef, createContext, useContext, useEffect, useState } from "react";
+import { Button } from "./Button";
+import { useRef, createContext, useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { asset, phone } from "../site";
+import { asset } from "../site";
 import {
   checkBulletin,
   localDate,
-  calendarDate,
-  clockTime,
+  nextOpening,
   todayReport,
   scheduleFor,
-  timeRange,
   upcoming,
-  calendarFile,
 } from "../bulletin.mjs";
 
-const Outlook = lazy(() => import("./Outlook"));
-const camera = import.meta.env.VITE_WEBCAM_URL;
 const empty = { hours: [], events: [], prices: {}, extras: {} };
-const HillContext = createContext({ data: empty, day: "", events: [] });
+const HillContext = createContext({
+  data: empty, day: "", events: [], ready: true, offline: false,
+});
 export const useHill = () => useContext(HillContext);
 
 export function HillProvider({ children }) {
@@ -30,8 +28,14 @@ export function HillProvider({ children }) {
     if (import.meta.env.MODE === "test") return;
     let active = true;
     let controller;
+    let queued = false;
     async function refresh() {
-      if (controller || (document.hidden && !watching)) return;
+      if (!active || (document.hidden && !watching)) return;
+      // If the tab regains focus during a request, check again once it settles.
+      if (controller) {
+        queued = true;
+        return;
+      }
       setNow(new Date());
       controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 10000);
@@ -52,6 +56,10 @@ export function HillProvider({ children }) {
       } finally {
         clearTimeout(timer);
         controller = null;
+        if (active && queued) {
+          queued = false;
+          void refresh();
+        }
       }
     }
     refresh();
@@ -108,10 +116,13 @@ export function HillProvider({ children }) {
     : upcoming(data.events, day).filter((e) => e.date !== day || !e.end || e.end > time);
   const value = {
     data: offline ? empty : data,
+    ready: data !== empty || offline,
     day,
     offline,
     report,
     hours,
+    next: !offline && (status === "Closed" || (!status && !hours))
+      ? nextOpening(data.hours, day) : null,
     events,
     status,
     watching,
@@ -124,217 +135,10 @@ export function HillProvider({ children }) {
       {alert && alert === status && (
         <div role="alert" className="hill-alert">
           Hart Ski Hill · {alert} <Link to="/hours">View report</Link>
-          <button onClick={() => setAlert("")}>Dismiss</button>
+          <Button icon="close" onClick={() => setAlert("")}>Dismiss</Button>
         </div>
       )}
       {children}
     </HillContext.Provider>
-  );
-}
-
-export function StatusStrip({ adult }) {
-  const { report, hours, offline, status } = useHill();
-  const closed = status === "Closed";
-  const weather = report && report.temperature !== "" ? report.temperature + " °C" : null;
-  const snow = report && report.snow !== "" ? report.snow + " cm" : null;
-  return (
-    <aside className="hh-today" aria-label="Today at the hill">
-      <div className="hh-wrap">
-        <Link to="/hours">
-          <span>Today</span>
-          <strong>
-            {offline ? "Offline" : status || (hours ? timeRange(hours) : "Unconfirmed")}
-          </strong>
-        </Link>
-        <Link to="/hours#weather">
-          <span>Weather</span>
-          <strong>{weather || "Forecast"}</strong>
-        </Link>
-        <Link to="/hours">
-          <span>Lifts</span>
-          <strong>{closed ? "Closed" : report?.lifts || "No report"}</strong>
-        </Link>
-        {snow && (
-          <Link to="/hours">
-            <span>Snow depth</span>
-            <strong>{snow}</strong>
-          </Link>
-        )}
-        {adult && !offline && (
-          <Link to="/rates">
-            <span>Day ticket</span>
-            <strong>{adult.full} adult</strong>
-          </Link>
-        )}
-        {!status && !hours ? (
-          <a href={phone.href}>Call {phone.text}</a>
-        ) : (
-          <Link to="/hours">{report ? "Updated " + report.time : "Full schedule"}</Link>
-        )}
-      </div>
-      {report?.note && <p className="hh-wrap">{report.note}</p>}
-    </aside>
-  );
-}
-
-export function Conditions() {
-  const { watching, toggleAlerts, report, data, day, hours, offline, status } = useHill();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const schedule = data.hours
-    .filter((row) => row.to >= day)
-    .sort((a, b) => a.from.localeCompare(b.from));
-  return (
-    <section className="conditions" aria-labelledby="report-title">
-      <h2 className="hill-title" id="report-title">
-        Today at the hill
-      </h2>
-      <p className="report-date">
-        {day && calendarDate(day)}
-        {report && " · Updated " + report.time + " in Prince George"}
-      </p>
-      {offline && <p>Live updates are unavailable. Call before travelling.</p>}
-      <p className="report-line">
-        {status || (hours ? "Scheduled hours" : "Hours unconfirmed")}
-        {hours && status !== "Closed" && " · " + timeRange(hours)}
-      </p>
-      {report?.note && <p>{report.note}</p>}
-      {report && (
-        <dl className="measurements">
-          {report.temperature !== "" && (
-            <div>
-              <dt>Temperature</dt>
-              <dd>{report.temperature} °C</dd>
-            </div>
-          )}
-          {report.snow !== "" && (
-            <div>
-              <dt>Snow depth</dt>
-              <dd>{report.snow} cm</dd>
-            </div>
-          )}
-          {report.lifts && (
-            <div>
-              <dt>Lifts running</dt>
-              <dd>{report.lifts}</dd>
-            </div>
-          )}
-        </dl>
-      )}
-      {!report && (
-        <p>
-          Call <a href={phone.href}>{phone.text}</a> for lift status and snow conditions.
-        </p>
-      )}
-      <div className="alert-controls">
-        <button
-          type="button"
-          className="tool-button"
-          aria-pressed={!!watching}
-          onClick={toggleAlerts}
-        >
-          {watching ? "Stop lift alerts" : "Watch for lift changes"}
-        </button>
-        <p>
-          Keep this tab open for changes to the posted lift status. Background updates can be
-          delayed. Allow browser notifications for desktop alerts.
-        </p>
-      </div>
-      <Link to="/plan#map">Explore the hill map</Link>
-      {camera?.startsWith("https://") && (
-        <p>
-          <a href={camera}>View the live hill webcam</a>
-        </p>
-      )}
-      <h2 className="hill-title" id="weather" tabIndex={-1}>
-        Mountain weather
-      </h2>
-      {mounted && (
-        <Suspense fallback={<p>Loading weather tools…</p>}>
-          <Outlook />
-        </Suspense>
-      )}
-      {schedule.length > 0 && (
-        <>
-          <h2 className="hill-title">Lift schedule</h2>
-          {schedule.map((row, i) => (
-            <div key={i} className="opening-row">
-              <span>
-                {calendarDate(row.from)}
-                {row.from !== row.to && " – " + calendarDate(row.to) + " · " + row.days}
-              </span>
-              <strong>
-                {timeRange(row)}
-                {!row.closed && row.half && " · Half day from " + clockTime(row.half)}
-              </strong>
-            </div>
-          ))}
-        </>
-      )}
-    </section>
-  );
-}
-
-export function Calendar({ compact = false }) {
-  const { events, offline } = useHill();
-  const [month, setMonth] = useState("");
-  const months = Array.from(new Set(events.map((e) => e.date.slice(0, 7))));
-  const selected = months.includes(month) ? month : "";
-  const shown = compact
-    ? events.slice(0, 3)
-    : events.filter((e) => e.date.startsWith(selected));
-  return (
-    <div className="hill-calendar">
-      {!compact && <h2 className="hill-title">Upcoming events</h2>}
-      {offline && <p>Couldn’t refresh events. Call the club to confirm.</p>}
-      {!offline && !events.length && (
-        <p>
-          No upcoming dates confirmed. Call <a href={phone.href}>{phone.text}</a> before making
-          plans.
-        </p>
-      )}
-      {!compact && months.length > 1 && (
-        <label>
-          Month{" "}
-          <select value={selected} onChange={(e) => setMonth(e.target.value)}>
-            <option value="">All months</option>
-            {months.map((m) => (
-              <option value={m} key={m}>
-                {new Date(m + "-01T12:00Z").toLocaleDateString("en-CA", {
-                  month: "long",
-                  year: "numeric",
-                  timeZone: "UTC",
-                })}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {shown.map((event, i) => (
-        <div key={i} className="calendar-day">
-          <time dateTime={event.date}>{calendarDate(event.date)}</time>
-          <div>
-            <strong>{event.title}</strong>
-            {event.start && (
-              <p>
-                {clockTime(event.start)} to {clockTime(event.end)} · Prince George
-              </p>
-            )}
-            {event.note && <p>{event.note}</p>}
-          </div>
-          {!compact && (
-            <a
-              download={"hart-" + event.date + ".ics"}
-              href={
-                "data:text/calendar;charset=utf-8," + encodeURIComponent(calendarFile(event))
-              }
-            >
-              Add to calendar
-            </a>
-          )}
-        </div>
-      ))}
-      {compact && <Link to="/events">See the calendar</Link>}
-    </div>
   );
 }

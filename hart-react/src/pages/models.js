@@ -149,7 +149,7 @@ export function ratesModel(nodes) {
     } else if (i === ctaStart) {
       const children = [];
       while (i <= agree) children.push(node(nodes[i++]));
-      blocks.push(group("div", "cta-panel on-night", children));
+      blocks.push(group("div", "cta-panel", children));
     } else {
       blocks.push(
         isTag(n, "columns") ? group("div", "action-row", [node(n)]) : node(n),
@@ -314,7 +314,7 @@ export function snowSchoolModel(nodes) {
   const blocks = [
     group(
       "div",
-      "cta-panel on-night",
+      "cta-panel",
       nodes.slice(0, heading).map((n) => node(n)),
     ),
   ];
@@ -446,7 +446,7 @@ export function contactModel(nodes) {
       actionCols.length
         ? group(
             "div",
-            "cta-panel on-night",
+            "cta-panel",
             actionCols.flatMap((col) => kids(col).map((c) => node(c))),
           )
         : node(n),

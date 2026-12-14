@@ -1,10 +1,16 @@
 # Hart Ski Hill deployment and operations
 
-The visitor site runs on GitHub Pages. The staff dashboard needs a separate Node service with persistent storage. A build works without that service using the checked-in public bulletin. A blank bulletin deliberately shows unconfirmed conditions and no forthcoming events.
+GitHub Pages serves the visitor site from `main`. The staff dashboard needs a separate Node service with persistent storage. A build works without that service using the checked-in public bulletin. A blank bulletin deliberately shows unconfirmed conditions and no forthcoming events.
+
+## Before moving the club domain
+
+- The contact page replaces the [old Weebly inquiry form](https://www.hartskihill.com/contact.html#form-508220330758451947) with a preview. It sends and stores nothing. Keep the preview label until the club selects a recipient and Cloudflare delivery has been connected and verified. Keep recipient configuration on the server. The contact phone and email links work independently.
+- The [District 57 booking form](https://www.hartskihill.com/snow-school.html#form-582531768784212687) still runs on Weebly. Replace the booking link before moving the domain to avoid sending visitors back to the same page. The District 57 topic on the contact page is only an inquiry preview. Individual lessons use the separate [Hart Snow School site](https://www.hartsnowschool.com/).
+- Archived posts link to the old site to add comments. If comments are retired, remove those submission links and keep the published comments. Preserve the old news subscription URL by serving the archived feed at `/1/feed` or redirecting it to `/media/feed.xml`.
 
 ## Publish the staff dashboard
 
-1. Review hosting costs and the club’s privacy requirements before provisioning resources. The repository’s [Render blueprint](../../render.yaml) defines a paid Starter service with one instance and a 1 GB disk. Connect the repository to Render Blueprints and review the proposed service before applying it. Alternatively, use an existing HTTPS Node host with a persistent volume.
+1. Review hosting costs and the club’s privacy requirements before provisioning resources. The repository’s Render blueprint in `render.yaml` on the main branch defines a paid Starter service with one instance and a 1 GB disk. Connect the repository to Render Blueprints and review the proposed service before applying it. Alternatively, use an existing HTTPS Node host with a persistent volume.
 2. Run Node 22.12 or newer from `hart-react`. Start with `node scripts/hill-server.mjs`. Set `STAFF_HOST=0.0.0.0` inside the service behind TLS. The service uses `STAFF_PORT`, then `PORT`, then 4174. Set `HILL_DATA_FILE=/var/data/hill.json` on the mounted disk. Only one process should write this file.
 3. Keep `STAFF_KEY` in the host’s secret store. The blueprint generates it. On another host generate a random 32-byte secret and supply it as an environment variable. Share it privately with authorized staff, rotate when access changes and restrict the editor and API at the host where possible. Never put this key in the visitor build, a Vite variable or a URL.
 4. Confirm `GET /hill.json` works without authentication and `GET /api/bulletin` returns 401 without the key. The browser needs public read access to the feed. Keep credentials and personal details out of all bulletin fields.
@@ -32,7 +38,7 @@ The service counts allowlisted actions in memory when enabled. These include pag
 ```sh
 curl -I http://proto.amrad.ca/Hartskihill/
 curl -fI https://proto.amrad.ca/Hartskihill/
-gh api repos/amirrad98/Hartskihill/pages --jq '{html_url,https_enforced,https_certificate}'
+gh api repos/1stform/Hartskihill/pages --jq '{html_url,https_enforced,https_certificate}'
 ```
 
 4. Check the homepage, `/hours`, `/events` and `/rates#trip` under the project subdirectory. A published change should reach a visible tab within about one minute. Today’s observations expire at midnight in Prince George. A closure overrides lift availability. Confirm half-day times, family coverage, age-five policy, package prices, lesson availability and authorized team introductions with the club. Enter these in the staff dashboard. Update Square, Booqable and Snow School inventories separately.

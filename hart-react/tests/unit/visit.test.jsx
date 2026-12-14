@@ -24,13 +24,14 @@ describe("day tickets", () => {
     try {
       vi.setSystemTime(new Date("2026-09-01T05:00:00Z"));
       const before = render(<EarlyBirdRates headers={headers} />);
-      expect(before.queryByRole("checkbox")).toBeNull();
+      expect(before.container.querySelector(".expired-prices")).toBeNull();
       before.unmount();
       vi.setSystemTime(new Date("2026-09-01T10:00:00Z"));
       const after = render(<EarlyBirdRates headers={headers} />);
-      expect(after.getByRole("checkbox").checked).toBe(false);
-      after.rerender(<EarlyBirdRates headers={[...headers.slice(0, 4), "Other rate"]} />);
+      expect(after.container.querySelector(".expired-prices").textContent).toContain("August 31, 2026");
       expect(after.queryByRole("checkbox")).toBeNull();
+      after.rerender(<EarlyBirdRates headers={[...headers.slice(0, 4), "Other rate"]} />);
+      expect(after.container.querySelector(".expired-prices")).toBeNull();
     } finally {
       vi.useRealTimers();
     }
@@ -49,6 +50,6 @@ describe("day tickets", () => {
     click("Add one Family ticket");
     expect(total()).toBe("Estimated total $151");
     view.rerender(<TicketEstimate blocks={[]} />);
-    expect(view.container.querySelector("details")).toBeNull();
+    expect(view.container.querySelector("#trip")).toBeNull();
   });
 });

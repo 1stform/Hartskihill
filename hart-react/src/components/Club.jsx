@@ -1,18 +1,18 @@
+import { Button } from "./Button";
 import { Link } from "react-router-dom";
 import { useHill } from "./Hill";
-import { donate, asset, email } from "../site";
+import { MapLinks } from "./VisitTools";
+import { address, donate, asset, email } from "../site";
 
 // The original club description and facts.
 export const club = {
   name: "Hart Highlands Winter Club",
   title: "A hill built by a community.",
-  body: "For 57 years, the Hart Highlands Winter Club has brought winter fun to Prince George. Our not-for-profit hill has ski and snowboard trails, a terrain park, and a snow school for all ages.",
+  body: "For 58 years, the Hart Highlands Winter Club has brought winter fun to Prince George. Our not-for-profit hill has ski and snowboard trails, a terrain park, and a snow school for all ages.",
   facts: ["22+ acres of terrain", "15 minutes from downtown", "Community run"],
 };
 
-// About the club opens with the club's name and the facts about the hill; the
-// page's archived content follows it unchanged.
-export function AboutLead() {
+function AboutLead() {
   return (
     <section className="about-lead" aria-labelledby="about-lead-title">
       <h2 id="about-lead-title">{club.name}</h2>
@@ -22,12 +22,8 @@ export function AboutLead() {
         ))}
       </ul>
       <div className="link-row">
-        <Link className="btn btn--primary" to="/contact">
-          Contact the club
-        </Link>
-        <a className="link" href={donate}>
-          Donate to the hill
-        </a>
+        <Button primary icon="mail" to="/contact">Contact the club</Button>
+        <Button icon="heart" href={donate}>Donate to the hill</Button>
       </div>
     </section>
   );
@@ -38,9 +34,19 @@ export function ClubStory() {
     data: { extras },
   } = useHill();
   return (
-    <div className="visit-tools">
-      <section className="club-story">
-        <div>
+    <div className="visit-tools club-page">
+      <div className="club-story">
+        <AboutLead />
+        <figure>
+          <img
+            width="750"
+            height="1000"
+            src={asset("/media/hart-winter-750.jpg")}
+            alt="Neighbours waiting for the lift below the spruce trees at Hart Ski Hill"
+          />
+          <figcaption>Winter on Winslow Crescent · Prince George, BC</figcaption>
+        </figure>
+        <section>
           <p className="eyebrow">From the club archives</p>
           <h2 className="hill-title">A hill built by a community</h2>
           <ol className="history">
@@ -66,21 +72,11 @@ export function ClubStory() {
               </span>
             </li>
           </ol>
-        </div>
-        <figure>
-          <img
-            width="750"
-            height="1000"
-            loading="lazy"
-            src={asset("/media/hart-winter-750.jpg")}
-            alt="Neighbours waiting for the lift below the spruce trees at Hart Ski Hill"
-          />
-          <figcaption>Winter on Winslow Crescent · Prince George, BC</figcaption>
-        </figure>
-      </section>
+        </section>
+      </div>
       <section className="editorial club-crew">
         <div>
-          <h2 className="hill-title">Meet the team</h2>
+          <h2 className="hill-title" id="team" tabIndex={-1}>Meet the team</h2>
           <p>
             {extras.team ||
               "Patrol, lift operators, rental technicians and volunteers keep the hill running. The board oversees the club and the fundraising committee brings the community together."}
@@ -110,7 +106,7 @@ export function ClubStory() {
       </section>
       <div className="editorial lesson-types">
         <section>
-          <h2 className="hill-title">Volunteer</h2>
+          <h2 className="hill-title" id="volunteer" tabIndex={-1}>Volunteer</h2>
           <p>
             Interested in a work bee or helping at a fundraiser? Tell the club when you’re
             available and what you like doing.
@@ -120,14 +116,23 @@ export function ClubStory() {
           </a>
         </section>
         <section>
-          <h2 className="hill-title">Sponsor the hill</h2>
+          <h2 className="hill-title" id="sponsor" tabIndex={-1}>Sponsor the hill</h2>
           <p>Equipment, event support and financial gifts help keep skiing close to home.</p>
           <a href={"mailto:" + email + "?subject=Community%20partnership"}>
             Discuss a partnership
           </a>{" "}
+          · <Link to="/#supporters">Current sponsors</Link>{" "}
           · <Link to="/all-pages?group=Sponsors">Sponsor archive</Link>
         </section>
       </div>
+      <section className="editorial club-visit">
+        <div>
+          <h2 className="hill-title">Visit the hill</h2>
+          <p>{address.street}, {address.town}</p>
+          <p>Pay at the hill with cash, cheque, credit or debit.</p>
+        </div>
+        <MapLinks />
+      </section>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Button } from "./Button";
 import { useState } from "react";
 import { calendarDate } from "../bulletin.mjs";
 
@@ -36,13 +37,10 @@ export default function Outlook() {
   }
   return (
     <div className="forecast">
-      <button type="button" className="tool-button" onClick={load} disabled={loading}>
+      <p>See daily highs, lows and snowfall at the hill. The forecast loads from <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+      <Button icon={days ? "reset" : "forecast"} className="tool-button" onClick={load} disabled={loading}>
         {loading ? "Loading forecast…" : days ? "Refresh forecast" : "Show 3-day forecast"}
-      </button>
-      <p>
-        Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> for the hill. Loading it
-        contacts their service.
-      </p>
+      </Button>
       <div aria-live="polite">
         {days?.length === 0 && (
           <p>

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, waitFor } from "./render";
 import fs from "node:fs";
 import path from "node:path";
-import { ContentPage } from "../../src/components/ContentPage";
+import { ArchivePage } from "../../src/components/ContentPage";
 import { MODELS, faithful, node } from "../../src/pages/models";
 import { CUSTOM_KEYS } from "../../src/pages";
 import { pages, pageByKey, routeFor } from "../../src/site";
@@ -171,14 +171,14 @@ function fidelityProblems(root, nodes) {
 }
 
 async function renderPage(key, load) {
-  const view = render(<ContentPage page={pageByKey[key]} load={load} />);
+  const view = render(<ArchivePage page={pageByKey[key]} load={load} />);
   await waitFor(() =>
     expect(view.container.querySelector('[role="status"]')).toBeNull(),
   );
   return view;
 }
 
-describe("which pages are custom (AC-017a)", () => {
+describe("which archived pages are custom (AC-017a)", () => {
   it("has exactly the eight chosen pages", () => {
     expect(CUSTOM_KEYS.sort()).toEqual([
       "about",
@@ -461,7 +461,7 @@ describe("models and fallback (AC-017d)", () => {
     async (input) => {
       const errors = vi.spyOn(console, "error");
       const view = render(
-        <ContentPage
+        <ArchivePage
           page={pageByKey.rates}
           load={() => Promise.resolve(input)}
         />,
@@ -524,10 +524,9 @@ describe("layout markers and counts (AC-017e)", () => {
     const root = container.querySelector(".page-custom");
     for (const [selector, n] of Object.entries(expected[key]))
       expect(count(root, selector), selector).toBe(n);
+    expect(root.querySelector(".on-night")).toBeNull();
     for (const panel of root.querySelectorAll(".cta-panel"))
-      expect(panel.classList.contains("on-night")).toBe(true);
-    for (const el of root.querySelectorAll(".on-night"))
-      expect(el.classList.contains("cta-panel")).toBe(true);
+      expect(panel.querySelector("a[href]")).not.toBeNull();
   });
   it("lists 7 board members, 2 committee names and 15 + 15 contributors", async () => {
     const contact = await renderPage("contact");

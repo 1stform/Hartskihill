@@ -13,6 +13,7 @@ export const KIT = {
   slate: rgb("#566B78"),
   line: rgb("#D3E0E8"),
   snow: rgb("#FFFFFF"),
+  black: rgb("#000000"),
 };
 
 export async function open(page, path, width = 1440) {
@@ -96,7 +97,7 @@ export async function installHelpers(page) {
   });
 }
 
-// Axe can't read the pixels behind the tilted heading on the painted sky.
+// Axe can't read the pixels behind the tilted heading on the hill photograph.
 // Render the same glyphs in magenta to locate their solid interiors, then
 // sample the actual scene under each one with the text made transparent.
 export async function headlineContrast(page) {
@@ -153,10 +154,7 @@ export async function contrast(page, include) {
   // axe leaves two cases undecided: text over a gradient, and a link scrolled
   // out of view inside a sideways-scrolling row (the section links on a phone,
   // D-061), which it reads as obscured. Both are measured here instead,
-  // against the ground the element actually sits on. A third: on the home
-  // page the floodlight's pool on the snow (a faint yellow gradient, D-063)
-  // reaches behind one corner of the hero's paragraph, which axe reports as a
-  // partial overlap.
+  // against the ground the element actually sits on.
   const gradient = /background gradient|partially obscured|partially overlaps/;
   const onSky = (n) => n.target[0] === "#hh-title > span";
   const summarise = (list) =>

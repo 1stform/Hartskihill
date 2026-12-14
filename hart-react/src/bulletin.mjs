@@ -52,7 +52,7 @@ export function checkBulletin(data) {
         Object.entries(prices).some(([key,n]) => !["full","half","season"].includes(key) || !Number.isInteger(n) || !number(n,0,9999)))
       return "Use whole dollars for ticket and pass prices.";
   }
-  for (const field of ["family", "ageFive", "instructors", "team", "availability"])
+  for (const field of ["family", "ageFive", "instructors", "team", "availability", "scheduleNote"])
     if (data.extras[field] != null && !text(data.extras[field], 500)) return "Check visitor information.";
   for (const field of ["ski", "board", "private", "group"])
     if (data.extras[field] != null && data.extras[field] !== "" && !number(data.extras[field],0,9999))
@@ -77,6 +77,29 @@ export function scheduleFor(hours, day) {
     (row.days === "Daily" || (row.days === "Weekends") === weekend))
     .reverse().sort((a,b) => (Date.parse(a.to)-Date.parse(a.from)) - (Date.parse(b.to)-Date.parse(b.from)))[0];
 }
+// Within each span between rule boundaries, only the day of week can
+// change the result. Check at most one week per span and skip undated gaps.
+export function nextOpening(hours, day) {
+  if (!day || !hours.length) return null;
+  const tomorrow = Date.parse(day) + 86400000;
+  const changes = new Set([tomorrow]);
+  for (const row of hours) {
+    if (row.to <= day) continue;
+    if (row.from > day) changes.add(Date.parse(row.from));
+    changes.add(Date.parse(row.to) + 86400000);
+  }
+  const dates = [...changes].sort((a, b) => a - b);
+  for (let i = 0; i + 1 < dates.length; i++) {
+    const end = Math.min(dates[i + 1], dates[i] + 7 * 86400000);
+    for (let time = dates[i]; time < end; time += 86400000) {
+      const date = new Date(time).toISOString().slice(0, 10);
+      const row = scheduleFor(hours, date);
+      if (row && !row.closed) return { date, open: row.open };
+    }
+  }
+  return null;
+}
+
 export const timeRange = row => row.closed ? "Closed" : clockTime(row.open) + " to " + clockTime(row.close);
 export const upcoming = (events, day) => events.filter(e => e.date >= day)
   .sort((a,b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));

@@ -17,6 +17,20 @@ test("phone shortcuts reach visitor pages without opening the menu", async ({ pa
   await expect(shortcuts.getByText("Directions")).toHaveAttribute("href", /openstreetmap/);
 });
 
+test("visitors can check the lift report, weather and lesson booking from the page headings", async ({ page }) => {
+  for (const width of [375, 1440]) {
+    await open(page, "/hours", width);
+    await page.locator(".visit-links a[href='#weather']").click();
+    await expect(page.locator("#weather")).toBeInViewport();
+    await page.locator(".visit-links a[href='#report-title']").click();
+    await expect(page.locator("#report-title")).toBeInViewport();
+    await open(page, "/snow-school", width);
+    const book = page.locator(".visit-links").getByRole("link", { name: "Book a lesson" });
+    await expect(book).toBeInViewport();
+    await expect(book).toHaveAttribute("href", "https://www.hartsnowschool.com/");
+  }
+});
+
 test("homepage search and menu are mutually exclusive and dismissible", async ({ page }) => {
   await open(page, "/", 375);
   await page.getByRole("button", { name: "Menu" }).click();
@@ -38,11 +52,8 @@ test("compare day tickets, switch duration and jump to the pass terms", async ({
   const table = page.locator(".price-table table").first();
   const offer = table.locator("thead th").last();
   await expect(offer).toBeHidden();
-  await page.getByLabel(/Show early bird/).check();
-  await expect(offer).toHaveText(/Early Bird/);
-  await expect(table.locator("tbody tr").first().locator("td").last()).toBeVisible();
-  await page.getByLabel(/Show early bird/).uncheck();
-  await page.locator(".ticket-estimate summary").click();
+  await expect(page.locator(".expired-prices")).toContainText("August 31, 2026");
+  await expect(page.locator(".ticket-estimate #trip-title")).toBeVisible();
   await page.getByRole("button", { name: "Add one Adult ticket" }).click();
   await page.getByRole("button", { name: "Add one Child ticket" }).click();
   await expect(page.locator("output")).toHaveText("Estimated total $67");
@@ -56,6 +67,20 @@ test("compare day tickets, switch duration and jump to the pass terms", async ({
   await expect(page.locator("#season-passes a[href$='.pdf']")).toHaveCount(1);
 });
 
+
+test("pass policies, rental pickup and school booking instructions are visible", async ({ page }) => {
+  await open(page, "/2627-rates", 375);
+  const policy = page.locator(".pass-policies");
+  await expect(policy).toContainText("discounts end on the posted dates");
+  await expect(policy).toContainText("photo of each rider");
+  await expect(policy).toContainText("Reprints cost $5");
+  await page.goto("/pre-book-equipment");
+  await expect(page.locator(".pickup")).toContainText("Day tickets aren’t available online");
+  await expect(page.locator(".pickup")).toContainText("certified technician");
+  await page.goto("/snow-school");
+  await expect(page.getByRole("link", {name: "Open the school booking form"}))
+    .toHaveAttribute("href", "https://www.hartskihill.com/snow-school.html#form-582531768784212687");
+});
 
 test("booking shortcuts keep sizing instructions and the pass waiver accessible", async ({ page }) => {
   await open(page, "/", 375);

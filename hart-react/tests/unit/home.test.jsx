@@ -1,9 +1,8 @@
-// The shared header, today's bulletin, illustrated hill and visitor links.
+// The shared header, today's bulletin, hill photograph and visitor links.
 import { describe, expect, it } from "vitest";
 import { render, within } from "./render";
 import Home from "../../src/components/Home";
-import { Header } from "../../src/components/Shell";
-import { mainAction } from "../../src/site";
+import { address, donate, mainAction } from "../../src/site";
 import { getSchedule } from "../../src/hours";
 import { getEvents } from "../../src/events";
 import { hillNow, seasonKey, todayAt } from "../../src/today";
@@ -13,17 +12,19 @@ const schedule = { ...getSchedule(), season: "2026/27" };
 const before = { year: 2026, month: 12, day: 9, minutes: 720 };
 const weekday = (minutes) => ({ year: 2027, month: 1, day: 12, minutes });
 describe("home page structure",()=>{
-  it("leads with today's bulletin and keeps only the hero, guide and calendar",()=>{
+  it("leads with the bulletin, hill and community before the guide, calendar and supporters",()=>{
     const {container}=render(<Home/>);
     const root=container.querySelector(".hh-home");
     expect(root.firstElementChild.getAttribute("aria-label")).toBe("Today at the hill");
-    expect([...root.querySelectorAll("section")].map(s=>s.getAttribute("aria-labelledby"))).toEqual(["hh-title","hh-club","hh-events"]);
+    expect([...root.querySelectorAll("section")].map(s=>s.getAttribute("aria-labelledby"))).toEqual(["hh-title","family-title","hh-club","hh-events","supporters-title"]);
     expect(root.querySelector("table")).toBeNull();
   });
   it("never rolls old hours or promotions into today's report",()=>{
     const {container}=render(<Home/>);
     const strip=container.querySelector(".hh-today");
-    expect(strip.textContent).toContain("Unconfirmed");
+    expect(strip.querySelector("a[href='/hours']").textContent).toContain("Check hours");
+    expect(strip.querySelector("a[href^='tel']").textContent).toContain("Call to check");
+    expect(strip.textContent).not.toMatch(/Open|Closed/);
     expect(strip.textContent).toContain("$39 adult");
     expect(strip.querySelector("a[href^='tel']").getAttribute("href")).toBe("tel:+12509628006");
     expect(container.textContent).not.toMatch(/Buddy Week|2025\/26|Opening Day/);
@@ -31,33 +32,27 @@ describe("home page structure",()=>{
   });
   it("links to the guide, trip estimate, pass terms and club",()=>{
     const {container}=render(<Home/>);
-    expect([...container.querySelectorAll(".home-links a")].map(a=>a.getAttribute("href"))).toEqual(["/plan","/rates#trip","/rates#season-passes","/about"]);
+    expect([...container.querySelectorAll(".home-links nav a")].map(a=>a.getAttribute("href"))).toEqual(["/plan","/rates#trip","/rates#season-passes","/about"]);
   });
 });
 
 describe("hero", () => {
-  it("has one headline, on the slope, and the site's main action", () => {
+  it("pairs one headline with the photograph and keeps the main action", () => {
     const { container } = render(<Home />);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(text(container.querySelector("h1"))).toBe("Ride the Hart");
-    expect(container.querySelector(".hh-run h1")).not.toBeNull();
+    expect(container.querySelector(".hh-cover h1")).not.toBeNull();
     const hero = container.querySelector(".hh-hero");
-    expect(hero.querySelector(".hh-lede").textContent).toContain("inside city limits");
+    expect(hero.querySelector(".hh-lede").textContent).toContain("over 22 acres");
     const action = within(hero.querySelector(".hh-actions")).getByRole("link", { name: mainAction.label });
     expect(action.getAttribute("href")).toBe("/rates");
     // The location line above the headline stays removed (D-044), and so does
     // the line that said how the hill stood today (D-066): the headline leads.
     expect(hero.querySelector(".location")).toBeNull();
     expect(hero.querySelector(".hh-status")).toBeNull();
-    expect(hero.querySelector(".hh-run").firstElementChild.tagName).toBe("H1");
-  });
-  it("draws the trees and lamps as decoration, hidden from readers", () => {
-    const { container } = render(<Home />);
-    const ridge = container.querySelector(".hh-ridge");
-    expect(ridge.getAttribute("aria-hidden")).toBe("true");
-    expect(ridge.querySelectorAll(".hh-tree")).toHaveLength(5);
-    expect(ridge.querySelectorAll(".hh-lamp")).toHaveLength(2);
-    expect(container.querySelector("svg")).toBeNull();
+    expect(hero.querySelector(".hh-cover img + h1")).not.toBeNull();
+    expect(hero.querySelector("canvas, svg:not(.control-icon[aria-hidden='true'])")).toBeNull();
+    expect(hero.querySelectorAll(".hh-actions a > .control-icon")).toHaveLength(2);
   });
 });
 
@@ -100,43 +95,30 @@ describe("events", () => {
 });
 
 describe("the club and its photograph", () => {
+  it("gives each community photo its own description and a way to view it", () => {
+    const { container } = render(<Home />);
+    const images = [...container.querySelectorAll(".family-photos button[aria-haspopup='dialog'] img")];
+    expect(images).toHaveLength(5);
+    expect(new Set(images.map(image => image.alt.trim()).filter(Boolean)).size).toBe(5);
+    expect(container.querySelector(".family a[href^='https']").getAttribute("href")).toBe(donate);
+    expect(container.querySelector(".visit-address").textContent).toContain(address.mailing);
+    expect(container.querySelector(".home-links").textContent).toContain("cash, cheque, credit or debit");
+    expect(container.querySelector("#hill-location iframe")).toBeNull();
+  });
   it("shows the club's own photograph, with alt text and a size", () => {
     const { container } = render(<Home />);
-    const imgs = [...container.querySelectorAll("img")];
+    const imgs = [...container.querySelectorAll(".hh-hero img")];
     expect(imgs).toHaveLength(1);
     const [photo] = imgs;
-    expect(photo.closest(".hh-club")).not.toBeNull();
+    expect(photo.closest(".hh-hero")).not.toBeNull();
     expect(photo.getAttribute("src")).toBe("/media/hart-winter.webp");
     expect(photo.getAttribute("srcset")).toContain("/media/hart-winter-750.jpg 750w");
     expect(photo.getAttribute("alt")).toMatch(/Hart Ski Hill/);
     expect(photo.getAttribute("width")).toBe("1125");
     expect(photo.getAttribute("height")).toBe("1500");
-    expect(photo.getAttribute("loading")).toBe("lazy");
+    expect(photo.getAttribute("loading")).not.toBe("lazy");
+    expect(photo.getAttribute("fetchpriority")).toBe("high");
     expect(photo.dataset.source).toBe("client");
     expect(container.querySelector(".hh-club a[href='/about']")).toBeTruthy();
-  });
-});
-
-describe("the skier (D-064, D-067)", () => {
-  it("lives in a layer over the header, in plain shapes, and says nothing", () => {
-    const { container } = render(<Header />, {route:"/"});
-    const layer = container.querySelector("header.hh-top + .hh-skier");
-    expect(layer.getAttribute("aria-hidden")).toBe("true");
-    expect(layer.textContent).toBe("");
-    expect(layer.nextSibling).toBeNull();
-    // Rounded bars for the pole, legs, coat and head, and one more for the skis.
-    expect(layer.querySelectorAll(".hh-skier-fig .hh-skier-body .hh-limb")).toHaveLength(6);
-    expect(layer.querySelectorAll(".hh-skier-fig .hh-skier-skis")).toHaveLength(1);
-    expect(layer.querySelector("svg, img")).toBeNull();
-  });
-  it("is told where the letters are by an empty mark at the end of the headline", () => {
-    const { container } = render(<Home />);
-    const mark = container.querySelector("h1 .hh-skier-mark");
-    expect(mark.getAttribute("aria-hidden")).toBe("true");
-    expect(mark.textContent).toBe("");
-    expect(mark.parentElement.textContent).toBe("Ride the Hart");
-    expect(mark.nextSibling).toBeNull();
-    // The figure itself is not in the page's body.
-    expect(container.querySelector(".hh-skier-fig")).toBeNull();
   });
 });

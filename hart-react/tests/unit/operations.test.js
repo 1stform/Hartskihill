@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
 import { hillServer } from "../../scripts/hill-server.mjs";
-import { checkBulletin, calendarFile, upcoming, scheduleFor, todayReport } from "../../src/bulletin.mjs";
+import { checkBulletin, calendarFile, upcoming, scheduleFor, nextOpening, todayReport } from "../../src/bulletin.mjs";
 import { getRateTable, withPrices } from "../../src/rates";
 import { searchPages } from "../../src/site";
 
@@ -19,6 +19,21 @@ describe("Visitor searches", () => {
   });
 });
 describe("Hill reports", () => {
+  it("finds the next posted opening after gaps, weekends and overriding closures", () => {
+    const { hours } = initial();
+    expect(nextOpening(hours, "2026-12-13")).toEqual({ date: "2026-12-19", open: "10:00" });
+    expect(nextOpening(hours, "2026-12-24")).toEqual({ date: "2026-12-26", open: "10:00" });
+    expect(nextOpening(hours, "2027-01-03")).toBeNull();
+    const closure = { ...weekly, from: "2026-12-21", to: "2027-01-01", closed: true };
+    expect(nextOpening([weekly, closure], "2026-12-18")).toEqual({ date: "2027-01-04", open: "09:00" });
+    expect(nextOpening([{ ...weekly, closed: true }], "2026-12-18")).toBeNull();
+  });
+  it("shows the Christmas closure in the 2026/27 calendar and lift schedule", () => {
+    const { hours, events } = initial();
+    const day = "2026-12-25";
+    expect(scheduleFor(hours, day).closed).toBe(true);
+    expect(upcoming(events, day)[0]).toMatchObject({ date: day, title: "Closed for Christmas" });
+  });
   it("expires at local midnight even when the visitor is elsewhere", () => {
     const data = {...initial(), reported:"2026-07-12T06:50:00Z"};
     expect(todayReport(data,new Date("2026-07-12T06:59:59Z"))).toBeTruthy();

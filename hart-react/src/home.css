@@ -1,62 +1,27 @@
-/*
-  The illustrated home page and the shared navigation use the .hh scope.
-  Shared layout and visitor tools live in mountain.css.
-
-  One idea carries the page: a five degree slope. --hh-drop is the height that
-  slope gains across the window (tan 5° = 0.0875), so the headline's tilt, the
-  snow line, the trees on it and the footer's edge all sit on the same line at
-  any width.
-*/
+/* Shared navigation, home page, and display type for visitor pages. */
 :root {
-  --hill-ink: #111c44;
-  --hill-yellow: #ffc83d;
-  --hill-light: #ffda76;
-  --hill-snow: #f1f5fa;
-  --hill-pale: #e0e7f1;
-
-}
-.hh {
-  --hh-dusk: #141f52;
-  --hh-dusk-top: #0f1946;
-  --hh-horizon: #eca39c;
-  --hh-snow: var(--hill-snow);
-  --hh-paper: #ffffff;
-  --hh-bluebird: #4fa3e3;
-  --hh-flood: var(--hill-yellow);
-  --hh-spruce: #060f27;
-  --hh-pole: #0a1433;
-  --hh-ink: var(--hill-ink);
-  --hh-link: #1a58a6;
-  --hh-soft: #c9d6f2;
-  --hh-muted: #566078;
-  --hh-muted-dusk: #9aa6cc;
-  --hh-rule: rgba(17, 28, 68, 0.18);
-  --hh-rule-light: rgba(241, 245, 250, 0.22);
-  --hh-green: #1e8e4a;
-  --hh-park: #f0641e;
-
-  --hh-drop: 8.75vw;
-  --hh-tilt: 5deg;
   --hh-gutter: clamp(1rem, 4vw, 3rem);
   --hh-max: 77.5rem;
+}
+.hh {
   --hh-pad: max(var(--hh-gutter), calc((100vw - var(--hh-max)) / 2 + var(--hh-gutter)));
-  --hh-section: clamp(3rem, 5vw, 4.5rem);
-  --hh-focus: var(--hh-ink);
+  --hh-section: clamp(1.5rem, 2.25vw, 2.25rem);
+  --hh-focus: var(--night);
 
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
-  color: var(--hh-ink);
+  color: var(--night);
 }
 .hh-home {
-  background: var(--hh-snow);
+  background: var(--snow);
   overflow-x: clip;
 }
 .hh p {
   margin: 0 0 1em;
 }
 .hh a {
-  color: var(--hh-link);
+  color: var(--deep);
   text-decoration: underline;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 0.08em;
@@ -100,60 +65,33 @@
   margin: 0;
 }
 .hh .hh-h2 {
-  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
 }
 .hh .hh-h3 {
   font-size: clamp(1.6rem, 2.4vw, 2rem);
   line-height: 1;
 }
 
-.hh .hh-btn {
-  display: inline-block;
-  padding: 0.85rem 1.35rem 0.8rem;
-  border: 2px solid var(--hh-ink);
-  border-radius: 3px;
-  font-stretch: 80%;
-  font-weight: 700;
-  font-size: 1.125rem;
-  line-height: 1.1;
-  color: var(--hh-ink);
-  text-decoration: none;
-  transition:
-    transform 0.12s ease,
-    background-color 0.12s ease;
-}
-.hh .hh-btn:hover {
-  transform: translateY(-2px);
-  background: rgba(17, 28, 68, 0.07);
-}
-.hh .hh-btn:active {
-  transform: translateY(0);
-}
-.hh .hh-btn-flood,
-.hh .hh-btn-flood:hover {
-  background: var(--hh-flood);
-}
-
 /* ---------- Header ---------- */
 .hh-top {
-  --hh-focus: var(--hh-flood);
   position: relative;
   z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem var(--hh-pad);
-  background: var(--hh-dusk-top);
-  color: var(--hh-snow);
+  padding: 0.75rem var(--hh-pad);
+  background: var(--snow);
+  color: var(--night);
+  border-bottom: 1px solid var(--line);
 }
 .hh .hh-skip {
   position: absolute;
   left: 1rem;
   top: -5rem;
   z-index: 10;
-  background: var(--hh-flood);
-  color: var(--hh-ink);
+  background: var(--hart-blue);
+  color: var(--night);
   padding: 0.6rem 1rem;
   font-weight: 600;
 }
@@ -174,11 +112,11 @@
 .hh-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 1.9vw, 1.75rem);
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
   margin-left: auto;
 }
-.hh .hh-nav a {
-  color: var(--hh-snow);
+.hh .hh-nav a:not(.hh-nav-pass) {
+  color: var(--night);
   text-decoration: none;
   font-weight: 500;
   font-size: 1rem;
@@ -186,34 +124,12 @@
   display: flex;
   align-items: center;
 }
-.hh .hh-nav a:hover {
+.hh .hh-nav a:not(.hh-nav-pass):hover {
   text-decoration: underline;
   text-decoration-thickness: 0.1em;
 }
-.hh .hh-nav .hh-nav-pass {
-  border: 2px solid var(--hh-flood);
-  border-radius: 3px;
-  padding: 0.5rem 0.9rem 0.45rem;
-  color: var(--hh-flood);
-  font-weight: 600;
-}
-.hh .hh-nav .hh-nav-pass:hover {
-  background: var(--hh-flood);
-  color: var(--hh-ink);
-  text-decoration: none;
-}
-.hh-search {
-  min-height: 44px;
-  color: var(--hh-snow);
-  font-size: 1rem;
-  font-weight: 500;
-}
-.hh-search:is(:hover, [aria-expanded="true"]) {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
 .hh .search-panel {
-  --hh-focus: var(--hh-link);
+  --hh-focus: var(--deep);
   right: var(--hh-pad);
   top: 100%;
   left: auto;
@@ -222,7 +138,7 @@
   padding: 0.875rem;
   max-height: calc(100dvh - 5rem);
   overflow-y: auto;
-  color: var(--hh-ink);
+  color: var(--night);
 }
 .hh .search-status {
   margin: 0.5rem 0 0;
@@ -234,275 +150,51 @@
 .hh .search-results a:focus-visible {
   outline-offset: -3px;
 }
-.hh-menu-btn {
-  display: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--hh-snow);
-  background: none;
-  border: 2px solid var(--hh-rule-light);
-  border-radius: 3px;
-  padding: 0.45rem 0.9rem;
-  min-height: 44px;
-  cursor: pointer;
-}
+.hh-menu-btn { display: none; order: 1; }
 
-/* ---------- Hero ---------- */
+/* Keep the lift line clear of the text and show the snow under the skis. */
 .hh-hero {
+  --hh-tilt: 5deg;
+  display: grid;
+  align-content: center;
   position: relative;
-  overflow: hidden;
-  background: var(--hh-snow);
-  color: var(--hh-snow);
+  isolation: isolate;
+  min-height: clamp(23rem, 29vw, 30rem);
+  padding: 1.75rem var(--hh-pad);
 }
-.hh-sky {
-  --hh-focus: var(--hh-flood);
-  position: relative;
-  /* the sky runs on behind the snow's sloped edge */
-  padding-bottom: var(--hh-drop);
-  background: var(--hh-dusk-top) linear-gradient(180deg, var(--hh-dusk-top) 0%, #263f83 24%, #8584be 43%, var(--hh-horizon) 60%);
-}
-.hh-landscape {
+.hh-cover-photo {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 0 0 auto;
+  width: 54%;
   height: 100%;
-  pointer-events: none;
-}
-/* The run: the headline rides the same five degree line as the snow */
-.hh-run {
-  position: relative;
-  z-index: 2;
-  transform: rotate(var(--hh-tilt));
-  transform-origin: 0 100%;
-  /* sky enough over a one-line headline for the first lamp and its glow (D-065, D-066) */
-  padding: clamp(2.5rem, 8.75vw, 9rem) var(--hh-pad) 0.35rem;
+  z-index: -1;
+  object-fit: cover;
+  object-position: center 89%;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
 }
 .hh .hh-title {
-  font-size: clamp(3.25rem, 10.8vw, 11rem);
-  line-height: 0.86;
-  color: var(--hh-snow);
-  text-wrap: wrap;
+  width: fit-content;
+  transform: rotate(var(--hh-tilt));
+  transform-origin: left bottom;
+  font-size: min(7.35vw, 6.9rem);
+  line-height: 0.95;
+  color: var(--night);
 }
 .hh-title span {
   display: block;
   width: fit-content;
 }
-
-/* The skier (D-064, D-067): a small figure built from rounded bars. Its layer
-   lies over the header with no height of its own; the figure hangs from the
-   layer's top left corner by its feet, and src/skier.js moves it from there
-   over the logo, the headline and the snow. The layer cuts it off at the
-   window's sides, so it can leave the picture without widening the page.
-   Hidden until the script has measured the run; with no script, no skier. */
-.hh-skier {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 0;
-  overflow-x: clip;
-  pointer-events: none;
-}
-.hh-skier-fig {
-  /* 0.32 em of the headline */
-  --size: clamp(24px, 2.944vw, 44px);
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--size);
-  height: var(--size);
-  margin: calc(var(--size) * -1) 0 0 calc(var(--size) * -0.5);
-  transform-origin: 50% 97%;
-  visibility: hidden;
-}
-/* where the headline ends, on its baseline: the script reads the letters from it */
-.hh-skier-mark {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  vertical-align: baseline;
-}
-.hh-skier-body {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 97%;
-}
-.hh-limb {
-  position: absolute;
-  border-radius: 99px;
-  background: var(--hh-snow);
-}
-.hh-limb-coat {
-  background: var(--hh-flood);
-}
-.hh-limb-pole {
-  min-height: 1.5px;
-}
-.hh-skier-skis {
-  position: absolute;
-  left: -4%;
-  top: 93%;
-  width: 106%;
-  height: max(2px, 5%);
-  border-radius: 99px;
-  background: var(--hh-flood);
-}
-.hh-skier-skis::after {
-  /* the turned-up tips */
+.hh-title::after {
   content: "";
-  position: absolute;
-  right: -2%;
-  top: 0;
-  width: 16%;
-  height: 100%;
-  border-radius: inherit;
-  background: inherit;
-  transform-origin: 0 50%;
-  transform: rotate(-30deg);
+  display: block;
+  width: 0.84em;
+  height: max(4px, 0.053em);
+  margin-top: 0.16em;
+  background: var(--hart-blue);
 }
-
-.hh-ridge {
-  position: relative;
-  z-index: 1;
-  height: 0;
-}
-.hh-prop {
-  position: absolute;
-  left: calc(var(--x) * 1%);
-  top: calc(var(--x) * 0.0875vw + 6px);
-  transform: translate(-50%, -100%);
-}
-.hh-tree {
-  height: calc(clamp(44px, 11.5vw, 170px) * var(--s, 1));
-  aspect-ratio: 3 / 5;
-  background: var(--hh-spruce);
-  clip-path: polygon(
-    50% 0, 60% 19%, 55% 17%, 68% 32%, 60% 30%, 73% 43%, 62% 41%, 81% 56%,
-    68% 53%, 87% 69%, 72% 66%, 93% 81%, 77% 78%, 100% 94%, 53% 91%,
-    53% 100%, 47% 100%, 47% 91%, 0 93%, 20% 80%, 6% 82%, 27% 64%, 11% 68%,
-    33% 52%, 19% 56%, 37% 41%, 27% 44%, 40% 29%, 34% 31%, 45% 16%, 40% 18%
-  );
-}
-.hh-lamp {
-  --h: clamp(84px, 15.5vw, 230px);
-  --u: calc(var(--h) / 200);
-  height: var(--h);
-  width: calc(var(--u) * 40);
-}
-.hh-lamp i {
-  /* the pole, its crossarm and the two lamp heads */
-  position: absolute;
-  z-index: 1;
-  left: calc(50% - var(--u) * 1.5);
-  top: calc(var(--u) * 12);
-  bottom: 0;
-  width: max(2px, calc(var(--u) * 3));
-  background: var(--hh-pole);
-}
-.hh-lamp i::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--u) * -13.5);
-  top: calc(var(--u) * -2);
-  width: calc(var(--u) * 30);
-  height: max(2px, calc(var(--u) * 3));
-  background: var(--hh-pole);
-}
-.hh-lamp i::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--u) * -15.5);
-  top: calc(var(--u) * 1);
-  width: calc(var(--u) * 11);
-  height: calc(var(--u) * 6);
-  background: var(--hh-flood);
-  box-shadow: calc(var(--u) * 23) 0 0 var(--hh-flood);
-}
-.hh-lamp::before {
-  /* halo round the lamp head */
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  width: 600%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    circle,
-    rgba(255, 200, 61, 0.42) 0%,
-    rgba(255, 200, 61, 0.16) 34%,
-    rgba(255, 200, 61, 0) 66%
-  );
-}
-.hh-lamp::after {
-  /* cone of light down to the snow */
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  width: 520%;
-  height: 100%;
-  transform: translateX(-50%);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(255, 200, 61, 0.38), rgba(255, 200, 61, 0.06));
-}
-
 .hh-snowfield {
-  position: relative;
-  /* above the turned headline's box, which reaches down past the snow line */
-  z-index: 3;
-  background: var(--hh-snow);
-  color: var(--hh-ink);
-  clip-path: polygon(0 0, 100% var(--hh-drop), 100% 100%, 0 100%);
-  margin-top: calc(var(--hh-drop) * -1);
-  padding: calc(var(--hh-drop) * 0.55 + 1.75rem) 0 clamp(2.5rem, 5vw, 4rem);
-}
-.hh-snowfield > .hh-wrap {
-  position: relative;
-  z-index: 1;
-}
-.hh-pool {
-  /* floodlight pooling on the snow under each lamp, behind the words */
-  position: absolute;
-  z-index: 0;
-  left: calc(var(--x) * 1%);
-  top: calc(var(--x) * 0.0875vw);
-  width: 65vw;
-  height: 21.2vw;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 200, 61, 0.42) 0%,
-    rgba(255, 200, 61, 0.14) 40%,
-    rgba(255, 200, 61, 0) 68%
-  );
-}
-/* The page's one moment: the floodlights come on as it opens */
-.hh-lamp::before,
-.hh-lamp::after,
-.hh-pool {
-  animation: hh-lights-on 1s ease-out 0.5s both;
-}
-.hh-lamp-b::before,
-.hh-lamp-b::after,
-.hh-pool-b {
-  animation-delay: 0.85s;
-}
-@keyframes hh-lights-on {
-  0% { opacity: 0; }
-  30% { opacity: 0.9; }
-  40% { opacity: 0.2; }
-  55% { opacity: 1; }
-  100% { opacity: 1; }
-}
-
-.hh-intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
+  padding-top: clamp(1.75rem, 3vw, 3rem);
+  width: min(39vw, 29rem);
 }
 .hh-shortcuts {
   display: none;
@@ -515,24 +207,21 @@
 }
 .hh-actions {
   display: flex;
+  margin-top: 1.4rem;
   flex-wrap: wrap;
   gap: 0.75rem;
   flex: none;
-  padding-top: clamp(1.5rem, 3vw, 3rem);
 }
 @media (max-width: 71rem) {
-  .hh-intro {
-    display: block;
-  }
+  .hh-actions, .hh-shortcuts { max-width: 27rem; }
   .hh-actions {
-    padding-top: 1rem;
-  }
-  .hh .hh-lede {
-    max-width: 42rem;
+    display: grid;
+    grid-template-columns: 1.21fr 1fr;
+    gap: 0.6rem;
+    margin-top: 1rem;
   }
   .hh-top {
-    gap: 0.75rem;
-    padding-block: 0.75rem;
+    gap: 0.125rem;
   }
   .hh .search-panel {
     right: 0;
@@ -544,20 +233,25 @@
   .hh-shortcuts {
     display: flex;
     justify-content: space-between;
-    margin-top: 0.8rem;
+    margin-top: 0.65rem;
   }
   .hh .hh-shortcuts a {
     display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    min-height: 44px;
-    font-size: 1rem;
+    gap: 0.3rem;
+    min-width: 44px;
+    min-height: 48px;
+    font-size: 0.83rem;
+    line-height: 1.2;
     font-weight: 600;
-    font-stretch: 90%;
+    color: var(--night);
+    text-decoration: none;
   }
-  .hh-menu-btn {
-    order: 1;
-    display: block;
-  }
+  .hh .hh-shortcuts a:hover { text-decoration: underline; }
+  .hh-shortcuts .control-icon { width: 21px; height: 21px; color: var(--deep); }
+  .hh-menu-btn { display: inline-flex; }
   .hh-nav {
     display: none;
     position: absolute;
@@ -566,73 +260,78 @@
     top: 100%;
     flex-direction: column;
     align-items: stretch;
-    max-height: calc(100dvh - 4.25rem);
+    max-height: calc(100dvh - var(--nav));
     overflow: auto;
     z-index: 3;
     gap: 0;
-    background: var(--hh-dusk-top);
+    background: var(--snow);
     padding: 0.5rem var(--hh-gutter) 1.25rem;
-    border-bottom: 1px solid var(--hh-rule-light);
+    border-bottom: 1px solid var(--line);
   }
   .hh-nav.is-open {
     display: flex;
   }
-  .hh .hh-nav a {
+  .hh .hh-nav a:not(.hh-nav-pass) {
     padding: 0.7rem 0;
     font-size: 1.125rem;
   }
-  .hh .hh-nav .hh-nav-pass {
-    margin-top: 0.6rem;
-    padding: 0.6rem 1rem;
-  }
+  .hh .hh-nav .hh-nav-pass { margin-top: 0.6rem; }
 }
 @media (max-width: 40rem) {
   .hh-brand img {
     width: clamp(120px, 38vw, 150px);
   }
-  .hh-menu-btn {
-    padding-inline: 0.65rem;
+}
+@media (min-width: 761px) and (max-width: 71rem) {
+  .hh-hero { padding-block: 2rem; }
+  .hh-snowfield { width: 41vw; }
+}
+@media (max-width: 760px) {
+  .hh-hero {
+    display: block;
+    min-height: 0;
+    padding: 0;
   }
-  .hh-actions {
-    gap: 0.5rem;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
+  .hh-cover {
+    position: relative;
+    min-height: clamp(11rem, min(79vw, 39svh), 26rem);
+    padding: clamp(1rem, 3.5svh, 2.5rem) var(--hh-pad);
+    isolation: isolate;
   }
-  .hh .hh-actions .hh-btn {
-    display: grid;
-    align-items: center;
-    text-align: center;
-    padding-inline: 0.25rem;
-    font-size: clamp(1rem, 4.6vw, 1.125rem);
+  .hh-cover-photo, .hh-cover::after {
+    width: 100%;
+    object-position: 50% 96%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 5vw));
   }
-  .hh-run {
-    padding-bottom: 4.75rem;
+  .hh-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(185deg, color-mix(in srgb, var(--night) 76%, transparent) 4%,
+      color-mix(in srgb, var(--night) 67%, transparent) 42%, transparent 66%);
   }
   .hh .hh-title {
-    font-size: 15.5vw;
+    font-size: min(15.5vw, 10svh);
+    color: var(--snow);
   }
   .hh-snowfield {
-    padding-top: calc(var(--hh-drop) + 1.25rem);
+    width: auto;
+    padding: 0.75rem var(--hh-pad) 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hh-lamp::before,
-  .hh-lamp::after,
-  .hh-pool {
-    animation: none;
-  }
-  .hh .hh-btn {
-    transition: none;
-  }
-  .hh .hh-btn:hover {
-    transform: none;
-  }
+@media (max-width: 760px) and (orientation: landscape) {
+  /* Reserve the top of the photo for the title, above the lift line. */
+  .hh-cover { min-height: 54vw; }
 }
-
+@media (max-width: 40rem) and (max-height: 36rem) and (orientation: portrait) {
+  .hh-cover { min-height: max(10rem, 37svh); }
+  .hh-actions { margin-top: 0.7rem; }
+}
 /* Carry the same display lettering and snow colours through the visitor pages. */
 .page-head {
-  background: var(--hill-snow);
-  color: var(--hill-ink);
+  background: var(--frost);
+  color: var(--night);
 }
 .page-head h1, .pass-shop h2, .pickup h2, .hill-title {
   font-family: "Archivo", sans-serif;
@@ -640,7 +339,7 @@
   font-stretch: 74%;
   font-style: italic;
   letter-spacing: -.022em;
-  color: var(--hill-ink);
+  color: var(--night);
 }
 .page-head h1 { color: var(--night); font-size: clamp(2.45rem, 4.65vw, 4.3rem); }
 .page-head h1::after {
@@ -649,5 +348,224 @@
   height: 4px;
   width: 2em;
   margin-top: .24em;
-  background: var(--hill-yellow);
+  background: var(--hart-blue);
+}
+
+/* Community photos and the club's visitor information. */
+.family { padding-block: var(--hh-section) 1.6rem; }
+/* Keep the text on opaque snow above the oversized, clipped photo strip. */
+.family-intro, .family-links { position: relative; z-index: 1; background: var(--snow); }
+.family-intro, .partners {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+.hh .family-intro p { margin: 0; max-width: 59ch; }
+.family-photos {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr 1.07fr;
+  margin: 2rem 0 1rem;
+  padding-inline: 0.85%;
+}
+.family-photos button {
+  display: block;
+  min-width: 0;
+  margin-inline: -4%;
+  padding: 0;
+  position: relative;
+}
+.club-frame {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+.family-photos .club-frame {
+  clip-path: polygon(14% 0, 87% 0, 100% 15%, 86% 100%, 13% 100%, 0 85%);
+}
+.family-photos button:nth-child(3) { aspect-ratio: 1; }
+.club-frame img {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  height: var(--size);
+  top: var(--top);
+  left: 50%;
+  transform: translate(calc(-1 * var(--center)), -50%);
+}
+.frame-0 { --center: 14.55%; --size: 211%; --top: 52%; }
+.frame-1 { --center: 31.94%; --size: 239%; --top: 70%; }
+.frame-2 { --center: 50%; --size: 204%; --top: 54%; }
+.frame-3 { --center: 67.63%; --size: 220%; --top: 57%; }
+.frame-4 { --center: 85.84%; --size: 221%; --top: 58%; }
+.family-photos button:hover .club-frame,
+.family-photos button:focus-visible .club-frame {
+  filter: brightness(1.1);
+}
+.family-links, .family-links > div, .sponsor-links, .viewer-nav {
+  display: flex;
+  gap: 0 1.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.family-links, .viewer-nav { justify-content: space-between; }
+.hh :is(.family-links, .sponsor-links, .visit-address) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+.hh .family-links .family-tags {
+  font-size: 0.93rem;
+  text-decoration: none;
+  color: var(--deep);
+}
+.hh .family-links .family-tags:hover { text-decoration: underline; }
+.photo-viewer {
+  padding: 0;
+  margin: auto;
+  width: min(28rem, 94vw);
+  max-height: 95dvh;
+  color: var(--night);
+  border: 0;
+}
+.photo-viewer::backdrop { background: color-mix(in srgb, var(--night) 76%, transparent); }
+body:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer > div { display: grid; gap: 0.65rem; padding: 1rem 1.25rem; }
+.viewer-close { justify-self: end; }
+.photo-viewer figure { margin: 0; text-align: center; }
+.photo-viewer .club-frame {
+  width: min(100%, 53dvh, 23rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: auto;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.photo-viewer .club-frame img { top: 50%; height: 109%; }
+.photo-viewer .frame-0 { --center: 14.82%; }
+.photo-viewer .frame-1 { --center: 32.48%; }
+.photo-viewer .frame-3 { --center: 67.57%; }
+.photo-viewer .frame-4 { --center: 85.25%; }
+.photo-viewer figcaption { font-size: 1.25rem; font-weight: 700; margin: 0.6rem 0; }
+.viewer-nav { font-variant-numeric: tabular-nums; column-gap: 0.25rem; }
+.visit-address {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+.visit-address address { font-style: normal; font-size: 1rem; }
+.visit-address strong { display: block; }
+.partners { margin-bottom: 1.75rem; }
+.sponsor-row {
+  display: grid;
+  grid-template-columns: minmax(10.75rem, 1fr) 4fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 0;
+  border-top: var(--hair);
+}
+.hh .sponsor-row h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  font-weight: 720;
+  font-stretch: 80%;
+}
+/* The trail symbols repeat the tier names. Each label starts at the same inset. */
+.trail-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 1.85em;
+  gap: 0.29em;
+  color: black;
+}
+.trail-marker::before, .trail-marker.double-diamond::after {
+  content: "";
+  width: 0.8em;
+  height: 0.8em;
+  background: currentColor;
+}
+.trail-marker:is(.diamond, .double-diamond)::before, .trail-marker.double-diamond::after {
+  width: 0.65em;
+  height: 0.65em;
+  transform: rotate(45deg);
+}
+.trail-marker.square { color: #0075be; }
+.trail-marker.circle { color: #148345; }
+.trail-marker.circle::before { border-radius: 50%; }
+@media (forced-colors: active) {
+  .trail-marker::before, .trail-marker.double-diamond::after { background: CanvasText; }
+}
+.club-logos {
+  display: grid;
+  gap: 1.35rem 2rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.club-logos li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 4rem;
+}
+/* Give each vector an allocated area before the lazy image loads. */
+.club-logos img {
+  display: block;
+  width: 100%;
+  height: 5rem;
+  max-width: 11rem;
+  object-fit: contain;
+}
+.partners .club-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.partners .club-logos img { height: 6.75rem; }
+.sponsor-links { border-top: var(--hair); padding-top: 0.75rem; }
+@media (min-width: 761px) {
+  .hh-actions { margin-top: 1rem; }
+  .family-photos { margin-block: 1.25rem .75rem; }
+  .hh .home-links nav a { padding-block: .45rem; }
+  .home-links p { margin-top: .75rem; }
+  .visit-address { margin-top: 1.25rem; }
+  .partners { margin-bottom: 1.125rem; }
+  .sponsor-row { padding-block: .875rem; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .sponsor-row { grid-template-columns: 1fr; gap: 0.75rem; }
+  .sponsor-row .club-logos { column-gap: 1.25rem; }
+}
+@media (max-width: 760px) {
+  .hh-home { --hh-section: 1.375rem; }
+  .hh-actions { margin-top: .75rem; }
+  .hh-shortcuts { margin-top: .375rem; }
+  .family-intro, .partners, .sponsor-row { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .family-photos { margin-block: 1rem .375rem; }
+  .family-links { justify-content: center; }
+  .family-links > div { justify-content: space-between; width: 100%; gap: 0 0.45rem; }
+  .family-links a { font-size: clamp(0.88rem, 3.9vw, 1.05rem); }
+  .visit-address { margin-top: 1rem; gap: .75rem; }
+  .partners { margin-bottom: 1rem; }
+  .club-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; }
+  .club-logos img { max-height: 4rem; }
+  .partners .club-logos img { max-height: 5.25rem; }
+  .sponsor-row { padding: .75rem 0; gap: .5rem; }
+  .sponsor-links { justify-content: space-between; gap: 0.5rem; }
+}
+@media (max-width: 560px) {
+  .family-photos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 0.45rem;
+    padding-inline: 2%;
+  }
+  .family-photos button { grid-column: span 2; aspect-ratio: 1; }
+  .family-photos button:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 1.15; }
+  .family-photos .frame-1 { --size: 252%; }
 }
