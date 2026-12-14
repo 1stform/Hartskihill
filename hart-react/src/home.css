@@ -527,7 +527,8 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   object-fit: contain;
 }
 .partners .club-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.partners .club-logos img { height: 6.75rem; }
+/* Balance the wide City signature with the Foundation’s stacked mark. */
+.partners .club-logos img { height: 6.75rem; max-width: 9.5rem; }
 .sponsor-links { border-top: var(--hair); padding-top: 0.75rem; }
 @media (min-width: 761px) {
   .hh-actions { margin-top: 1rem; }
@@ -555,7 +556,7 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   .partners { margin-bottom: 1rem; }
   .club-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; }
   .club-logos img { max-height: 4rem; }
-  .partners .club-logos img { max-height: 5.25rem; }
+  .partners .club-logos img { max-height: 5.25rem; max-width: 8rem; }
   .sponsor-row { padding: .75rem 0; gap: .5rem; }
   .sponsor-links { justify-content: space-between; gap: 0.5rem; }
 }

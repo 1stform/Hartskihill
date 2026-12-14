@@ -2,14 +2,14 @@
 
 The [club homepage](https://www.hartskihill.com/) identifies 14 sponsors in four tiers and two community partners. The files here cover the current lineup as shown on 13 December 2026. Earlier seasons retain their original artwork.
 
-All 16 SVGs use vector paths on transparent canvases. Render them on white or another very light background. Three use existing vector artwork, two combine a sourced vector with traced components, and eleven are local traces or redraws. The versions below are for review. The sponsors have not approved the adaptations here. Confirm the Wood Wheaton lettering and Precision Machinery colours before publication.
+All 16 SVGs use vector paths on transparent canvases. Render them on white or another very light background. Four use existing vector artwork, two combine a sourced vector with traced components, and ten are local traces or redraws. The versions below are for review. The sponsors have not approved the adaptations here. Confirm the Wood Wheaton lettering and Precision Machinery colours before publication.
 
 ## Community partners
 
 | Organisation | SVG file | Origin and changes |
 |---|---|---|
 | Prince George Community Foundation | prince-george-community-foundation.svg | **Sourced vector.** The foundation’s stacked, full-colour version replaces the white horizontal version on the club site. [Club artwork](https://www.hartskihill.com/uploads/6/8/7/9/68799421/img-ed855942d097fca8ca55baa1bc10c734_orig.png) · [Foundation annual report, cover](https://www.pgcf.ca/uploads/docs/_annual_reports/PGCF_18-19_Annual_Report_V5.pdf#page=1) |
-| City of Prince George | city-of-prince-george.svg | **Trace.** Traced the blue crest and two-line city name from the club’s artwork. [Club artwork](https://www.hartskihill.com/uploads/6/8/7/9/68799421/cpg-signature-c-rgb300p_orig.jpg) |
+| City of Prince George | city-of-prince-george.svg | **Sourced vector.** The [PofBC gallery](https://projects.ahmadjalil.com/PofBC/?view=gallery&logos=collected-municipality-prince-george) supplies the [horizontal signature](https://projects.ahmadjalil.com/PofBC/identity-municipal/prince-george/annual-report-2025-logo-horizontal.svg) from the cover of the City’s [2025 Annual Report](https://www.princegeorge.ca/sites/default/files/2026-06/Prince%20George%20Annual%20Report%202025%20-%20FINAL%20reduced%20size.pdf). It preserves the original PG Blue (#003970) symbol and three lines of outlined lettering in 22 paths. |
 
 ## Double Black
 
