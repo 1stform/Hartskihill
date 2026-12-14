@@ -3,8 +3,16 @@ import { PageHeader } from "./ContentPage";
 export default function PhotoCredits() {
   return (
     <>
-      <PageHeader title="Photograph credits" />
+      <PageHeader title="Photo and map credits" />
       <article className="wrap interior page-copy">
+        <h2>Street map</h2>
+        <p>
+          Contains information licensed under the{" "}
+          <a href="https://pgmapinfo.princegeorge.ca/opendata/CityofPrinceGeorge_Open_Government_License_Open_Data.pdf">
+            Open Government License – City of Prince George
+          </a>.
+        </p>
+        <h2>Club photographs</h2>
         <p>
           The club provided the lift line photograph. The five family photographs come from the{" "}
           <a href="https://www.hartskihill.com/">Hart Highlands Winter Club homepage</a>.

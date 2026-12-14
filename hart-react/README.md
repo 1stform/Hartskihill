@@ -1,6 +1,6 @@
 # Hart Ski Hill
 
-Hart Ski Hill uses React 19, React Router and Vite 8. It includes 44 pages from the December 2, 2026 archive plus the visitor guide, directory and photo credits. React Router renders every page at a clean address such as `/rates`. `npm run build` writes each page as its own HTML file from the same app, so search engines and link previews read each page's content, title and description, and the browser then takes the page over (D-062).
+Hart Ski Hill uses React 19, React Router and Vite 8. It includes 44 pages from the December 2, 2026 archive plus the visitor guide, directory and credits page. React Router renders every page at a clean address such as `/rates`. `npm run build` writes each page as its own HTML file from the same app, so search engines and link previews read each page's content, title and description, and the browser then takes the page over (D-062).
 
 ## Brand system
 

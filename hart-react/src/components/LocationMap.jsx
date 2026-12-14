@@ -3,8 +3,6 @@ import { address, asset } from "../site";
 import { Button } from "./Button";
 import { MapLinks } from "./VisitTools";
 
-const licence = "https://pgmapinfo.princegeorge.ca/opendata/CityofPrinceGeorge_Open_Government_License_Open_Data.pdf";
-
 export default function LocationMap() {
   const container = useRef(null);
   const scale = useRef(null);
@@ -59,10 +57,7 @@ export default function LocationMap() {
         </div>
         <div className="location-scale" hidden={!ready} ref={scale} />
       </div>
-      <p className="location-source">Contains information licensed under the{" "}
-        <a href={licence}>Open Government License – City of Prince George</a>.
-      </p>
-      <MapLinks destination="hill" />
+      <MapLinks />
     </section>
   );
 }

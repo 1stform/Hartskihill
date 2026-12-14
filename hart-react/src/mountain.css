@@ -77,12 +77,6 @@
   font: 700 1.2rem/1.3 var(--font-text);
   margin: 0;
 }
-.club-visit {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 0 2rem;
-}
-.club-visit p:first-child { margin-top: 0; }
 .site-footer .site-footer__legal {
   padding-top: 0.5rem;
 }
@@ -121,14 +115,14 @@
   text-decoration: underline;
 }
 .map-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  width: min(100%, 19rem);
+  --button-pad: .65rem;
 }
-.map-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+@media (max-width: 31rem) {
+  .map-links { width: 100%; --button-pad: .35rem; }
 }
 
 /* Visitor tools */
@@ -177,7 +171,6 @@
 }
 .pass-compare,
 .gear-layout,
-.club-story,
 .lesson-match {
   align-items: center;
 }
@@ -346,13 +339,69 @@
 .steps li::marker {
   font-weight: bold;
 }
+.about-head > .wrap, .about-head + .interior {
+  width: calc(min(100%, var(--hh-max)) - 2 * var(--hh-gutter));
+}
+.about-head > .wrap { padding-block: clamp(1rem, 2vw, 2rem) 1rem; }
+.about-head + .interior { padding-bottom: clamp(2rem, 5vw, 4rem); }
+.club-page > .editorial {
+  margin-block: clamp(2rem, 3.5vw, 3rem) 0;
+  padding-top: clamp(1.5rem, 2.8vw, 2.5rem);
+  border-top: var(--hair);
+}
+.club-story { row-gap: 2.25rem; }
+.club-story > figure {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  /* Size the photo to the introduction and timeline beside it. */
+  contain: size;
+}
 .club-story img {
-  display: block;
-  object-fit: cover;
   width: 100%;
-  height: clamp(20rem, 35vw, 30rem);
+  height: 0;
+  min-height: 0;
+  flex: 1;
+  object-fit: cover;
   object-position: 50% 80%;
 }
+.about-lead h2 { font: 700 clamp(1.45rem, 2.3vw, 2rem)/1.1 var(--font-display); }
+.about-facts {
+  display: grid;
+  gap: .35rem;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.about-facts li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.about-facts li::before {
+  content: "";
+  width: 1rem;
+  height: 3px;
+  background: var(--hart-blue);
+}
+.about-lead .link-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 22rem);
+  gap: .6rem;
+  --button-pad: .6rem;
+}
+.club-visit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+}
+.club-visit .hill-title { margin-bottom: .75rem; }
 .history {
   padding: 0;
   list-style: none;
@@ -365,29 +414,15 @@
 }
 .club-crew {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) repeat(2, min(20vw, 13rem));
   gap: 1.5rem;
+  align-items: center;
 }
 .club-crew img {
   width: 100%;
   height: auto;
   aspect-ratio: 4/5;
   object-fit: cover;
-}
-.about-lead {
-  margin-bottom: 2rem;
-}
-.about-facts {
-  display: flex;
-  gap: 0.5rem 2rem;
-  flex-wrap: wrap;
-  border: 0;
-  margin: 1rem 0;
-}
-.about-facts li {
-  border: 0;
-  font-size: 1.25rem;
-  padding: 0;
 }
 .faq > div {
   padding-block: 1.15rem 0.65rem;
@@ -433,6 +468,10 @@
     display: inline;
     font-size: 1rem;
   }
+  .club-story { row-gap: 1.5rem; }
+  .club-story > figure { grid-area: auto; contain: none; }
+  .club-story img { height: clamp(13rem, 63vw, 21rem); flex: none; }
+  .about-lead .link-row { --button-pad: .25rem; width: min(100%, 20rem); }
   .club-crew {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;

@@ -1074,33 +1074,6 @@ img {
   }
 }
 
-/* About: the club's name and the facts about the hill open the page. */
-.about-lead {
-  margin-bottom: clamp(48px, 7vw, 88px);
-}
-.about-lead h2 {
-  margin-bottom: clamp(20px, 3vw, 32px);
-  font-style: normal;
-  font-weight: 500;
-  font-size: 1.3rem;
-  letter-spacing: 0;
-}
-.about-facts {
-  margin: 0 0 clamp(28px, 4vw, 44px);
-  padding: 0;
-  list-style: none;
-  border-bottom: var(--rule);
-}
-.about-facts li {
-  padding: clamp(12px, 1.8vw, 22px) 0;
-  border-top: var(--rule);
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: clamp(1.6rem, 3.6vw, 3rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  text-wrap: balance;
-}
 .page-custom-about .intro-panel {
   margin-bottom: 20px;
 }

@@ -11,7 +11,7 @@ import { ContentPage, Directory, NotFound } from "./components/ContentPage";
 
 export function titleFor(key) {
   if (key === "index") return "Hart Ski Hill: community ski hill in Prince George";
-  if (key === "credits") return "Photograph credits · Hart Ski Hill";
+  if (key === "credits") return "Photo and map credits · Hart Ski Hill";
   const page = key === guide.key ? guide : pageByKey[key];
   const name =
     page?.title || (key === "all-pages" ? "All pages" : "Page not found");

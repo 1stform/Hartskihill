@@ -119,9 +119,7 @@
   border-top: 0;
   pointer-events: none;
 }
-.location-source { font-size: .75rem; color: var(--slate); line-height: 1.4; }
-.location-source a { color: var(--deep); text-underline-offset: 2px; }
-.contact-location .map-links { gap: .6rem; margin-top: .75rem; }
+.contact-location .map-links { margin-top: .75rem; }
 
 @media (min-width: 52rem) {
   .contact-head > .wrap {
@@ -146,6 +144,4 @@
   .contact-head .visit-links a { width: fit-content; }
   .contact-fields { grid-template-columns: minmax(0, 1fr); }
   .contact-head .visit-links { font-size: .9rem; }
-  .contact-location .map-links { --button-pad: .65rem; }
-  .contact-location .map-links a { flex: 1; }
 }

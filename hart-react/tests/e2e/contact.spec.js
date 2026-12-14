@@ -47,6 +47,7 @@ test("street map uses local sources once, zooms and returns to the hill", async 
     if (req.url().endsWith(".geojson")) sources.push(new URL(req.url()).pathname);
   });
   await open(page, "/contact", 1440);
+  await expect(page.locator("main")).not.toContainText("Open Government License");
   const scale = page.locator(".location-scale");
   const pin = page.locator(".location-pin");
   await expect(pin).toBeVisible();
@@ -78,4 +79,32 @@ test("a blocked interactive map leaves a readable street map and directions", as
   await expect(page.locator(".location-controls")).toBeHidden();
   await expect(page.locator(".map-links a")).toHaveCount(2);
   await expect(page.locator(".location-pin")).toHaveCount(0);
+});
+
+test("all four visitor pages share the same map buttons and hill pin", async ({ page }) => {
+  for (const width of [320, 1440]) {
+    let reference;
+    for (const path of ["/contact", "/about", "/plan", "/"]) {
+      await page.setViewportSize({ width, height: 850 });
+      await page.goto(path);
+      const pair = page.locator(".map-links a.btn");
+      await expect(pair).toHaveText(["Google Maps", "Apple Maps"]);
+      await expect(pair.locator("svg.icon-pin")).toHaveCount(2);
+      await page.evaluate(() => document.fonts.ready);
+      const buttons = await pair.evaluateAll(links => links.map(link => {
+        const css = getComputedStyle(link);
+        const { height, width, top } = link.getBoundingClientRect();
+        return {
+          top, width, height, href: link.href, font: css.fontFamily, size: css.fontSize,
+          color: css.color, radius: getComputedStyle(link, "::before").borderRadius,
+        };
+      }));
+      expect(buttons[0].width).toBeCloseTo(buttons[1].width, 0);
+      expect(buttons[0].top).toBe(buttons[1].top);
+      for (const button of buttons) expect(button.height).toBeGreaterThanOrEqual(44);
+      const styles = buttons.map(({ top, width, ...button }) => button);
+      reference ??= styles;
+      expect(styles, path).toEqual(reference);
+    }
+  }
 });

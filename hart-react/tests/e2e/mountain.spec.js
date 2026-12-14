@@ -231,16 +231,18 @@ test("the phone strip links to today's hours and the next posted day skips Chris
   await expect(page.getByRole("row", { name: /Dec 25/ })).toContainText("Closed");
 });
 
-test("photo credits use the shared navigation and keep the old address", async ({ page }) => {
+test("photo and map credits use the shared navigation and keep the old address", async ({ page }) => {
   await open(page, "/all-pages", 390);
   await expect(page.locator("footer a[href='/credits']")).toHaveCount(0);
   await expect(page.locator("footer").getByRole("link", { name: "Made by First Form" }))
     .toHaveAttribute("href", "https://1stform.ca/");
-  await page.getByRole("link", { name: "Photo credits" }).click();
+  await page.getByRole("link", { name: "Photo and map credits" }).click();
   await expect(page).toHaveURL(/\/credits$/);
   await open(page, "/credits.html", 390);
   await expect(page.locator("header.hh-top")).toHaveCount(1);
-  await expect(page.locator("main h1")).toHaveText("Photograph credits");
+  await expect(page.locator("main h1")).toHaveText("Photo and map credits");
+  await expect(page.getByRole("link", { name: /Open Government License/ }))
+    .toHaveAttribute("href", /CityofPrinceGeorge_Open_Government_License_Open_Data\.pdf$/);
   await expect(page.locator("main a[href*='commons.wikimedia.org']")).toHaveCount(8);
   await expect(page).toHaveURL(/\/credits$/);
 });

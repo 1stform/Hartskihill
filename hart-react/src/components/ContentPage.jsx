@@ -39,7 +39,7 @@ import SiteLink from "./SiteLink";
 import PassComparison from "./PassComparison";
 import { Rentals, Lessons } from "./VisitTools";
 import Contact from "./Contact";
-import { AboutLead, ClubStory } from "./Club";
+import { ClubStory } from "./Club";
 import sponsors from "../content/sponsors.json";
 import webpFor from "../media-webp.json";
 
@@ -326,7 +326,7 @@ function VisitLinks({ pageKey }) {
 export function PageHeader({ title, pageKey, summary, group }) {
   const section = pageKey ? sectionFor(pageKey) : null;
   return (
-    <header className={"page-head" + (["hours", "contact"].includes(pageKey) ? " " + pageKey + "-head" : "")}>
+    <header className={"page-head" + (["hours", "contact", "about"].includes(pageKey) ? " " + pageKey + "-head" : "")}>
       <div className="wrap">
         <nav className="crumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
@@ -436,7 +436,7 @@ export function NotFound() {
 const visitorPages = {
   hours: Conditions,
   events: Calendar,
-  about: () => <><AboutLead /><ClubStory /></>,
+  about: ClubStory,
   "snow-school": Lessons,
 };
 
@@ -634,7 +634,7 @@ export function Directory() {
           <p className="count" role="status">
             {hits.length} {hits.length === 1 ? "page" : "pages"}
           </p>
-          <Link className="directory-credits" to="/credits">Photo credits</Link>
+          <Link className="directory-credits" to="/credits">Photo and map credits</Link>
         </div>
         <div className="directory-results">
           {group === "Sponsors" && !query && (

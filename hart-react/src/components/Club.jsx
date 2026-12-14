@@ -12,7 +12,7 @@ export const club = {
   facts: ["22+ acres of terrain", "15 minutes from downtown", "Community run"],
 };
 
-export function AboutLead() {
+function AboutLead() {
   return (
     <section className="about-lead" aria-labelledby="about-lead-title">
       <h2 id="about-lead-title">{club.name}</h2>
@@ -23,9 +23,7 @@ export function AboutLead() {
       </ul>
       <div className="link-row">
         <Button primary icon="mail" to="/contact">Contact the club</Button>
-        <a className="link" href={donate}>
-          Donate to the hill
-        </a>
+        <Button icon="heart" href={donate}>Donate to the hill</Button>
       </div>
     </section>
   );
@@ -36,9 +34,19 @@ export function ClubStory() {
     data: { extras },
   } = useHill();
   return (
-    <div className="visit-tools">
-      <section className="club-story">
-        <div>
+    <div className="visit-tools club-page">
+      <div className="club-story">
+        <AboutLead />
+        <figure>
+          <img
+            width="750"
+            height="1000"
+            src={asset("/media/hart-winter-750.jpg")}
+            alt="Neighbours waiting for the lift below the spruce trees at Hart Ski Hill"
+          />
+          <figcaption>Winter on Winslow Crescent · Prince George, BC</figcaption>
+        </figure>
+        <section>
           <p className="eyebrow">From the club archives</p>
           <h2 className="hill-title">A hill built by a community</h2>
           <ol className="history">
@@ -64,18 +72,8 @@ export function ClubStory() {
               </span>
             </li>
           </ol>
-        </div>
-        <figure>
-          <img
-            width="750"
-            height="1000"
-            loading="lazy"
-            src={asset("/media/hart-winter-750.jpg")}
-            alt="Neighbours waiting for the lift below the spruce trees at Hart Ski Hill"
-          />
-          <figcaption>Winter on Winslow Crescent · Prince George, BC</figcaption>
-        </figure>
-      </section>
+        </section>
+      </div>
       <section className="editorial club-crew">
         <div>
           <h2 className="hill-title" id="team" tabIndex={-1}>Meet the team</h2>
@@ -128,12 +126,12 @@ export function ClubStory() {
         </section>
       </div>
       <section className="editorial club-visit">
-        <h2 className="hill-title">Payment methods and location</h2>
         <div>
-          <p>Pay at the hill with cash, cheque, credit or debit.</p>
+          <h2 className="hill-title">Visit the hill</h2>
           <p>{address.street}, {address.town}</p>
-          <MapLinks />
+          <p>Pay at the hill with cash, cheque, credit or debit.</p>
         </div>
+        <MapLinks />
       </section>
     </div>
   );

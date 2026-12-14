@@ -234,16 +234,17 @@ export function Lessons() {
   );
 }
 
-export function MapLinks({ destination }) {
-  const withPin = destination === "hill";
-  const place = withPin ? hillPoint.slice().reverse().join(",") :
-    "3740%20Winslow%20Crescent%2C%20Prince%20George%2C%20BC";
-  const Control = withPin ? Button : "a";
-  const props = withPin ? { icon: "pin" } : {};
+export function MapLinks() {
+  const [lng, lat] = hillPoint;
+  const place = lat + "," + lng;
   return (
     <div className="map-links">
-      <Control {...props} href={"https://www.google.com/maps/dir/?api=1&destination=" + place}>Google Maps</Control>
-      <Control {...props} href={"https://maps.apple.com/?daddr=" + place}>Apple Maps</Control>
+      <Button icon="pin" href={"https://www.google.com/maps/dir/?api=1&destination=" + place}>
+        Google Maps
+      </Button>
+      <Button icon="pin" href={"https://maps.apple.com/?daddr=" + place}>
+        Apple Maps
+      </Button>
     </div>
   );
 }

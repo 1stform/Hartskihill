@@ -108,7 +108,7 @@ export function sectionFor(key) {
 // One line under an inner page's title, saying what the page holds. Each is
 // drawn from the page's own content; it is also the page's meta description.
 export const summaries = {
-  credits: "Photographers and licences for the Hart Ski Hill website.",
+  credits: "Photography and street map sources for the Hart Ski Hill website.",
   plan: "Plan your first ski day at the Hart. Explore the hill, find equipment pickup and learn what to bring.",
   rates:
     "Day ticket and season pass prices for 2026/27. Buy day tickets at the rental shop or upstairs at the concession. Season passes are available online.",
